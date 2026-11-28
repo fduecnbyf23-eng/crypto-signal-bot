@@ -8,7 +8,6 @@ from typing import Iterable, Mapping, Sequence
 
 from research.backtest_engine_v2 import (
     apply_slippage,
-    funding_for_holding,
     mark_to_market_pnl,
     risk_sized_quantity,
     stop_fill_price,
@@ -52,6 +51,7 @@ class SimConfig:
     max_entries_per_utc_day: int = 15
     max_concurrent_positions: int = 3
     expected_interval_ms: int | None = None
+    strict_missing_intervals: bool = True
 
     def validate(self) -> None:
         if not 0 < self.risk_fraction < 1:
@@ -159,6 +159,17 @@ def simulate_portfolio(
         stamps = [c.timestamp_ms for c in rows]
         if len(stamps) != len(set(stamps)):
             raise ValueError(f"duplicate candle timestamp for {symbol}")
+    # Funding timestamps must be unique per instrument; settlement mark prices are
+    # validated before replay so malformed data cannot silently alter accounting.
+    for symbol, events in funding_by_symbol.items():
+        seen_funding = set()
+        for event in events:
+            if event.timestamp_ms in seen_funding:
+                raise ValueError(f"duplicate funding timestamp for {symbol}: {event.timestamp_ms}")
+            seen_funding.add(event.timestamp_ms)
+            if event.mark_price is not None and event.mark_price <= 0:
+                raise ValueError(f"invalid funding mark price for {symbol}: {event.timestamp_ms}")
+
     signal_map: dict[tuple[str, int], list[Signal]] = {}
     for signal in signals:
         _validate_signal(signal)
@@ -184,22 +195,31 @@ def simulate_portfolio(
             if previous is not None and config.expected_interval_ms:
                 if ts - previous != config.expected_interval_ms:
                     result.missing_candle_intervals.append((symbol, previous, ts))
+                    if config.strict_missing_intervals:
+                        raise ValueError(
+                            f"missing candle interval for {symbol}: {previous} -> {ts}"
+                        )
             marks[symbol] = candle.open
             if symbol in positions:
                 pos = positions[symbol]
-                # Apply funding events strictly inside actual holding interval.
-                f = funding_for_holding(
-                    [e for e in funding_by_symbol.get(symbol, ())
-                     if pos.last_funding_check_timestamp_ms < e.timestamp_ms <= ts],
-                    pos.last_funding_check_timestamp_ms, ts,
-                    pos.direction, pos.entry_price * pos.quantity,
-                )
-                result.cash += f.cashflow_usdt
-                result.funding_cashflow += f.cashflow_usdt
-                pos.funding_cashflow += f.cashflow_usdt
-                pos.last_funding_check_timestamp_ms = ts
-                result.ambiguous_funding.extend((symbol, x) for x in f.ambiguous_boundary_timestamps)
+                # Resolve the candle exit before charging funding. If this candle
+                # exits the position, OHLC cannot tell whether an intrabar settlement
+                # happened before or after the stop/target: fail closed and flag it.
                 hit = _exit_hit(pos, candle)
+                events = [e for e in funding_by_symbol.get(symbol, ())
+                          if pos.last_funding_check_timestamp_ms < e.timestamp_ms <= ts]
+                for event in events:
+                    if event.timestamp_ms in {pos.entry_timestamp_ms, ts} or hit:
+                        result.ambiguous_funding.append((symbol, event.timestamp_ms))
+                    elif event.mark_price is None or event.mark_price <= 0:
+                        result.ambiguous_funding.append((symbol, event.timestamp_ms))
+                    else:
+                        sign = -1 if pos.direction == "LONG" else 1
+                        cashflow = sign * event.mark_price * pos.quantity * event.rate
+                        result.cash += cashflow
+                        result.funding_cashflow += cashflow
+                        pos.funding_cashflow += cashflow
+                pos.last_funding_check_timestamp_ms = ts
                 if hit:
                     raw_exit, reason = hit
                     exit_price = apply_slippage(raw_exit, pos.direction, "EXIT", config.slippage_rate)
