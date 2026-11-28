@@ -122,6 +122,7 @@ class SimulationResult:
     max_drawdown_fraction: float = 0.0
     reserved_margin_usdt: float = 0.0
     available_cash_usdt: float = 0.0
+    available_collateral_usdt: float = 0.0
     margin_curve: list[tuple[int, float, float]] = field(default_factory=list)
 
 
@@ -225,6 +226,10 @@ def simulate_portfolio(
 
     for ts in timeline:
         current = by_time[ts]
+        # Mark every instrument at the same event time before processing any entry;
+        # this avoids symbol-order bias in cross-portfolio collateral calculations.
+        for symbol, candle in current.items():
+            marks[symbol] = candle.open
         # At each instrument's new candle, execute only signals from its prior close.
         for symbol, candle in current.items():
             previous = last_ts.get(symbol)
@@ -235,7 +240,6 @@ def simulate_portfolio(
                         raise ValueError(
                             f"missing candle interval for {symbol}: {previous} -> {ts}"
                         )
-            marks[symbol] = candle.open
             if symbol in positions:
                 pos = positions[symbol]
                 # Resolve the candle exit before charging funding. If this candle
@@ -321,7 +325,7 @@ def simulate_portfolio(
                             0.0, config.max_group_gross_notional_usdt - group_gross
                         )
                     reserved_now = sum(p.initial_margin_usdt for p in positions.values())
-                    available_now = result.cash - reserved_now
+                    available_now = equity_for_sizing - reserved_now
                     # Initial margin is reserved collateral, not an expense: it remains
                     # part of equity but cannot be reused for another position.
                     margin_qty_cap = max(0.0, available_now) / (
@@ -379,7 +383,7 @@ def simulate_portfolio(
         result.equity_curve.append((ts, equity))
         equity_values.append(equity)
         reserved = sum(p.initial_margin_usdt for p in positions.values())
-        available = result.cash - reserved
+        available = equity - reserved
         result.margin_curve.append((ts, reserved, available))
 
     # Resolve funding settlements inside the final observed candle. No later
@@ -430,10 +434,16 @@ def simulate_portfolio(
     result.open_positions = list(positions.values())
     result.reserved_margin_usdt = sum(p.initial_margin_usdt for p in positions.values())
     result.available_cash_usdt = result.cash - result.reserved_margin_usdt
+    final_equity_for_collateral = (
+        result.equity_curve[-1][1] if result.equity_curve else result.cash
+    )
+    result.available_collateral_usdt = (
+        final_equity_for_collateral - result.reserved_margin_usdt
+    )
     if result.margin_curve and result.equity_curve:
         result.margin_curve[-1] = (
             result.equity_curve[-1][0], result.reserved_margin_usdt,
-            result.available_cash_usdt,
+            result.available_collateral_usdt,
         )
     result.max_drawdown_fraction = _drawdown(equity_values)
     # Reconciliation invariant: cash + current marked unrealized PnL = final marked equity.
