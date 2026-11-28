@@ -157,10 +157,14 @@ def evaluate_quality(pattern: str, direction: str, bars: list[Candle],
 
     # 10 points: enough time separation and no compressed pivot cluster.
     if len(pivots) >= 3:
-        gaps = [pivots[i+1].index-pivots[i].index for i in range(len(pivots)-1)]
-        if min(gaps) >= 4 and max(gaps) <= 120:
+        # High and low pivots can legitimately occur on the same candle.
+        # Such a pair has zero candle distance but is not a compressed pattern.
+        gaps = [pivots[i+1].index-pivots[i].index
+                for i in range(len(pivots)-1)
+                if pivots[i+1].index != pivots[i].index]
+        if gaps and min(gaps) >= 4 and max(gaps) <= 120:
             score += 10
-            reasons.append("Расстояния между опорными точками допустимы")
+            reasons.append("Расстояния между разными опорными свечами допустимы")
         else:
             hard_fail.append("Опорные точки расположены слишком близко или далеко")
 
