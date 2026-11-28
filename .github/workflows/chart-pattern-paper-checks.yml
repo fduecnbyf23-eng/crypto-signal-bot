@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - chart-pattern-paper-integration
+      - chart-pattern-quality-filter
   workflow_dispatch:
 
 permissions:
