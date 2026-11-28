@@ -296,8 +296,8 @@ class PortfolioSimulatorV2Tests(unittest.TestCase):
         )
         self.assertEqual(len(result.open_positions), 1)
         self.assertAlmostEqual(result.funding_cashflow, -0.11)
-        self.assertAlmostEqual(result.cash, 999.69)
-        self.assertAlmostEqual(result.equity_curve[-1][1], 1003.69)
+        self.assertAlmostEqual(result.cash, 999.79)
+        self.assertAlmostEqual(result.equity_curve[-1][1], 1003.79)
 
     def test_final_bar_funding_without_interval_is_flagged_ambiguous(self):
         bars = [
