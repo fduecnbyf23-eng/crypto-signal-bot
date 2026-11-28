@@ -89,7 +89,8 @@ class PortfolioSimulatorV2Tests(unittest.TestCase):
 
     def test_gap_through_stop_fills_at_worse_open(self):
         bars = [Candle("BTC", 0, 100, 101, 99, 100),
-                Candle("BTC", 900000, 85, 90, 80, 86)]
+                Candle("BTC", 900000, 100, 105, 95, 102),
+                Candle("BTC", 1800000, 85, 90, 80, 86)]
         result = simulate_portfolio(
             bars, [Signal("BTC", 0, "LONG", 90, 120)], {}, 1000, self.config())
         self.assertEqual(len(result.trades), 1)
