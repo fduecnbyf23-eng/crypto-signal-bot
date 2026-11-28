@@ -326,10 +326,10 @@ class PortfolioSimulatorV2Tests(unittest.TestCase):
         )
         self.assertEqual(len(result.open_positions), 1)
         pos = result.open_positions[0]
-        self.assertAlmostEqual(pos.initial_margin_usdt, 100.0)
-        self.assertAlmostEqual(result.reserved_margin_usdt, 100.0)
-        self.assertAlmostEqual(result.available_cash_usdt, 899.9)
-        self.assertAlmostEqual(result.equity_curve[-1][1], 999.9)
+        self.assertAlmostEqual(pos.initial_margin_usdt, 200.0)
+        self.assertAlmostEqual(result.reserved_margin_usdt, 200.0)
+        self.assertAlmostEqual(result.available_cash_usdt, 799.8)
+        self.assertAlmostEqual(result.equity_curve[-1][1], 999.8)
 
     def test_available_margin_prevents_reusing_same_collateral(self):
         bars = [
@@ -367,9 +367,9 @@ class PortfolioSimulatorV2Tests(unittest.TestCase):
         )
         self.assertEqual(len(result.open_positions), 1)
         p = result.open_positions[0]
-        self.assertAlmostEqual(p.entry_price * p.quantity, 199.6007984031936)
+        self.assertAlmostEqual(p.entry_price * p.quantity, 100.0)
         self.assertAlmostEqual(p.initial_margin_usdt, p.entry_price * p.quantity / 2)
-        self.assertGreater(result.available_cash_usdt, 0)
+        self.assertAlmostEqual(result.available_cash_usdt, 49.9)
         self.assertAlmostEqual(result.equity_curve[-1][1], 99.9)
 
     def test_margin_is_released_when_position_closes(self):
