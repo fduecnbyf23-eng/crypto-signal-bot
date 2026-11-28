@@ -44,6 +44,8 @@ Base: current `main` snapshot at `c81eb7efef3b693c65d2bea651a1198e321bd24d`.
 - The independent regime replay reused the same simulator; it was independent in market dates, not in implementation.
 - Existing tests cover only a small subset of the simulation lifecycle.
 
+- Candle timestamps in the simulator represent candle-open timestamps. Funding strictly between the previous and current candle opens is known to precede any stop/target event inside the current candle and is charged if the position was open; exact open-time collisions remain ambiguous and excluded.
+
 ## Current prototype controls (research defaults only)
 - `max_total_risk_fraction=0.03` caps aggregate planned entry-to-stop risk across open positions; this is pre-cost and does not guarantee a maximum realized loss through gaps.
 - Optional `symbol_groups` plus `max_group_gross_notional_usdt` can cap gross exposure for a declared correlated group.
