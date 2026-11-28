@@ -187,7 +187,7 @@ class PositiveSyntheticPatternTests(unittest.TestCase):
         self.assert_pattern_detected("inverse_head_and_shoulders", [(135,"L",90),(145,"H",105),(155,"L",84),(165,"H",105),(175,"L",90)], "LONG")
 
     def test_ascending_wedge(self):
-        self.assert_pattern_detected("ascending_wedge", [(145,"L",95),(155,"H",105),(165,"L",97),(175,"H",112)])
+        self.assert_pattern_detected("ascending_wedge", [(145,"L",95),(155,"H",105),(165,"L",102),(175,"H",110)])
 
     def test_descending_wedge(self):
         self.assert_pattern_detected("descending_wedge", [(130,"H",120),(142,"L",90),(154,"H",110),(166,"L",85)], "LONG", breakout_price=130)
@@ -235,7 +235,7 @@ class NegativeGeometryTests(unittest.TestCase):
             ("double_bottom", [(140,"L",80),(155,"H",105),(170,"L",95)], "LONG", None, 130),
             ("head_and_shoulders", [(130,"H",110),(140,"L",95),(150,"H",112),(160,"L",95),(170,"H",125)], "SHORT", None, 70),
             ("inverse_head_and_shoulders", [(130,"L",90),(140,"H",105),(150,"L",88),(160,"H",105),(170,"L",70)], "LONG", None, 130),
-            ("ascending_wedge", [(140,"L",95),(150,"H",105),(160,"L",99),(170,"H",108)], "SHORT", None, 70),
+            ("ascending_wedge", [(140,"L",95),(150,"H",105),(160,"L",97),(170,"H",111)], "SHORT", None, 70),
             ("triple_top", [(130,"H",110),(140,"L",95),(150,"H",110),(160,"L",95),(170,"H",125)], "SHORT", None, 70),
             ("bearish_broadening", [(140,"L",95),(150,"H",105),(160,"L",100),(170,"H",102)], "SHORT", None, 70),
             ("bullish_broadening", [(140,"L",95),(150,"H",105),(160,"L",100),(170,"H",102)], "LONG", None, 130),
