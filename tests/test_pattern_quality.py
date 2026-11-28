@@ -1,7 +1,7 @@
 import unittest
 
-from research.chart_pattern_detectors import Candle
-from research.pattern_quality import evaluate_quality, MIN_QUALITY_SCORE
+from research.chart_pattern_detectors import Candle, confirmed_pivots
+from research.pattern_quality import evaluate_quality, MIN_QUALITY_SCORE, _select_pivots
 
 
 def market(length=100):
@@ -32,6 +32,14 @@ class PatternQualityTests(unittest.TestCase):
         result = evaluate_quality("double_top", "SHORT", bars, 80, (), 100.0)
         self.assertFalse(result["accepted"])
         self.assertTrue(any("низкий объём" in x for x in result["reasons"]))
+
+    def test_same_candle_high_and_low_pivots_are_preserved(self):
+        bars = market()
+        bars[50] = Candle(50, 100.0, 120.0, 80.0, 100.0, 100.0)
+        kinds = [p.kind for p in confirmed_pivots(bars) if p.index == 50]
+        self.assertEqual(kinds, ["H", "L"])
+        selected = _select_pivots(bars, (50, 50))
+        self.assertEqual([p.kind for p in selected], ["H", "L"])
 
     def test_score_threshold_is_explicit(self):
         self.assertEqual(MIN_QUALITY_SCORE, 70)
