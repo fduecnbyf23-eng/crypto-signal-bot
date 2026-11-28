@@ -56,6 +56,7 @@ class SimConfig:
     max_group_gross_notional_usdt: float | None = None
     symbol_groups: Mapping[str, str] = field(default_factory=dict)
     max_leverage: float = 1.0
+    require_liquidation_model: bool = False
 
     def validate(self) -> None:
         if not 0 < self.risk_fraction < 1:
@@ -124,6 +125,7 @@ class SimulationResult:
     available_cash_usdt: float = 0.0
     available_collateral_usdt: float = 0.0
     margin_curve: list[tuple[int, float, float]] = field(default_factory=list)
+    liquidation_model_status: str = "NOT_IMPLEMENTED_REQUIRES_MARK_PRICE_AND_TIER_DATA"
 
 
 def _validate_signal(signal: Signal) -> None:
@@ -165,6 +167,12 @@ def simulate_portfolio(
     flagged ambiguous and excluded pending finer-grained event ordering.
     """
     config.validate()
+    if config.require_liquidation_model:
+        raise ValueError(
+            "liquidation model is not implemented; exact mark-price events, "
+            "instrument-specific maintenance tiers, account mode, and liquidation "
+            "fee rules are required"
+        )
     if initial_cash <= 0:
         raise ValueError("initial_cash must be positive")
     bars: dict[str, list[Candle]] = {}
