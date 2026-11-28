@@ -14,7 +14,7 @@ Status: read-only ingestion primitives and deterministic validation tests. This 
 | Mark-price candles | `GET /api/v5/market/history-mark-price-candles` | Historical mark OHLC for SWAP instruments | 100 rows/request; 1m–4H and larger bars; backward `after` pagination; recent years are documented but exact retention is not guaranteed |
 | Funding history | `GET /api/v5/public/funding-rate-history` | Settled funding events | Only up to 3 months; maximum 400 rows/request; require `realizedRate`, never substitute predicted `fundingRate` |
 | Instruments | `GET /api/v5/public/instruments?instType=SWAP` | Contract metadata snapshot | Current open-contract list only; not point-in-time historical metadata |
-| Position tiers | `GET /api/v5/public/position-tiers` | Current public MMR/IMR tiers | Requires `tdMode` and `instFamily` for SWAP; current public snapshot only, may not match account-specific effective tiers |
+| Position / margin tiers | **No documented public endpoint in the current OKX API guide** | Not available through this read-only public client | The documented `GET /api/v5/account/position-tiers` is private and specifically describes cross-position limitation under Portfolio Margin; it is not a public historical maintenance-tier archive |
 
 The public data endpoints do not require authentication. Rate limits are endpoint-specific and must be respected; the documented limits are 20 requests/2s for mark-price history and instruments, 10 requests/2s for funding history and position tiers. This implementation deliberately makes no concurrent burst requests.
 
@@ -34,8 +34,8 @@ The public data endpoints do not require authentication. Rate limits are endpoin
 - `tests/test_okx_public_data_v1.py`: deterministic mocked-response tests; no live API requests are made by CI.
 
 ## Not yet implemented
-- No automatic historical tier reconstruction.
-- No account-specific tier/fee/margin-mode inputs.
+- No public historical maintenance-tier endpoint or automatic historical tier reconstruction.
+- No private account-specific tier/fee/margin-mode inputs (intentionally excluded).
 - No mark-price-to-liquidation event engine or partial liquidation simulation.
 - No automatic historical contract-metadata archive before the current date.
 - No claim that all requested historical periods are available from OKX.
