@@ -217,5 +217,71 @@ class PortfolioSimulatorV2Tests(unittest.TestCase):
 
 
 
+    def test_funding_before_exit_candle_open_is_charged_even_if_bar_stops_out(self):
+        bars = [
+            Candle("BTC", 0, 100, 101, 99, 100),
+            Candle("BTC", 900000, 100, 105, 99, 102),
+            Candle("BTC", 1800000, 89, 95, 85, 90),
+        ]
+        funding = {"BTC": [FundingEvent(1350000, 0.001, mark_price=110)]}
+        result = simulate_portfolio(
+            bars, [Signal("BTC", 0, "LONG", 90, 120)], funding, 1000, self.config()
+        )
+        self.assertEqual(len(result.trades), 1)
+        self.assertAlmostEqual(result.funding_cashflow, -0.11)
+        self.assertNotIn(("BTC", 1350000), result.ambiguous_funding)
+        self.assertAlmostEqual(result.trades[0].funding, -0.11)
+
+    def test_stop_equal_to_entry_fill_is_rejected_without_crashing(self):
+        bars = [
+            Candle("BTC", 0, 100, 101, 99, 100),
+            Candle("BTC", 900000, 100, 105, 99, 102),
+        ]
+        result = simulate_portfolio(
+            bars, [Signal("BTC", 0, "LONG", 100, 120)], {}, 1000, self.config()
+        )
+        self.assertEqual(len(result.open_positions), 0)
+        self.assertEqual(
+            result.rejected_signals[0][1], "INVALID_STOP_OR_TARGET_RELATIVE_TO_FILL"
+        )
+
+    def test_duplicate_signals_for_same_symbol_and_bar_are_rejected(self):
+        bars = [
+            Candle("BTC", 0, 100, 101, 99, 100),
+            Candle("BTC", 900000, 100, 105, 99, 102),
+        ]
+        signals = [
+            Signal("BTC", 0, "LONG", 90, 120),
+            Signal("BTC", 0, "LONG", 91, 121),
+        ]
+        with self.assertRaisesRegex(ValueError, "duplicate signal"):
+            simulate_portfolio(bars, signals, {}, 1000, self.config())
+
+    def test_same_timestamp_multi_symbol_processing_is_input_order_independent(self):
+        bars = [
+            Candle("ETH", 0, 100, 101, 99, 100),
+            Candle("BTC", 0, 100, 101, 99, 100),
+            Candle("ETH", 900000, 100, 101, 99, 100),
+            Candle("BTC", 900000, 100, 101, 99, 100),
+        ]
+        signals = [
+            Signal("ETH", 0, "LONG", 90, 120),
+            Signal("BTC", 0, "LONG", 90, 120),
+        ]
+        config = self.config(
+            max_total_risk_fraction=0.01,
+            max_notional_usdt=1000,
+            max_gross_notional_usdt=1000,
+        )
+        first = simulate_portfolio(bars, signals, {}, 1000, config)
+        second = simulate_portfolio(list(reversed(bars)), list(reversed(signals)), {}, 1000, config)
+        self.assertEqual(
+            sorted(p.symbol for p in first.open_positions),
+            sorted(p.symbol for p in second.open_positions),
+        )
+        self.assertEqual(first.cash, second.cash)
+
+
+
 if __name__ == "__main__":
     unittest.main()
