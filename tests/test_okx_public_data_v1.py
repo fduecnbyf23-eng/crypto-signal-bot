@@ -96,19 +96,21 @@ class OkxPublicDataV1Tests(unittest.TestCase):
         calls = []
         first = [{"ts": str(i)} for i in range(2000, 1900, -1)]
         second = [{"ts": str(i)} for i in range(1900, 1800, -1)]
+        third = [{"ts": str(i)} for i in range(1800, 1700, -1)]
         def requester(path, params):
             calls.append(dict(params))
-            data = first if len(calls) == 1 else second
+            data = first if len(calls) == 1 else second if len(calls) == 2 else third
             return {"code": "0", "data": data}
         client = OkxPublicClient(requester=requester)
         rows, pages = fetch_historical_pages(
             client, "mark_price_candles", {"instId": "BTC-USDT-SWAP"},
-            1800, 2001, lambda row: row["ts"], 100, max_pages=3
+            1800, 2001, lambda row: row["ts"], 100, max_pages=4
         )
-        self.assertEqual(len(pages), 2)
-        self.assertEqual(len(rows), 200)
+        self.assertEqual(len(pages), 3)
+        self.assertEqual(len(rows), 201)
         self.assertEqual(calls[0]["after"], "2002")
         self.assertEqual(calls[1]["after"], "1901")
+        self.assertEqual(calls[2]["after"], "1801")
 
     def test_bounded_fetch_rejects_invalid_page_size_and_dataset(self):
         client = OkxPublicClient(requester=lambda path, params: {"code": "0", "data": []})
