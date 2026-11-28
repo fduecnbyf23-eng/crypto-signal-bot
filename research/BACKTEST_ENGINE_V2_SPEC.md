@@ -1,6 +1,6 @@
 # Reliable Backtest Engine v2 — frozen engineering specification
 
-Status: implementation baseline with initial independent ledger fixtures; NOT approved for strategy research or trading yet.
+Status: implementation baseline with independent hand-calculated ledger fixtures and initial portfolio risk controls; NOT approved for strategy research or trading yet.
 Branch: `reliable-backtest-engine`
 Base: current `main` snapshot at `c81eb7efef3b693c65d2bea651a1198e321bd24d`.
 
@@ -18,7 +18,7 @@ Base: current `main` snapshot at `c81eb7efef3b693c65d2bea651a1198e321bd24d`.
 5. Portfolio accounting: realized cash, unrealized PnL, fees, funding, gross/net exposure, and equity at every mark.
 6. Drawdown from marked-to-market equity, not closed-trade equity alone.
 7. Risk sizing from stop distance and an explicit equity-risk budget; notional caps and leverage/margin constraints are separate.
-8. Portfolio constraints: daily entry cap, simultaneous position cap, per-symbol and correlated-group exposure caps, total risk cap.
+8. Portfolio constraints: daily entry cap, simultaneous position cap, per-symbol, correlated-group gross exposure, and total planned stop-risk caps.
 9. End-of-test open positions must be marked and reported, not silently discarded.
 10. Deterministic outputs, versioned data manifests, checksums, and reproducible configuration.
 
@@ -33,7 +33,7 @@ Base: current `main` snapshot at `c81eb7efef3b693c65d2bea651a1198e321bd24d`.
 
 ## Current limitations requiring later acceptance gates
 - Funding events inside an exit candle are conservatively flagged and excluded because OHLC cannot prove intrabar event ordering. This can understate funding; it avoids falsely claiming exact accounting.
-- The simulator remains a prototype: exchange-specific settlement data ingestion, portfolio margin/available-cash modeling, correlated-group limits, total portfolio risk cap, and point-in-time data audit are not yet certified.
+- The simulator remains a prototype: exchange-specific settlement data ingestion, portfolio margin/available-cash modeling, and point-in-time data audit are not yet certified. Initial total planned stop-risk and optional correlated-group gross-exposure caps exist, but their default values are research-only and are not user-approved live-trading rules.
 - Funding events without an exact settlement mark price are flagged and excluded.
 
 ## Known issues in the previous simulator
@@ -43,6 +43,14 @@ Base: current `main` snapshot at `c81eb7efef3b693c65d2bea651a1198e321bd24d`.
 - The six-family comparison had a limited one-year main window and a small set of highly correlated crypto instruments.
 - The independent regime replay reused the same simulator; it was independent in market dates, not in implementation.
 - Existing tests cover only a small subset of the simulation lifecycle.
+
+## Current prototype controls (research defaults only)
+- `max_total_risk_fraction=0.03` caps aggregate planned entry-to-stop risk across open positions; this is pre-cost and does not guarantee a maximum realized loss through gaps.
+- Optional `symbol_groups` plus `max_group_gross_notional_usdt` can cap gross exposure for a declared correlated group.
+- `max_gross_notional_usdt=300` remains a prototype default, not an approved trading allocation.
+- No exchange leverage, isolated/cross margin, liquidation, borrowing, or collateral reservation model is implemented. The simulator must not be interpreted as a complete derivatives account model.
+- Unmatched signal timestamps are reported as rejected instead of being silently ignored.
+- Determinism is covered by repeated-run tests; missing expected candle intervals fail closed by default when an interval is configured.
 
 ## Acceptance order
 A. Pure accounting primitives and deterministic unit tests.
