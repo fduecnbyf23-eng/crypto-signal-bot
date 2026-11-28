@@ -87,5 +87,47 @@ class PortfolioSimulatorV2Tests(unittest.TestCase):
         self.assertEqual(result.rejected_signals[0][1], "DAILY_ENTRY_LIMIT")
 
 
+    def test_gap_through_stop_fills_at_worse_open(self):
+        bars = [Candle("BTC", 0, 100, 101, 99, 100),
+                Candle("BTC", 900000, 85, 90, 80, 86)]
+        result = simulate_portfolio(
+            bars, [Signal("BTC", 0, "LONG", 90, 120)], {}, 1000, self.config())
+        self.assertEqual(len(result.trades), 1)
+        self.assertEqual(result.trades[0].exit_price, 85)
+
+    def test_funding_inside_holding_interval_is_accounted(self):
+        bars = [Candle("BTC", 0, 100, 101, 99, 100),
+                Candle("BTC", 900000, 100, 105, 95, 102),
+                Candle("BTC", 1800000, 102, 105, 100, 103)]
+        funding = {"BTC": [FundingEvent(1350000, 0.001)]}
+        result = simulate_portfolio(
+            bars, [Signal("BTC", 0, "LONG", 90, 120)], funding, 1000, self.config())
+        self.assertAlmostEqual(result.funding_cashflow, -0.1)
+        self.assertEqual(len(result.open_positions), 1)
+
+    def test_funding_at_exit_timestamp_is_flagged_not_guessed(self):
+        bars = [Candle("BTC", 0, 100, 101, 99, 100),
+                Candle("BTC", 900000, 100, 105, 95, 102),
+                Candle("BTC", 1800000, 89, 95, 85, 90)]
+        funding = {"BTC": [FundingEvent(1800000, 0.001)]}
+        result = simulate_portfolio(
+            bars, [Signal("BTC", 0, "LONG", 90, 120)], funding, 1000, self.config())
+        self.assertIn(("BTC", 1800000), result.ambiguous_funding)
+        self.assertAlmostEqual(result.funding_cashflow, 0.0)
+
+    def test_gross_portfolio_exposure_cap_rejects_extra_entry(self):
+        bars = [Candle("BTC", 0, 100, 101, 99, 100),
+                Candle("ETH", 0, 100, 101, 99, 100),
+                Candle("BTC", 900000, 100, 101, 99, 100),
+                Candle("ETH", 900000, 100, 101, 99, 100)]
+        signals = [Signal("BTC", 0, "LONG", 90, 120),
+                   Signal("ETH", 0, "LONG", 90, 120)]
+        result = simulate_portfolio(
+            bars, signals, {}, 1000,
+            self.config(max_gross_notional_usdt=100, max_notional_usdt=1000))
+        self.assertEqual(len(result.open_positions), 1)
+        self.assertEqual(result.rejected_signals[0][1], "GROSS_EXPOSURE_LIMIT")
+
+
 if __name__ == "__main__":
     unittest.main()
