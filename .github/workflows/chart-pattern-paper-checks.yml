@@ -25,3 +25,22 @@ jobs:
         run: python -m compileall -q bot.py chart_pattern_paper.py research
       - name: Run detector regression tests
         run: python -m unittest discover -s tests -v
+
+  historical_holdout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run independent OKX historical holdout
+        run: python research/backtest_pattern_quality_holdout.py --days 105 --holdout-days 30 --output pattern_quality_holdout
+      - name: Upload holdout report
+        uses: actions/upload-artifact@v4
+        with:
+          name: chart-pattern-quality-holdout
+          path: |
+            pattern_quality_holdout.json
+            pattern_quality_holdout.csv
+          if-no-files-found: error
