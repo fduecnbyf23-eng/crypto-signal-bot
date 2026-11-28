@@ -1,0 +1,49 @@
+name: Independent Regime Adaptive Validation
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - six-strategy-comparison
+    paths:
+      - 'research/download_six_family_window.py'
+      - 'research/download_six_family_funding_window.py'
+      - 'research/independent_regime_validation.py'
+      - '.github/workflows/independent-regime-validation.yml'
+permissions:
+  contents: read
+jobs:
+  independent-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout isolated research branch
+        uses: actions/checkout@v4
+        with:
+          ref: six-strategy-comparison
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Download fixed non-overlapping candles
+        run: python research/download_six_family_window.py --start-utc 2024-11-26T00:00:00Z --end-utc 2025-11-26T00:00:00Z --out independent-regime-data
+      - name: Download fixed historical funding archive
+        run: python research/download_six_family_funding_window.py --start-utc 2024-11-26T00:00:00Z --end-utc 2025-11-26T00:00:00Z --out independent-regime-data
+      - name: Compile and test independent replay
+        run: |
+          python -m py_compile research/download_six_family_window.py
+          python -m py_compile research/download_six_family_funding_window.py
+          python -m py_compile research/independent_regime_validation.py
+          python -m py_compile research/six_strategy_comparison.py
+          python -m unittest discover -s tests -p 'test_six_strategy_comparison.py' -v
+      - name: Run one frozen independent validation
+        run: python research/independent_regime_validation.py --data independent-regime-data --out independent-regime-results
+      - name: Upload independent validation package
+        uses: actions/upload-artifact@v4
+        with:
+          name: independent-regime-adaptive-validation-2024-2025
+          path: |
+            independent-regime-data/
+            independent-regime-results/
+            research/SIX_STRATEGY_COMPARISON_SPEC.md
+          if-no-files-found: error
+          retention-days: 90
