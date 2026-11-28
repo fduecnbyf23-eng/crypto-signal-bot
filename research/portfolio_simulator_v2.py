@@ -46,6 +46,7 @@ class Signal:
 class SimConfig:
     risk_fraction: float = 0.01
     max_notional_usdt: float = 100.0
+    max_gross_notional_usdt: float = 300.0
     fee_rate: float = 0.0005
     slippage_rate: float = 0.0005
     max_entries_per_utc_day: int = 15
@@ -55,7 +56,7 @@ class SimConfig:
     def validate(self) -> None:
         if not 0 < self.risk_fraction < 1:
             raise ValueError("risk_fraction must be between 0 and 1")
-        if self.max_notional_usdt <= 0 or self.fee_rate < 0:
+        if self.max_notional_usdt <= 0 or self.max_gross_notional_usdt <= 0 or self.fee_rate < 0:
             raise ValueError("invalid notional or fee")
         if not 0 <= self.slippage_rate < 1:
             raise ValueError("invalid slippage")
@@ -227,13 +228,21 @@ def simulate_portfolio(
                     if symbol in positions:
                         result.rejected_signals.append((sig, "SYMBOL_ALREADY_OPEN")); continue
                     entry = apply_slippage(candle.open, sig.direction, "ENTRY", config.slippage_rate)
-                    qty_risk = risk_sized_quantity(result.cash, config.risk_fraction, entry, sig.stop_price)
-                    qty = min(qty_risk, config.max_notional_usdt / entry)
+                    marked_unrealized = sum(
+                        mark_to_market_pnl(p.entry_price, marks.get(sym, p.entry_price),
+                                            p.quantity, p.direction)
+                        for sym, p in positions.items()
+                    )
+                    equity_for_sizing = result.cash + marked_unrealized
+                    qty_risk = risk_sized_quantity(equity_for_sizing, config.risk_fraction, entry, sig.stop_price)
+                    current_gross = sum(p.entry_price * p.quantity for p in positions.values())
+                    remaining_gross = max(0.0, config.max_gross_notional_usdt - current_gross)
+                    qty = min(qty_risk, config.max_notional_usdt / entry, remaining_gross / entry)
                     if ((sig.direction == "LONG" and (sig.stop_price >= entry or sig.target_price <= entry)) or
                         (sig.direction == "SHORT" and (sig.stop_price <= entry or sig.target_price >= entry))):
                         result.rejected_signals.append((sig, "INVALID_STOP_OR_TARGET_RELATIVE_TO_FILL")); continue
                     if qty <= 0:
-                        result.rejected_signals.append((sig, "ZERO_QUANTITY")); continue
+                        result.rejected_signals.append((sig, "GROSS_EXPOSURE_LIMIT")); continue
                     fee = entry * qty * config.fee_rate
                     if result.cash <= fee:
                         result.rejected_signals.append((sig, "INSUFFICIENT_CASH_FOR_FEE")); continue
