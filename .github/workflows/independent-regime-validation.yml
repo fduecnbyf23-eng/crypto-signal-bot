@@ -9,6 +9,9 @@ on:
       - 'research/download_six_family_funding_window.py'
       - 'research/independent_regime_validation.py'
       - '.github/workflows/independent-regime-validation.yml'
+concurrency:
+  group: independent-regime-adaptive-validation
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
