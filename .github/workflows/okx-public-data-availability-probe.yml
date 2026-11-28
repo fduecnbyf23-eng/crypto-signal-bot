@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Compile probe and ingestion module
+        run: python -m py_compile research/okx_public_data_probe_v1.py research/okx_public_data_v1.py
       - name: Run read-only OKX public data probe
         working-directory: research
         run: python okx_public_data_probe_v1.py
