@@ -395,5 +395,33 @@ class PortfolioSimulatorV2Tests(unittest.TestCase):
 
 
 
+    def test_unrealized_loss_reduces_available_collateral_before_new_entry(self):
+        bars = [
+            Candle("BTC", 0, 100, 101, 99, 100),
+            Candle("ETH", 0, 100, 101, 99, 100),
+            Candle("BTC", 900000, 100, 105, 99, 102),
+            Candle("ETH", 900000, 100, 101, 99, 100),
+            Candle("BTC", 1800000, 50, 55, 45, 50),
+            Candle("ETH", 1800000, 100, 101, 99, 100),
+        ]
+        signals = [
+            Signal("BTC", 0, "LONG", 40, 150),
+            Signal("ETH", 900000, "LONG", 90, 120),
+        ]
+        result = simulate_portfolio(
+            bars, signals, {}, 200,
+            self.config(risk_fraction=0.5, max_total_risk_fraction=0.9,
+                        max_notional_usdt=1000, max_gross_notional_usdt=2000,
+                        max_concurrent_positions=3, fee_rate=0.001,
+                        slippage_rate=0, max_leverage=1),
+        )
+        self.assertEqual(len(result.open_positions), 1)
+        self.assertEqual(result.open_positions[0].symbol, "BTC")
+        self.assertEqual(result.rejected_signals[-1][1], "INSUFFICIENT_AVAILABLE_MARGIN")
+        self.assertLess(result.available_collateral_usdt, 0)
+        self.assertGreater(result.available_cash_usdt, result.available_collateral_usdt)
+
+
+
 if __name__ == "__main__":
     unittest.main()
