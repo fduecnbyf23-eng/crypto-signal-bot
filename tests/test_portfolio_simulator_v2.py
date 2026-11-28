@@ -130,5 +130,92 @@ class PortfolioSimulatorV2Tests(unittest.TestCase):
         self.assertEqual(result.rejected_signals[0][1], "GROSS_EXPOSURE_LIMIT")
 
 
+    def test_total_portfolio_risk_cap_rejects_second_position(self):
+        bars = [
+            Candle("BTC", 0, 100, 101, 99, 100),
+            Candle("ETH", 0, 100, 101, 99, 100),
+            Candle("BTC", 900000, 100, 101, 99, 100),
+            Candle("ETH", 900000, 100, 101, 99, 100),
+        ]
+        signals = [
+            Signal("BTC", 0, "LONG", 90, 120),
+            Signal("ETH", 0, "LONG", 90, 120),
+        ]
+        result = simulate_portfolio(
+            bars, signals, {}, 1000,
+            self.config(max_total_risk_fraction=0.01),
+        )
+        self.assertEqual(len(result.open_positions), 1)
+        self.assertEqual(result.rejected_signals[0][1], "TOTAL_RISK_LIMIT")
+
+    def test_correlated_group_exposure_cap_rejects_second_position(self):
+        bars = [
+            Candle("BTC", 0, 100, 101, 99, 100),
+            Candle("ETH", 0, 100, 101, 99, 100),
+            Candle("BTC", 900000, 100, 101, 99, 100),
+            Candle("ETH", 900000, 100, 101, 99, 100),
+        ]
+        signals = [
+            Signal("BTC", 0, "LONG", 90, 120),
+            Signal("ETH", 0, "LONG", 90, 120),
+        ]
+        result = simulate_portfolio(
+            bars, signals, {}, 1000,
+            self.config(
+                max_group_gross_notional_usdt=100,
+                symbol_groups={"BTC": "large-cap", "ETH": "large-cap"},
+            ),
+        )
+        self.assertEqual(len(result.open_positions), 1)
+        self.assertEqual(
+            result.rejected_signals[0][1], "CORRELATED_GROUP_EXPOSURE_LIMIT"
+        )
+
+    def test_unmatched_signal_timestamp_is_reported_not_silently_ignored(self):
+        bars = [Candle("BTC", 0, 100, 101, 99, 100)]
+        result = simulate_portfolio(
+            bars, [Signal("BTC", 123, "LONG", 90, 120)], {}, 1000, self.config()
+        )
+        self.assertEqual(len(result.rejected_signals), 1)
+        self.assertEqual(result.rejected_signals[0][1], "SIGNAL_TIMESTAMP_NOT_FOUND")
+
+    def test_repeated_simulation_is_deterministic(self):
+        bars = [
+            Candle("BTC", 0, 100, 101, 99, 100),
+            Candle("BTC", 900000, 100, 105, 99, 104),
+            Candle("BTC", 1800000, 104, 112, 101, 110),
+        ]
+        signals = [Signal("BTC", 0, "LONG", 90, 110)]
+        first = simulate_portfolio(bars, signals, {}, 1000, self.config())
+        second = simulate_portfolio(bars, signals, {}, 1000, self.config())
+        self.assertEqual(first.cash, second.cash)
+        self.assertEqual(first.equity_curve, second.equity_curve)
+        self.assertEqual(first.trades, second.trades)
+        self.assertEqual(first.open_positions, second.open_positions)
+
+    def test_duplicate_funding_timestamps_are_rejected(self):
+        bars = [Candle("BTC", 0, 100, 101, 99, 100)]
+        funding = {"BTC": [
+            FundingEvent(100, 0.001, mark_price=100),
+            FundingEvent(100, 0.002, mark_price=101),
+        ]}
+        with self.assertRaisesRegex(ValueError, "duplicate funding timestamp"):
+            simulate_portfolio(bars, [], funding, 1000, self.config())
+
+    def test_funding_without_settlement_mark_is_flagged_and_excluded(self):
+        bars = [
+            Candle("BTC", 0, 100, 101, 99, 100),
+            Candle("BTC", 900000, 100, 105, 99, 102),
+            Candle("BTC", 1800000, 102, 105, 100, 104),
+        ]
+        funding = {"BTC": [FundingEvent(1350000, 0.001)]}
+        result = simulate_portfolio(
+            bars, [Signal("BTC", 0, "LONG", 90, 120)], funding, 1000, self.config()
+        )
+        self.assertIn(("BTC", 1350000), result.ambiguous_funding)
+        self.assertAlmostEqual(result.funding_cashflow, 0.0)
+
+
+
 if __name__ == "__main__":
     unittest.main()
