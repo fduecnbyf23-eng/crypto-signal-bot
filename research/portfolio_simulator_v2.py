@@ -1,0 +1,284 @@
+"""Deterministic, research-only event-driven portfolio simulator.
+
+Input candles are ordered by timestamp per symbol. A signal generated at a candle
+close is eligible only at the next candle open. No exchange/network/order code.
+"""
+from dataclasses import dataclass, field
+from typing import Iterable, Mapping, Sequence
+
+from research.backtest_engine_v2 import (
+    apply_slippage,
+    funding_for_holding,
+    mark_to_market_pnl,
+    risk_sized_quantity,
+    stop_fill_price,
+)
+
+
+@dataclass(frozen=True)
+class Candle:
+    symbol: str
+    timestamp_ms: int
+    open: float
+    high: float
+    low: float
+    close: float
+
+    def validate(self) -> None:
+        if not self.symbol or min(self.open, self.high, self.low, self.close) <= 0:
+            raise ValueError("candle requires symbol and positive OHLC prices")
+        if self.high < max(self.open, self.close, self.low):
+            raise ValueError("invalid candle high")
+        if self.low > min(self.open, self.close, self.high):
+            raise ValueError("invalid candle low")
+
+
+@dataclass(frozen=True)
+class Signal:
+    symbol: str
+    timestamp_ms: int
+    direction: str
+    stop_price: float
+    target_price: float
+
+
+@dataclass(frozen=True)
+class SimConfig:
+    risk_fraction: float = 0.01
+    max_notional_usdt: float = 100.0
+    fee_rate: float = 0.0005
+    slippage_rate: float = 0.0005
+    max_entries_per_utc_day: int = 15
+    max_concurrent_positions: int = 3
+    expected_interval_ms: int | None = None
+
+    def validate(self) -> None:
+        if not 0 < self.risk_fraction < 1:
+            raise ValueError("risk_fraction must be between 0 and 1")
+        if self.max_notional_usdt <= 0 or self.fee_rate < 0:
+            raise ValueError("invalid notional or fee")
+        if not 0 <= self.slippage_rate < 1:
+            raise ValueError("invalid slippage")
+        if self.max_entries_per_utc_day < 1 or self.max_concurrent_positions < 1:
+            raise ValueError("position and daily limits must be positive")
+
+
+@dataclass
+class Position:
+    symbol: str
+    direction: str
+    entry_timestamp_ms: int
+    entry_price: float
+    quantity: float
+    stop_price: float
+    target_price: float
+    entry_fee: float
+
+
+@dataclass(frozen=True)
+class Trade:
+    symbol: str
+    direction: str
+    entry_timestamp_ms: int
+    exit_timestamp_ms: int
+    entry_price: float
+    exit_price: float
+    quantity: float
+    gross_pnl: float
+    fees: float
+    funding: float
+    net_pnl: float
+    exit_reason: str
+
+
+@dataclass
+class SimulationResult:
+    initial_cash: float
+    cash: float
+    equity_curve: list[tuple[int, float]] = field(default_factory=list)
+    trades: list[Trade] = field(default_factory=list)
+    open_positions: list[Position] = field(default_factory=list)
+    rejected_signals: list[tuple[Signal, str]] = field(default_factory=list)
+    ambiguous_funding: list[tuple[str, int]] = field(default_factory=list)
+    missing_candle_intervals: list[tuple[str, int, int]] = field(default_factory=list)
+    fees_paid: float = 0.0
+    funding_cashflow: float = 0.0
+    max_drawdown_fraction: float = 0.0
+
+
+def _validate_signal(signal: Signal) -> None:
+    if signal.direction not in {"LONG", "SHORT"}:
+        raise ValueError("signal direction must be LONG or SHORT")
+    if signal.stop_price <= 0 or signal.target_price <= 0:
+        raise ValueError("stop and target must be positive")
+    if signal.direction == "LONG" and not signal.stop_price < signal.target_price:
+        raise ValueError("long stop must be below target")
+    if signal.direction == "SHORT" and not signal.target_price < signal.stop_price:
+        raise ValueError("short target must be below stop")
+
+
+def _exit_hit(position: Position, candle: Candle):
+    """Return (raw price, reason); stop wins if both stop and target touch."""
+    if position.direction == "LONG":
+        stop_hit, target_hit = candle.low <= position.stop_price, candle.high >= position.target_price
+    else:
+        stop_hit, target_hit = candle.high >= position.stop_price, candle.low <= position.target_price
+    if stop_hit:
+        return stop_fill_price(candle.open, position.stop_price, position.direction), "STOP"
+    if target_hit:
+        return position.target_price, "TARGET"
+    return None
+
+
+def simulate_portfolio(
+    candles: Iterable[Candle],
+    signals: Iterable[Signal],
+    funding_by_symbol: Mapping[str, Sequence],
+    initial_cash: float,
+    config: SimConfig = SimConfig(),
+) -> SimulationResult:
+    """Replay candles chronologically; signal timestamp must match a candle close.
+
+    Signals execute at the next available candle open for that symbol. Stop/target
+    is evaluated conservatively on that entry candle too. Open positions at the
+    end are marked, not force-closed. Funding at exact entry/exit timestamps is
+    flagged ambiguous and excluded pending finer-grained event ordering.
+    """
+    config.validate()
+    if initial_cash <= 0:
+        raise ValueError("initial_cash must be positive")
+    bars: dict[str, list[Candle]] = {}
+    for candle in candles:
+        candle.validate()
+        bars.setdefault(candle.symbol, []).append(candle)
+    for symbol, rows in bars.items():
+        rows.sort(key=lambda c: c.timestamp_ms)
+        stamps = [c.timestamp_ms for c in rows]
+        if len(stamps) != len(set(stamps)):
+            raise ValueError(f"duplicate candle timestamp for {symbol}")
+    signal_map: dict[tuple[str, int], list[Signal]] = {}
+    for signal in signals:
+        _validate_signal(signal)
+        signal_map.setdefault((signal.symbol, signal.timestamp_ms), []).append(signal)
+
+    timeline = sorted({c.timestamp_ms for rows in bars.values() for c in rows})
+    by_time = {ts: {s: next(c for c in rows if c.timestamp_ms == ts)
+                    for s, rows in bars.items() if any(c.timestamp_ms == ts for c in rows)}
+               for ts in timeline}
+    result = SimulationResult(initial_cash=initial_cash, cash=initial_cash)
+    positions: dict[str, Position] = {}
+    pending: dict[str, list[Signal]] = {}
+    daily_entries: dict[tuple[str, str], int] = {}
+    last_ts: dict[str, int] = {}
+    marks: dict[str, float] = {}
+    equity_values = [initial_cash]
+
+    for ts in timeline:
+        current = by_time[ts]
+        # At each instrument's new candle, execute only signals from its prior close.
+        for symbol, candle in current.items():
+            previous = last_ts.get(symbol)
+            if previous is not None and config.expected_interval_ms:
+                if ts - previous != config.expected_interval_ms:
+                    result.missing_candle_intervals.append((symbol, previous, ts))
+            marks[symbol] = candle.open
+            if symbol in positions:
+                pos = positions[symbol]
+                # Apply funding events strictly inside actual holding interval.
+                f = funding_for_holding(
+                    funding_by_symbol.get(symbol, ()), pos.entry_timestamp_ms, ts,
+                    pos.direction, pos.entry_price * pos.quantity,
+                )
+                result.cash += f.cashflow_usdt
+                result.funding_cashflow += f.cashflow_usdt
+                result.ambiguous_funding.extend((symbol, x) for x in f.ambiguous_boundary_timestamps)
+                hit = _exit_hit(pos, candle)
+                if hit:
+                    raw_exit, reason = hit
+                    exit_price = apply_slippage(raw_exit, pos.direction, "EXIT", config.slippage_rate)
+                    exit_fee = exit_price * pos.quantity * config.fee_rate
+                    gross = mark_to_market_pnl(pos.entry_price, exit_price, pos.quantity, pos.direction)
+                    total_fees = pos.entry_fee + exit_fee
+                    net = gross - total_fees + f.cashflow_usdt
+                    result.cash += gross - exit_fee
+                    result.fees_paid += exit_fee
+                    result.trades.append(Trade(symbol, pos.direction, pos.entry_timestamp_ms,
+                        ts, pos.entry_price, exit_price, pos.quantity, gross, total_fees,
+                        f.cashflow_usdt, net, reason))
+                    del positions[symbol]
+                else:
+                    # Entry fee already deducted from cash; unrealized PnL is marked below.
+                    pass
+            if symbol not in positions and symbol in pending:
+                for sig in pending.pop(symbol):
+                    day = str(ts // 86_400_000)
+                    day_key = (symbol, day)
+                    total_day = sum(v for (s, d), v in daily_entries.items() if d == day)
+                    if total_day >= config.max_entries_per_utc_day:
+                        result.rejected_signals.append((sig, "DAILY_ENTRY_LIMIT")); continue
+                    if len(positions) >= config.max_concurrent_positions:
+                        result.rejected_signals.append((sig, "MAX_CONCURRENT_POSITIONS")); continue
+                    if symbol in positions:
+                        result.rejected_signals.append((sig, "SYMBOL_ALREADY_OPEN")); continue
+                    entry = apply_slippage(candle.open, sig.direction, "ENTRY", config.slippage_rate)
+                    qty_risk = risk_sized_quantity(result.cash, config.risk_fraction, entry, sig.stop_price)
+                    qty = min(qty_risk, config.max_notional_usdt / entry)
+                    if qty <= 0:
+                        result.rejected_signals.append((sig, "ZERO_QUANTITY")); continue
+                    fee = entry * qty * config.fee_rate
+                    if result.cash <= fee:
+                        result.rejected_signals.append((sig, "INSUFFICIENT_CASH_FOR_FEE")); continue
+                    pos = Position(symbol, sig.direction, ts, entry, qty, sig.stop_price,
+                                   sig.target_price, fee)
+                    positions[symbol] = pos
+                    result.cash -= fee
+                    result.fees_paid += fee
+                    daily_entries[day_key] = daily_entries.get(day_key, 0) + 1
+                    # Entry candle is eligible for stop/target after the open fill.
+                    hit = _exit_hit(pos, candle)
+                    if hit:
+                        raw_exit, reason = hit
+                        exit_price = apply_slippage(raw_exit, pos.direction, "EXIT", config.slippage_rate)
+                        exit_fee = exit_price * qty * config.fee_rate
+                        gross = mark_to_market_pnl(entry, exit_price, qty, pos.direction)
+                        net = gross - fee - exit_fee
+                        result.cash += gross - exit_fee
+                        result.fees_paid += exit_fee
+                        result.trades.append(Trade(symbol, pos.direction, ts, ts, entry,
+                            exit_price, qty, gross, fee + exit_fee, 0.0, net, reason))
+                        del positions[symbol]
+            # New signals created at this candle close are queued for the next bar.
+            pending.setdefault(symbol, []).extend(signal_map.get((symbol, ts), ()))
+            marks[symbol] = candle.close
+            last_ts[symbol] = ts
+
+        unrealized = sum(mark_to_market_pnl(p.entry_price, marks.get(s, p.entry_price),
+                        p.quantity, p.direction) for s, p in positions.items())
+        equity = result.cash + unrealized
+        result.equity_curve.append((ts, equity))
+        equity_values.append(equity)
+
+    # Report any pending signal that never had a following executable candle.
+    for queued in pending.values():
+        for sig in queued:
+            result.rejected_signals.append((sig, "NO_NEXT_CANDLE"))
+    result.open_positions = list(positions.values())
+    result.max_drawdown_fraction = _drawdown(equity_values)
+    # Reconciliation invariant: cash + current marked unrealized PnL = final marked equity.
+    if result.equity_curve:
+        final_equity = result.equity_curve[-1][1]
+        unrealized = sum(mark_to_market_pnl(p.entry_price, marks.get(p.symbol, p.entry_price),
+                            p.quantity, p.direction) for p in positions.values())
+        if abs((result.cash + unrealized) - final_equity) > 1e-7:
+            raise AssertionError("cash plus unrealized PnL does not reconcile to equity")
+    return result
+
+
+def _drawdown(values: Sequence[float]) -> float:
+    peak = values[0] if values else 0.0
+    worst = 0.0
+    for value in values:
+        peak = max(peak, value)
+        if peak > 0:
+            worst = max(worst, (peak - value) / peak)
+    return worst
