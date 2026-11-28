@@ -273,13 +273,12 @@ def close_position(account, key, pos, raw_exit, ts, reason, funding):
 def simulate(strategy, data, cross_maps, start_ms, end_ms, segment_name):
     account={"balance":START_BALANCE,"trades":[],"open":{},"pending_entry":{},"pending_exit":set()}
     bars_by_key={k:x["bars"] for k,x in data.items()}
-    idx_by_key={k:0 for k in data}
     events=[]
     for key,bars in bars_by_key.items():
         step=TIMEFRAMES[key[1]]
         # Include the single pre-boundary candle needed to form a signal at the segment boundary.
         for i,b in enumerate(bars):
-            if start_ms-step <= b["ts"] < end_ms:
+            if start_ms-step <= b["ts"] and b["ts"]+step <= end_ms:
                 events.append((b["ts"],key,i))
     events.sort(key=lambda z:(z[0],z[1][0],z[1][1]))
     daily=defaultdict(int)
