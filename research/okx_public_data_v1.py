@@ -23,7 +23,6 @@ ENDPOINTS = {
     "mark_price_candles": "/api/v5/market/history-mark-price-candles",
     "funding_history": "/api/v5/public/funding-rate-history",
     "instruments": "/api/v5/public/instruments",
-    "position_tiers": "/api/v5/public/position-tiers",
 }
 SCHEMA_VERSION = "okx-public-snapshot-v1"
 _ALLOWED_BARS = {"1m", "3m", "5m", "15m", "30m", "1H", "2H", "4H",
@@ -160,6 +159,11 @@ def validate_swap_instrument(row: Mapping) -> dict:
 
 
 def validate_position_tiers(rows: Sequence[Mapping], inst_id: str) -> list[dict]:
+    raise DataQualityError(
+        "position tiers are not exposed by the documented public OKX API; "
+        "the account/position-tiers endpoint is private and is not a historical "
+        "maintenance-tier archive"
+    )
     if not rows:
         raise DataQualityError("position tier response is empty")
     parsed = []
@@ -281,11 +285,7 @@ def build_manifest(dataset: str, endpoint: str, params: Mapping[str, str],
         "source_code": str(raw_response.get("code", "")),
         "record_count": len(validate_envelope(dict(raw_response))),
         "raw_response_sha256": hashlib.sha256(raw_bytes).hexdigest(),
-        "historical_tier_coverage": (
-            "CURRENT_SNAPSHOT_ONLY_NOT_HISTORICAL"
-            if dataset == "position_tiers"
-            else "NOT_APPLICABLE"
-        ),
+        "historical_tier_coverage": "NOT_AVAILABLE_FROM_PUBLIC_ENDPOINTS",
     }
 
 
