@@ -313,5 +313,87 @@ class PortfolioSimulatorV2Tests(unittest.TestCase):
 
 
 
+    def test_initial_margin_is_reserved_but_remains_in_equity(self):
+        bars = [
+            Candle("BTC", 0, 100, 101, 99, 100),
+            Candle("BTC", 900000, 100, 101, 99, 100),
+        ]
+        result = simulate_portfolio(
+            bars, [Signal("BTC", 0, "LONG", 50, 150)], {}, 1000,
+            self.config(risk_fraction=0.1, max_total_risk_fraction=0.2,
+                        max_notional_usdt=1000, max_gross_notional_usdt=1000,
+                        fee_rate=0.001, slippage_rate=0, max_leverage=1),
+        )
+        self.assertEqual(len(result.open_positions), 1)
+        pos = result.open_positions[0]
+        self.assertAlmostEqual(pos.initial_margin_usdt, 100.0)
+        self.assertAlmostEqual(result.reserved_margin_usdt, 100.0)
+        self.assertAlmostEqual(result.available_cash_usdt, 899.9)
+        self.assertAlmostEqual(result.equity_curve[-1][1], 999.9)
+
+    def test_available_margin_prevents_reusing_same_collateral(self):
+        bars = [
+            Candle("BTC", 0, 100, 101, 99, 100),
+            Candle("ETH", 0, 100, 101, 99, 100),
+            Candle("BTC", 900000, 100, 101, 99, 100),
+            Candle("ETH", 900000, 100, 101, 99, 100),
+        ]
+        signals = [
+            Signal("BTC", 0, "LONG", 50, 150),
+            Signal("ETH", 0, "LONG", 50, 150),
+        ]
+        result = simulate_portfolio(
+            bars, signals, {}, 100,
+            self.config(risk_fraction=0.5, max_total_risk_fraction=0.9,
+                        max_notional_usdt=1000, max_gross_notional_usdt=2000,
+                        max_concurrent_positions=3, fee_rate=0.001,
+                        slippage_rate=0, max_leverage=1),
+        )
+        self.assertEqual(len(result.open_positions), 1)
+        self.assertEqual(result.rejected_signals[0][1], "INSUFFICIENT_AVAILABLE_MARGIN")
+        self.assertLessEqual(result.reserved_margin_usdt, 100)
+        self.assertGreaterEqual(result.available_cash_usdt, -1e-8)
+
+    def test_leverage_changes_required_initial_margin_not_position_equity(self):
+        bars = [
+            Candle("BTC", 0, 100, 101, 99, 100),
+            Candle("BTC", 900000, 100, 101, 99, 100),
+        ]
+        result = simulate_portfolio(
+            bars, [Signal("BTC", 0, "LONG", 50, 150)], {}, 100,
+            self.config(risk_fraction=0.5, max_total_risk_fraction=0.9,
+                        max_notional_usdt=1000, max_gross_notional_usdt=1000,
+                        fee_rate=0.001, slippage_rate=0, max_leverage=2),
+        )
+        self.assertEqual(len(result.open_positions), 1)
+        p = result.open_positions[0]
+        self.assertAlmostEqual(p.entry_price * p.quantity, 199.6007984031936)
+        self.assertAlmostEqual(p.initial_margin_usdt, p.entry_price * p.quantity / 2)
+        self.assertGreater(result.available_cash_usdt, 0)
+        self.assertAlmostEqual(result.equity_curve[-1][1], 99.9)
+
+    def test_margin_is_released_when_position_closes(self):
+        bars = [
+            Candle("BTC", 0, 100, 101, 99, 100),
+            Candle("BTC", 900000, 100, 105, 99, 102),
+            Candle("BTC", 1800000, 89, 95, 85, 90),
+        ]
+        result = simulate_portfolio(
+            bars, [Signal("BTC", 0, "LONG", 90, 120)], {}, 1000,
+            self.config(risk_fraction=0.01, max_total_risk_fraction=0.03,
+                        max_notional_usdt=1000, max_gross_notional_usdt=1000,
+                        fee_rate=0.001, slippage_rate=0),
+        )
+        self.assertEqual(len(result.trades), 1)
+        self.assertEqual(len(result.open_positions), 0)
+        self.assertAlmostEqual(result.reserved_margin_usdt, 0.0)
+        self.assertAlmostEqual(result.available_cash_usdt, result.cash)
+
+    def test_invalid_leverage_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "max_leverage"):
+            self.config(max_leverage=0.5).validate()
+
+
+
 if __name__ == "__main__":
     unittest.main()
