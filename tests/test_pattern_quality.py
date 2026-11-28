@@ -1,7 +1,8 @@
 import unittest
 
-from research.chart_pattern_detectors import Candle, confirmed_pivots
-from research.pattern_quality import evaluate_quality, MIN_QUALITY_SCORE, _select_pivots
+from research.chart_pattern_detectors import Candle, Pivot, confirmed_pivots
+from research.pattern_quality import (evaluate_quality, MIN_QUALITY_SCORE,
+                                      _select_pivots, _pivot_spacing_ok)
 
 
 def market(length=100):
@@ -40,6 +41,21 @@ class PatternQualityTests(unittest.TestCase):
         self.assertEqual(kinds, ["H", "L"])
         selected = _select_pivots(bars, (50, 50))
         self.assertEqual([p.kind for p in selected], ["H", "L"])
+
+    def test_rounding_top_does_not_use_pivot_spacing_gate(self):
+        pivots = [Pivot(10, 13, "H", 100), Pivot(11, 14, "L", 95),
+                  Pivot(12, 15, "H", 99), Pivot(13, 16, "L", 94)]
+        self.assertTrue(_pivot_spacing_ok("rounding_top", pivots))
+
+    def test_pivot_patterns_allow_two_bar_adjacent_swings(self):
+        pivots = [Pivot(10, 13, "H", 100), Pivot(12, 15, "L", 95),
+                  Pivot(16, 19, "H", 101)]
+        self.assertTrue(_pivot_spacing_ok("double_top", pivots))
+
+    def test_pivot_patterns_reject_compressed_peak_spacing(self):
+        pivots = [Pivot(10, 13, "H", 100), Pivot(11, 14, "L", 95),
+                  Pivot(14, 17, "H", 101)]
+        self.assertFalse(_pivot_spacing_ok("double_top", pivots))
 
     def test_score_threshold_is_explicit(self):
         self.assertEqual(MIN_QUALITY_SCORE, 70)
