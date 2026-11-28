@@ -301,3 +301,50 @@ def write_immutable_snapshot(root: str | Path, name: str, raw_response: Mapping,
             staging.rmdir()
         raise
     return target
+
+
+def fetch_historical_pages(client: OkxPublicClient, dataset: str,
+                           params: Mapping[str, str], start_ms: int, end_ms: int,
+                           timestamp_of: Callable[[object], int],
+                           page_size: int, max_pages: int = 100) -> tuple[list, list[dict]]:
+    """Fetch a bounded historical window using OKX's backward 'after' cursor.
+
+    Returns normalized raw rows plus every raw API page for archival. The caller
+    must still run dataset-specific validation and check expected timestamp gaps.
+    """
+    if dataset not in ("mark_price_candles", "funding_history"):
+        raise DataQualityError("historical pagination is unsupported for this dataset")
+    if start_ms <= 0 or end_ms <= start_ms or max_pages < 1:
+        raise DataQualityError("invalid historical range or max_pages")
+    maximum = 100 if dataset == "mark_price_candles" else 400
+    if page_size < 1 or page_size > maximum:
+        raise DataQualityError(f"page_size must be between 1 and {maximum}")
+    cursor = str(end_ms + 1)
+    seen_cursors = set()
+    rows_by_ts = {}
+    raw_pages = []
+    for _ in range(max_pages):
+        request_params = dict(params)
+        request_params.update({"after": cursor, "limit": str(page_size)})
+        response = client.get(dataset, request_params)
+        page = validate_envelope(response)
+        raw_pages.append(response)
+        if not page:
+            break
+        stamps = [_positive_int(timestamp_of(row), "pagination timestamp") for row in page]
+        oldest = min(stamps)
+        for row, ts in zip(page, stamps):
+            if start_ms <= ts < end_ms:
+                if ts in rows_by_ts and rows_by_ts[ts] != row:
+                    raise DataQualityError(f"conflicting duplicate timestamp across pages: {ts}")
+                rows_by_ts[ts] = row
+        if oldest <= start_ms or len(page) < page_size:
+            break
+        next_cursor = str(oldest)
+        if next_cursor in seen_cursors or next_cursor == cursor:
+            raise DataQualityError("historical pagination cursor did not advance")
+        seen_cursors.add(next_cursor)
+        cursor = next_cursor
+    else:
+        raise DataQualityError("historical pagination reached max_pages; window may be incomplete")
+    return [rows_by_ts[k] for k in sorted(rows_by_ts)], raw_pages
