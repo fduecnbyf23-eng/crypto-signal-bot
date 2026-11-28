@@ -1,0 +1,29 @@
+name: Chart Pattern Final Independent Validation
+
+on:
+  push:
+    branches:
+      - chart-pattern-final-validation
+
+permissions:
+  contents: read
+
+jobs:
+  final_holdout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run one frozen independent OKX holdout
+        run: python -m research.backtest_pattern_quality_holdout --days 70 --holdout-days 30 --end-date 2026-11-28 --output final_pattern_quality_holdout
+      - name: Upload final report
+        uses: actions/upload-artifact@v4
+        with:
+          name: chart-pattern-final-independent-validation
+          path: |
+            final_pattern_quality_holdout.json
+            final_pattern_quality_holdout.csv
+          if-no-files-found: error
