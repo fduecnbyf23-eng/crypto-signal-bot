@@ -158,16 +158,27 @@ def evaluate_quality(pattern: str, direction: str, bars: list[Candle],
 
     # 10 points: reversal context; top patterns should follow a prior rise.
     prior = window[max(0, signal_index-20):signal_index-1]
+    prior_change = None
     if len(prior) >= 10:
-        change = (prior[-1].close-prior[0].close)/atr
-        if change >= 0.5:
+        prior_change = (prior[-1].close-prior[0].close)/atr
+        if prior_change >= 0.5:
             score += 10
-            reasons.append(f"Перед вершиной был восходящий участок ({change:.2f} ATR)")
-        elif change >= 0:
+            reasons.append(f"Перед вершиной был восходящий участок ({prior_change:.2f} ATR)")
+        elif prior_change >= 0:
             score += 5
             reasons.append("Перед вершиной был слабый восходящий участок")
         else:
             reasons.append("Предшествующего восходящего тренда нет")
+    else:
+        reasons.append("Недостаточно данных для оценки предшествующего тренда")
+
+    # A top is a reversal formation: without a measurable prior rise, the
+    # pattern name is not supported, even if breakout/volume inflate the score.
+    if pattern in {"double_top", "triple_top", "rounding_top"}:
+        if prior_change is None or prior_change < 0.5:
+            hard_fail.append(
+                "Для разворотной вершины не подтверждён предшествующий восходящий тренд"
+            )
 
     # 10 points: spacing for pivot-defined patterns. Rounding tops are arc-based.
     if pattern != "rounding_top":
