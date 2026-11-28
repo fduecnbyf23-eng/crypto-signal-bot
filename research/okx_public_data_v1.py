@@ -354,3 +354,27 @@ def fetch_historical_pages(client: OkxPublicClient, dataset: str,
     else:
         raise DataQualityError("historical pagination reached max_pages; window may be incomplete")
     return [rows_by_ts[k] for k in sorted(rows_by_ts)], raw_pages
+
+
+def ensure_fresh(latest_timestamp_ms: int, now_ms: int, max_age_ms: int) -> None:
+    latest = _positive_int(latest_timestamp_ms, "latest_timestamp_ms")
+    now = _positive_int(now_ms, "now_ms")
+    if max_age_ms < 0:
+        raise DataQualityError("max_age_ms must not be negative")
+    if latest > now:
+        raise DataQualityError("latest data timestamp is in the future")
+    if now - latest > max_age_ms:
+        raise DataQualityError("data is stale for the requested freshness limit")
+
+
+def require_expected_timestamps(actual: Iterable[int],
+                                expected: Iterable[int]) -> None:
+    actual_set = set(_positive_int(x, "actual timestamp") for x in actual)
+    expected_set = set(_positive_int(x, "expected timestamp") for x in expected)
+    if actual_set != expected_set:
+        missing = sorted(expected_set - actual_set)
+        unexpected = sorted(actual_set - expected_set)
+        raise DataQualityError(
+            f"timestamp coverage mismatch: missing={missing[:10]}, "
+            f"unexpected={unexpected[:10]}"
+        )
