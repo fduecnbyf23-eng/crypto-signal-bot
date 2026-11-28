@@ -423,5 +423,22 @@ class PortfolioSimulatorV2Tests(unittest.TestCase):
 
 
 
+    def test_liquidation_model_is_explicitly_unavailable(self):
+        bars = [Candle("BTC", 0, 100, 101, 99, 100)]
+        result = simulate_portfolio(bars, [], {}, 1000, self.config())
+        self.assertEqual(
+            result.liquidation_model_status,
+            "NOT_IMPLEMENTED_REQUIRES_MARK_PRICE_AND_TIER_DATA",
+        )
+
+    def test_requesting_liquidation_model_fails_closed(self):
+        bars = [Candle("BTC", 0, 100, 101, 99, 100)]
+        with self.assertRaisesRegex(ValueError, "liquidation model is not implemented"):
+            simulate_portfolio(
+                bars, [], {}, 1000, self.config(require_liquidation_model=True)
+            )
+
+
+
 if __name__ == "__main__":
     unittest.main()
