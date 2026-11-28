@@ -70,17 +70,11 @@ class OkxPublicDataV1Tests(unittest.TestCase):
         with self.assertRaisesRegex(DataQualityError, "ctValCcy"):
             validate_swap_instrument(broken)
 
-    def test_position_tiers_are_current_snapshot_and_validated(self):
-        rows = [{"instId": "BTC-USDT-SWAP", "tier": "2", "mmr": "0.02",
-                 "imr": "0.1", "maxLever": "10", "maxSz": "100"},
-                {"instId": "BTC-USDT-SWAP", "tier": "1", "mmr": "0.01",
+    def test_public_position_tiers_fail_closed(self):
+        rows = [{"instId": "BTC-USDT-SWAP", "tier": "1", "mmr": "0.01",
                  "imr": "0.05", "maxLever": "20", "maxSz": "50"}]
-        parsed = validate_position_tiers(rows, "BTC-USDT-SWAP")
-        self.assertEqual([r["tier"] for r in parsed], ["1", "2"])
-        manifest = build_manifest("position_tiers", ENDPOINTS["position_tiers"],
-                                  {"instType": "SWAP"}, {"code": "0", "data": rows})
-        self.assertEqual(manifest["historical_tier_coverage"],
-                         "CURRENT_SNAPSHOT_ONLY_NOT_HISTORICAL")
+        with self.assertRaisesRegex(DataQualityError, "not exposed"):
+            validate_position_tiers(rows, "BTC-USDT-SWAP")
 
     def test_stale_data_is_rejected(self):
         ensure_fresh(9000, 10000, 1000)
