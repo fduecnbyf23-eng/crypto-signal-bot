@@ -159,34 +159,12 @@ def validate_swap_instrument(row: Mapping) -> dict:
 
 
 def validate_position_tiers(rows: Sequence[Mapping], inst_id: str) -> list[dict]:
+    """Fail closed: no documented public historical maintenance-tier endpoint."""
     raise DataQualityError(
         "position tiers are not exposed by the documented public OKX API; "
         "the account/position-tiers endpoint is private and is not a historical "
         "maintenance-tier archive"
     )
-    if not rows:
-        raise DataQualityError("position tier response is empty")
-    parsed = []
-    seen = set()
-    for row in rows:
-        if not isinstance(row, Mapping):
-            raise DataQualityError("position tier row must be an object")
-        if row.get("instId") not in (None, "", inst_id):
-            continue
-        tier = str(row.get("tier", ""))
-        if not tier or tier in seen:
-            raise DataQualityError("missing or duplicate position tier")
-        seen.add(tier)
-        for key in ("mmr", "imr", "maxLever", "maxSz"):
-            if key not in row or row[key] in (None, ""):
-                raise DataQualityError(f"missing {key} in position tier {tier}")
-        parsed.append(dict(row))
-    if not parsed:
-        raise DataQualityError("no position tiers matched instrument")
-    try:
-        return sorted(parsed, key=lambda x: int(x["tier"]))
-    except (TypeError, ValueError):
-        raise DataQualityError("position tier must be an integer") from None
 
 
 def find_timestamp_gaps(timestamps: Iterable[int], interval_ms: int) -> list[tuple[int, int]]:
