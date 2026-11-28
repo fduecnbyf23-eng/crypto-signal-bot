@@ -100,7 +100,7 @@ class PortfolioSimulatorV2Tests(unittest.TestCase):
         bars = [Candle("BTC", 0, 100, 101, 99, 100),
                 Candle("BTC", 900000, 100, 105, 95, 102),
                 Candle("BTC", 1800000, 102, 105, 100, 103)]
-        funding = {"BTC": [FundingEvent(1350000, 0.001)]}
+        funding = {"BTC": [FundingEvent(1350000, 0.001, mark_price=100)]}
         result = simulate_portfolio(
             bars, [Signal("BTC", 0, "LONG", 90, 120)], funding, 1000, self.config())
         self.assertAlmostEqual(result.funding_cashflow, -0.1)
