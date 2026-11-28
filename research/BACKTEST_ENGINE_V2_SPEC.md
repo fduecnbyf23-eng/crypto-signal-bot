@@ -33,7 +33,7 @@ Base: current `main` snapshot at `c81eb7efef3b693c65d2bea651a1198e321bd24d`.
 
 ## Current limitations requiring later acceptance gates
 - Funding events inside an exit candle are conservatively flagged and excluded because OHLC cannot prove intrabar event ordering. This can understate funding; it avoids falsely claiming exact accounting.
-- The simulator remains a prototype: exchange-specific settlement data ingestion, portfolio margin/available-cash modeling, and point-in-time data audit are not yet certified. Initial total planned stop-risk and optional correlated-group gross-exposure caps exist, but their default values are research-only and are not user-approved live-trading rules.
+- The simulator now reserves generic initial margin per open position and reports reserved margin, free cash, and available collateral. New entries are limited by marked portfolio equity minus reserved initial margin; unrealized losses reduce available collateral. This is a simplified research accounting model, not an exchange-certified margin engine. Maintenance margin, liquidation price/fees, insurance fund, auto-deleveraging, tiered leverage brackets, isolated/cross-margin differences, collateral haircuts, and exchange-specific available-balance rules are not implemented. Point-in-time data audit is also not certified. Initial total planned stop-risk, leverage, and optional correlated-group gross-exposure defaults are research-only and are not user-approved live-trading rules.
 - Funding events without an exact settlement mark price are flagged and excluded.
 
 ## Known issues in the previous simulator
@@ -46,11 +46,13 @@ Base: current `main` snapshot at `c81eb7efef3b693c65d2bea651a1198e321bd24d`.
 
 - Candle timestamps in the simulator represent candle-open timestamps. Funding strictly between the previous and current candle opens is known to precede any stop/target event inside the current candle and is charged if the position was open; exact open-time collisions remain ambiguous and excluded. For the final observed candle, funding inside its interval is charged only when the expected interval is configured and the position survives that candle; exact end-boundary events are ambiguous. Without a configured interval, unprocessed final-candle funding is flagged rather than guessed.
 
+- At each shared timestamp, all available instrument opens are marked before processing entries, so collateral checks do not depend on symbol iteration order. `available_cash_usdt` is cash less reserved initial margin; `available_collateral_usdt` additionally includes marked unrealized PnL.
+
 ## Current prototype controls (research defaults only)
 - `max_total_risk_fraction=0.03` caps aggregate planned entry-to-stop risk across open positions; this is pre-cost and does not guarantee a maximum realized loss through gaps.
 - Optional `symbol_groups` plus `max_group_gross_notional_usdt` can cap gross exposure for a declared correlated group.
 - `max_gross_notional_usdt=300` remains a prototype default, not an approved trading allocation.
-- No exchange leverage, isolated/cross margin, liquidation, borrowing, or collateral reservation model is implemented. The simulator must not be interpreted as a complete derivatives account model.
+- `max_leverage` (default 1.0, research-only) sets a generic initial-margin reservation of position notional divided by leverage. Margin remains part of equity but is removed from available collateral while the position is open. The model does not simulate borrowing cash flows or exchange liquidation and must not be interpreted as a complete derivatives account model.
 - Unmatched signal timestamps are reported as rejected instead of being silently ignored.
 - Determinism is covered by repeated-run tests; missing expected candle intervals fail closed by default when an interval is configured.
 
