@@ -358,6 +358,34 @@ def simulate_portfolio(
         result.equity_curve.append((ts, equity))
         equity_values.append(equity)
 
+    # Resolve funding settlements inside the final observed candle. No later
+    # candle exists to advance the normal event loop, but a position that survived
+    # the final candle's OHLC remained open throughout that candle.
+    for symbol, pos in list(positions.items()):
+        final_candle = bars[symbol][-1]
+        unprocessed = [
+            event for event in funding_by_symbol.get(symbol, ())
+            if pos.last_funding_check_timestamp_ms < event.timestamp_ms
+        ]
+        if config.expected_interval_ms is None:
+            result.ambiguous_funding.extend(
+                (symbol, event.timestamp_ms) for event in unprocessed
+            )
+            continue
+        horizon = final_candle.timestamp_ms + config.expected_interval_ms
+        for event in unprocessed:
+            if event.timestamp_ms > horizon:
+                continue  # Settlement is after the test's final candle horizon.
+            if event.timestamp_ms == horizon or event.mark_price is None or event.mark_price <= 0:
+                result.ambiguous_funding.append((symbol, event.timestamp_ms))
+                continue
+            sign = -1 if pos.direction == "LONG" else 1
+            cashflow = sign * event.mark_price * pos.quantity * event.rate
+            result.cash += cashflow
+            result.funding_cashflow += cashflow
+            pos.funding_cashflow += cashflow
+        pos.last_funding_check_timestamp_ms = horizon
+
     # Report any pending signal that never had a following executable candle.
     for queued in pending.values():
         for sig in queued:
