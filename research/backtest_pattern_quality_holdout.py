@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Independent chronological holdout test for paper chart-pattern quality gates.
 
-Downloads public OKX USDT-SWAP candles, uses the first 75 days as warm-up/
-development context and evaluates only the most recent HOLDOUT_DAYS.
-No credentials, account access, or orders are used.
+Downloads public OKX USDT-SWAP candles, uses earlier history as context and
+evaluates only the most recent HOLDOUT_DAYS. No credentials or orders are used.
 """
 from __future__ import annotations
 
@@ -52,22 +51,20 @@ def fetch_candles(symbol: str, bar: str, start_ms: int, end_ms: int) -> list[Can
             break
         cursor = oldest
         time.sleep(0.12)
-    result = []
-    for ts, row in sorted(rows.items()):
-        result.append(Candle(ts, float(row[1]), float(row[2]), float(row[3]),
-                             float(row[4]), float(row[5])))
-    return result
+    return [Candle(ts, float(row[1]), float(row[2]), float(row[3]),
+                   float(row[4]), float(row[5]))
+            for ts, row in sorted(rows.items())]
 
 
 def outcome(signal, bars: list[Candle]) -> dict:
     entry_i = signal.entry_index
     if entry_i >= len(bars):
-        return {"status": "NO_ENTRY"}
+        return {"status": "NO_ENTRY", "net_r": None, "exit_ts": None}
     entry = bars[entry_i].open
     stop = signal.invalidation
     risk = abs(entry - stop)
     if risk <= 0:
-        return {"status": "INVALID_RISK"}
+        return {"status": "INVALID_RISK", "net_r": None, "exit_ts": None}
     target = entry - 2*risk if signal.direction == "SHORT" else entry + 2*risk
     for bar in bars[entry_i:]:
         if signal.direction == "SHORT":
@@ -92,7 +89,6 @@ def outcome(signal, bars: list[Candle]) -> dict:
 def summarize(trades: list[dict]) -> dict:
     closed = [x for x in trades if x["status"] in ("WIN", "LOSS")]
     wins = [x for x in closed if x["status"] == "WIN"]
-    losses = [x for x in closed if x["status"] == "LOSS"]
     net = sum(x["net_r"] for x in closed)
     gross_win = sum(max(0.0, x["net_r"]) for x in closed)
     gross_loss = -sum(min(0.0, x["net_r"]) for x in closed)
@@ -104,7 +100,7 @@ def summarize(trades: list[dict]) -> dict:
     return {
         "signals": len(trades), "closed": len(closed),
         "open": sum(x["status"] == "OPEN" for x in trades),
-        "wins": len(wins), "losses": len(losses),
+        "wins": len(wins), "losses": sum(x["status"] == "LOSS" for x in closed),
         "win_rate_pct": round(100*len(wins)/len(closed), 2) if closed else None,
         "net_r": round(net, 4),
         "expectancy_r": round(net/len(closed), 4) if closed else None,
@@ -151,9 +147,6 @@ def main():
                         continue
                     seen_structures.add(structure)
                     previous = bars[sig.signal_index-1].close
-                    atr_buf = max(0.0, abs(sig.boundary) * 0.0)
-                    # Match the production first-cross check using the detector's
-                    # ATR-based breakout buffer at the signal bar.
                     from research.chart_pattern_detectors import _atr
                     current_atr = _atr(bars, sig.signal_index)
                     if not current_atr:
@@ -202,7 +195,7 @@ def main():
         }
     Path(args.output + ".json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     with open(args.output + ".csv", "w", newline="", encoding="utf-8") as f:
-        fields = ["symbol","timeframe","pattern","direction","signal_ts","status","net_r",
+        fields = ["symbol","timeframe","pattern","direction","signal_ts","status","net_r","exit_ts",
                   "quality_score","accepted","quality_reasons"]
         writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()
