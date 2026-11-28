@@ -69,7 +69,8 @@ def validate_envelope(payload: object) -> list:
 
 
 def parse_mark_price_candles(rows: Sequence[Sequence], start_ms: int,
-                             end_ms: int) -> tuple[list[dict], list[int]]:
+                             end_ms: int, expected_interval_ms: int | None = None
+                             ) -> tuple[list[dict], list[tuple[int, int]]]:
     if start_ms <= 0 or end_ms <= start_ms:
         raise DataQualityError("invalid requested time window")
     parsed = {}
@@ -92,8 +93,12 @@ def parse_mark_price_candles(rows: Sequence[Sequence], start_ms: int,
         if start_ms <= ts < end_ms:
             parsed[ts] = {"timestamp_ms": ts, **values, "confirm": "1"}
     ordered = [parsed[k] for k in sorted(parsed)]
-    gaps = [b["timestamp_ms"] for a, b in zip(ordered, ordered[1:])
-            if b["timestamp_ms"] <= a["timestamp_ms"]]
+    if expected_interval_ms is not None:
+        gaps = find_timestamp_gaps(
+            [row["timestamp_ms"] for row in ordered], expected_interval_ms
+        )
+    else:
+        gaps = []
     return ordered, gaps
 
 
