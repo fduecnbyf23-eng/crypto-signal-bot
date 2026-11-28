@@ -113,11 +113,20 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--days", type=int, default=105)
     parser.add_argument("--holdout-days", type=int, default=30)
+    parser.add_argument("--end-date", help="UTC end date (YYYY-MM-DD); defaults to now")
     parser.add_argument("--output", default="pattern_quality_holdout")
     args = parser.parse_args()
     if args.days <= args.holdout_days + 10:
         raise SystemExit("--days must exceed --holdout-days by at least 10")
-    end = datetime.now(timezone.utc)
+    if args.end_date:
+        try:
+            end = datetime.strptime(args.end_date, "%Y-%m-%d").replace(
+                tzinfo=timezone.utc
+            ) + timedelta(days=1) - timedelta(milliseconds=1)
+        except ValueError as exc:
+            raise SystemExit("--end-date must use YYYY-MM-DD") from exc
+    else:
+        end = datetime.now(timezone.utc)
     start = end - timedelta(days=args.days)
     holdout_start = end - timedelta(days=args.holdout_days)
     start_ms, end_ms = int(start.timestamp()*1000), int(end.timestamp()*1000)
