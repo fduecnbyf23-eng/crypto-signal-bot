@@ -1,6 +1,6 @@
 # Reliable Backtest Engine v2 — frozen engineering specification
 
-Status: implementation baseline; NOT approved for strategy research or trading yet.
+Status: implementation baseline with initial independent ledger fixtures; NOT approved for strategy research or trading yet.
 Branch: `reliable-backtest-engine`
 Base: current `main` snapshot at `c81eb7efef3b693c65d2bea651a1198e321bd24d`.
 
@@ -24,12 +24,17 @@ Base: current `main` snapshot at `c81eb7efef3b693c65d2bea651a1198e321bd24d`.
 
 ## Required validation gates
 - Unit tests for fills, gaps, fees, funding timing, PnL, equity, drawdown, risk sizing, daily limits, and event ordering.
-- Synthetic path tests for same-candle stop/target, gap-through-stop, settlement boundary, missing candles, duplicate timestamps, and end-of-window positions.
+- Synthetic path tests for same-candle stop/target, gap-through-stop, settlement boundary, missing candles, duplicate timestamps, and end-of-window positions. When an expected candle interval is configured, missing intervals fail closed by default; permissive recording must be explicitly selected.
 - Invariants: no negative quantity; no position without a valid stop/risk; no future data; no duplicate event processing; cash + marked positions reconciles to equity.
-- Independent implementation/reconciliation of a small hand-calculated trade ledger.
+- Independent hand-calculated ledger fixtures cover long and short round trips, gap stops, settlement mark-price funding, and open end-of-window positions.
 - Walk-forward evaluation across multiple chronological folds; purge/embargo where labels or holding periods overlap.
 - PBO/CSCV only after a complete, honest ledger of all candidate configurations exists. PBO does not repair bad data or a flawed simulator.
 - Stress costs and parameter perturbations; report confidence intervals and concentration by asset, direction, month, and regime.
+
+## Current limitations requiring later acceptance gates
+- Funding events inside an exit candle are conservatively flagged and excluded because OHLC cannot prove intrabar event ordering. This can understate funding; it avoids falsely claiming exact accounting.
+- The simulator remains a prototype: exchange-specific settlement data ingestion, portfolio margin/available-cash modeling, correlated-group limits, total portfolio risk cap, and point-in-time data audit are not yet certified.
+- Funding events without an exact settlement mark price are flagged and excluded.
 
 ## Known issues in the previous simulator
 - Funding was summed using a candle-end exit timestamp even when stop/target could occur earlier inside the candle. That can incorrectly include a settlement after the actual exit.
