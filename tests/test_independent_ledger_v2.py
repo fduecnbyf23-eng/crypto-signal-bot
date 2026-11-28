@@ -96,7 +96,7 @@ class IndependentLedgerV2Tests(unittest.TestCase):
         self.assertAlmostEqual(result.cash, 999.90)
         self.assertAlmostEqual(result.equity_curve[-1][1], 1003.90)
 
-    def test_funding_on_exit_candle_is_ambiguous_and_not_charged(self):
+    def test_funding_before_exit_candle_open_is_charged(self):
         bars = [
             Candle("BTC", 0, 100, 101, 99, 100),
             Candle("BTC", 900000, 100, 105, 99, 102),
