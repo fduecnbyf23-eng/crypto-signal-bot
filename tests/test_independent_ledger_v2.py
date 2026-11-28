@@ -23,8 +23,8 @@ class IndependentLedgerV2Tests(unittest.TestCase):
     def test_long_round_trip_exact_ledger(self):
         bars = [
             Candle("BTC", 0, 100, 101, 99, 100),
-            Candle("BTC", 900000, 100, 111, 99, 105),
-            Candle("BTC", 1800000, 105, 112, 104, 110),
+            Candle("BTC", 900000, 100, 105, 99, 102),
+            Candle("BTC", 1800000, 102, 112, 101, 110),
         ]
         result = simulate_portfolio(
             bars, [Signal("BTC", 0, "LONG", 90, 110)], {}, 1000, self.config()
