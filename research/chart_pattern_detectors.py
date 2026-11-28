@@ -159,7 +159,7 @@ def detect(candles: Iterable[Candle], *, left: int = 3, right: int = 3,
             high_up = w[3].price > w[1].price
             low_slope = (w[2].price - w[0].price) / (w[2].index - w[0].index)
             high_slope = (w[3].price - w[1].price) / (w[3].index - w[1].index)
-            if low_up and high_up and 0 < low_slope < high_slope:
+            if low_up and high_up and 0 < high_slope < low_slope:
                 emit("ascending_wedge", "SHORT", _line_value(w[0],w[2],i), max(p.price for p in w), w, "rising converging wedge; lower trendline break")
         if len(w) == 4 and [p.kind for p in w] == ["H","L","H","L"]:
             high_down = w[2].price < w[0].price
