@@ -10,6 +10,8 @@ from typing import Iterable
 class FundingEvent:
     timestamp_ms: int
     rate: float
+    # Exchange mark price at the exact settlement timestamp; required by the simulator.
+    mark_price: float | None = None
 
 
 @dataclass(frozen=True)
