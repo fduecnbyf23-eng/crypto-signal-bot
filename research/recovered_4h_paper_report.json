@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-28T16:54:00.575618+00:00",
+  "updated_utc": "2026-11-28T20:53:29.362068+00:00",
   "mode": "PAPER_ONLY_NO_ORDERS",
   "stop_anchor": "SIGNAL_CANDLE_CLOSE_PROVISIONAL",
   "stop_anchor_note": "The recovered notes specify 1.5 ATR but do not identify the anchor. For safe, consistent paper-only operation this simulator provisionally anchors the stop 1.5*ATR from the signal candle close; this is an explicit assumption, not a claim that the original historical test used this exact convention.",
@@ -25,7 +25,7 @@
         "profit_factor": 0.0,
         "open_position": null,
         "pending_signal": null,
-        "latest_closed_candle_utc": "2026-11-28T12:00:00+00:00",
+        "latest_closed_candle_utc": "2026-11-28T16:00:00+00:00",
         "trades": [
           {
             "strategy_id": "BNB_LONG_4H",
@@ -81,11 +81,11 @@
           "stop": 0.9749386598328728,
           "target": 0.8830559803342547,
           "entry_fee": 0.005,
-          "funding_usdt": 0.0,
-          "last_funding_time": 1795852800000
+          "funding_usdt": 0.000499188835022,
+          "last_funding_time": 1795881600000
         },
         "pending_signal": null,
-        "latest_closed_candle_utc": "2026-11-28T12:00:00+00:00",
+        "latest_closed_candle_utc": "2026-11-28T16:00:00+00:00",
         "trades": []
       },
       "historical_reference": {
@@ -125,11 +125,11 @@
           "stop": 73.19856175912572,
           "target": 66.35031848174859,
           "entry_fee": 0.005,
-          "funding_usdt": 0.0,
-          "last_funding_time": 1795867200000
+          "funding_usdt": 0.00030979656815399996,
+          "last_funding_time": 1795881600000
         },
         "pending_signal": null,
-        "latest_closed_candle_utc": "2026-11-28T12:00:00+00:00",
+        "latest_closed_candle_utc": "2026-11-28T16:00:00+00:00",
         "trades": []
       },
       "historical_reference": {
