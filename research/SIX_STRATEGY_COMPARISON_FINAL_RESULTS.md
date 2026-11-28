@@ -30,6 +30,27 @@ Balances below are realized balances; open positions are reported separately and
 | Time-series momentum | 3,635 / −209.67 / 0.758 | 959.72 USDT | 1,574 / +7.97 / 1.038 | 1,002.58 USDT | Rejected: PF below 1.10 and negligible edge |
 | Trend pullback | 538 / −100.99 / 0.723 | 983.68 USDT | 222 / −14.04 / 0.960 | 999.05 USDT | Rejected: negative net result |
 
+
+### Holdout balances (each strategy starts at 1,000 USDT)
+
+**Turtle / Donchian** — PnL: +6.53 USDT.  
+ИТОГ: 1 006.53 USDT (одна тысяча семь долларов).
+
+**VCP breakout** — PnL: +0.07 USDT.  
+ИТОГ: 1 000.07 USDT (одна тысяча долларов).
+
+**Quant cross-sectional momentum** — PnL: −7.16 USDT.  
+ИТОГ: 992.84 USDT (девятьсот девяносто три доллара).
+
+**Regime adaptive** — PnL: +12.02 USDT.  
+ИТОГ: 1 012.02 USDT (одна тысяча двенадцать долларов).
+
+**Time-series momentum** — PnL: +2.58 USDT.  
+ИТОГ: 1 002.58 USDT (одна тысяча три доллара).
+
+**Trend pullback** — PnL: −0.95 USDT.  
+ИТОГ: 999.05 USDT (девятьсот девяносто девять долларов).
+
 ### Holdout observations
 
 - All six families lost money on the development segment.
