@@ -8,6 +8,9 @@ on:
       - 'research/backtest_engine_v2.py'
       - 'research/portfolio_simulator_v2.py'
       - 'research/okx_public_data_v1.py'
+      - 'research/okx_mark_price_dataset_v1.py'
+      - 'research/OKX_MARK_PRICE_DATASET_V1.md'
+      - 'tests/test_okx_mark_price_dataset_v1.py'
       - 'research/OKX_PUBLIC_DATA_INGESTION_V1.md'
       - 'tests/test_backtest_engine_v2.py'
       - 'tests/test_portfolio_simulator_v2.py'
@@ -27,6 +30,6 @@ jobs:
         with:
           python-version: '3.11'
       - name: Compile
-        run: python -m py_compile research/backtest_engine_v2.py research/portfolio_simulator_v2.py research/okx_public_data_v1.py tests/test_backtest_engine_v2.py tests/test_portfolio_simulator_v2.py tests/test_okx_public_data_v1.py
+        run: python -m py_compile research/backtest_engine_v2.py research/portfolio_simulator_v2.py research/okx_public_data_v1.py research/okx_mark_price_dataset_v1.py tests/test_okx_mark_price_dataset_v1.py tests/test_backtest_engine_v2.py tests/test_portfolio_simulator_v2.py tests/test_okx_public_data_v1.py
       - name: Run deterministic tests
         run: python -m unittest discover -s tests -p 'test_*.py' -v
