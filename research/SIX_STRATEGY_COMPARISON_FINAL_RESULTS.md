@@ -70,6 +70,7 @@ Balances below are realized balances; open positions are reported separately and
 - Profit factor: 0.8667.
 - Realized balance: **967.67 USDT**.
 - Realized PnL: **−32.33 USDT**.
+- Итоговая строка баланса: **ИТОГ: 967.67 USDT (девятьсот шестьдесят восемь долларов)**.
 - Reported closed-trade drawdown: 3.86%.
 - Two positions remained open at the end; their combined mark-to-market after estimated costs was approximately +0.02 USDT.
 - Historical funding archive coverage was 100% of the expected 8-hour settlements for all five instruments.
