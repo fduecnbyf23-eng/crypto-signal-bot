@@ -227,7 +227,11 @@ def simulate_portfolio(
                 events = [e for e in funding_by_symbol.get(symbol, ())
                           if pos.last_funding_check_timestamp_ms < e.timestamp_ms <= ts]
                 for event in events:
-                    if event.timestamp_ms in {pos.entry_timestamp_ms, ts} or hit:
+                    # Candle timestamps represent candle opens. A settlement strictly
+                    # before this open occurred before any stop/target inside this candle,
+                    # so it is known to have happened while the prior position was open.
+                    # Only an exact open/entry boundary is ambiguous at this resolution.
+                    if event.timestamp_ms in {pos.entry_timestamp_ms, ts}:
                         result.ambiguous_funding.append((symbol, event.timestamp_ms))
                     elif event.mark_price is None or event.mark_price <= 0:
                         result.ambiguous_funding.append((symbol, event.timestamp_ms))
@@ -266,6 +270,9 @@ def simulate_portfolio(
                     if symbol in positions:
                         result.rejected_signals.append((sig, "SYMBOL_ALREADY_OPEN")); continue
                     entry = apply_slippage(candle.open, sig.direction, "ENTRY", config.slippage_rate)
+                    if ((sig.direction == "LONG" and (sig.stop_price >= entry or sig.target_price <= entry)) or
+                        (sig.direction == "SHORT" and (sig.stop_price <= entry or sig.target_price >= entry))):
+                        result.rejected_signals.append((sig, "INVALID_STOP_OR_TARGET_RELATIVE_TO_FILL")); continue
                     marked_unrealized = sum(
                         mark_to_market_pnl(p.entry_price, marks.get(sym, p.entry_price),
                                             p.quantity, p.direction)
@@ -299,9 +306,6 @@ def simulate_portfolio(
                         qty_risk, qty_total_risk, config.max_notional_usdt / entry,
                         remaining_gross / entry, remaining_group / entry,
                     )
-                    if ((sig.direction == "LONG" and (sig.stop_price >= entry or sig.target_price <= entry)) or
-                        (sig.direction == "SHORT" and (sig.stop_price <= entry or sig.target_price >= entry))):
-                        result.rejected_signals.append((sig, "INVALID_STOP_OR_TARGET_RELATIVE_TO_FILL")); continue
                     if qty <= 0:
                         if remaining_total_risk <= 0:
                             reason = "TOTAL_RISK_LIMIT"
