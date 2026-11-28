@@ -52,6 +52,9 @@ class SimConfig:
     max_concurrent_positions: int = 3
     expected_interval_ms: int | None = None
     strict_missing_intervals: bool = True
+    max_total_risk_fraction: float = 0.03
+    max_group_gross_notional_usdt: float | None = None
+    symbol_groups: Mapping[str, str] = field(default_factory=dict)
 
     def validate(self) -> None:
         if not 0 < self.risk_fraction < 1:
@@ -62,6 +65,12 @@ class SimConfig:
             raise ValueError("invalid slippage")
         if self.max_entries_per_utc_day < 1 or self.max_concurrent_positions < 1:
             raise ValueError("position and daily limits must be positive")
+        if not 0 < self.max_total_risk_fraction < 1:
+            raise ValueError("max_total_risk_fraction must be between 0 and 1")
+        if self.max_group_gross_notional_usdt is not None and self.max_group_gross_notional_usdt <= 0:
+            raise ValueError("max_group_gross_notional_usdt must be positive")
+        if self.expected_interval_ms is not None and self.expected_interval_ms <= 0:
+            raise ValueError("expected_interval_ms must be positive")
 
 
 @dataclass
@@ -180,6 +189,15 @@ def simulate_portfolio(
                     for s, rows in bars.items() if any(c.timestamp_ms == ts for c in rows)}
                for ts in timeline}
     result = SimulationResult(initial_cash=initial_cash, cash=initial_cash)
+    available_signal_keys = {
+        (symbol, candle.timestamp_ms)
+        for symbol, rows in bars.items() for candle in rows
+    }
+    for key in list(signal_map):
+        if key not in available_signal_keys:
+            result.rejected_signals.extend(
+                (sig, "SIGNAL_TIMESTAMP_NOT_FOUND") for sig in signal_map.pop(key)
+            )
     positions: dict[str, Position] = {}
     pending: dict[str, list[Signal]] = {}
     daily_entries: dict[tuple[str, str], int] = {}
@@ -255,14 +273,43 @@ def simulate_portfolio(
                     )
                     equity_for_sizing = result.cash + marked_unrealized
                     qty_risk = risk_sized_quantity(equity_for_sizing, config.risk_fraction, entry, sig.stop_price)
+                    stop_distance = abs(entry - sig.stop_price)
+                    current_open_risk = sum(
+                        abs(p.entry_price - p.stop_price) * p.quantity
+                        for p in positions.values()
+                    )
+                    remaining_total_risk = max(
+                        0.0, equity_for_sizing * config.max_total_risk_fraction - current_open_risk
+                    )
+                    qty_total_risk = remaining_total_risk / stop_distance
                     current_gross = sum(p.entry_price * p.quantity for p in positions.values())
                     remaining_gross = max(0.0, config.max_gross_notional_usdt - current_gross)
-                    qty = min(qty_risk, config.max_notional_usdt / entry, remaining_gross / entry)
+                    group = config.symbol_groups.get(symbol, symbol)
+                    group_gross = sum(
+                        p.entry_price * p.quantity for sym, p in positions.items()
+                        if config.symbol_groups.get(sym, sym) == group
+                    )
+                    if config.max_group_gross_notional_usdt is None:
+                        remaining_group = float("inf")
+                    else:
+                        remaining_group = max(
+                            0.0, config.max_group_gross_notional_usdt - group_gross
+                        )
+                    qty = min(
+                        qty_risk, qty_total_risk, config.max_notional_usdt / entry,
+                        remaining_gross / entry, remaining_group / entry,
+                    )
                     if ((sig.direction == "LONG" and (sig.stop_price >= entry or sig.target_price <= entry)) or
                         (sig.direction == "SHORT" and (sig.stop_price <= entry or sig.target_price >= entry))):
                         result.rejected_signals.append((sig, "INVALID_STOP_OR_TARGET_RELATIVE_TO_FILL")); continue
                     if qty <= 0:
-                        result.rejected_signals.append((sig, "GROSS_EXPOSURE_LIMIT")); continue
+                        if remaining_total_risk <= 0:
+                            reason = "TOTAL_RISK_LIMIT"
+                        elif remaining_group <= 0:
+                            reason = "CORRELATED_GROUP_EXPOSURE_LIMIT"
+                        else:
+                            reason = "GROSS_EXPOSURE_LIMIT"
+                        result.rejected_signals.append((sig, reason)); continue
                     fee = entry * qty * config.fee_rate
                     if result.cash <= fee:
                         result.rejected_signals.append((sig, "INSUFFICIENT_CASH_FOR_FEE")); continue
