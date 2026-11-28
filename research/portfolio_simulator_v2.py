@@ -73,6 +73,8 @@ class Position:
     stop_price: float
     target_price: float
     entry_fee: float
+    funding_cashflow: float = 0.0
+    last_funding_check_timestamp_ms: int = 0
 
 
 @dataclass(frozen=True)
@@ -186,11 +188,15 @@ def simulate_portfolio(
                 pos = positions[symbol]
                 # Apply funding events strictly inside actual holding interval.
                 f = funding_for_holding(
-                    funding_by_symbol.get(symbol, ()), pos.entry_timestamp_ms, ts,
+                    [e for e in funding_by_symbol.get(symbol, ())
+                     if pos.last_funding_check_timestamp_ms < e.timestamp_ms <= ts],
+                    pos.last_funding_check_timestamp_ms, ts,
                     pos.direction, pos.entry_price * pos.quantity,
                 )
                 result.cash += f.cashflow_usdt
                 result.funding_cashflow += f.cashflow_usdt
+                pos.funding_cashflow += f.cashflow_usdt
+                pos.last_funding_check_timestamp_ms = ts
                 result.ambiguous_funding.extend((symbol, x) for x in f.ambiguous_boundary_timestamps)
                 hit = _exit_hit(pos, candle)
                 if hit:
@@ -199,12 +205,12 @@ def simulate_portfolio(
                     exit_fee = exit_price * pos.quantity * config.fee_rate
                     gross = mark_to_market_pnl(pos.entry_price, exit_price, pos.quantity, pos.direction)
                     total_fees = pos.entry_fee + exit_fee
-                    net = gross - total_fees + f.cashflow_usdt
+                    net = gross - total_fees + pos.funding_cashflow
                     result.cash += gross - exit_fee
                     result.fees_paid += exit_fee
                     result.trades.append(Trade(symbol, pos.direction, pos.entry_timestamp_ms,
                         ts, pos.entry_price, exit_price, pos.quantity, gross, total_fees,
-                        f.cashflow_usdt, net, reason))
+                        pos.funding_cashflow, net, reason))
                     del positions[symbol]
                 else:
                     # Entry fee already deducted from cash; unrealized PnL is marked below.
@@ -223,13 +229,18 @@ def simulate_portfolio(
                     entry = apply_slippage(candle.open, sig.direction, "ENTRY", config.slippage_rate)
                     qty_risk = risk_sized_quantity(result.cash, config.risk_fraction, entry, sig.stop_price)
                     qty = min(qty_risk, config.max_notional_usdt / entry)
+                    if ((sig.direction == "LONG" and (sig.stop_price >= entry or sig.target_price <= entry)) or
+                        (sig.direction == "SHORT" and (sig.stop_price <= entry or sig.target_price >= entry))):
+                        result.rejected_signals.append((sig, "INVALID_STOP_OR_TARGET_RELATIVE_TO_FILL")); continue
                     if qty <= 0:
                         result.rejected_signals.append((sig, "ZERO_QUANTITY")); continue
                     fee = entry * qty * config.fee_rate
                     if result.cash <= fee:
                         result.rejected_signals.append((sig, "INSUFFICIENT_CASH_FOR_FEE")); continue
                     pos = Position(symbol, sig.direction, ts, entry, qty, sig.stop_price,
-                                   sig.target_price, fee)
+                                   sig.target_price, fee, 0.0, ts)
+                    if any(e.timestamp_ms == ts for e in funding_by_symbol.get(symbol, ())):
+                        result.ambiguous_funding.append((symbol, ts))
                     positions[symbol] = pos
                     result.cash -= fee
                     result.fees_paid += fee
