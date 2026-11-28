@@ -2568,5 +2568,25 @@
     "rsi": 38.92215568862275,
     "bar": "1795887900000",
     "status": "PENDING"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "SELL",
+    "price": 1648.48,
+    "stop": 1655.4207142857144,
+    "target": 1634.5985714285714,
+    "rsi": 47.65550239234447,
+    "bar": "1795890600000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "SELL",
+    "price": 0.9396,
+    "stop": 0.9433714285714285,
+    "target": 0.9320571428571429,
+    "rsi": 44.11764705882357,
+    "bar": "1795890600000",
+    "status": "PENDING"
   }
 ]
