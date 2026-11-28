@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from research.chart_pattern_detectors import Candle, Pivot, confirmed_pivots
 from research.pattern_quality import (evaluate_quality, MIN_QUALITY_SCORE,
@@ -56,6 +57,23 @@ class PatternQualityTests(unittest.TestCase):
         pivots = [Pivot(10, 13, "H", 100), Pivot(11, 14, "L", 95),
                   Pivot(14, 17, "H", 101)]
         self.assertFalse(_pivot_spacing_ok("double_top", pivots))
+
+    def test_double_top_is_rejected_without_a_real_prior_uptrend_even_at_high_score(self):
+        bars = market()
+        # Flatten the 18-bar context immediately before the breakout.
+        for i in range(61, 80):
+            close = 100.0 + (0.01 if i % 2 else -0.01)
+            bars[i] = Candle(i, close, close + 0.4, close - 0.4, close, 100.0)
+        bars[80] = Candle(80, 100.0, 100.2, 97.8, 98.0, 300.0)
+        pivots = [Pivot(40, 43, "H", 105.0),
+                  Pivot(55, 58, "L", 98.0),
+                  Pivot(70, 73, "H", 105.0)]
+        with patch("research.pattern_quality._select_pivots", return_value=pivots):
+            result = evaluate_quality("double_top", "SHORT", bars, 80, (40, 55, 70), 100.0)
+        self.assertGreaterEqual(result["score"], MIN_QUALITY_SCORE)
+        self.assertFalse(result["accepted"])
+        self.assertTrue(any("не подтверждён предшествующий восходящий тренд" in x
+                            for x in result["reasons"]))
 
     def test_score_threshold_is_explicit(self):
         self.assertEqual(MIN_QUALITY_SCORE, 70)
