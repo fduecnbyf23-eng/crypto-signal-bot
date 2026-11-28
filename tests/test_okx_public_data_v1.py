@@ -6,7 +6,7 @@ from pathlib import Path
 
 from research.okx_public_data_v1 import (
     DataQualityError, ENDPOINTS, OkxPublicClient, build_manifest,
-    find_timestamp_gaps, paginate_backward, parse_mark_price_candles,
+    fetch_historical_pages, find_timestamp_gaps, paginate_backward, parse_mark_price_candles,
     validate_envelope, validate_funding_history, validate_position_tiers,
     validate_swap_instrument, write_immutable_snapshot,
 )
@@ -91,6 +91,33 @@ class OkxPublicDataV1Tests(unittest.TestCase):
         rows = paginate_backward(fetch, lambda row: row["ts"], max_pages=3)
         self.assertEqual(calls, [None, "901"])
         self.assertEqual([int(x["ts"]) for x in rows], list(range(900, 1001)))
+
+    def test_bounded_fetch_archives_pages_and_stops_at_window_start(self):
+        calls = []
+        first = [{"ts": str(i)} for i in range(2000, 1900, -1)]
+        second = [{"ts": str(i)} for i in range(1900, 1800, -1)]
+        def requester(path, params):
+            calls.append(dict(params))
+            data = first if len(calls) == 1 else second
+            return {"code": "0", "data": data}
+        client = OkxPublicClient(requester=requester)
+        rows, pages = fetch_historical_pages(
+            client, "mark_price_candles", {"instId": "BTC-USDT-SWAP"},
+            1800, 2001, lambda row: row["ts"], 100, max_pages=3
+        )
+        self.assertEqual(len(pages), 2)
+        self.assertEqual(len(rows), 200)
+        self.assertEqual(calls[0]["after"], "2002")
+        self.assertEqual(calls[1]["after"], "1901")
+
+    def test_bounded_fetch_rejects_invalid_page_size_and_dataset(self):
+        client = OkxPublicClient(requester=lambda path, params: {"code": "0", "data": []})
+        with self.assertRaises(DataQualityError):
+            fetch_historical_pages(client, "mark_price_candles", {}, 1, 2,
+                                   lambda row: 1, 101)
+        with self.assertRaises(DataQualityError):
+            fetch_historical_pages(client, "instruments", {}, 1, 2,
+                                   lambda row: 1, 10)
 
     def test_pagination_stops_on_stuck_cursor_and_page_cap(self):
         full = [{"ts": str(i)} for i in range(100, 0, -1)]
