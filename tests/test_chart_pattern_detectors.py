@@ -187,7 +187,7 @@ class PositiveSyntheticPatternTests(unittest.TestCase):
         self.assert_pattern_detected("inverse_head_and_shoulders", [(135,"L",90),(145,"H",105),(155,"L",84),(165,"H",105),(175,"L",90)], "LONG")
 
     def test_ascending_wedge(self):
-        self.assert_pattern_detected("ascending_wedge", [(145,"L",95),(155,"H",105),(165,"L",102),(175,"H",110)])
+        self.assert_pattern_detected("ascending_wedge", [(145,"L",95),(155,"H",105),(165,"L",98),(175,"H",107)])
 
     def test_descending_wedge(self):
         self.assert_pattern_detected("descending_wedge", [(130,"H",120),(142,"L",90),(154,"H",110),(166,"L",85)], "LONG", breakout_price=130)
