@@ -133,5 +133,24 @@ class IndependentLedgerV2Tests(unittest.TestCase):
         self.assertEqual(result.missing_candle_intervals, [("BTC", 0, 1800000)])
 
 
+    def test_initial_margin_and_available_collateral_exact_ledger(self):
+        bars = [
+            Candle("BTC", 0, 100, 101, 99, 100),
+            Candle("BTC", 900000, 100, 101, 99, 100),
+        ]
+        result = simulate_portfolio(
+            bars, [Signal("BTC", 0, "LONG", 90, 120)], {}, 1000, self.config()
+        )
+        # Qty=1; notional=100; 1x initial margin=100; entry fee=.10.
+        # Margin is reserved, not spent: cash=999.90, free cash=899.90.
+        self.assertAlmostEqual(result.open_positions[0].initial_margin_usdt, 100.0)
+        self.assertAlmostEqual(result.reserved_margin_usdt, 100.0)
+        self.assertAlmostEqual(result.cash, 999.90)
+        self.assertAlmostEqual(result.available_cash_usdt, 899.90)
+        self.assertAlmostEqual(result.available_collateral_usdt, 899.90)
+        self.assertAlmostEqual(result.equity_curve[-1][1], 999.90)
+
+
+
 if __name__ == "__main__":
     unittest.main()
