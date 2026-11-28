@@ -153,6 +153,12 @@ class OkxPublicDataV1Tests(unittest.TestCase):
         with self.assertRaisesRegex(DataQualityError, "max_pages"):
             paginate_backward(lambda cursor: full, lambda row: row["ts"], max_pages=1)
 
+    def test_private_or_undocumented_tier_endpoint_is_not_allowlisted(self):
+        self.assertNotIn("position_tiers", ENDPOINTS)
+        client = OkxPublicClient(requester=lambda path, params: {"code": "0", "data": []})
+        with self.assertRaisesRegex(DataQualityError, "unsupported"):
+            client.get("position_tiers", {"instType": "SWAP"})
+
     def test_client_only_allows_known_public_datasets_and_valid_envelopes(self):
         seen = []
         client = OkxPublicClient(requester=lambda path, params: (
