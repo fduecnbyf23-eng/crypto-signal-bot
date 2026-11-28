@@ -1,6 +1,15 @@
 name: Six Strategy Families — Historical Comparison
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - six-strategy-comparison
+    paths:
+      - 'research/six_strategy_comparison.py'
+      - 'research/download_six_family_candles.py'
+      - 'research/SIX_STRATEGY_COMPARISON_SPEC.md'
+      - 'tests/test_six_strategy_comparison.py'
+      - '.github/workflows/six-strategy-comparison.yml'
 permissions:
   contents: read
 jobs:
@@ -25,6 +34,7 @@ jobs:
           python -m py_compile research/download_six_family_candles.py
           python -m py_compile research/download_okx_funding_archive.py
           python -m py_compile research/six_strategy_comparison.py
+          python -m unittest tests.test_six_strategy_comparison -v
       - name: Run frozen six-family comparison
         run: python research/six_strategy_comparison.py --data six-family-data --out six-family-results
       - name: Upload complete research package
