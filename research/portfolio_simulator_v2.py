@@ -55,6 +55,7 @@ class SimConfig:
     max_total_risk_fraction: float = 0.03
     max_group_gross_notional_usdt: float | None = None
     symbol_groups: Mapping[str, str] = field(default_factory=dict)
+    max_leverage: float = 1.0
 
     def validate(self) -> None:
         if not 0 < self.risk_fraction < 1:
@@ -69,6 +70,8 @@ class SimConfig:
             raise ValueError("max_total_risk_fraction must be between 0 and 1")
         if self.max_group_gross_notional_usdt is not None and self.max_group_gross_notional_usdt <= 0:
             raise ValueError("max_group_gross_notional_usdt must be positive")
+        if not 1.0 <= self.max_leverage <= 20.0:
+            raise ValueError("max_leverage must be between 1 and 20")
         if self.expected_interval_ms is not None and self.expected_interval_ms <= 0:
             raise ValueError("expected_interval_ms must be positive")
 
@@ -85,6 +88,7 @@ class Position:
     entry_fee: float
     funding_cashflow: float = 0.0
     last_funding_check_timestamp_ms: int = 0
+    initial_margin_usdt: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -116,6 +120,9 @@ class SimulationResult:
     fees_paid: float = 0.0
     funding_cashflow: float = 0.0
     max_drawdown_fraction: float = 0.0
+    reserved_margin_usdt: float = 0.0
+    available_cash_usdt: float = 0.0
+    margin_curve: list[tuple[int, float, float]] = field(default_factory=list)
 
 
 def _validate_signal(signal: Signal) -> None:
@@ -197,7 +204,9 @@ def simulate_portfolio(
         }
         for ts in timeline
     }
-    result = SimulationResult(initial_cash=initial_cash, cash=initial_cash)
+    result = SimulationResult(
+        initial_cash=initial_cash, cash=initial_cash, available_cash_usdt=initial_cash
+    )
     available_signal_keys = {
         (symbol, candle.timestamp_ms)
         for symbol, rows in bars.items() for candle in rows
@@ -311,12 +320,21 @@ def simulate_portfolio(
                         remaining_group = max(
                             0.0, config.max_group_gross_notional_usdt - group_gross
                         )
+                    reserved_now = sum(p.initial_margin_usdt for p in positions.values())
+                    available_now = result.cash - reserved_now
+                    # Initial margin is reserved collateral, not an expense: it remains
+                    # part of equity but cannot be reused for another position.
+                    margin_qty_cap = max(0.0, available_now) / (
+                        entry * (1.0 / config.max_leverage + config.fee_rate)
+                    )
                     qty = min(
                         qty_risk, qty_total_risk, config.max_notional_usdt / entry,
-                        remaining_gross / entry, remaining_group / entry,
+                        remaining_gross / entry, remaining_group / entry, margin_qty_cap,
                     )
                     if qty <= 0:
-                        if remaining_total_risk <= 0:
+                        if available_now <= 0 or margin_qty_cap <= 0:
+                            reason = "INSUFFICIENT_AVAILABLE_MARGIN"
+                        elif remaining_total_risk <= 0:
                             reason = "TOTAL_RISK_LIMIT"
                         elif remaining_group <= 0:
                             reason = "CORRELATED_GROUP_EXPOSURE_LIMIT"
@@ -324,10 +342,13 @@ def simulate_portfolio(
                             reason = "GROSS_EXPOSURE_LIMIT"
                         result.rejected_signals.append((sig, reason)); continue
                     fee = entry * qty * config.fee_rate
-                    if result.cash <= fee:
-                        result.rejected_signals.append((sig, "INSUFFICIENT_CASH_FOR_FEE")); continue
-                    pos = Position(symbol, sig.direction, ts, entry, qty, sig.stop_price,
-                                   sig.target_price, fee, 0.0, ts)
+                    initial_margin = entry * qty / config.max_leverage
+                    if initial_margin + fee > available_now + 1e-9:
+                        result.rejected_signals.append((sig, "INSUFFICIENT_AVAILABLE_MARGIN")); continue
+                    pos = Position(
+                        symbol, sig.direction, ts, entry, qty, sig.stop_price,
+                        sig.target_price, fee, 0.0, ts, initial_margin
+                    )
                     if any(e.timestamp_ms == ts for e in funding_by_symbol.get(symbol, ())):
                         result.ambiguous_funding.append((symbol, ts))
                     positions[symbol] = pos
@@ -357,6 +378,9 @@ def simulate_portfolio(
         equity = result.cash + unrealized
         result.equity_curve.append((ts, equity))
         equity_values.append(equity)
+        reserved = sum(p.initial_margin_usdt for p in positions.values())
+        available = result.cash - reserved
+        result.margin_curve.append((ts, reserved, available))
 
     # Resolve funding settlements inside the final observed candle. No later
     # candle exists to advance the normal event loop, but a position that survived
@@ -404,6 +428,13 @@ def simulate_portfolio(
         for sig in queued:
             result.rejected_signals.append((sig, "NO_NEXT_CANDLE"))
     result.open_positions = list(positions.values())
+    result.reserved_margin_usdt = sum(p.initial_margin_usdt for p in positions.values())
+    result.available_cash_usdt = result.cash - result.reserved_margin_usdt
+    if result.margin_curve and result.equity_curve:
+        result.margin_curve[-1] = (
+            result.equity_curve[-1][0], result.reserved_margin_usdt,
+            result.available_cash_usdt,
+        )
     result.max_drawdown_fraction = _drawdown(equity_values)
     # Reconciliation invariant: cash + current marked unrealized PnL = final marked equity.
     if result.equity_curve:
