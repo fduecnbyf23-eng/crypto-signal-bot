@@ -182,12 +182,21 @@ def simulate_portfolio(
     signal_map: dict[tuple[str, int], list[Signal]] = {}
     for signal in signals:
         _validate_signal(signal)
-        signal_map.setdefault((signal.symbol, signal.timestamp_ms), []).append(signal)
+        key = (signal.symbol, signal.timestamp_ms)
+        if key in signal_map:
+            raise ValueError(f"duplicate signal for {signal.symbol} at {signal.timestamp_ms}")
+        signal_map.setdefault(key, []).append(signal)
 
     timeline = sorted({c.timestamp_ms for rows in bars.values() for c in rows})
-    by_time = {ts: {s: next(c for c in rows if c.timestamp_ms == ts)
-                    for s, rows in bars.items() if any(c.timestamp_ms == ts for c in rows)}
-               for ts in timeline}
+    by_time = {
+        ts: {
+            symbol: candle
+            for symbol in sorted(bars)
+            for candle in bars[symbol]
+            if candle.timestamp_ms == ts
+        }
+        for ts in timeline
+    }
     result = SimulationResult(initial_cash=initial_cash, cash=initial_cash)
     available_signal_keys = {
         (symbol, candle.timestamp_ms)
