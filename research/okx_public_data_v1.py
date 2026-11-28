@@ -369,8 +369,14 @@ def ensure_fresh(latest_timestamp_ms: int, now_ms: int, max_age_ms: int) -> None
 
 def require_expected_timestamps(actual: Iterable[int],
                                 expected: Iterable[int]) -> None:
-    actual_set = set(_positive_int(x, "actual timestamp") for x in actual)
-    expected_set = set(_positive_int(x, "expected timestamp") for x in expected)
+    actual_values = [_positive_int(x, "actual timestamp") for x in actual]
+    expected_values = [_positive_int(x, "expected timestamp") for x in expected]
+    if len(actual_values) != len(set(actual_values)):
+        raise DataQualityError("duplicate actual timestamps")
+    if len(expected_values) != len(set(expected_values)):
+        raise DataQualityError("duplicate expected timestamps")
+    actual_set = set(actual_values)
+    expected_set = set(expected_values)
     if actual_set != expected_set:
         missing = sorted(expected_set - actual_set)
         unexpected = sorted(actual_set - expected_set)
