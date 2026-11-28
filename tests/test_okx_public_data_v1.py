@@ -25,9 +25,17 @@ class OkxPublicDataV1Tests(unittest.TestCase):
 
     def test_mark_price_candles_sort_filter_and_skip_unclosed(self):
         rows = [self.candle(2000), self.candle(1000), self.candle(3000, "0")]
-        parsed, gaps = parse_mark_price_candles(rows, 1000, 3000)
+        parsed, gaps = parse_mark_price_candles(rows, 1000, 3000, expected_interval_ms=1000)
         self.assertEqual([x["timestamp_ms"] for x in parsed], [1000, 2000])
         self.assertEqual(gaps, [])
+
+    def test_mark_price_candle_gaps_are_reported_not_filled(self):
+        rows = [self.candle(1000), self.candle(3000)]
+        parsed, gaps = parse_mark_price_candles(
+            rows, 1000, 4000, expected_interval_ms=1000
+        )
+        self.assertEqual(len(parsed), 2)
+        self.assertEqual(gaps, [(1000, 3000)])
 
     def test_mark_price_duplicate_or_bad_ohlc_rejected(self):
         with self.assertRaisesRegex(DataQualityError, "duplicate"):
