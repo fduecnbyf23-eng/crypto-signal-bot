@@ -24,6 +24,21 @@ def _slope(p1: Pivot, p2: Pivot) -> float:
     return (p2.price - p1.price) / max(1, p2.index - p1.index)
 
 
+def _select_pivots(bars: list[Candle], pivot_indices: tuple[int, ...]) -> list[Pivot]:
+    """Restore the exact ordered pivots, preserving H/L pivots on the same candle."""
+    available = confirmed_pivots(bars)
+    used: set[int] = set()
+    selected: list[Pivot] = []
+    for index in pivot_indices:
+        match = next((j for j, pivot in enumerate(available)
+                      if j not in used and pivot.index == index), None)
+        if match is None:
+            continue
+        used.add(match)
+        selected.append(available[match])
+    return selected
+
+
 def evaluate_quality(pattern: str, direction: str, bars: list[Candle],
                      signal_index: int, pivot_indices: tuple[int, ...],
                      boundary: float) -> dict:
@@ -36,8 +51,7 @@ def evaluate_quality(pattern: str, direction: str, bars: list[Candle],
     if atr <= 0:
         return {"score": 0, "accepted": False, "reasons": ["Не удалось оценить ATR"]}
 
-    pivots_by_index = {p.index: p for p in confirmed_pivots(window)}
-    pivots = [pivots_by_index[i] for i in pivot_indices if i in pivots_by_index]
+    pivots = _select_pivots(window, pivot_indices)
     score = 0
     reasons: list[str] = []
     hard_fail: list[str] = []
@@ -96,6 +110,9 @@ def evaluate_quality(pattern: str, direction: str, bars: list[Candle],
         else:
             hard_fail.append("Нет достаточно выраженной округлой вершины")
 
+    if pattern in {"double_top", "triple_top", "ascending_wedge"} and not geometry and not hard_fail:
+        hard_fail.append("Не удалось восстановить опорные точки фигуры")
+
     # 25 points: breakout quality; reject wick-only or marginal breaks.
     bar = window[signal_index]
     body = abs(bar.close-bar.open)
@@ -113,11 +130,17 @@ def evaluate_quality(pattern: str, direction: str, bars: list[Candle],
     vol_ratio = bar.volume / (sum(vols)/len(vols)) if vols and bar.volume > 0 else None
     if vol_ratio is None:
         reasons.append("Объём недоступен: баллы за объём не начислены")
-    elif vol_ratio >= 0.70:
-        score += 15 if vol_ratio >= 1.20 else 8
+    elif vol_ratio >= 1.20:
+        score += 15
         reasons.append(f"Объём пробоя {vol_ratio:.2f} от среднего")
+    elif vol_ratio >= 0.70:
+        score += 8
+        reasons.append(f"Объём пробоя {vol_ratio:.2f} от среднего")
+    elif vol_ratio >= 0.25:
+        score += 2 if vol_ratio < 0.40 else 4
+        reasons.append(f"Объём ниже среднего ({vol_ratio:.2f}); качество снижено, но не отказ автоматически")
     else:
-        hard_fail.append(f"Слишком низкий объём пробоя ({vol_ratio:.2f} от среднего)")
+        hard_fail.append(f"Критически низкий объём пробоя ({vol_ratio:.2f} от среднего)")
 
     # 10 points: reversal context; top patterns should follow a prior rise.
     prior = window[max(0, signal_index-20):signal_index-1]
@@ -135,7 +158,7 @@ def evaluate_quality(pattern: str, direction: str, bars: list[Candle],
     # 10 points: enough time separation and no compressed pivot cluster.
     if len(pivots) >= 3:
         gaps = [pivots[i+1].index-pivots[i].index for i in range(len(pivots)-1)]
-        if min(gaps) >= 4 and max(gaps) <= 60:
+        if min(gaps) >= 4 and max(gaps) <= 120:
             score += 10
             reasons.append("Расстояния между опорными точками допустимы")
         else:
