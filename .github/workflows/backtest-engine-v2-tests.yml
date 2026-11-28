@@ -9,6 +9,7 @@ on:
       - 'research/portfolio_simulator_v2.py'
       - 'tests/test_backtest_engine_v2.py'
       - 'tests/test_portfolio_simulator_v2.py'
+      - 'tests/test_independent_ledger_v2.py'
       - '.github/workflows/backtest-engine-v2-tests.yml'
 permissions:
   contents: read
