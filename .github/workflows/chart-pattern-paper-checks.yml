@@ -35,7 +35,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Run independent OKX historical holdout
-        run: python research/backtest_pattern_quality_holdout.py --days 105 --holdout-days 30 --output pattern_quality_holdout
+        run: python -m research.backtest_pattern_quality_holdout --days 105 --holdout-days 30 --output pattern_quality_holdout
       - name: Upload holdout report
         uses: actions/upload-artifact@v4
         with:
