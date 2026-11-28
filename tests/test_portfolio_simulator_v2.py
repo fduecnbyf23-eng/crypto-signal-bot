@@ -283,5 +283,35 @@ class PortfolioSimulatorV2Tests(unittest.TestCase):
 
 
 
+    def test_funding_inside_final_open_position_candle_is_accounted(self):
+        bars = [
+            Candle("BTC", 0, 100, 101, 99, 100),
+            Candle("BTC", 900000, 100, 105, 99, 102),
+            Candle("BTC", 1800000, 102, 105, 100, 104),
+        ]
+        funding = {"BTC": [FundingEvent(2250000, 0.001, mark_price=110)]}
+        result = simulate_portfolio(
+            bars, [Signal("BTC", 0, "LONG", 90, 120)], funding, 1000,
+            self.config(expected_interval_ms=900000),
+        )
+        self.assertEqual(len(result.open_positions), 1)
+        self.assertAlmostEqual(result.funding_cashflow, -0.11)
+        self.assertAlmostEqual(result.cash, 999.69)
+        self.assertAlmostEqual(result.equity_curve[-1][1], 1003.69)
+
+    def test_final_bar_funding_without_interval_is_flagged_ambiguous(self):
+        bars = [
+            Candle("BTC", 0, 100, 101, 99, 100),
+            Candle("BTC", 900000, 100, 105, 99, 102),
+        ]
+        funding = {"BTC": [FundingEvent(1350000, 0.001, mark_price=110)]}
+        result = simulate_portfolio(
+            bars, [Signal("BTC", 0, "LONG", 90, 120)], funding, 1000, self.config()
+        )
+        self.assertIn(("BTC", 1350000), result.ambiguous_funding)
+        self.assertAlmostEqual(result.funding_cashflow, 0.0)
+
+
+
 if __name__ == "__main__":
     unittest.main()
