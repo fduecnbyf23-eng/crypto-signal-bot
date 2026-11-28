@@ -1,6 +1,9 @@
 name: Chart Pattern Paper Integration Checks
 
 on:
+  pull_request:
+    branches:
+      - main
   push:
     branches:
       - chart-pattern-paper-integration
