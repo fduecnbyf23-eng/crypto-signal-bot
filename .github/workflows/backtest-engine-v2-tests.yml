@@ -1,0 +1,26 @@
+name: Backtest Engine v2 — Primitive Tests
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - reliable-backtest-engine
+    paths:
+      - 'research/backtest_engine_v2.py'
+      - 'tests/test_backtest_engine_v2.py'
+      - '.github/workflows/backtest-engine-v2-tests.yml'
+permissions:
+  contents: read
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: reliable-backtest-engine
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile
+        run: python -m py_compile research/backtest_engine_v2.py tests/test_backtest_engine_v2.py
+      - name: Run deterministic tests
+        run: python -m unittest discover -s tests -p 'test_backtest_engine_v2.py' -v
