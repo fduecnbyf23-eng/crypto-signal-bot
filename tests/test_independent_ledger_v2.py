@@ -106,8 +106,9 @@ class IndependentLedgerV2Tests(unittest.TestCase):
         result = simulate_portfolio(
             bars, [Signal("BTC", 0, "LONG", 90, 120)], funding, 1000, self.config()
         )
-        self.assertIn(("BTC", 1350000), result.ambiguous_funding)
-        self.assertAlmostEqual(result.funding_cashflow, 0.0)
+        # Settlement is before the exit candle's open, so the position was still open.
+        self.assertNotIn(("BTC", 1350000), result.ambiguous_funding)
+        self.assertAlmostEqual(result.funding_cashflow, -0.11)
 
     def test_missing_expected_candle_fails_closed_by_default(self):
         bars = [
