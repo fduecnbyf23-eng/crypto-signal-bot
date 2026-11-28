@@ -1,4 +1,4 @@
-name: Backtest Engine v2 — Primitive Tests
+name: Backtest Engine v2 — Simulator Tests
 on:
   workflow_dispatch:
   push:
@@ -6,7 +6,9 @@ on:
       - reliable-backtest-engine
     paths:
       - 'research/backtest_engine_v2.py'
+      - 'research/portfolio_simulator_v2.py'
       - 'tests/test_backtest_engine_v2.py'
+      - 'tests/test_portfolio_simulator_v2.py'
       - '.github/workflows/backtest-engine-v2-tests.yml'
 permissions:
   contents: read
@@ -21,6 +23,6 @@ jobs:
         with:
           python-version: '3.11'
       - name: Compile
-        run: python -m py_compile research/backtest_engine_v2.py tests/test_backtest_engine_v2.py
+        run: python -m py_compile research/backtest_engine_v2.py research/portfolio_simulator_v2.py tests/test_backtest_engine_v2.py tests/test_portfolio_simulator_v2.py
       - name: Run deterministic tests
-        run: python -m unittest discover -s tests -p 'test_backtest_engine_v2.py' -v
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
