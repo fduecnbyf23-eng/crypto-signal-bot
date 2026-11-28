@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import re
 import tempfile
@@ -49,8 +50,8 @@ def _positive_decimal_string(value: object, field: str) -> str:
         number = float(str(value))
     except (TypeError, ValueError):
         raise DataQualityError(f"{field} must be numeric") from None
-    if number <= 0:
-        raise DataQualityError(f"{field} must be positive")
+    if not math.isfinite(number) or number <= 0:
+        raise DataQualityError(f"{field} must be finite and positive")
     return str(value)
 
 
@@ -114,9 +115,11 @@ def validate_funding_history(rows: Sequence[Mapping], start_ms: int,
         if rate is None:
             raise DataQualityError(f"missing realizedRate at {ts}")
         try:
-            float(rate)
+            numeric_rate = float(rate)
         except (TypeError, ValueError):
             raise DataQualityError(f"invalid realizedRate at {ts}") from None
+        if not math.isfinite(numeric_rate):
+            raise DataQualityError(f"invalid realizedRate at {ts}")
         if start_ms <= ts < end_ms:
             parsed[ts] = {
                 "instId": inst_id, "fundingTime": ts,
@@ -171,7 +174,10 @@ def validate_position_tiers(rows: Sequence[Mapping], inst_id: str) -> list[dict]
         parsed.append(dict(row))
     if not parsed:
         raise DataQualityError("no position tiers matched instrument")
-    return sorted(parsed, key=lambda x: int(x["tier"]))
+    try:
+        return sorted(parsed, key=lambda x: int(x["tier"]))
+    except (TypeError, ValueError):
+        raise DataQualityError("position tier must be an integer") from None
 
 
 def find_timestamp_gaps(timestamps: Iterable[int], interval_ms: int) -> list[tuple[int, int]]:
