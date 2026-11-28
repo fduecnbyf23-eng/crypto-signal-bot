@@ -7,6 +7,7 @@ import urllib.request
 from datetime import datetime, timezone, timedelta
 
 from research.chart_pattern_detectors import Candle, detect
+from research.pattern_quality import evaluate_quality
 
 SYMBOLS = ["BTC-USDT-SWAP", "ETH-USDT-SWAP", "SOL-USDT-SWAP", "BNB-USDT-SWAP", "XRP-USDT-SWAP"]
 TIMEFRAMES = {"1H": "1H", "4H": "4H"}
@@ -112,6 +113,7 @@ def detect_new(symbol, tf, raw, history, state, send_message):
     entry_bar = candle(forming_rows[-1])
     bars = closed + [entry_bar]
     seen = set(state["seen_structures"])
+    state.setdefault("quality_rejections", [])
     for sig in detect(bars):
         if sig.pattern not in SELECTED or sig.entry_index != len(bars) - 1:
             continue
@@ -124,6 +126,17 @@ def detect_new(symbol, tf, raw, history, state, send_message):
         key = "|".join(map(str, [symbol, tf, sig.pattern, sig.direction, *sig.pivot_indices]))
         if key in seen:
             continue
+        quality = evaluate_quality(sig.pattern, sig.direction, bars, sig.signal_index,
+                                    sig.pivot_indices, sig.boundary)
+        if not quality["accepted"]:
+            state["quality_rejections"].append({
+                "key": key, "symbol": symbol, "timeframe": tf, "pattern": sig.pattern,
+                "signal_ts": closed[sig.signal_index].ts, "score": quality["score"],
+                "reasons": quality["reasons"],
+            })
+            state["quality_rejections"] = state["quality_rejections"][-500:]
+            seen.add(key)
+            continue
         entry, stop = entry_bar.open, sig.invalidation
         risk = abs(entry - stop)
         if risk <= 0:
@@ -135,6 +148,8 @@ def detect_new(symbol, tf, raw, history, state, send_message):
             "entry_ts": entry_bar.ts, "entry": entry, "stop": stop,
             "target": target, "target_r": 2.0, "risk": risk,
             "status": "OPEN", "realized_r": None, "paper_only": True,
+            "quality_score": quality["score"], "quality_reasons": quality["reasons"],
+            "quality_volume_ratio": quality.get("volume_ratio"),
         }
         result = send_message(
             f"🧪 PAPER — ГРАФИЧЕСКАЯ МОДЕЛЬ\n"
@@ -142,6 +157,8 @@ def detect_new(symbol, tf, raw, history, state, send_message):
             f"Пара: {symbol}\nТаймфрейм: {tf}\nНаправление: {sig.direction}\n"
             f"Вход (open следующей свечи): {entry:.8g}\n"
             f"Стоп: {stop:.8g}\nЦель: {target:.8g} (2R)\n"
+            f"Качество фигуры: {quality['score']}/100\n"
+            f"Проверки: {'; '.join(quality['reasons'][:4])}\n"
             f"Статус: PAPER / без реальных ордеров"
         )
         if isinstance(result, dict) and result.get("ok"):
@@ -185,6 +202,7 @@ def run(send_message):
     """Paper only: fetch market candles, record hypothetical trades, never send orders."""
     state = load_json(STATE_FILE, {"seen_structures": [], "last_reported_day": ""})
     state.setdefault("seen_structures", [])
+    state.setdefault("quality_rejections", [])
     history = load_json(HISTORY_FILE, [])
     for symbol in SYMBOLS:
         for tf, bar in TIMEFRAMES.items():
