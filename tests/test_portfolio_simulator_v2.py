@@ -1,5 +1,6 @@
 import unittest
 
+from research.backtest_engine_v2 import FundingEvent
 from research.portfolio_simulator_v2 import (
     Candle, Signal, SimConfig, simulate_portfolio,
 )
