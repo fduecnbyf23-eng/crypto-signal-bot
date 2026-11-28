@@ -1,0 +1,36 @@
+name: OKX Public Data Availability Probe
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - reliable-backtest-engine
+    paths:
+      - 'research/okx_public_data_probe_v1.py'
+      - '.github/workflows/okx-public-data-availability-probe.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  public-data-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: reliable-backtest-engine
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run read-only OKX public data probe
+        working-directory: research
+        run: python okx_public_data_probe_v1.py
+      - name: Upload raw responses, manifests, and coverage summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: okx-public-data-probe
+          path: research/okx_probe_artifacts/
+          if-no-files-found: warn
+          retention-days: 30
