@@ -1,0 +1,39 @@
+name: Six Strategy Families — Historical Comparison
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout isolated research branch
+        uses: actions/checkout@v4
+        with:
+          ref: six-strategy-comparison
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Download closed OKX USDT-SWAP candles
+        run: python research/download_six_family_candles.py --days 365 --out six-family-data
+      - name: Download historical OKX funding rates
+        run: python research/download_okx_funding_archive.py --days 365 --out six-family-data
+      - name: Compile research scripts
+        run: |
+          python -m py_compile research/download_six_family_candles.py
+          python -m py_compile research/download_okx_funding_archive.py
+          python -m py_compile research/six_strategy_comparison.py
+      - name: Run frozen six-family comparison
+        run: python research/six_strategy_comparison.py --data six-family-data --out six-family-results
+      - name: Upload complete research package
+        uses: actions/upload-artifact@v4
+        with:
+          name: six-strategy-families-historical-comparison
+          path: |
+            six-family-data/
+            six-family-results/
+            research/SIX_STRATEGY_COMPARISON_SPEC.md
+          if-no-files-found: error
+          retention-days: 90
