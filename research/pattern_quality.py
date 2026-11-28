@@ -39,6 +39,20 @@ def _select_pivots(bars: list[Candle], pivot_indices: tuple[int, ...]) -> list[P
     return selected
 
 
+def _pivot_spacing_ok(pattern: str, pivots: list[Pivot]) -> bool:
+    """Apply spacing only to pivot-defined formations, not the arc-based rounding top."""
+    if pattern == "rounding_top":
+        return True
+    if pattern not in {"double_top", "triple_top", "ascending_wedge"} or len(pivots) < 3:
+        return False
+    gaps = [pivots[i+1].index-pivots[i].index for i in range(len(pivots)-1)]
+    if not gaps or min(gaps) < 2 or max(gaps) > 120:
+        return False
+    same_swing_gaps = [pivots[i+2].index-pivots[i].index
+                       for i in range(len(pivots)-2)]
+    return bool(same_swing_gaps) and min(same_swing_gaps) >= 5
+
+
 def evaluate_quality(pattern: str, direction: str, bars: list[Candle],
                      signal_index: int, pivot_indices: tuple[int, ...],
                      boundary: float) -> dict:
@@ -155,16 +169,11 @@ def evaluate_quality(pattern: str, direction: str, bars: list[Candle],
         else:
             reasons.append("Предшествующего восходящего тренда нет")
 
-    # 10 points: enough time separation and no compressed pivot cluster.
-    if len(pivots) >= 3:
-        # High and low pivots can legitimately occur on the same candle.
-        # Such a pair has zero candle distance but is not a compressed pattern.
-        gaps = [pivots[i+1].index-pivots[i].index
-                for i in range(len(pivots)-1)
-                if pivots[i+1].index != pivots[i].index]
-        if gaps and min(gaps) >= 4 and max(gaps) <= 120:
+    # 10 points: spacing for pivot-defined patterns. Rounding tops are arc-based.
+    if pattern != "rounding_top":
+        if _pivot_spacing_ok(pattern, pivots):
             score += 10
-            reasons.append("Расстояния между разными опорными свечами допустимы")
+            reasons.append("Расстояния между опорными точками соответствуют типу фигуры")
         else:
             hard_fail.append("Опорные точки расположены слишком близко или далеко")
 
