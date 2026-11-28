@@ -127,8 +127,12 @@ def indicators(bars):
 
 def load_universe(folder):
     data={}
+    funding_by_symbol={}
     for symbol in SYMBOLS:
         funding=read_funding(os.path.join(folder,symbol.replace("-","_")+"_funding.csv"))
+        if any(b[0]-a[0] > 10*3600000 for a,b in zip(funding,funding[1:])):
+            raise RuntimeError(f"Funding archive has an unexplained gap over 10h for {symbol}")
+        funding_by_symbol[symbol]=funding
         for tf in TIMEFRAMES:
             name=f"{symbol.replace('-','_')}_{tf}.csv"
             bars=read_bars(os.path.join(folder,name))
@@ -138,23 +142,33 @@ def load_universe(folder):
             gaps=[i for i in range(1,len(bars)) if bars[i]["ts"]-bars[i-1]["ts"] != step]
             if gaps: raise RuntimeError(f"Missing/irregular {tf} candles in {name}: {len(gaps)} gaps")
             data[(symbol,tf)]={"bars":bars,"ind":indicators(bars),"funding":funding}
+    for tf in TIMEFRAMES:
+        reference=[b["ts"] for b in data[(SYMBOLS[0],tf)]["bars"]]
+        for symbol in SYMBOLS[1:]:
+            observed=[b["ts"] for b in data[(symbol,tf)]["bars"]]
+            if observed != reference:
+                raise RuntimeError(f"Timestamp alignment mismatch for {symbol} {tf}; cross-sectional ranking is invalid")
     starts=[x["bars"][0]["ts"] for x in data.values()]
-    ends=[x["bars"][-1]["ts"]+TIMEFRAMES[x["key"][1]] if "key" in x else 0 for x in []]
     common_start=max(starts)
     common_end=min(data[k]["bars"][-1]["ts"]+TIMEFRAMES[k[1]] for k in data)
     if common_end<=common_start: raise RuntimeError("No common candle interval across the universe")
+    for symbol in SYMBOLS:
+        funding=funding_by_symbol[symbol]
+        if funding[0][0] > common_start+10*3600000 or funding[-1][0] < common_end-10*3600000:
+            raise RuntimeError(f"Funding archive does not cover the full common candle interval for {symbol}")
     for k,x in data.items(): x["key"]=k
     return data,common_start,common_end
 
 def cross_section_ranks(data, tf):
-    times=sorted(set(b["ts"] for (s,t),x in data.items() if t==tf for b in x["bars"]))
+    times=[b["ts"] for b in data[(SYMBOLS[0],tf)]["bars"]]
+    timestamp_indices={symbol:{b["ts"]:i for i,b in enumerate(data[(symbol,tf)]["bars"])} for symbol in SYMBOLS}
     maps={}
     for ts in times:
         vals=[]
         for symbol in SYMBOLS:
             x=data[(symbol,tf)]
-            idx=bisect.bisect_left([b["ts"] for b in x["bars"]],ts)
-            if idx>=len(x["bars"]) or x["bars"][idx]["ts"]!=ts: continue
+            idx=timestamp_indices[symbol].get(ts)
+            if idx is None: continue
             ind=x["ind"]; r20=ind["ret20"][idx]; r60=ind["ret60"][idx]
             if r20 is not None and r60 is not None:
                 vals.append((symbol,r20,r60))
@@ -228,9 +242,8 @@ def funding_cash(funding, entry_ts, exit_ts, direction):
     left=bisect.bisect_right(times,entry_ts)
     right=bisect.bisect_right(times,exit_ts)
     rows=funding[left:right]
-    if exit_ts>entry_ts and not rows:
-        raise RuntimeError("No funding settlement records during an open swap position")
-    # Standard OKX swap settlement is normally 8h; reject unexplained long gaps inside held interval.
+    # A short holding period may legitimately contain no funding settlement.
+    # Archive-wide coverage and gap checks are performed before any replay.
     for a,b in zip(rows,rows[1:]):
         if b[0]-a[0]>10*3600000:
             raise RuntimeError("Funding history has a gap greater than 10 hours during an open position")
