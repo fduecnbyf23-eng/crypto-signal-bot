@@ -6,9 +6,9 @@ from pathlib import Path
 
 from research.okx_public_data_v1 import (
     DataQualityError, ENDPOINTS, OkxPublicClient, build_manifest,
-    fetch_historical_pages, find_timestamp_gaps, paginate_backward, parse_mark_price_candles,
+    ensure_fresh, fetch_historical_pages, find_timestamp_gaps, paginate_backward, parse_mark_price_candles,
     validate_envelope, validate_funding_history, validate_position_tiers,
-    validate_swap_instrument, write_immutable_snapshot,
+    require_expected_timestamps, validate_swap_instrument, write_immutable_snapshot,
 )
 
 
@@ -73,6 +73,31 @@ class OkxPublicDataV1Tests(unittest.TestCase):
                                   {"instType": "SWAP"}, {"code": "0", "data": rows})
         self.assertEqual(manifest["historical_tier_coverage"],
                          "CURRENT_SNAPSHOT_ONLY_NOT_HISTORICAL")
+
+    def test_stale_data_is_rejected(self):
+        ensure_fresh(9000, 10000, 1000)
+        with self.assertRaisesRegex(DataQualityError, "stale"):
+            ensure_fresh(8999, 10000, 1000)
+        with self.assertRaisesRegex(DataQualityError, "future"):
+            ensure_fresh(10001, 10000, 1000)
+
+    def test_expected_mark_and_funding_timestamp_coverage_is_exact(self):
+        expected_funding = [1000, 2000, 3000]
+        require_expected_timestamps([1000, 2000, 3000], expected_funding)
+        with self.assertRaisesRegex(DataQualityError, "missing"):
+            require_expected_timestamps([1000, 3000], expected_funding)
+        expected_candles = [1000, 2000, 3000]
+        with self.assertRaisesRegex(DataQualityError, "missing"):
+            require_expected_timestamps([1000, 2000], expected_candles)
+
+    def test_non_finite_mark_prices_and_funding_rates_are_rejected(self):
+        with self.assertRaises(DataQualityError):
+            parse_mark_price_candles([["1000", "nan", "110", "90", "105", "1"]],
+                                     1, 2000)
+        row = {"instId": "BTC-USDT-SWAP", "fundingTime": "1000",
+               "realizedRate": "nan"}
+        with self.assertRaises(DataQualityError):
+            validate_funding_history([row], 1, 2000, "BTC-USDT-SWAP")
 
     def test_gap_detection_flags_missing_intervals_and_duplicates(self):
         self.assertEqual(find_timestamp_gaps([1000, 3000], 1000), [(1000, 3000)])
