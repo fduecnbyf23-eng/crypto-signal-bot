@@ -386,6 +386,19 @@ def simulate_portfolio(
             pos.funding_cashflow += cashflow
         pos.last_funding_check_timestamp_ms = horizon
 
+    # Final-candle settlements change cash after the normal mark loop; refresh the
+    # final equity point and drawdown input so the ledger still reconciles exactly.
+    if result.equity_curve:
+        final_ts = result.equity_curve[-1][0]
+        final_unrealized = sum(
+            mark_to_market_pnl(p.entry_price, marks.get(sym, p.entry_price),
+                               p.quantity, p.direction)
+            for sym, p in positions.items()
+        )
+        final_equity = result.cash + final_unrealized
+        result.equity_curve[-1] = (final_ts, final_equity)
+        equity_values[-1] = final_equity
+
     # Report any pending signal that never had a following executable candle.
     for queued in pending.values():
         for sig in queued:
