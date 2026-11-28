@@ -78,7 +78,7 @@ def parse_mark_price_candles(rows: Sequence[Sequence], start_ms: int,
             raise DataQualityError("mark-price candle must contain 6 fields")
         ts = _positive_int(row[0], "candle timestamp")
         values = {k: _positive_decimal_string(row[i], k)
-                  for i, k in (("open", 1), ("high", 2), ("low", 3), ("close", 4))}
+                  for k, i in (("open", 1), ("high", 2), ("low", 3), ("close", 4))}
         if str(row[5]) != "1":
             continue
         if ts in parsed:
