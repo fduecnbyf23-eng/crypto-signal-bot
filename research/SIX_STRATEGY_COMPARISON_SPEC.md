@@ -21,7 +21,7 @@ Compare six distinct strategy families on identical OKX USDT-SWAP data and execu
 - One open position per symbol/timeframe per strategy family.
 - Signal is evaluated after candle close; entry is at the next candle open.
 - Taker fee assumption: 0.05% per side. Adverse slippage: 0.02% per side.
-- Apply actual historical OKX funding rates at settlement timestamps while a position is open. If funding coverage is insufficient or contains an unexplained gap during an open position, mark the affected result invalid; do not silently substitute zero.
+- Apply actual historical OKX funding rates at settlement timestamps while a position is open, using fixed entry notional for each settlement cashflow. If funding coverage is insufficient or contains an unexplained gap during an open position, mark the affected result invalid; do not silently substitute zero.
 - If stop and target are both touched in one candle, stop is assumed first.
 - Stop gaps are filled at the worse of the stop and candle open, before adverse slippage. Target gaps are conservatively filled at target, before adverse slippage.
 - Remaining open positions at segment end are marked to close separately and excluded from closed-trade win rate and PF.
