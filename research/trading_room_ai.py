@@ -413,7 +413,7 @@ def open_paper_position(state, symbol, candidate, plan):
         qty = plan["quantity"]
         entry_fee = abs(fill * qty) * FEE_PER_SIDE
         account["positions"][symbol] = {
-            "direction": candidate["direction"], "entry_ts": candidate["candle_ts"] + 3600000,
+            "direction": candidate["direction"], "entry_ts": ((int(candidate["quote_ts"]) + 3599999) // 3600000) * 3600000,
             "entry_fill": fill, "quantity": qty, "notional_usdt": fill * qty,
             "stop": plan["stop"], "target": plan["target"], "entry_fee": entry_fee
         }
