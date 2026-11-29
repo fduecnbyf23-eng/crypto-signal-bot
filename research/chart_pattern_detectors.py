@@ -209,10 +209,14 @@ def detect(candles: Iterable[Candle], *, left: int = 3, right: int = 3,
                 left_rim = min(closes[:peak+1])
                 right_rim = min(closes[peak:])
                 support = min(left_rim, right_rim)
-                handle = window[-8:]
-                handle_mean = sum(x.close for x in handle) / len(handle)
+                right_rim_pivot = next(
+                    (p for p in reversed(ps) if p.kind == "L" and p.index >= i - 40),
+                    None,
+                )
+                handle = bars[right_rim_pivot.index + 1:i] if right_rim_pivot else []
+                handle_mean = (sum(x.close for x in handle) / len(handle)) if handle else 0.0
                 handle_is_recovery = (
-                    len(handle) >= 6
+                    len(handle) >= 3
                     and handle_mean > support
                     and min(x.low for x in handle) >= support - tol
                     and max(x.high for x in handle) < closes[peak] - tol
