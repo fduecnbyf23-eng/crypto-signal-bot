@@ -297,22 +297,28 @@ def adverse_price(price, direction, entry, slip):
 
 
 def update_positions(state, symbol, candles):
-    last = candles[-1]
     for scenario, account in state["accounts"].items():
         pos = account["positions"].get(symbol)
-        if not pos or last["ts"] < int(pos["entry_ts"]):
+        if not pos:
             continue
-        exit_price, reason = None, None
-        if pos["direction"] == "LONG":
-            if last["low"] <= pos["stop"]:
-                exit_price, reason = pos["stop"], "STOP"
-            elif last["high"] >= pos["target"]:
-                exit_price, reason = pos["target"], "TARGET"
-        else:
-            if last["high"] >= pos["stop"]:
-                exit_price, reason = pos["stop"], "STOP"
-            elif last["low"] <= pos["target"]:
-                exit_price, reason = pos["target"], "TARGET"
+        exit_price, reason, exit_candle = None, None, None
+        # Walk every unseen closed candle chronologically; if stop and target
+        # are both touched in one candle, conservatively assume the stop first.
+        for candle in candles:
+            if candle["ts"] < int(pos["entry_ts"]):
+                continue
+            if pos["direction"] == "LONG":
+                if candle["low"] <= pos["stop"]:
+                    exit_price, reason, exit_candle = pos["stop"], "STOP", candle
+                elif candle["high"] >= pos["target"]:
+                    exit_price, reason, exit_candle = pos["target"], "TARGET", candle
+            else:
+                if candle["high"] >= pos["stop"]:
+                    exit_price, reason, exit_candle = pos["stop"], "STOP", candle
+                elif candle["low"] <= pos["target"]:
+                    exit_price, reason, exit_candle = pos["target"], "TARGET", candle
+            if exit_price is not None:
+                break
         if exit_price is None:
             continue
         fill = adverse_price(exit_price, pos["direction"], False, SLIPPAGE[scenario])
@@ -324,13 +330,12 @@ def update_positions(state, symbol, candles):
         account["balance"] += net
         account["realized_pnl"] += net
         account["trades"].append({"symbol": symbol, "direction": pos["direction"],
-                                  "entry_ts": pos["entry_ts"], "exit_ts": last["ts"],
+                                  "entry_ts": pos["entry_ts"], "exit_ts": exit_candle["ts"],
                                   "entry": pos["entry_fill"], "exit": fill, "quantity": qty,
                                   "notional_usdt": pos["notional_usdt"], "reason": reason,
                                   "fees_usdt": fees, "net_pnl_usdt": net,
                                   "balance_after_usdt": account["balance"], "scenario": scenario})
         del account["positions"][symbol]
-
 
 def agent_report(candidate, news, mood, sim, skeptic, chief):
     return {
@@ -501,7 +506,7 @@ def main():
             if state["last_processed"].get(symbol) == snap["candle_ts"]:
                 continue
             state["last_processed"][symbol] = snap["candle_ts"]
-            primary = state["accounts"]["baseline"]["balance"]
+            primary = min(account["balance"] for account in state["accounts"].values())
             approved, record = evaluate_candidate(symbol, snap, news_items, fng, primary, ticker)
             decisions.append(record)
             if approved:
