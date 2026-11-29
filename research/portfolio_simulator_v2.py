@@ -79,7 +79,6 @@ class SimConfig:
     require_liquidation_model: bool = False
     require_mark_price_data: bool = False
     discard_signals_while_position_open: bool = False
-    daily_entry_utc_offset_ms: int = 0
 
     def validate(self) -> None:
         if not 0 < self.risk_fraction < 1:
@@ -98,8 +97,6 @@ class SimConfig:
             raise ValueError("max_leverage must be between 1 and 20")
         if self.expected_interval_ms is not None and self.expected_interval_ms <= 0:
             raise ValueError("expected_interval_ms must be positive")
-        if self.daily_entry_utc_offset_ms < 0:
-            raise ValueError("daily_entry_utc_offset_ms must be non-negative")
 
 
 @dataclass
@@ -355,7 +352,7 @@ def simulate_portfolio(
                     pass
             if symbol not in positions and symbol in pending:
                 for sig in pending.pop(symbol):
-                    day = str((ts + config.daily_entry_utc_offset_ms) // 86_400_000)
+                    day = str(ts // 86_400_000)
                     day_key = (symbol, day)
                     total_day = sum(v for (s, d), v in daily_entries.items() if d == day)
                     if total_day >= config.max_entries_per_utc_day:
