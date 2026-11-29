@@ -1,6 +1,6 @@
 # Crypto Trading Room AI — six-agent virtual crypto research
 
-This is an isolated research branch: \`crypto-trading-room-ai\`. It does not modify the main Telegram bot or the separate five-chart-pattern simulator.
+This is an isolated research branch: `crypto-trading-room-ai`. It does not modify the main Telegram bot or the separate five-chart-pattern simulator.
 
 ## Safety mode
 
@@ -40,22 +40,22 @@ The **Time Machine** is an additional analysis module, not a seventh agent. It r
 
 Python 3.11+; standard library only:
 
-\`\`\`bash
+```bash
 python -m py_compile research/trading_room_ai.py
 python -m unittest discover -s tests -p "test_trading_room_ai.py" -v
 python research/trading_room_ai.py
-\`\`\`
+```
 
 The program writes:
-- \`research/trading_room_state.json\` — persistent virtual balances, positions and trade ledger.
-- \`research/trading_room_report.json\` — machine-readable report.
-- \`research/trading_room_report.md\` — readable Russian report with agent findings.
+- `research/trading_room_state.json` — persistent virtual balances, positions and trade ledger.
+- `research/trading_room_report.json` — machine-readable report.
+- `research/trading_room_report.md` — readable Russian report with agent findings.
 
 ## GitHub Actions
 
-The workflow supports push-triggered runs on this branch and manual \`workflow_dispatch\`. It also contains a 15-minute cron schedule.
+The workflow supports push-triggered runs on this branch and manual `workflow_dispatch`. It also contains a 15-minute cron schedule.
 
-**Important GitHub limitation:** scheduled workflows run only when the workflow file is present on the repository's default branch. Because this research work is intentionally isolated and the default branch has not been changed, the 15-minute schedule will not become active until the user reviews and merges the workflow into the default branch. Until then, branch pushes and manual runs are available. The feature branch does not alter \`main\`.
+**Important GitHub limitation:** scheduled workflows run only when the workflow file is present on the repository's default branch. Because this research work is intentionally isolated and the default branch has not been changed, the 15-minute schedule will not become active until the user reviews and merges the workflow into the default branch. Until then, branch pushes and manual runs are available. The feature branch does not alter `main`.
 
 ## Research cautions
 
