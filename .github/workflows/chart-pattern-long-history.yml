@@ -18,9 +18,10 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
-  group: chart-pattern-long-history-replay
+  group: chart-pattern-three-price-replay
   cancel-in-progress: false
 
 jobs:
@@ -45,18 +46,25 @@ jobs:
           python -m py_compile research/chart_pattern_backtest.py
       - name: Run detector, execution and archive parser tests
         run: python -m unittest discover -s tests -p "test_chart_pattern_*.py" -v
-      - name: Download multi-year Trade Price, Mark Price and official funding archives
-        run: python research/download_chart_pattern_long_history.py
+      - name: Restore previously verified multi-year OKX archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 46251299893 \
+            --repo "$GITHUB_REPOSITORY" \
+            --name chart-pattern-okx-long-history-jul2023-oct2026 \
+            --dir .
+          test -f chart-pattern-data-long/manifest.json
       - name: Audit Trade Price candles and complete funding coverage
         run: python research/audit_chart_pattern_data.py chart-pattern-data-long
       - name: Audit exact Trade and Mark candle alignment
         run: python research/audit_mark_price_data.py chart-pattern-data-long
       - name: Run independent 60/20/20 chronological pattern replays
         run: python research/chart_pattern_backtest.py --data chart-pattern-data-long --out chart-pattern-results-long
-      - name: Upload long-history archive, audit and replay results
+      - name: Upload three-price replay archive, audit and results
         uses: actions/upload-artifact@v4
         with:
-          name: chart-pattern-okx-long-history-jul2023-oct2026
+          name: chart-pattern-three-price-replay-jul2023-oct2026
           path: |
             chart-pattern-data-long/
             chart-pattern-results-long/
