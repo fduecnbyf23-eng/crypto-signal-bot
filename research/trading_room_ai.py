@@ -52,6 +52,15 @@ def get_text(url, timeout=15):
         return response.read().decode("utf-8", errors="replace")
 
 
+def fetch_ticker(symbol):
+    url = BASE + "/api/v5/market/ticker?" + urllib.parse.urlencode({"instId": symbol})
+    payload = get_json(url)
+    if payload.get("code") != "0" or not payload.get("data"):
+        raise RuntimeError("OKX ticker unavailable for " + symbol)
+    row = payload["data"][0]
+    return {"price": float(row["last"]), "ts": int(row["ts"])}
+
+
 def fetch_candles(symbol, limit=100):
     url = BASE + "/api/v5/market/candles?" + urllib.parse.urlencode(
         {"instId": symbol, "bar": TIMEFRAME, "limit": str(limit)})
@@ -338,8 +347,21 @@ def agent_report(candidate, news, mood, sim, skeptic, chief):
     }
 
 
-def evaluate_candidate(symbol, snapshot, news_items, fng, account_balance):
+def evaluate_candidate(symbol, snapshot, news_items, fng, account_balance, ticker):
     candidate = scan_market(symbol, snapshot)
+    if candidate["direction"] != "NONE":
+        signal_close_ts = int(snapshot["candle_ts"]) + 3600000
+        age_ms = int(ticker["ts"]) - signal_close_ts
+        if age_ms < 0 or age_ms > 30 * 60 * 1000:
+            return None, {"symbol": symbol, "decision": "NO_TRADE",
+                          "reason": "Сигнал устарел или время котировки некорректно",
+                          "signal_age_ms": age_ms}
+        candidate["price"] = float(ticker["price"])
+        candidate["quote_ts"] = int(ticker["ts"])
+        if candidate["direction"] == "LONG" and candidate["price"] <= snapshot["price"] - 0.75 * snapshot["atr14"]:
+            return None, {"symbol": symbol, "decision": "NO_TRADE", "reason": "Цена ушла против сигнала; вход пропущен"}
+        if candidate["direction"] == "SHORT" and candidate["price"] >= snapshot["price"] + 0.75 * snapshot["atr14"]:
+            return None, {"symbol": symbol, "decision": "NO_TRADE", "reason": "Цена ушла против сигнала; вход пропущен"}
     if candidate["direction"] == "NONE":
         return None, {"symbol": symbol, "decision": "NO_TRADE",
                       "reason": candidate["reason"], "agents": {"Разведчик": candidate}}
@@ -349,6 +371,8 @@ def evaluate_candidate(symbol, snapshot, news_items, fng, account_balance):
     reasons = []
     if candidate["score"] < 3:
         reasons.append("Слабый технический балл")
+    if not news_items:
+        reasons.append("Нет подтверждённых новостных данных; Скептик блокирует вход")
     if news["mood"] == "negative" and candidate["direction"] == "LONG":
         reasons.append("Негативный новостной фон против LONG")
     if news["mood"] == "positive" and candidate["direction"] == "SHORT":
@@ -473,11 +497,12 @@ def main():
             candles = fetch_candles(symbol)
             update_positions(state, symbol, candles)
             snap = market_snapshot(candles)
+            ticker = fetch_ticker(symbol)
             if state["last_processed"].get(symbol) == snap["candle_ts"]:
                 continue
             state["last_processed"][symbol] = snap["candle_ts"]
             primary = state["accounts"]["baseline"]["balance"]
-            approved, record = evaluate_candidate(symbol, snap, news_items, fng, primary)
+            approved, record = evaluate_candidate(symbol, snap, news_items, fng, primary, ticker)
             decisions.append(record)
             if approved:
                 candidate, plan = approved
