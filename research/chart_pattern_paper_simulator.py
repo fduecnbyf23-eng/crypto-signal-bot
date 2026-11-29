@@ -384,7 +384,6 @@ def compute_report(state, datasets):
                 peak = max(peak, curve)
                 max_dd = max(max_dd, peak - curve)
             open_positions = []
-            pending_signals = []
             floating = 0.0
             for symbol, book in account["symbols"].items():
                 pos = book["position"]
@@ -398,8 +397,6 @@ def compute_report(state, datasets):
                     open_positions.append({"symbol": symbol, "direction": pos["direction"], "entry_price": pos["entry_fill"],
                                            "current_price": last_price, "stop": pos["stop"], "target": pos["target"],
                                            "unrealized_pnl_usdt_estimate": round(unreal, 8)})
-                if book["pending"]:
-                    pending_signals.append({"symbol": symbol, **book["pending"]})
             balance = float(account["balance"])
             entry["scenarios"][scenario] = {
                 "starting_balance_usdt": START_BALANCE, "balance_usdt": round(balance, 8),
