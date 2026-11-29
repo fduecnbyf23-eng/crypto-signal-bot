@@ -6,7 +6,7 @@
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 999.7271141677622,
       "realized_pnl_usdt": -0.27288583223776836,
-      "last_processed_candle": 1795896000000,
+      "last_processed_candle": 1795910400000,
       "pending_signal": null,
       "position": null,
       "trades": [
@@ -29,13 +29,13 @@
           "balance_after_usdt": 999.72711417
         }
       ],
-      "latest_closed_candle_utc": "2026-11-28T20:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T00:00:00+00:00"
     },
     "XRP_SHORT_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1000.0,
       "realized_pnl_usdt": 0.0,
-      "last_processed_candle": 1795896000000,
+      "last_processed_candle": 1795910400000,
       "pending_signal": null,
       "position": {
         "entry_ts": 1795852800000,
@@ -45,17 +45,17 @@
         "stop": 0.9749386598328728,
         "target": 0.8830559803342547,
         "entry_fee": 0.005,
-        "funding_usdt": 0.000499188835022,
-        "last_funding_time": 1795881600000
+        "funding_usdt": 0.000723367997979,
+        "last_funding_time": 1795910400000
       },
       "trades": [],
-      "latest_closed_candle_utc": "2026-11-28T20:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T00:00:00+00:00"
     },
     "SOL_SHORT_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1000.0,
       "realized_pnl_usdt": 0.0,
-      "last_processed_candle": 1795896000000,
+      "last_processed_candle": 1795910400000,
       "pending_signal": null,
       "position": {
         "entry_ts": 1795867200000,
@@ -65,11 +65,11 @@
         "stop": 73.19856175912572,
         "target": 66.35031848174859,
         "entry_fee": 0.005,
-        "funding_usdt": 0.00030979656815399996,
-        "last_funding_time": 1795881600000
+        "funding_usdt": 0.001010371613389,
+        "last_funding_time": 1795910400000
       },
       "trades": [],
-      "latest_closed_candle_utc": "2026-11-28T20:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T00:00:00+00:00"
     }
   }
 }
