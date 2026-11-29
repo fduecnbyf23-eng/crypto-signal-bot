@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T12:58:42.751222+00:00",
+  "updated_utc": "2026-11-29T16:48:56.569820+00:00",
   "mode": "PAPER_ONLY_NO_ORDERS",
   "starting_balance_usdt": 1000.0,
   "balance_usdt": 1000.0,
@@ -215,7 +215,7 @@
         "last_funding_time": 1795939200000
       },
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-29T08:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T12:00:00+00:00"
     },
     "ETH-USDT-SWAP": {
       "closed_trades": 0,
@@ -238,7 +238,7 @@
         "last_funding_time": 1795939200000
       },
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-29T08:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T12:00:00+00:00"
     }
   }
 }
