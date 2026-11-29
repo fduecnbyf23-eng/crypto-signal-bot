@@ -164,7 +164,10 @@ def russian_balance_line(value):
         words = under1000(whole // 1_000_000) + " миллионов " + under1000(whole % 1_000_000)
     elif whole >= 1000:
         thousands = whole // 1000
-        th = under1000(thousands)
+        feminine = ["ноль", "одна", "две", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять",
+                    "десять", "одиннадцать", "двенадцать", "тринадцать", "четырнадцать", "пятнадцать",
+                    "шестнадцать", "семнадцать", "восемнадцать", "девятнадцать"]
+        th = feminine[thousands] if thousands < 20 else (tens[thousands // 10] + (" " + feminine[thousands % 10] if thousands % 10 else ""))
         last = thousands % 10
         last2 = thousands % 100
         noun = "тысяча" if last == 1 and last2 != 11 else "тысячи" if 2 <= last <= 4 and not 12 <= last2 <= 14 else "тысяч"
@@ -265,11 +268,13 @@ def process_account_symbol(account, symbol, cfg, scenario, bars, mark_bars, fund
             entry_raw = bar.open
             entry_fill = adverse_fill(entry_raw, pending["direction"], True, COSTS[scenario])
             stop = float(pending["stop"])
-            risk = stop - entry_fill if pending["direction"] == "SHORT" else entry_fill - stop
+            # Match the historical replay: stop distance and 2R target are
+            # anchored to the raw next-candle open; slippage affects the fill/PnL.
+            risk = stop - entry_raw if pending["direction"] == "SHORT" else entry_raw - stop
             if entry_raw <= 0 or risk <= 0:
                 book["pending"] = None
             else:
-                target = entry_fill - 2.0 * risk if pending["direction"] == "SHORT" else entry_fill + 2.0 * risk
+                target = entry_raw - 2.0 * risk if pending["direction"] == "SHORT" else entry_raw + 2.0 * risk
                 qty = ORDER_USDT / entry_fill
                 book["position"] = {
                     "direction": pending["direction"], "entry_ts": bar.ts, "entry_fill": entry_fill,
