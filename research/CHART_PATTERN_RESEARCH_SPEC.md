@@ -50,7 +50,7 @@ The first-pass detector tests the direction shown above. It does not silently as
 - This is a candle-resolution approximation. It does not claim tick-by-tick execution or prove that a live market order would fill exactly at Mark Price.
 - Taker fee assumption: 0.05% per side.
 - Baseline adverse slippage: 0.02% per side. Stress scenario: 0.10% per side.
-- Historical funding is charged/credited only at exact OKX settlement timestamps while the simulated position is already open; Mark Price open is used as the settlement notional proxy.
+- Historical funding eligibility is evaluated at the exact OKX settlement timestamp while the simulated position is already open. Because OKX may timestamp settlement at `HH:00:01`, the timestamp is mapped to the Mark Price candle interval containing it; that candle's open is used as the notional proxy. Missing containing Mark Price intervals still fail the replay.
 - No leverage-based liquidation model is included. Results are per-unit price-return/R research, not a live execution promise.
 
 ## Anti-lookahead rules
