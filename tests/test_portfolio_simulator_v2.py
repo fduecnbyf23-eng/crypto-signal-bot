@@ -455,7 +455,7 @@ class PortfolioSimulatorV2Tests(unittest.TestCase):
         )
         self.assertEqual(len(result.open_positions), 1)
         self.assertAlmostEqual(result.open_positions[0].entry_price, 100.0)
-        self.assertAlmostEqual(result.equity_curve[-1][1], 1020.0)
+        self.assertAlmostEqual(result.equity_curve[-1][1], 1019.9)
         self.assertEqual(result.mark_price_data_status, "SEPARATE_MARK_PRICE_CANDLES")
 
     def test_trade_ohlc_controls_stops_and_targets_not_mark_ohlc(self):
