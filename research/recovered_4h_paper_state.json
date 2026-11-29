@@ -6,8 +6,12 @@
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 999.7271141677622,
       "realized_pnl_usdt": -0.27288583223776836,
-      "last_processed_candle": 1795953600000,
-      "pending_signal": null,
+      "last_processed_candle": 1795968000000,
+      "pending_signal": {
+        "signal_ts": 1795968000000,
+        "atr": 8.03739863220825,
+        "signal_close": 557.98
+      },
       "position": null,
       "trades": [
         {
@@ -29,13 +33,13 @@
           "balance_after_usdt": 999.72711417
         }
       ],
-      "latest_closed_candle_utc": "2026-11-29T12:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T16:00:00+00:00"
     },
     "XRP_SHORT_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1000.0,
       "realized_pnl_usdt": 0.0,
-      "last_processed_candle": 1795953600000,
+      "last_processed_candle": 1795968000000,
       "pending_signal": null,
       "position": {
         "entry_ts": 1795852800000,
@@ -45,17 +49,17 @@
         "stop": 0.9749386598328728,
         "target": 0.8830559803342547,
         "entry_fee": 0.005,
-        "funding_usdt": 0.0006189601531070001,
-        "last_funding_time": 1795939200000
+        "funding_usdt": 0.000575118648255,
+        "last_funding_time": 1795968000000
       },
       "trades": [],
-      "latest_closed_candle_utc": "2026-11-29T12:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T16:00:00+00:00"
     },
     "SOL_SHORT_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1000.0,
       "realized_pnl_usdt": 0.0,
-      "last_processed_candle": 1795953600000,
+      "last_processed_candle": 1795968000000,
       "pending_signal": null,
       "position": {
         "entry_ts": 1795867200000,
@@ -65,11 +69,11 @@
         "stop": 73.19856175912572,
         "target": 66.35031848174859,
         "entry_fee": 0.005,
-        "funding_usdt": 0.0003818047401050001,
-        "last_funding_time": 1795939200000
+        "funding_usdt": 0.0005232903498460001,
+        "last_funding_time": 1795968000000
       },
       "trades": [],
-      "latest_closed_candle_utc": "2026-11-29T12:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T16:00:00+00:00"
     }
   }
 }
