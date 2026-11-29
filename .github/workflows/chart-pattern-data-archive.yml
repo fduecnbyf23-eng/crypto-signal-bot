@@ -80,7 +80,7 @@ jobs:
           retention-days: 30
 
   long-history-replay:
-    if: github.event_name == 'push'
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
