@@ -336,8 +336,9 @@ def process_account_symbol(account, symbol, cfg, scenario, bars, trigger_bars, m
         signal = signals.get(latest_i)
         signal_close_ts = signal_bar.ts + BAR_MS[cfg["timeframe"]]
         age_ms = ticker["ts"] - signal_close_ts
-        fresh_signal = 0 <= age_ms <= 15 * 60 * 1000
-        if signal and book["position"] is None and fresh_signal:
+        fresh_signal = 0 <= age_ms <= 30 * 60 * 1000
+        signal_after_exit = book["last_exit_ts"] is None or signal_close_ts > int(book["last_exit_ts"])
+        if signal and book["position"] is None and fresh_signal and signal_after_exit:
             raw_entry = float(ticker["price"])
             stop = float(signal.invalidation)
             risk = stop - raw_entry if signal.direction == "SHORT" else raw_entry - stop
