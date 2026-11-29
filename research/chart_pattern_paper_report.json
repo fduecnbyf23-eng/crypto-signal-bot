@@ -1,0 +1,336 @@
+{
+  "updated_utc": "2026-11-29T14:19:52.614489+00:00",
+  "mode": "PAPER_ONLY_NO_ORDERS",
+  "real_orders_enabled": false,
+  "api_access": "public market-data GET only",
+  "starting_balance_usdt_per_strategy_and_scenario": 1000.0,
+  "virtual_order_notional_usdt": 10.0,
+  "fee_per_side": 0.0005,
+  "slippage_per_side": {
+    "baseline": 0.0002,
+    "stress": 0.001
+  },
+  "forward_execution_model": "Signal on completed 1H/4H bar; entry at first public ticker quote observed after the signal; stop/target checked on subsequent closed 1m candles. This avoids backdated next-bar fills and is intentionally distinct from the historical next-timeframe-candle-open replay.",
+  "strategies": [
+    {
+      "strategy_id": "rounding_top_mark_1h",
+      "name": "Rounding top — Mark Price 1H",
+      "pattern": "rounding_top",
+      "timeframe": "1H",
+      "price_basis": "mark",
+      "direction": "SHORT",
+      "historical_reference": {
+        "holdout_trades": 61,
+        "holdout_net_r_baseline": 15.7655,
+        "holdout_net_r_stress": 12.7884,
+        "train_net_r_baseline": -18.3634,
+        "train_net_r_stress": -24.2599,
+        "validation_net_r_baseline": 17.4891,
+        "validation_net_r_stress": 14.919
+      },
+      "historical_warning": "Holdout totals are pooled across five symbols; every individual symbol group was below the 30-trade ranking threshold. Several candidates also had negative training results.",
+      "scenarios": {
+        "baseline": {
+          "starting_balance_usdt": 1000.0,
+          "balance_usdt": 1000.0,
+          "balance_line": "ИТОГ: 1,000.00 USDT (одна тысяча долларов)",
+          "realized_pnl_usdt": 0.0,
+          "unrealized_pnl_usdt_estimate": 0.0,
+          "equity_estimate_usdt": 1000.0,
+          "closed_trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "win_rate_pct": null,
+          "profit_factor": null,
+          "max_drawdown_realized_usdt": 0.0,
+          "open_positions": [],
+          "last_closed_candles_utc": {
+            "BTC-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "ETH-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "SOL-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "BNB-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "XRP-USDT-SWAP": "2026-11-29T13:00:00+00:00"
+          }
+        },
+        "stress": {
+          "starting_balance_usdt": 1000.0,
+          "balance_usdt": 1000.0,
+          "balance_line": "ИТОГ: 1,000.00 USDT (одна тысяча долларов)",
+          "realized_pnl_usdt": 0.0,
+          "unrealized_pnl_usdt_estimate": 0.0,
+          "equity_estimate_usdt": 1000.0,
+          "closed_trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "win_rate_pct": null,
+          "profit_factor": null,
+          "max_drawdown_realized_usdt": 0.0,
+          "open_positions": [],
+          "last_closed_candles_utc": {
+            "BTC-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "ETH-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "SOL-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "BNB-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "XRP-USDT-SWAP": "2026-11-29T13:00:00+00:00"
+          }
+        }
+      }
+    },
+    {
+      "strategy_id": "ascending_wedge_mark_1h",
+      "name": "Ascending wedge — Mark Price 1H",
+      "pattern": "ascending_wedge",
+      "timeframe": "1H",
+      "price_basis": "mark",
+      "direction": "SHORT",
+      "historical_reference": {
+        "holdout_trades": 71,
+        "holdout_net_r_baseline": 13.5971,
+        "holdout_net_r_stress": 7.4147,
+        "train_net_r_baseline": 2.812,
+        "train_net_r_stress": -15.1019,
+        "validation_net_r_baseline": 23.0961,
+        "validation_net_r_stress": 17.4025
+      },
+      "historical_warning": "Holdout totals are pooled across five symbols; every individual symbol group was below the 30-trade ranking threshold. Several candidates also had negative training results.",
+      "scenarios": {
+        "baseline": {
+          "starting_balance_usdt": 1000.0,
+          "balance_usdt": 1000.0,
+          "balance_line": "ИТОГ: 1,000.00 USDT (одна тысяча долларов)",
+          "realized_pnl_usdt": 0.0,
+          "unrealized_pnl_usdt_estimate": 0.0,
+          "equity_estimate_usdt": 1000.0,
+          "closed_trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "win_rate_pct": null,
+          "profit_factor": null,
+          "max_drawdown_realized_usdt": 0.0,
+          "open_positions": [],
+          "last_closed_candles_utc": {
+            "BTC-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "ETH-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "SOL-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "BNB-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "XRP-USDT-SWAP": "2026-11-29T13:00:00+00:00"
+          }
+        },
+        "stress": {
+          "starting_balance_usdt": 1000.0,
+          "balance_usdt": 1000.0,
+          "balance_line": "ИТОГ: 1,000.00 USDT (одна тысяча долларов)",
+          "realized_pnl_usdt": 0.0,
+          "unrealized_pnl_usdt_estimate": 0.0,
+          "equity_estimate_usdt": 1000.0,
+          "closed_trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "win_rate_pct": null,
+          "profit_factor": null,
+          "max_drawdown_realized_usdt": 0.0,
+          "open_positions": [],
+          "last_closed_candles_utc": {
+            "BTC-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "ETH-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "SOL-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "BNB-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "XRP-USDT-SWAP": "2026-11-29T13:00:00+00:00"
+          }
+        }
+      }
+    },
+    {
+      "strategy_id": "inverted_cup_mark_1h",
+      "name": "Inverted cup-and-handle — Mark Price 1H",
+      "pattern": "inverted_cup_and_handle",
+      "timeframe": "1H",
+      "price_basis": "mark",
+      "direction": "SHORT",
+      "historical_reference": {
+        "holdout_trades": 51,
+        "holdout_net_r_baseline": 12.5084,
+        "holdout_net_r_stress": 10.0187,
+        "train_net_r_baseline": -16.9456,
+        "train_net_r_stress": -22.0263,
+        "validation_net_r_baseline": 3.925,
+        "validation_net_r_stress": 1.0609
+      },
+      "historical_warning": "Holdout totals are pooled across five symbols; every individual symbol group was below the 30-trade ranking threshold. Several candidates also had negative training results.",
+      "scenarios": {
+        "baseline": {
+          "starting_balance_usdt": 1000.0,
+          "balance_usdt": 1000.0,
+          "balance_line": "ИТОГ: 1,000.00 USDT (одна тысяча долларов)",
+          "realized_pnl_usdt": 0.0,
+          "unrealized_pnl_usdt_estimate": 0.0,
+          "equity_estimate_usdt": 1000.0,
+          "closed_trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "win_rate_pct": null,
+          "profit_factor": null,
+          "max_drawdown_realized_usdt": 0.0,
+          "open_positions": [],
+          "last_closed_candles_utc": {
+            "BTC-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "ETH-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "SOL-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "BNB-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "XRP-USDT-SWAP": "2026-11-29T13:00:00+00:00"
+          }
+        },
+        "stress": {
+          "starting_balance_usdt": 1000.0,
+          "balance_usdt": 1000.0,
+          "balance_line": "ИТОГ: 1,000.00 USDT (одна тысяча долларов)",
+          "realized_pnl_usdt": 0.0,
+          "unrealized_pnl_usdt_estimate": 0.0,
+          "equity_estimate_usdt": 1000.0,
+          "closed_trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "win_rate_pct": null,
+          "profit_factor": null,
+          "max_drawdown_realized_usdt": 0.0,
+          "open_positions": [],
+          "last_closed_candles_utc": {
+            "BTC-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "ETH-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "SOL-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "BNB-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "XRP-USDT-SWAP": "2026-11-29T13:00:00+00:00"
+          }
+        }
+      }
+    },
+    {
+      "strategy_id": "double_top_mark_1h",
+      "name": "Double top — Mark Price 1H",
+      "pattern": "double_top",
+      "timeframe": "1H",
+      "price_basis": "mark",
+      "direction": "SHORT",
+      "historical_reference": {
+        "holdout_trades": 109,
+        "holdout_net_r_baseline": 11.4884,
+        "holdout_net_r_stress": 2.434,
+        "train_net_r_baseline": -30.3703,
+        "train_net_r_stress": -59.5596,
+        "validation_net_r_baseline": 14.5666,
+        "validation_net_r_stress": 6.2169
+      },
+      "historical_warning": "Holdout totals are pooled across five symbols; every individual symbol group was below the 30-trade ranking threshold. Several candidates also had negative training results.",
+      "scenarios": {
+        "baseline": {
+          "starting_balance_usdt": 1000.0,
+          "balance_usdt": 1000.0,
+          "balance_line": "ИТОГ: 1,000.00 USDT (одна тысяча долларов)",
+          "realized_pnl_usdt": 0.0,
+          "unrealized_pnl_usdt_estimate": 0.0,
+          "equity_estimate_usdt": 1000.0,
+          "closed_trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "win_rate_pct": null,
+          "profit_factor": null,
+          "max_drawdown_realized_usdt": 0.0,
+          "open_positions": [],
+          "last_closed_candles_utc": {
+            "BTC-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "ETH-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "SOL-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "BNB-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "XRP-USDT-SWAP": "2026-11-29T13:00:00+00:00"
+          }
+        },
+        "stress": {
+          "starting_balance_usdt": 1000.0,
+          "balance_usdt": 1000.0,
+          "balance_line": "ИТОГ: 1,000.00 USDT (одна тысяча долларов)",
+          "realized_pnl_usdt": 0.0,
+          "unrealized_pnl_usdt_estimate": 0.0,
+          "equity_estimate_usdt": 1000.0,
+          "closed_trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "win_rate_pct": null,
+          "profit_factor": null,
+          "max_drawdown_realized_usdt": 0.0,
+          "open_positions": [],
+          "last_closed_candles_utc": {
+            "BTC-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "ETH-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "SOL-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "BNB-USDT-SWAP": "2026-11-29T13:00:00+00:00",
+            "XRP-USDT-SWAP": "2026-11-29T13:00:00+00:00"
+          }
+        }
+      }
+    },
+    {
+      "strategy_id": "double_bottom_trade_4h",
+      "name": "Double bottom — Trade Price 4H",
+      "pattern": "double_bottom",
+      "timeframe": "4H",
+      "price_basis": "trade",
+      "direction": "LONG",
+      "historical_reference": {
+        "holdout_trades": 25,
+        "holdout_net_r_baseline": 3.5595,
+        "holdout_net_r_stress": 2.5136,
+        "train_net_r_baseline": 19.8161,
+        "train_net_r_stress": 16.5684,
+        "validation_net_r_baseline": -16.0457,
+        "validation_net_r_stress": -16.9669
+      },
+      "historical_warning": "Holdout totals are pooled across five symbols; every individual symbol group was below the 30-trade ranking threshold. Several candidates also had negative training results.",
+      "scenarios": {
+        "baseline": {
+          "starting_balance_usdt": 1000.0,
+          "balance_usdt": 1000.0,
+          "balance_line": "ИТОГ: 1,000.00 USDT (одна тысяча долларов)",
+          "realized_pnl_usdt": 0.0,
+          "unrealized_pnl_usdt_estimate": 0.0,
+          "equity_estimate_usdt": 1000.0,
+          "closed_trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "win_rate_pct": null,
+          "profit_factor": null,
+          "max_drawdown_realized_usdt": 0.0,
+          "open_positions": [],
+          "last_closed_candles_utc": {
+            "BTC-USDT-SWAP": "2026-11-29T08:00:00+00:00",
+            "ETH-USDT-SWAP": "2026-11-29T08:00:00+00:00",
+            "SOL-USDT-SWAP": "2026-11-29T08:00:00+00:00",
+            "BNB-USDT-SWAP": "2026-11-29T08:00:00+00:00",
+            "XRP-USDT-SWAP": "2026-11-29T08:00:00+00:00"
+          }
+        },
+        "stress": {
+          "starting_balance_usdt": 1000.0,
+          "balance_usdt": 1000.0,
+          "balance_line": "ИТОГ: 1,000.00 USDT (одна тысяча долларов)",
+          "realized_pnl_usdt": 0.0,
+          "unrealized_pnl_usdt_estimate": 0.0,
+          "equity_estimate_usdt": 1000.0,
+          "closed_trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "win_rate_pct": null,
+          "profit_factor": null,
+          "max_drawdown_realized_usdt": 0.0,
+          "open_positions": [],
+          "last_closed_candles_utc": {
+            "BTC-USDT-SWAP": "2026-11-29T08:00:00+00:00",
+            "ETH-USDT-SWAP": "2026-11-29T08:00:00+00:00",
+            "SOL-USDT-SWAP": "2026-11-29T08:00:00+00:00",
+            "BNB-USDT-SWAP": "2026-11-29T08:00:00+00:00",
+            "XRP-USDT-SWAP": "2026-11-29T08:00:00+00:00"
+          }
+        }
+      }
+    }
+  ]
+}

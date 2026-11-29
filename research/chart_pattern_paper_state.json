@@ -1,0 +1,389 @@
+{
+  "version": 2,
+  "mode": "PAPER_ONLY_NO_ORDERS",
+  "created_utc": "2026-11-29T14:19:33.225838+00:00",
+  "starting_balance_usdt": 1000.0,
+  "order_size_usdt": 10.0,
+  "accounts": {
+    "rounding_top_mark_1h": {
+      "baseline": {
+        "balance": 1000.0,
+        "realized_pnl": 0.0,
+        "trades": [],
+        "symbols": {
+          "BTC-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "ETH-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "SOL-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "BNB-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "XRP-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          }
+        }
+      },
+      "stress": {
+        "balance": 1000.0,
+        "realized_pnl": 0.0,
+        "trades": [],
+        "symbols": {
+          "BTC-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "ETH-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "SOL-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "BNB-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "XRP-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          }
+        }
+      }
+    },
+    "ascending_wedge_mark_1h": {
+      "baseline": {
+        "balance": 1000.0,
+        "realized_pnl": 0.0,
+        "trades": [],
+        "symbols": {
+          "BTC-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "ETH-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "SOL-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "BNB-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "XRP-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          }
+        }
+      },
+      "stress": {
+        "balance": 1000.0,
+        "realized_pnl": 0.0,
+        "trades": [],
+        "symbols": {
+          "BTC-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "ETH-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "SOL-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "BNB-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "XRP-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          }
+        }
+      }
+    },
+    "inverted_cup_mark_1h": {
+      "baseline": {
+        "balance": 1000.0,
+        "realized_pnl": 0.0,
+        "trades": [],
+        "symbols": {
+          "BTC-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "ETH-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "SOL-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "BNB-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "XRP-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          }
+        }
+      },
+      "stress": {
+        "balance": 1000.0,
+        "realized_pnl": 0.0,
+        "trades": [],
+        "symbols": {
+          "BTC-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "ETH-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "SOL-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "BNB-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "XRP-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          }
+        }
+      }
+    },
+    "double_top_mark_1h": {
+      "baseline": {
+        "balance": 1000.0,
+        "realized_pnl": 0.0,
+        "trades": [],
+        "symbols": {
+          "BTC-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "ETH-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "SOL-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "BNB-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "XRP-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          }
+        }
+      },
+      "stress": {
+        "balance": 1000.0,
+        "realized_pnl": 0.0,
+        "trades": [],
+        "symbols": {
+          "BTC-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "ETH-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "SOL-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "BNB-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "XRP-USDT-SWAP": {
+            "last_processed_candle": 1795957200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          }
+        }
+      }
+    },
+    "double_bottom_trade_4h": {
+      "baseline": {
+        "balance": 1000.0,
+        "realized_pnl": 0.0,
+        "trades": [],
+        "symbols": {
+          "BTC-USDT-SWAP": {
+            "last_processed_candle": 1795939200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "ETH-USDT-SWAP": {
+            "last_processed_candle": 1795939200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "SOL-USDT-SWAP": {
+            "last_processed_candle": 1795939200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "BNB-USDT-SWAP": {
+            "last_processed_candle": 1795939200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "XRP-USDT-SWAP": {
+            "last_processed_candle": 1795939200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          }
+        }
+      },
+      "stress": {
+        "balance": 1000.0,
+        "realized_pnl": 0.0,
+        "trades": [],
+        "symbols": {
+          "BTC-USDT-SWAP": {
+            "last_processed_candle": 1795939200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "ETH-USDT-SWAP": {
+            "last_processed_candle": 1795939200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "SOL-USDT-SWAP": {
+            "last_processed_candle": 1795939200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "BNB-USDT-SWAP": {
+            "last_processed_candle": 1795939200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          },
+          "XRP-USDT-SWAP": {
+            "last_processed_candle": 1795939200000,
+            "last_trigger_candle": 1795961880000,
+            "last_exit_ts": null,
+            "position": null
+          }
+        }
+      }
+    }
+  }
+}
