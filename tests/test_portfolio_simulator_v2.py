@@ -2,7 +2,7 @@ import unittest
 
 from research.backtest_engine_v2 import FundingEvent
 from research.portfolio_simulator_v2 import (
-    Candle, Signal, SimConfig, simulate_portfolio,
+    Candle, MarkPriceCandle, Signal, SimConfig, simulate_portfolio,
 )
 
 
@@ -438,6 +438,88 @@ class PortfolioSimulatorV2Tests(unittest.TestCase):
                 bars, [], {}, 1000, self.config(require_liquidation_model=True)
             )
 
+
+
+    def test_separate_mark_close_controls_unrealized_equity(self):
+        trade_bars = [
+            Candle("BTC", 0, 100, 101, 99, 100),
+            Candle("BTC", 900000, 100, 102, 99, 101),
+        ]
+        mark_bars = [
+            MarkPriceCandle("BTC", 0, 100, 101, 99, 100),
+            MarkPriceCandle("BTC", 900000, 100, 121, 99, 120),
+        ]
+        result = simulate_portfolio(
+            trade_bars, [Signal("BTC", 0, "LONG", 90, 130)], {}, 1000,
+            self.config(), mark_candles=mark_bars,
+        )
+        self.assertEqual(len(result.open_positions), 1)
+        self.assertAlmostEqual(result.open_positions[0].entry_price, 100.0)
+        self.assertAlmostEqual(result.equity_curve[-1][1], 1020.0)
+        self.assertEqual(result.mark_price_data_status, "SEPARATE_MARK_PRICE_CANDLES")
+
+    def test_trade_ohlc_controls_stops_and_targets_not_mark_ohlc(self):
+        trade_bars = [
+            Candle("BTC", 0, 100, 101, 99, 100),
+            Candle("BTC", 900000, 100, 115, 95, 105),
+        ]
+        mark_bars = [
+            MarkPriceCandle("BTC", 0, 100, 101, 99, 100),
+            MarkPriceCandle("BTC", 900000, 100, 130, 70, 100),
+        ]
+        result = simulate_portfolio(
+            trade_bars, [Signal("BTC", 0, "LONG", 90, 120)], {}, 1000,
+            self.config(), mark_candles=mark_bars,
+        )
+        self.assertEqual(len(result.trades), 0)
+        self.assertEqual(len(result.open_positions), 1)
+
+    def test_mark_price_timestamps_must_exactly_match_trade_candles(self):
+        trade_bars = [
+            Candle("BTC", 0, 100, 101, 99, 100),
+            Candle("BTC", 900000, 100, 101, 99, 100),
+        ]
+        mark_bars = [MarkPriceCandle("BTC", 0, 100, 101, 99, 100)]
+        with self.assertRaisesRegex(ValueError, "timestamps must exactly match"):
+            simulate_portfolio(
+                trade_bars, [], {}, 1000, self.config(), mark_candles=mark_bars
+            )
+
+    def test_duplicate_mark_price_timestamps_are_rejected(self):
+        trade_bars = [Candle("BTC", 0, 100, 101, 99, 100)]
+        mark_bars = [
+            MarkPriceCandle("BTC", 0, 100, 101, 99, 100),
+            MarkPriceCandle("BTC", 0, 100, 101, 99, 100),
+        ]
+        with self.assertRaisesRegex(ValueError, "duplicate mark-price candle"):
+            simulate_portfolio(
+                trade_bars, [], {}, 1000, self.config(), mark_candles=mark_bars
+            )
+
+    def test_mark_price_symbols_must_match_trade_price_symbols(self):
+        trade_bars = [Candle("BTC", 0, 100, 101, 99, 100)]
+        mark_bars = [MarkPriceCandle("ETH", 0, 100, 101, 99, 100)]
+        with self.assertRaisesRegex(ValueError, "symbols must exactly match"):
+            simulate_portfolio(
+                trade_bars, [], {}, 1000, self.config(), mark_candles=mark_bars
+            )
+
+    def test_requiring_separate_mark_data_fails_closed_when_missing(self):
+        trade_bars = [Candle("BTC", 0, 100, 101, 99, 100)]
+        with self.assertRaisesRegex(ValueError, "mark-price candles are required"):
+            simulate_portfolio(
+                trade_bars, [], {}, 1000,
+                self.config(require_mark_price_data=True),
+            )
+
+    def test_legacy_trade_price_marking_is_explicitly_reported(self):
+        trade_bars = [Candle("BTC", 0, 100, 101, 99, 100)]
+        result = simulate_portfolio(
+            trade_bars, [], {}, 1000, self.config()
+        )
+        self.assertEqual(
+            result.mark_price_data_status, "LEGACY_TRADE_PRICE_FALLBACK"
+        )
 
 
 if __name__ == "__main__":
