@@ -9,7 +9,7 @@ def bars(rows):
 class MarkPriceExecutionTests(unittest.TestCase):
     def test_short_same_bar_stop_and_target_counts_stop_first(self):
         trade = bars([(100,101,99,100,10), (100,101,99,100,10), (100,101,99,100,10)])
-        mark = bars([(100,101,99,100,0), (100,112,88,100,0), (100,101,99,100,0)])
+        mark = bars([(100,101,99,100,0), (100,112,75,100,0), (100,101,99,100,0)])
         signal = SimpleNamespace(direction="SHORT", entry_index=1, signal_index=0, invalidation=110)
         result = simulate_signal(signal, trade, mark, {}, 3, 0.0)
         self.assertEqual(result["exit_reason"], "STOP_BOTH_TOUCHED")
