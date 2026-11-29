@@ -487,10 +487,18 @@ def main():
         trade_4h = fetch_candles(symbol, "4H", "trade")
         if [x.ts for x in trade_4h] != [x.ts for x in mark_4h]:
             raise RuntimeError(f"Trade/Mark 4H timestamp alignment failure: {symbol}")
-        mark_1m = fetch_candles(symbol, "1m", "mark", wanted=100)
-        trade_1m = fetch_candles(symbol, "1m", "trade", wanted=100)
-        if [x.ts for x in trade_1m] != [x.ts for x in mark_1m]:
-            raise RuntimeError(f"Trade/Mark 1m trigger alignment failure: {symbol}")
+        mark_1m_raw = fetch_candles(symbol, "1m", "mark", wanted=100)
+        trade_1m_raw = fetch_candles(symbol, "1m", "trade", wanted=100)
+        # OKX may publish the latest Trade and Mark 1m candles at slightly
+        # different moments. Use only timestamps present in both feeds so
+        # trigger and Mark-based risk checks compare the same closed minutes.
+        mark_by_ts = {c.ts: c for c in mark_1m_raw}
+        trade_by_ts = {c.ts: c for c in trade_1m_raw}
+        common_ts = sorted(set(mark_by_ts).intersection(trade_by_ts))
+        if len(common_ts) < 80:
+            raise RuntimeError(f"Insufficient aligned Trade/Mark 1m candles for {symbol}: {len(common_ts)}")
+        mark_1m = [mark_by_ts[ts] for ts in common_ts]
+        trade_1m = [trade_by_ts[ts] for ts in common_ts]
 
         tickers = {"mark": fetch_ticker(symbol, "mark"), "trade": fetch_ticker(symbol, "trade")}
         for cfg in CONFIGS:
