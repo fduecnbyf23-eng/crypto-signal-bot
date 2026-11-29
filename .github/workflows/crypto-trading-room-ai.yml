@@ -1,4 +1,4 @@
-name: Crypto Trading Room AI — six-agent paper simulator
+name: Crypto Trading Room AI — live-market forward paper test
 
 on:
   push:
@@ -10,7 +10,7 @@ on:
       - ".github/workflows/crypto-trading-room-ai.yml"
   workflow_dispatch:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
