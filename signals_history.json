@@ -2617,7 +2617,7 @@
     "target": 547.8085714285714,
     "rsi": 42.16027874564483,
     "bar": "1795893300000",
-    "status": "PENDING"
+    "status": "LOSS"
   },
   {
     "symbol": "XRP-USDT",
@@ -2797,6 +2797,26 @@
     "target": 0.9461142857142857,
     "rsi": 56.57894736842101,
     "bar": "1795906800000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "BUY",
+    "price": 552.32,
+    "stop": 551.0246428571429,
+    "target": 554.9107142857143,
+    "rsi": 65.13470681458081,
+    "bar": "1795909500000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "BUY",
+    "price": 0.9399,
+    "stop": 0.9365142857142857,
+    "target": 0.9466714285714285,
+    "rsi": 54.216867469879375,
+    "bar": "1795909500000",
     "status": "PENDING"
   }
 ]
