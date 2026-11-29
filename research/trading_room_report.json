@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T14:41:48.233499+00:00",
+  "updated_utc": "2026-11-29T14:42:25.148135+00:00",
   "mode": "PAPER_ONLY_NO_ORDERS",
   "real_orders_enabled": false,
   "market_data": "OKX public endpoints only",
@@ -24,54 +24,13 @@
     "Графики",
     "Скептик"
   ],
-  "decisions_this_run": [
-    {
-      "symbol": "BTC-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 2505868
-    },
-    {
-      "symbol": "ETH-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "ETH-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 1654.03,
-          "atr": 14.656428571428608,
-          "rsi": 53.25227362593906,
-          "candle_ts": 1795957200000
-        }
-      }
-    },
-    {
-      "symbol": "SOL-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 2506823
-    },
-    {
-      "symbol": "BNB-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 2507663
-    },
-    {
-      "symbol": "XRP-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 2507671
-    }
-  ],
+  "decisions_this_run": [],
   "data_errors": [],
   "news_errors": [],
   "accounts": {
     "baseline": {
       "balance_usdt": 1000.0,
+      "balance_line": "ИТОГ: 1,000.00 USDT (одна тысяча долларов)",
       "realized_pnl_usdt": 0.0,
       "closed_trades": 0,
       "wins": 0,
@@ -81,6 +40,7 @@
     },
     "stress": {
       "balance_usdt": 1000.0,
+      "balance_line": "ИТОГ: 1,000.00 USDT (одна тысяча долларов)",
       "realized_pnl_usdt": 0.0,
       "closed_trades": 0,
       "wins": 0,
