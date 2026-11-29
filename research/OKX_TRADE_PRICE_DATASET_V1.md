@@ -27,7 +27,9 @@ candles in place of trade-price candles.
 The CSV has `price_basis=TRADE_PRICE` and retains OKX volume fields. These
 are historical aggregated trade-price OHLCV candles, not a record of every
 individual trade or a guarantee that a hypothetical order could execute at
-the candle's OHLC price.
+the candle's OHLC price. Map these rows to the simulator's `Candle` inputs;
+they alone drive next-open entry prices, stop/target triggers, gap-stop fills,
+slippage, fees, and realized trade PnL.
 
 A realistic fill model still needs explicit assumptions for next-event timing,
 bid/ask spread, order-book depth, slippage, fees, gap-through stops, and
