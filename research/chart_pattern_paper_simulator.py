@@ -28,11 +28,11 @@ COSTS = {"baseline": 0.0002, "stress": 0.001}
 STATE_PATH = "research/chart_pattern_paper_state.json"
 REPORT_PATH = "research/chart_pattern_paper_report.json"
 CONFIGS = [
-    {"id": "rounding_top_mark_1h", "name": "Rounding top — Mark Price 1H", "pattern": "rounding_top", "direction": "SHORT", "timeframe": "1H", "basis": "mark"},
-    {"id": "ascending_wedge_mark_1h", "name": "Ascending wedge — Mark Price 1H", "pattern": "ascending_wedge", "direction": "SHORT", "timeframe": "1H", "basis": "mark"},
-    {"id": "inverted_cup_mark_1h", "name": "Inverted cup-and-handle — Mark Price 1H", "pattern": "inverted_cup_and_handle", "direction": "SHORT", "timeframe": "1H", "basis": "mark"},
-    {"id": "double_top_mark_1h", "name": "Double top — Mark Price 1H", "pattern": "double_top", "direction": "SHORT", "timeframe": "1H", "basis": "mark"},
-    {"id": "double_bottom_trade_4h", "name": "Double bottom — Trade Price 4H", "pattern": "double_bottom", "direction": "LONG", "timeframe": "4H", "basis": "trade"},
+    {"id": "rounding_top_mark_1h", "name": "Rounding top — Mark Price 1H", "pattern": "rounding_top", "direction": "SHORT", "timeframe": "1H", "basis": "mark", "historical_reference": {"holdout_trades": 61, "holdout_net_r_baseline": 15.7655, "holdout_net_r_stress": 12.7884, "train_net_r_baseline": -18.3634, "train_net_r_stress": -24.2599, "validation_net_r_baseline": 17.4891, "validation_net_r_stress": 14.919}},
+    {"id": "ascending_wedge_mark_1h", "name": "Ascending wedge — Mark Price 1H", "pattern": "ascending_wedge", "direction": "SHORT", "timeframe": "1H", "basis": "mark", "historical_reference": {"holdout_trades": 71, "holdout_net_r_baseline": 13.5971, "holdout_net_r_stress": 7.4147, "train_net_r_baseline": 2.812, "train_net_r_stress": -15.1019, "validation_net_r_baseline": 23.0961, "validation_net_r_stress": 17.4025}},
+    {"id": "inverted_cup_mark_1h", "name": "Inverted cup-and-handle — Mark Price 1H", "pattern": "inverted_cup_and_handle", "direction": "SHORT", "timeframe": "1H", "basis": "mark", "historical_reference": {"holdout_trades": 51, "holdout_net_r_baseline": 12.5084, "holdout_net_r_stress": 10.0187, "train_net_r_baseline": -16.9456, "train_net_r_stress": -22.0263, "validation_net_r_baseline": 3.925, "validation_net_r_stress": 1.0609}},
+    {"id": "double_top_mark_1h", "name": "Double top — Mark Price 1H", "pattern": "double_top", "direction": "SHORT", "timeframe": "1H", "basis": "mark", "historical_reference": {"holdout_trades": 109, "holdout_net_r_baseline": 11.4884, "holdout_net_r_stress": 2.434, "train_net_r_baseline": -30.3703, "train_net_r_stress": -59.5596, "validation_net_r_baseline": 14.5666, "validation_net_r_stress": 6.2169}},
+    {"id": "double_bottom_trade_4h", "name": "Double bottom — Trade Price 4H", "pattern": "double_bottom", "direction": "LONG", "timeframe": "4H", "basis": "trade", "historical_reference": {"holdout_trades": 25, "holdout_net_r_baseline": 3.5595, "holdout_net_r_stress": 2.5136, "train_net_r_baseline": 19.8161, "train_net_r_stress": 16.5684, "validation_net_r_baseline": -16.0457, "validation_net_r_stress": -16.9669}},
 ]
 BAR_MS = {"1H": 3_600_000, "4H": 14_400_000}
 
@@ -160,14 +160,23 @@ def russian_balance_line(value):
         return " ".join(parts) or "ноль"
     whole = int(round(value * 100)) // 100
     cents = int(round(value * 100)) % 100
+    feminine = ["ноль", "одна", "две", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять",
+                "десять", "одиннадцать", "двенадцать", "тринадцать", "четырнадцать", "пятнадцать",
+                "шестнадцать", "семнадцать", "восемнадцать", "девятнадцать"]
+    def under1000_feminine(n):
+        parts = []
+        if n >= 100:
+            parts.append(hundreds[n // 100]); n %= 100
+        if n >= 20:
+            parts.append(tens[n // 10]); n %= 10
+        if n:
+            parts.append(feminine[n])
+        return " ".join(parts) or "ноль"
     if whole >= 1_000_000:
         words = under1000(whole // 1_000_000) + " миллионов " + under1000(whole % 1_000_000)
     elif whole >= 1000:
         thousands = whole // 1000
-        feminine = ["ноль", "одна", "две", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять",
-                    "десять", "одиннадцать", "двенадцать", "тринадцать", "четырнадцать", "пятнадцать",
-                    "шестнадцать", "семнадцать", "восемнадцать", "девятнадцать"]
-        th = feminine[thousands] if thousands < 20 else (tens[thousands // 10] + (" " + feminine[thousands % 10] if thousands % 10 else ""))
+        th = under1000_feminine(thousands)
         last = thousands % 10
         last2 = thousands % 100
         noun = "тысяча" if last == 1 and last2 != 11 else "тысячи" if 2 <= last <= 4 and not 12 <= last2 <= 14 else "тысяч"
@@ -336,7 +345,7 @@ def compute_report(state, datasets):
                  "scenarios": {}}
         for scenario in COSTS:
             account = state["accounts"][cfg["id"]][scenario]
-            trades = account["trades"]
+            trades = sorted(account["trades"], key=lambda t: t["exit_time_utc"])
             wins = [t for t in trades if t["net_pnl_usdt"] > 0]
             losses = [t for t in trades if t["net_pnl_usdt"] < 0]
             gross_wins = sum(t["net_pnl_usdt"] for t in wins)
@@ -389,6 +398,11 @@ def main():
     datasets = {}
     for symbol in SYMBOLS:
         funding = fetch_funding(symbol)
+        for cfg in CONFIGS:
+            for scenario in COSTS:
+                position = state["accounts"][cfg["id"]][scenario]["symbols"][symbol]["position"]
+                if position and funding and int(position["last_funding_time"]) < funding[0]["ts"] - 12 * 60 * 60 * 1000:
+                    raise RuntimeError(f"Funding history gap for open position {cfg['id']} {symbol}; refusing incomplete PnL")
         for timeframe in ("1H", "4H"):
             mark = fetch_candles(symbol, timeframe, "mark")
             trade = fetch_candles(symbol, timeframe, "trade") if timeframe == "4H" else None
@@ -402,6 +416,18 @@ def main():
                 for scenario in COSTS:
                     process_account_symbol(state["accounts"][cfg["id"]][scenario], symbol, cfg,
                                            scenario, selected, mark, funding)
+    # Rebuild each strategy/scenario ledger in chronological exit order. The
+    # final balance is order-independent, but per-trade balance and drawdown are not.
+    for strategy_accounts in state["accounts"].values():
+        for account in strategy_accounts.values():
+            ordered = sorted(account["trades"], key=lambda t: t["exit_time_utc"])
+            running = START_BALANCE
+            for trade in ordered:
+                running += float(trade["net_pnl_usdt"])
+                trade["balance_after_usdt"] = round(running, 8)
+            account["trades"] = ordered
+            account["realized_pnl"] = round(running - START_BALANCE, 8)
+            account["balance"] = round(running, 8)
     save_json(STATE_PATH, state)
     report = compute_report(state, datasets)
     save_json(REPORT_PATH, report)
