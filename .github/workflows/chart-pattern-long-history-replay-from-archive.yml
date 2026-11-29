@@ -1,0 +1,66 @@
+name: Chart Pattern Three-Price Replay from Verified Archive
+
+on:
+  push:
+    branches:
+      - chart-pattern-research
+    paths:
+      - "research/chart_pattern_backtest.py"
+      - "research/chart_pattern_detectors.py"
+      - "tests/test_chart_pattern_backtest.py"
+      - "tests/test_chart_pattern_detectors.py"
+      - ".github/workflows/chart-pattern-long-history-replay-from-archive.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: chart-pattern-three-price-replay
+  cancel-in-progress: false
+
+jobs:
+  replay-from-verified-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout isolated research branch
+        uses: actions/checkout@v4
+        with:
+          ref: chart-pattern-research
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile research modules
+        run: |
+          python -m py_compile research/chart_pattern_detectors.py
+          python -m py_compile research/chart_pattern_backtest.py
+      - name: Run detector and execution tests
+        run: python -m unittest discover -s tests -p "test_chart_pattern_*.py" -v
+      - name: Restore previously verified multi-year OKX archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 46251299893 \
+            --repo "$GITHUB_REPOSITORY" \
+            --name chart-pattern-okx-long-history-jul2023-oct2026 \
+            --dir .
+          test -f chart-pattern-data-long/manifest.json
+      - name: Re-audit Trade Price candles and funding
+        run: python research/audit_chart_pattern_data.py chart-pattern-data-long
+      - name: Re-audit exact Trade and Mark candle alignment
+        run: python research/audit_mark_price_data.py chart-pattern-data-long
+      - name: Run Trade Price, Mark Price and hybrid independent replays
+        run: python research/chart_pattern_backtest.py --data chart-pattern-data-long --out chart-pattern-results-three-price
+      - name: Upload three-price replay results
+        uses: actions/upload-artifact@v4
+        with:
+          name: chart-pattern-three-price-replay-jul2023-oct2026
+          path: |
+            chart-pattern-data-long/manifest.json
+            chart-pattern-data-long/audit_report.json
+            chart-pattern-results-three-price/
+          if-no-files-found: error
+          retention-days: 30
