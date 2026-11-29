@@ -424,6 +424,7 @@ def build_report(state, decisions, data_errors, news_errors, fng):
     for scenario, account in state["accounts"].items():
         accounts[scenario] = {
             "balance_usdt": round(account["balance"], 8),
+            "balance_line": russian_balance_line(account["balance"]),
             "realized_pnl_usdt": round(account["realized_pnl"], 8),
             "closed_trades": len(account["trades"]),
             "wins": sum(t["net_pnl_usdt"] > 0 for t in account["trades"]),
@@ -441,6 +442,47 @@ def build_report(state, decisions, data_errors, news_errors, fng):
             "agents": AGENTS, "decisions_this_run": decisions,
             "data_errors": data_errors, "news_errors": news_errors,
             "accounts": accounts}
+
+
+def russian_balance_line(value):
+    cents_total = int(round(value * 100))
+    whole, cents = divmod(cents_total, 100)
+    units_m = ["ноль", "один", "два", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять",
+               "десять", "одиннадцать", "двенадцать", "тринадцать", "четырнадцать", "пятнадцать",
+               "шестнадцать", "семнадцать", "восемнадцать", "девятнадцать"]
+    units_f = ["ноль", "одна", "две", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять",
+               "десять", "одиннадцать", "двенадцать", "тринадцать", "четырнадцать", "пятнадцать",
+               "шестнадцать", "семнадцать", "восемнадцать", "девятнадцать"]
+    tens = ["", "", "двадцать", "тридцать", "сорок", "пятьдесят", "шестьдесят", "семьдесят", "восемьдесят", "девяносто"]
+    hundreds = ["", "сто", "двести", "триста", "четыреста", "пятьсот", "шестьсот", "семьсот", "восемьсот", "девятьсот"]
+    def chunk(n, feminine=False):
+        words = []
+        if n >= 100:
+            words.append(hundreds[n // 100])
+            n %= 100
+        if n >= 20:
+            words.append(tens[n // 10])
+            n %= 10
+        if n:
+            words.append((units_f if feminine else units_m)[n])
+        return " ".join(words) if words else "ноль"
+    if whole >= 1_000_000:
+        words = chunk(whole // 1_000_000) + " миллионов " + chunk(whole % 1_000_000)
+    elif whole >= 1000:
+        thousands = whole // 1000
+        last, last2 = thousands % 10, thousands % 100
+        noun = "тысяча" if last == 1 and last2 != 11 else "тысячи" if 2 <= last <= 4 and not 12 <= last2 <= 14 else "тысяч"
+        words = chunk(thousands, True) + " " + noun
+        if whole % 1000:
+            words += " " + chunk(whole % 1000)
+    else:
+        words = chunk(whole)
+    last, last2 = whole % 10, whole % 100
+    noun = "доллар" if last == 1 and last2 != 11 else "доллара" if 2 <= last <= 4 and not 12 <= last2 <= 14 else "долларов"
+    words += " " + noun
+    if cents:
+        words += f" и {cents} центов"
+    return f"ИТОГ: {value:,.2f} USDT ({words})"
 
 
 def render_markdown(report):
@@ -469,7 +511,7 @@ def render_markdown(report):
                       f"- Закрытые сделки: {account['closed_trades']} | прибыльные: {account['wins']} | убыточные: {account['losses']}",
                       f"- Реализованный PnL: {account['realized_pnl_usdt']:+.4f} USDT",
                       f"- Открытые позиции: {len(account['open_positions'])}",
-                      f"- ИТОГ: {account['balance_usdt']:,.2f} USDT ({'одна тысяча долларов' if abs(account['balance_usdt']-1000)<0.005 else 'виртуальный баланс; сумма прописью не рассчитана'})", ""])
+                      f"- {account['balance_line']}", ""])
     if report["data_errors"]:
         lines.extend(["## Ошибки получения данных", *[f"- {x}" for x in report["data_errors"]], ""])
     if report["news_errors"]:
@@ -507,6 +549,10 @@ def main():
                 continue
             state["last_processed"][symbol] = snap["candle_ts"]
             primary = min(account["balance"] for account in state["accounts"].values())
+            if any(symbol in account["positions"] for account in state["accounts"].values()):
+                decisions.append({"symbol": symbol, "decision": "NO_TRADE_ALREADY_OPEN",
+                                  "reason": "Уже есть открытая виртуальная позиция в одном из сценариев"})
+                continue
             approved, record = evaluate_candidate(symbol, snap, news_items, fng, primary, ticker)
             decisions.append(record)
             if approved:
