@@ -3117,7 +3117,7 @@
     "target": 1692.5957142857142,
     "rsi": 63.89143590684015,
     "bar": "1795977000000",
-    "status": "PENDING"
+    "status": "LOSS"
   },
   {
     "symbol": "BTC-USDT",
@@ -3127,7 +3127,7 @@
     "target": 61115.87857142858,
     "rsi": 64.28023243065456,
     "bar": "1795980600000",
-    "status": "PENDING"
+    "status": "LOSS"
   },
   {
     "symbol": "ETH-USDT",
@@ -3137,6 +3137,36 @@
     "target": 1687.2264285714286,
     "rsi": 60.45711974110018,
     "bar": "1795980600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "SELL",
+    "price": 1655.01,
+    "stop": 1665.1767857142856,
+    "target": 1634.6764285714285,
+    "rsi": 49.82997052822479,
+    "bar": "1795986000000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "price": 71.4,
+    "stop": 71.89285714285715,
+    "target": 70.41428571428573,
+    "rsi": 39.07563025210084,
+    "bar": "1795986000000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "SELL",
+    "price": 0.9394,
+    "stop": 0.9451107142857142,
+    "target": 0.9279785714285715,
+    "rsi": 39.843750000000014,
+    "bar": "1795986000000",
     "status": "PENDING"
   }
 ]
