@@ -34,7 +34,7 @@ CONFIGS = [
     {"id": "double_top_mark_1h", "name": "Double top — Mark Price 1H", "pattern": "double_top", "direction": "SHORT", "timeframe": "1H", "basis": "mark", "historical_reference": {"holdout_trades": 109, "holdout_net_r_baseline": 11.4884, "holdout_net_r_stress": 2.434, "train_net_r_baseline": -30.3703, "train_net_r_stress": -59.5596, "validation_net_r_baseline": 14.5666, "validation_net_r_stress": 6.2169}},
     {"id": "double_bottom_trade_4h", "name": "Double bottom — Trade Price 4H", "pattern": "double_bottom", "direction": "LONG", "timeframe": "4H", "basis": "trade", "historical_reference": {"holdout_trades": 25, "holdout_net_r_baseline": 3.5595, "holdout_net_r_stress": 2.5136, "train_net_r_baseline": 19.8161, "train_net_r_stress": 16.5684, "validation_net_r_baseline": -16.0457, "validation_net_r_stress": -16.9669}},
 ]
-BAR_MS = {"1H": 3_600_000, "4H": 14_400_000}
+BAR_MS = {"1m": 60_000, "1H": 3_600_000, "4H": 14_400_000}
 
 
 def utc_now():
@@ -100,6 +100,18 @@ def fetch_funding(symbol):
     return sorted(out, key=lambda x: x["ts"])
 
 
+def fetch_ticker(symbol, basis):
+    if basis == "mark":
+        rows = api("/api/v5/public/mark-price", {"instType": "SWAP", "instId": symbol})
+        price_key = "markPx"
+    else:
+        rows = api("/api/v5/market/ticker", {"instId": symbol})
+        price_key = "last"
+    if not rows or rows[0].get(price_key) in (None, ""):
+        raise RuntimeError(f"Missing current {basis} ticker for {symbol}")
+    return {"price": float(rows[0][price_key]), "ts": int(rows[0]["ts"])}
+
+
 def fresh_state():
     accounts = {}
     for cfg in CONFIGS:
@@ -107,10 +119,10 @@ def fresh_state():
         for scenario in COSTS:
             accounts[cfg["id"]][scenario] = {
                 "balance": START_BALANCE, "realized_pnl": 0.0, "trades": [],
-                "symbols": {s: {"last_processed_candle": None, "pending": None, "position": None}
+                "symbols": {s: {"last_processed_candle": None, "last_trigger_candle": None, "last_exit_ts": None, "position": None}
                             for s in SYMBOLS}
             }
-    return {"version": 1, "mode": "PAPER_ONLY_NO_ORDERS", "created_utc": utc_now(),
+    return {"version": 2, "mode": "PAPER_ONLY_NO_ORDERS", "created_utc": utc_now(),
             "starting_balance_usdt": START_BALANCE, "order_size_usdt": ORDER_USDT,
             "accounts": accounts}
 
@@ -120,7 +132,7 @@ def load_state():
         return fresh_state()
     with open(STATE_PATH, "r", encoding="utf-8") as f:
         state = json.load(f)
-    if state.get("version") != 1 or state.get("mode") != "PAPER_ONLY_NO_ORDERS":
+    if state.get("version") != 2 or state.get("mode") != "PAPER_ONLY_NO_ORDERS":
         raise RuntimeError("Unexpected paper-simulator state; refusing to overwrite")
     if state.get("starting_balance_usdt") != START_BALANCE or state.get("order_size_usdt") != ORDER_USDT:
         raise RuntimeError("Simulator capital settings changed; refusing to reuse old state")
@@ -250,51 +262,31 @@ def apply_funding(position, funding_rows, mark_bar, candle_ts, bar_ms, exit_reas
             position["last_funding_time"] = ts
 
 
-def process_account_symbol(account, symbol, cfg, scenario, bars, mark_bars, funding_rows):
+def process_account_symbol(account, symbol, cfg, scenario, bars, trigger_bars, mark_trigger_bars, funding_rows, ticker):
     book = account["symbols"][symbol]
-    last_done = book["last_processed_candle"]
-    if last_done is None:
-        start = len(bars) - 1  # start forward-only; do not backfill historical trades
+    trigger_ms = BAR_MS["1m"]
+    if [x.ts for x in trigger_bars] != [x.ts for x in mark_trigger_bars]:
+        raise RuntimeError(f"Trade/Mark 1m trigger alignment failure: {symbol}")
+
+    # Process only complete 1-minute candles that closed after the previous run.
+    last_trigger = book["last_trigger_candle"]
+    if last_trigger is None:
+        trigger_start = len(trigger_bars)
+        book["last_trigger_candle"] = trigger_bars[-1].ts
     else:
-        matches = [i for i, b in enumerate(bars) if b.ts == int(last_done)]
+        matches = [i for i, b in enumerate(trigger_bars) if b.ts == int(last_trigger)]
         if not matches:
-            raise RuntimeError(f"Last processed candle missing; refusing state reset: {symbol} {cfg['timeframe']} {last_done}")
-        start = matches[-1] + 1
-    signals = detect_live_signals(bars, cfg["timeframe"], cfg)
-    bar_ms = BAR_MS[cfg["timeframe"]]
-    for i in range(start, len(bars)):
-        bar = bars[i]
-        mark_bar = mark_bars[i]
-        if bar.ts != mark_bar.ts:
-            raise RuntimeError(f"Trade/Mark candle alignment failure: {symbol} {cfg['timeframe']} {bar.ts} != {mark_bar.ts}")
-        position = book["position"]
-        exit_raw = None
-        exit_reason = None
-        if book["pending"] and int(book["pending"]["entry_ts"]) < bar.ts:
-            raise RuntimeError(f"Missed pending entry candle for {symbol} {cfg['id']}; refusing late entry")
-        if book["pending"] and int(book["pending"]["entry_ts"]) == bar.ts and position is None:
-            pending = book["pending"]
-            entry_raw = bar.open
-            entry_fill = adverse_fill(entry_raw, pending["direction"], True, COSTS[scenario])
-            stop = float(pending["stop"])
-            # Match the historical replay: stop distance and 2R target are
-            # anchored to the raw next-candle open; slippage affects the fill/PnL.
-            risk = stop - entry_raw if pending["direction"] == "SHORT" else entry_raw - stop
-            if entry_raw <= 0 or risk <= 0:
-                book["pending"] = None
-            else:
-                target = entry_raw - 2.0 * risk if pending["direction"] == "SHORT" else entry_raw + 2.0 * risk
-                qty = ORDER_USDT / entry_fill
-                book["position"] = {
-                    "direction": pending["direction"], "entry_ts": bar.ts, "entry_fill": entry_fill,
-                    "quantity": qty, "stop": stop, "target": target,
-                    "entry_fee": abs(entry_fill * qty) * FEE_PER_SIDE,
-                    "funding_usdt": 0.0, "last_funding_time": bar.ts
-                }
-                book["pending"] = None
-                position = book["position"]
-        if position:
+            raise RuntimeError(f"Last processed 1m trigger candle missing for {symbol} {cfg['id']}; refusing a state reset")
+        trigger_start = matches[-1] + 1
+
+    position = book["position"]
+    for i in range(trigger_start, len(trigger_bars)):
+        bar = trigger_bars[i]
+        mark_bar = mark_trigger_bars[i]
+        if position and bar.ts >= int(position["entry_ts"]):
             direction = position["direction"]
+            exit_raw = None
+            exit_reason = None
             if direction == "LONG":
                 if bar.open <= position["stop"]:
                     exit_raw, exit_reason = bar.open, "STOP_GAP"
@@ -317,19 +309,50 @@ def process_account_symbol(account, symbol, cfg, scenario, bars, mark_bars, fund
                     exit_raw, exit_reason = position["stop"], "STOP"
                 elif bar.low <= position["target"]:
                     exit_raw, exit_reason = position["target"], "TARGET"
-            apply_funding(position, funding_rows, mark_bar, bar.ts, bar_ms, exit_reason)
+            apply_funding(position, funding_rows, mark_bar, bar.ts, trigger_ms, exit_reason)
             if exit_raw is not None:
                 close_position(account, symbol, cfg, scenario, position, exit_raw, exit_reason, bar.ts)
                 book["position"] = None
-        # The signal is created only after this candle has closed. Entry is next candle open.
-        if book["position"] is None and book["pending"] is None and i in signals:
-            sig = signals[i]
-            book["pending"] = {
-                "signal_ts": bar.ts, "entry_ts": bar.ts + bar_ms,
-                "direction": sig.direction, "stop": float(sig.invalidation),
-                "boundary": float(sig.boundary), "pattern": sig.pattern
-            }
-        book["last_processed_candle"] = bar.ts
+                book["last_exit_ts"] = bar.ts
+                position = None
+        book["last_trigger_candle"] = bar.ts
+
+    # Signal generation is based only on completed 1H/4H candles. Do not
+    # backdate a fill to the next candle's open: the workflow runs after close.
+    # Instead, use the first public ticker quote observed after the signal.
+    last_done = book["last_processed_candle"]
+    if last_done is None:
+        new_indices = [len(bars) - 1]
+    else:
+        matches = [i for i, b in enumerate(bars) if b.ts == int(last_done)]
+        if not matches:
+            raise RuntimeError(f"Last processed signal candle missing: {symbol} {cfg['timeframe']} {last_done}")
+        new_indices = list(range(matches[-1] + 1, len(bars)))
+    signals = detect_live_signals(bars, cfg["timeframe"], cfg)
+    if new_indices:
+        latest_i = new_indices[-1]
+        signal_bar = bars[latest_i]
+        book["last_processed_candle"] = signal_bar.ts
+        signal = signals.get(latest_i)
+        signal_close_ts = signal_bar.ts + BAR_MS[cfg["timeframe"]]
+        age_ms = ticker["ts"] - signal_close_ts
+        fresh_signal = 0 <= age_ms <= 15 * 60 * 1000
+        if signal and book["position"] is None and fresh_signal:
+            raw_entry = float(ticker["price"])
+            stop = float(signal.invalidation)
+            risk = stop - raw_entry if signal.direction == "SHORT" else raw_entry - stop
+            if raw_entry > 0 and risk > 0:
+                entry_fill = adverse_fill(raw_entry, signal.direction, True, COSTS[scenario])
+                target = raw_entry - 2.0 * risk if signal.direction == "SHORT" else raw_entry + 2.0 * risk
+                qty = ORDER_USDT / entry_fill
+                book["position"] = {
+                    "direction": signal.direction, "entry_ts": int(ticker["ts"]),
+                    "entry_fill": entry_fill, "entry_reference_price": raw_entry,
+                    "quantity": qty, "stop": stop, "target": target,
+                    "entry_fee": abs(entry_fill * qty) * FEE_PER_SIDE,
+                    "funding_usdt": 0.0, "last_funding_time": int(ticker["ts"])
+                }
+
 
 
 def compute_report(state, datasets):
@@ -338,6 +361,7 @@ def compute_report(state, datasets):
               "starting_balance_usdt_per_strategy_and_scenario": START_BALANCE,
               "virtual_order_notional_usdt": ORDER_USDT,
               "fee_per_side": FEE_PER_SIDE, "slippage_per_side": COSTS,
+              "forward_execution_model": "Signal on completed 1H/4H bar; entry at first public ticker quote observed after the signal; stop/target checked on subsequent closed 1m candles. This avoids backdated next-bar fills and is intentionally distinct from the historical next-timeframe-candle-open replay.",
               "strategies": []}
     for cfg in CONFIGS:
         entry = {"strategy_id": cfg["id"], "name": cfg["name"], "pattern": cfg["pattern"],
@@ -363,14 +387,14 @@ def compute_report(state, datasets):
             for symbol, book in account["symbols"].items():
                 pos = book["position"]
                 if pos:
-                    bars, marks, _ = datasets[(symbol, cfg["timeframe"], cfg["basis"])]
-                    last = bars[-1]
+                    bars, marks, _, ticker, _ = datasets[(symbol, cfg["timeframe"], cfg["basis"])]
+                    last_price = ticker["price"]
                     side = 1.0 if pos["direction"] == "LONG" else -1.0
-                    close_fill = adverse_fill(last.close, pos["direction"], False, COSTS[scenario])
+                    close_fill = adverse_fill(last_price, pos["direction"], False, COSTS[scenario])
                     unreal = side * (close_fill - pos["entry_fill"]) * pos["quantity"] - abs(close_fill * pos["quantity"]) * FEE_PER_SIDE + pos["funding_usdt"] - pos["entry_fee"]
                     floating += unreal
                     open_positions.append({"symbol": symbol, "direction": pos["direction"], "entry_price": pos["entry_fill"],
-                                           "mark_or_trade_close": last.close, "stop": pos["stop"], "target": pos["target"],
+                                           "current_price": last_price, "stop": pos["stop"], "target": pos["target"],
                                            "unrealized_pnl_usdt_estimate": round(unreal, 8)})
                 if book["pending"]:
                     pending_signals.append({"symbol": symbol, **book["pending"]})
@@ -385,7 +409,7 @@ def compute_report(state, datasets):
                 "win_rate_pct": round(100 * len(wins) / len(trades), 2) if trades else None,
                 "profit_factor": round(gross_wins / gross_losses, 4) if gross_losses else (None if not gross_wins else "INF"),
                 "max_drawdown_realized_usdt": round(max_dd, 8),
-                "open_positions": open_positions, "pending_signals": pending_signals,
+                "open_positions": open_positions,
                 "last_closed_candles_utc": {
                     s: datetime.fromtimestamp(account["symbols"][s]["last_processed_candle"]/1000, timezone.utc).isoformat()
                     if account["symbols"][s]["last_processed_candle"] else None for s in SYMBOLS
@@ -405,21 +429,28 @@ def main():
                 position = state["accounts"][cfg["id"]][scenario]["symbols"][symbol]["position"]
                 if position and funding and int(position["last_funding_time"]) < funding[0]["ts"] - 12 * 60 * 60 * 1000:
                     raise RuntimeError(f"Funding history gap for open position {cfg['id']} {symbol}; refusing incomplete PnL")
-        for timeframe in ("1H", "4H"):
-            mark = fetch_candles(symbol, timeframe, "mark")
-            trade = fetch_candles(symbol, timeframe, "trade") if timeframe == "4H" else None
-            if trade is not None and [x.ts for x in trade] != [x.ts for x in mark]:
-                raise RuntimeError(f"Trade/Mark timestamp alignment failure: {symbol} {timeframe}")
-            for cfg in CONFIGS:
-                if cfg["timeframe"] != timeframe:
-                    continue
-                selected = mark if cfg["basis"] == "mark" else trade
-                datasets[(symbol, timeframe, cfg["basis"])] = (selected, mark, funding)
-                for scenario in COSTS:
-                    process_account_symbol(state["accounts"][cfg["id"]][scenario], symbol, cfg,
-                                           scenario, selected, mark, funding)
-    # Rebuild each strategy/scenario ledger in chronological exit order. The
-    # final balance is order-independent, but per-trade balance and drawdown are not.
+
+        mark_1h = fetch_candles(symbol, "1H", "mark")
+        mark_4h = fetch_candles(symbol, "4H", "mark")
+        trade_4h = fetch_candles(symbol, "4H", "trade")
+        if [x.ts for x in trade_4h] != [x.ts for x in mark_4h]:
+            raise RuntimeError(f"Trade/Mark 4H timestamp alignment failure: {symbol}")
+        mark_1m = fetch_candles(symbol, "1m", "mark", wanted=100)
+        trade_1m = fetch_candles(symbol, "1m", "trade", wanted=100)
+        if [x.ts for x in trade_1m] != [x.ts for x in mark_1m]:
+            raise RuntimeError(f"Trade/Mark 1m trigger alignment failure: {symbol}")
+
+        tickers = {"mark": fetch_ticker(symbol, "mark"), "trade": fetch_ticker(symbol, "trade")}
+        for cfg in CONFIGS:
+            selected = mark_1h if cfg["timeframe"] == "1H" else (mark_4h if cfg["basis"] == "mark" else trade_4h)
+            trigger = mark_1m if cfg["basis"] == "mark" else trade_1m
+            ticker = tickers[cfg["basis"]]
+            datasets[(symbol, cfg["timeframe"], cfg["basis"])] = (selected, mark_4h, funding, ticker, trigger)
+            for scenario in COSTS:
+                process_account_symbol(state["accounts"][cfg["id"]][scenario], symbol, cfg,
+                                       scenario, selected, trigger, mark_1m, funding, ticker)
+
+    # Rebuild each strategy/scenario ledger in chronological exit order.
     for strategy_accounts in state["accounts"].values():
         for account in strategy_accounts.values():
             ordered = sorted(account["trades"], key=lambda t: t["exit_time_utc"])
@@ -430,6 +461,7 @@ def main():
             account["trades"] = ordered
             account["realized_pnl"] = round(running - START_BALANCE, 8)
             account["balance"] = round(running, 8)
+
     save_json(STATE_PATH, state)
     report = compute_report(state, datasets)
     save_json(REPORT_PATH, report)
