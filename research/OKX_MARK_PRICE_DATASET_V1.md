@@ -23,12 +23,17 @@ candles in place of mark price.
 
 ## Research-engine boundary
 
-The CSV schema is intentionally compatible with the simulator's Candle fields
-(symbol, timestamp_ms, open, high, low, close), but its `price_basis` is
-explicitly `MARK_PRICE`. A strategy backtest must not silently treat mark
-prices as executable trade prices. Keep mark-price liquidation/marking analysis
-separate from trade-price fill assumptions until a separately validated trade
-OHLC dataset is ingested.
+The CSV schema is compatible with the simulator's separate `MarkPriceCandle`
+input (symbol, timestamp_ms, open, high, low, close), and its `price_basis` is
+explicitly `MARK_PRICE`. Supply it through `simulate_portfolio(...,
+mark_candles=...)` alongside the ordinary trade-price `Candle` inputs.
+Mark opens/closes are used only for portfolio valuation and collateral. They
+never trigger stops/targets or supply execution fills. The trade and mark
+symbol/timestamp sets must match exactly or the simulator rejects the run.
+Set `SimConfig(require_mark_price_data=True)` to reject any run without this
+separate mark dataset. Legacy runs without it remain available for compatibility
+but are explicitly reported as `LEGACY_TRADE_PRICE_FALLBACK` and are not
+considered dual-price validated.
 
 Funding history and historical maintenance-margin tiers remain unavailable
 for this old period. The adapter does not invent funding events, margin tiers,
