@@ -70,6 +70,9 @@ class TradingRoomTests(unittest.TestCase):
             self.assertEqual(account["trades"][0]["reason"], "STOP")
             self.assertNotIn("BTC-USDT", account["positions"])
 
+    def test_balance_report_includes_russian_words(self):
+        self.assertEqual(room.russian_balance_line(1000.0), "ИТОГ: 1,000.00 USDT (одна тысяча долларов)")
+
     def test_fresh_state_is_explicitly_paper_only(self):
         state = room.fresh_state()
         self.assertEqual(state["mode"], "PAPER_ONLY_NO_ORDERS")
