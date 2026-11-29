@@ -2877,7 +2877,7 @@
     "target": 1630.6578571428572,
     "rsi": 45.59865092748757,
     "bar": "1795913100000",
-    "status": "PENDING"
+    "status": "LOSS"
   },
   {
     "symbol": "SOL-USDT",
@@ -2937,6 +2937,26 @@
     "target": 0.9328642857142858,
     "rsi": 42.57425742574276,
     "bar": "1795917600000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "BUY",
+    "price": 59408.7,
+    "stop": 59276.19642857143,
+    "target": 59673.70714285714,
+    "rsi": 53.316062176165296,
+    "bar": "1795921200000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "BUY",
+    "price": 70.67,
+    "stop": 70.38928571428572,
+    "target": 71.23142857142857,
+    "rsi": 52.50000000000006,
+    "bar": "1795921200000",
     "status": "PENDING"
   }
 ]
