@@ -95,7 +95,7 @@ The first-pass detector tests the direction shown above. It does not silently as
 
 - "Trend reversal" is operationalized as a confirmed break of the last opposing swing structure after a prior directional swing sequence.
 - Broadening formations are defined by expanding swing highs/lows and close-confirmed breakout in the stated direction.
-- Cup/handle and diamond formations are subjective in discretionary chart reading; these detectors use explicit pivot/geometry constraints and may be inconclusive.
+- Inverted cup-and-handle is defined as a rounded top with comparable lower rims, a weak upward handle, and a downside support break; an ordinary U-shaped cup is not accepted. Cup/handle and diamond formations remain subjective in discretionary chart reading; these detectors use explicit pivot/geometry constraints and may be inconclusive.
 - Candle OHLC cannot reveal the exact order of intrabar events; the stop-first rule is deliberately conservative.
 - No leverage/liquidation model, order-book queue, partial fills, or tick-level fill simulation is claimed.
 

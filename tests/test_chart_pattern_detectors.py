@@ -143,10 +143,18 @@ def pattern_fixture(anchors, *, direction="SHORT", close_shape=None, breakout_pr
         start = break_index - 40
         for j in range(40):
             x = j / 39
-            closes[start + j] = 110.0 - 10.0 * (1.0 - abs(2.0*x - 1.0))
-        # A weak handle after the right rim, before the breakout.
+            closes[start + j] = 100.0 + 10.0 * (1.0 - abs(2.0*x - 1.0))
+        # A modest upward handle after the right rim, below the rounded top.
         for j in range(break_index - 8, break_index):
-            closes[j] = 109.8 + 0.05 * (j % 2)
+            closes[j] = 101.8 + 0.05 * (j % 2)
+    elif close_shape == "normal_cup":
+        start = break_index - 40
+        for j in range(40):
+            x = j / 39
+            closes[start + j] = 110.0 - 10.0 * (1.0 - abs(2.0*x - 1.0))
+        # A weak downward handle, as in the bullish ordinary cup-and-handle.
+        for j in range(break_index - 8, break_index):
+            closes[j] = 98.8 + 0.05 * (j % 2)
     bars = []
     anchors_by_index = {idx: (kind, price) for idx, kind, price in anchors}
     for i, close in enumerate(closes):
@@ -225,7 +233,7 @@ class PositiveSyntheticPatternTests(unittest.TestCase):
         self.assert_pattern_detected("rounding_top", [(145,"H",110),(160,"L",95),(175,"H",108)], close_shape="rounding_top")
 
     def test_inverted_cup_and_handle(self):
-        self.assert_pattern_detected("inverted_cup_and_handle", [(145,"H",110),(160,"L",95),(175,"H",110)], close_shape="inverted_cup")
+        self.assert_pattern_detected("inverted_cup_and_handle", [(145,"L",95),(160,"H",110),(175,"L",95)], close_shape="inverted_cup")
 
     def test_diamond_top(self):
         self.assert_pattern_detected("diamond_top", [(110,"H",120),(122,"L",90),(134,"H",135),(146,"L",70),(158,"H",128),(170,"L",80),(182,"H",118)], breakout_price=60)
@@ -258,6 +266,7 @@ class NegativeGeometryTests(unittest.TestCase):
             ("bullish_broadening", [(140,"L",95),(150,"H",105),(160,"L",100),(170,"H",102)], "LONG", None, 130),
             ("rounding_top", [(140,"H",110),(155,"L",95),(170,"H",110)], "SHORT", "inverted_cup", 70),
             ("inverted_cup_and_handle", [(140,"H",110),(155,"L",95),(170,"H",110)], "SHORT", "rounding_top", 70),
+            ("inverted_cup_and_handle", [(145,"L",95),(160,"H",110),(175,"L",95)], "SHORT", "normal_cup", 70),
             ("trend_reversal_structure_break", [(140,"H",110),(155,"L",95),(170,"H",108)], "SHORT", None, 100),
         ]
         for name, anchors, direction, shape, breakout in cases:

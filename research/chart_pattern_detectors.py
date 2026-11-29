@@ -200,17 +200,27 @@ def detect(candles: Iterable[Candle], *, left: int = 3, right: int = 3,
                 floor = min(x.low for x in window[-10:])
                 emit("rounding_top", "SHORT", floor, max(x.high for x in window), ps[-6:], "rounded distribution arc; support close break")
 
-        # Inverted cup-and-handle: rounded trough then a weak recovery/handle and support break.
+        # Inverted cup-and-handle: rounded top, comparable low rims, weak upward handle,
+        # then a close-confirmed breakdown below the rim/support.
         if len(window := bars[max(0, i-40):i]) >= 30:
-            lows = [x.close for x in window]
-            mid = len(lows)//2
-            trough = min(range(len(lows)), key=lambda z: lows[z])
-            if trough >= len(lows)//3 and trough <= 2*len(lows)//3:
-                left_rim, right_rim = max(lows[:trough+1]), max(lows[trough:])
+            closes = [x.close for x in window]
+            peak = max(range(len(closes)), key=lambda z: closes[z])
+            if peak >= len(closes)//3 and peak <= 2*len(closes)//3:
+                left_rim = min(closes[:peak+1])
+                right_rim = min(closes[peak:])
+                support = min(left_rim, right_rim)
                 handle = window[-8:]
-                if _similar(left_rim, right_rim, tol) and len(handle) >= 6 and max(x.high for x in handle) < right_rim + tol:
-                    support = min(x.low for x in window[-12:-8])
-                    emit("inverted_cup_and_handle", "SHORT", support, max(x.high for x in window), ps[-6:], "rounded cup recovery and failed handle")
+                handle_mean = sum(x.close for x in handle) / len(handle)
+                handle_is_recovery = (
+                    len(handle) >= 6
+                    and handle_mean > support
+                    and min(x.low for x in handle) >= support - tol
+                    and max(x.high for x in handle) < closes[peak] - tol
+                )
+                if _similar(left_rim, right_rim, tol) and handle_is_recovery:
+                    emit("inverted_cup_and_handle", "SHORT", support,
+                         max(x.high for x in window), ps[-6:],
+                         "rounded top with weak upward handle and support breakdown")
 
         # Diamond top: expanding swings followed by contracting swings; then neckline break.
         d7 = ps[-7:]
