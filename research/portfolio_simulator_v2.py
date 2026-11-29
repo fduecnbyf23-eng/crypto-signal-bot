@@ -33,6 +33,26 @@ class Candle:
 
 
 @dataclass(frozen=True)
+class MarkPriceCandle:
+    """Separate exchange mark-price OHLC candle aligned to a trade-price candle."""
+
+    symbol: str
+    timestamp_ms: int
+    open: float
+    high: float
+    low: float
+    close: float
+
+    def validate(self) -> None:
+        if not self.symbol or min(self.open, self.high, self.low, self.close) <= 0:
+            raise ValueError("mark candle requires symbol and positive OHLC prices")
+        if self.high < max(self.open, self.close, self.low):
+            raise ValueError("invalid mark candle high")
+        if self.low > min(self.open, self.close, self.high):
+            raise ValueError("invalid mark candle low")
+
+
+@dataclass(frozen=True)
 class Signal:
     symbol: str
     timestamp_ms: int
@@ -57,6 +77,7 @@ class SimConfig:
     symbol_groups: Mapping[str, str] = field(default_factory=dict)
     max_leverage: float = 1.0
     require_liquidation_model: bool = False
+    require_mark_price_data: bool = False
 
     def validate(self) -> None:
         if not 0 < self.risk_fraction < 1:
@@ -126,6 +147,7 @@ class SimulationResult:
     available_collateral_usdt: float = 0.0
     margin_curve: list[tuple[int, float, float]] = field(default_factory=list)
     liquidation_model_status: str = "NOT_IMPLEMENTED_REQUIRES_MARK_PRICE_AND_TIER_DATA"
+    mark_price_data_status: str = "LEGACY_TRADE_PRICE_FALLBACK"
 
 
 def _validate_signal(signal: Signal) -> None:
@@ -158,6 +180,7 @@ def simulate_portfolio(
     funding_by_symbol: Mapping[str, Sequence],
     initial_cash: float,
     config: SimConfig = SimConfig(),
+    mark_candles: Iterable[MarkPriceCandle] | None = None,
 ) -> SimulationResult:
     """Replay candles chronologically; signal timestamp must match a candle close.
 
@@ -167,6 +190,8 @@ def simulate_portfolio(
     flagged ambiguous and excluded pending finer-grained event ordering.
     """
     config.validate()
+    if config.require_mark_price_data and mark_candles is None:
+        raise ValueError("separate mark-price candles are required but were not supplied")
     if config.require_liquidation_model:
         raise ValueError(
             "liquidation model is not implemented; exact mark-price events, "
@@ -184,6 +209,27 @@ def simulate_portfolio(
         stamps = [c.timestamp_ms for c in rows]
         if len(stamps) != len(set(stamps)):
             raise ValueError(f"duplicate candle timestamp for {symbol}")
+
+    mark_bars: dict[str, dict[int, MarkPriceCandle]] = {}
+    if mark_candles is not None:
+        for mark_candle in mark_candles:
+            mark_candle.validate()
+            symbol_marks = mark_bars.setdefault(mark_candle.symbol, {})
+            if mark_candle.timestamp_ms in symbol_marks:
+                raise ValueError(
+                    f"duplicate mark-price candle timestamp for {mark_candle.symbol}"
+                )
+            symbol_marks[mark_candle.timestamp_ms] = mark_candle
+        if set(mark_bars) != set(bars):
+            raise ValueError("mark-price symbols must exactly match trade-price symbols")
+        for symbol, trade_rows in bars.items():
+            trade_stamps = {row.timestamp_ms for row in trade_rows}
+            mark_stamps = set(mark_bars[symbol])
+            if trade_stamps != mark_stamps:
+                raise ValueError(
+                    f"mark-price timestamps must exactly match trade-price timestamps for {symbol}"
+                )
+
     # Funding timestamps must be unique per instrument; settlement mark prices are
     # validated before replay so malformed data cannot silently alter accounting.
     for symbol, events in funding_by_symbol.items():
@@ -216,6 +262,10 @@ def simulate_portfolio(
     result = SimulationResult(
         initial_cash=initial_cash, cash=initial_cash, available_cash_usdt=initial_cash
     )
+    result.mark_price_data_status = (
+        "SEPARATE_MARK_PRICE_CANDLES" if mark_candles is not None
+        else "LEGACY_TRADE_PRICE_FALLBACK"
+    )
     available_signal_keys = {
         (symbol, candle.timestamp_ms)
         for symbol, rows in bars.items() for candle in rows
@@ -237,7 +287,12 @@ def simulate_portfolio(
         # Mark every instrument at the same event time before processing any entry;
         # this avoids symbol-order bias in cross-portfolio collateral calculations.
         for symbol, candle in current.items():
-            marks[symbol] = candle.open
+            mark_candle = (
+                mark_bars[symbol][ts] if mark_candles is not None else None
+            )
+            # Trade OHLC is reserved for fills/stops/targets. Mark OHLC is used
+            # only for portfolio valuation and collateral at the event timestamp.
+            marks[symbol] = mark_candle.open if mark_candle is not None else candle.open
         # At each instrument's new candle, execute only signals from its prior close.
         for symbol, candle in current.items():
             previous = last_ts.get(symbol)
@@ -382,7 +437,10 @@ def simulate_portfolio(
                         del positions[symbol]
             # New signals created at this candle close are queued for the next bar.
             pending.setdefault(symbol, []).extend(signal_map.get((symbol, ts), ()))
-            marks[symbol] = candle.close
+            mark_candle = (
+                mark_bars[symbol][ts] if mark_candles is not None else None
+            )
+            marks[symbol] = mark_candle.close if mark_candle is not None else candle.close
             last_ts[symbol] = ts
 
         unrealized = sum(mark_to_market_pnl(p.entry_price, marks.get(s, p.entry_price),
