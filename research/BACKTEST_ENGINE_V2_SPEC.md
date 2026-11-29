@@ -10,6 +10,14 @@ Base: current `main` snapshot at `c81eb7efef3b693c65d2bea651a1198e321bd24d`.
 - Existing six-family and independent-regime results remain rejected; this project does not revive them.
 - No paper trading until the engine passes all acceptance gates and a separate strategy passes fresh validation.
 
+## Price-basis separation (implemented prototype behavior)
+- `Candle` inputs represent TRADE_PRICE OHLC and are the only prices used for next-open entries, stop/target triggers, gap-through-stop fills, slippage, fees, and realized trade PnL.
+- `MarkPriceCandle` is a separate aligned input. When supplied, its open is used for event-time portfolio valuation/collateral before entries and its close is used for end-of-candle unrealized PnL and marked equity.
+- Mark-price OHLC never triggers trade stops/targets and never supplies an execution fill. Trade-price OHLC never substitutes for mark price when the separate mark dataset is supplied.
+- Mark candles must have exactly the same symbols and timestamps as trade candles; duplicates, missing intervals, extra timestamps, or malformed OHLC fail closed.
+- `SimConfig.require_mark_price_data=True` rejects a run without separate mark candles. The default retains legacy compatibility and explicitly reports `mark_price_data_status=LEGACY_TRADE_PRICE_FALLBACK`; such runs are not dual-price validated.
+- The current mark stream is still 4H candle OHLC, not event-level mark ticks. It supports mark-to-market at candle opens/closes only and does not implement liquidation or claim intrabar liquidation accuracy.
+
 ## Required engine properties
 1. Strict chronological event processing; signal from a fully closed candle, fill no earlier than the next executable event.
 2. No look-ahead: every indicator and universe membership value must be available at decision time.
