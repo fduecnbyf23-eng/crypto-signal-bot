@@ -522,5 +522,36 @@ class PortfolioSimulatorV2Tests(unittest.TestCase):
         )
 
 
+    def test_all_symbols_use_event_mark_opens_for_same_timestamp_sizing(self):
+        trade_bars = [
+            Candle("BTC", 0, 100, 101, 99, 100),
+            Candle("ETH", 0, 100, 101, 99, 100),
+            Candle("BTC", 900000, 100, 101, 99, 100),
+            Candle("ETH", 900000, 100, 101, 99, 100),
+        ]
+        mark_bars = [
+            MarkPriceCandle("BTC", 0, 100, 101, 99, 100),
+            MarkPriceCandle("ETH", 0, 100, 101, 99, 100),
+            MarkPriceCandle("BTC", 900000, 100, 151, 99, 150),
+            MarkPriceCandle("ETH", 900000, 100, 101, 99, 100),
+        ]
+        signals = [
+            Signal("BTC", 0, "LONG", 90, 200),
+            Signal("ETH", 0, "LONG", 90, 120),
+        ]
+        result = simulate_portfolio(
+            trade_bars, signals, {}, 1000,
+            self.config(
+                fee_rate=0, slippage_rate=0, max_total_risk_fraction=0.5,
+                max_gross_notional_usdt=1000, max_notional_usdt=1000,
+                max_concurrent_positions=3,
+            ),
+            mark_candles=mark_bars,
+        )
+        quantities = {p.symbol: p.quantity for p in result.open_positions}
+        self.assertAlmostEqual(quantities["BTC"], 1.0)
+        self.assertAlmostEqual(quantities["ETH"], 1.0)
+
+
 if __name__ == "__main__":
     unittest.main()
