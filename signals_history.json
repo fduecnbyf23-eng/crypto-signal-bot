@@ -3088,5 +3088,25 @@
     "rsi": 64.96781115879837,
     "bar": "1795966200000",
     "status": "PENDING"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "BUY",
+    "price": 1662.87,
+    "stop": 1653.8753571428572,
+    "target": 1680.8592857142855,
+    "rsi": 60.6127996046453,
+    "bar": "1795971600000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "BUY",
+    "price": 554.66,
+    "stop": 552.3553571428571,
+    "target": 559.2692857142857,
+    "rsi": 56.059285091543266,
+    "bar": "1795971600000",
+    "status": "PENDING"
   }
 ]
