@@ -93,7 +93,7 @@ def detect(candles: Iterable[Candle], *, left: int = 3, right: int = 3,
     bars = list(candles)
     pivots_all = confirmed_pivots(bars, left, right)
     signals: list[Signal] = []
-    seen: set[tuple[str, int, str]] = set()
+    seen: set[tuple[str, str, tuple[int, ...]]] = set()
 
     for i in range(max(left + right + 14, 30), len(bars) - 1):
         atr = _atr(bars, i)
@@ -108,7 +108,9 @@ def detect(candles: Iterable[Candle], *, left: int = 3, right: int = 3,
 
         def emit(name: str, direction: str, boundary: float, extreme: float,
                  chosen: list[Pivot], note: str) -> None:
-            key = (name, i, direction)
+            # A completed formation may confirm only one breakout signal.
+            # Later closes below/above the same boundary are not new patterns.
+            key = (name, direction, tuple(p.index for p in chosen))
             if key in seen:
                 return
             # A completed formation expires after a fixed number of bars.

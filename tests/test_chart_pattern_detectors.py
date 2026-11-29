@@ -103,6 +103,23 @@ class SignalCausalityTests(unittest.TestCase):
         bars = deterministic_market()
         self.assertEqual(detect(bars), detect(bars))
 
+    def test_one_completed_formation_emits_only_one_breakout_signal(self):
+        anchors = [(145, "H", 110), (160, "L", 95), (175, "H", 110)]
+        bars = pattern_fixture(anchors)
+        break_index = max(idx for idx, _, _ in anchors) + 4
+        breakout = bars[break_index]
+        # Hold price below the neckline for several more closed candles.
+        # This is continuation of the same breakout, not a new formation.
+        for _ in range(8):
+            i = len(bars)
+            bars.append(Candle(i * 3_600_000, breakout.close,
+                               breakout.close + 0.25, breakout.close - 0.25,
+                               breakout.close, 100.0))
+        found = [x for x in detect(bars)
+                 if x.pattern == "double_top" and x.direction == "SHORT"]
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0].signal_index, break_index)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -40,6 +40,8 @@ The first-pass detector tests the direction shown above. It does not silently as
 
 ## Price and execution model (user-approved)
 
+- Independent price-basis replays: (1) signals, entry, and exits on Trade Price; (2) signals, entry, and exits on Mark Price; (3) Trade Price signals and entry with Mark Price exits. The third is the original hybrid baseline. Funding notional remains based on Mark Price in all modes.
+
 - Pattern detection and breakout confirmation use closed Trade Price OHLCV candles only.
 - Signal is confirmed at the Trade Price candle close.
 - Entry is the next candle's Trade Price open.
@@ -50,7 +52,7 @@ The first-pass detector tests the direction shown above. It does not silently as
 - This is a candle-resolution approximation. It does not claim tick-by-tick execution or prove that a live market order would fill exactly at Mark Price.
 - Taker fee assumption: 0.05% per side.
 - Baseline adverse slippage: 0.02% per side. Stress scenario: 0.10% per side.
-- Historical funding eligibility is evaluated at the exact OKX settlement timestamp while the simulated position is already open. Because OKX may timestamp settlement at `HH:00:01`, the timestamp is mapped to the Mark Price candle interval containing it; that candle's open is used as the notional proxy. Missing containing Mark Price intervals still fail the replay.
+- Historical funding eligibility is evaluated at the exact OKX settlement timestamp while the simulated position is already open. Because OKX may timestamp settlement at `HH:00:01`, the timestamp is mapped to the Mark Price candle interval containing it; that candle's open is used as the notional proxy. For settlements inside an intrabar exit candle, the event is charged conservatively unless the exit is a gap at the candle open; OHLC cannot reveal the exact event order. Missing containing Mark Price intervals still fail the replay.
 - No leverage-based liquidation model is included. Results are per-unit price-return/R research, not a live execution promise.
 
 ## Anti-lookahead rules
@@ -61,6 +63,7 @@ The first-pass detector tests the direction shown above. It does not silently as
 - Breakout is valid only on a candle close beyond the frozen neckline/boundary plus the volatility buffer.
 - Entry is next candle open, never the breakout close.
 - Pattern expiry and invalidation are frozen at signal time; no retroactive redrawing.
+- A completed formation emits at most one breakout signal, keyed by its selected pivot set; later closes beyond the same boundary are not duplicate signals.
 - One position at a time per symbol/timeframe/pattern/direction in each independent replay. Colliding signals are counted and skipped.
 - If stop and target are both touched in one Mark Price candle, stop first. A gap through stop exits at Mark Price open.
 
