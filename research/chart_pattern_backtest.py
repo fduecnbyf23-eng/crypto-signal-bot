@@ -4,7 +4,10 @@ from __future__ import annotations
 import argparse, csv, json, math
 from pathlib import Path
 from statistics import mean
-from research.chart_pattern_detectors import Candle, PATTERNS, detect
+try:
+    from .chart_pattern_detectors import Candle, PATTERNS, detect
+except ImportError:  # direct script execution from the research directory
+    from chart_pattern_detectors import Candle, PATTERNS, detect
 
 SYMBOLS = ["BTC-USDT-SWAP", "ETH-USDT-SWAP", "SOL-USDT-SWAP", "BNB-USDT-SWAP", "XRP-USDT-SWAP"]
 BARS = ["1H", "4H"]
