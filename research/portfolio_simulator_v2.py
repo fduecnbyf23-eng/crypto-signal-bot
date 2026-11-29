@@ -293,6 +293,10 @@ def simulate_portfolio(
             # Trade OHLC is reserved for fills/stops/targets. Mark OHLC is used
             # only for portfolio valuation and collateral at the event timestamp.
             marks[symbol] = mark_candle.open if mark_candle is not None else candle.open
+        # Keep all instruments at their event-time mark opens while entries are
+        # sized; publish mark closes only after every symbol at this timestamp is
+        # processed, so symbol iteration order cannot affect collateral checks.
+        close_marks: dict[str, float] = {}
         # At each instrument's new candle, execute only signals from its prior close.
         for symbol, candle in current.items():
             previous = last_ts.get(symbol)
@@ -440,9 +444,12 @@ def simulate_portfolio(
             mark_candle = (
                 mark_bars[symbol][ts] if mark_candles is not None else None
             )
-            marks[symbol] = mark_candle.close if mark_candle is not None else candle.close
+            close_marks[symbol] = (
+                mark_candle.close if mark_candle is not None else candle.close
+            )
             last_ts[symbol] = ts
 
+        marks.update(close_marks)
         unrealized = sum(mark_to_market_pnl(p.entry_price, marks.get(s, p.entry_price),
                         p.quantity, p.direction) for s, p in positions.items())
         equity = result.cash + unrealized
