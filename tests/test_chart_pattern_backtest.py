@@ -13,7 +13,7 @@ class MarkPriceExecutionTests(unittest.TestCase):
         signal = SimpleNamespace(direction="SHORT", entry_index=1, signal_index=0, invalidation=110)
         result = simulate_signal(signal, trade, mark, mark, {}, 3, 0.0)
         self.assertEqual(result["exit_reason"], "STOP_BOTH_TOUCHED")
-        self.assertEqual(result["exit_mark_price"], 110)
+        self.assertEqual(result["exit_price"], 110)
 
     def test_long_gap_through_stop_exits_at_mark_open(self):
         trade = bars([(100,101,99,100,10), (100,101,99,100,10), (100,101,99,100,10)])
@@ -21,7 +21,7 @@ class MarkPriceExecutionTests(unittest.TestCase):
         signal = SimpleNamespace(direction="LONG", entry_index=1, signal_index=0, invalidation=95)
         result = simulate_signal(signal, trade, mark, mark, {}, 3, 0.0)
         self.assertEqual(result["exit_reason"], "STOP_GAP")
-        self.assertEqual(result["exit_mark_price"], 90)
+        self.assertEqual(result["exit_price"], 90)
 
     def test_short_target_trigger_uses_mark_price_not_trade_price(self):
         trade = bars([(100,101,99,100,10), (100,101,99,100,10), (100,101,99,100,10)])
@@ -29,7 +29,7 @@ class MarkPriceExecutionTests(unittest.TestCase):
         signal = SimpleNamespace(direction="SHORT", entry_index=1, signal_index=0, invalidation=110)
         result = simulate_signal(signal, trade, mark, mark, {}, 3, 0.0)
         self.assertEqual(result["exit_reason"], "TARGET")
-        self.assertEqual(result["exit_mark_price"], 80)
+        self.assertEqual(result["exit_price"], 80)
 
     def test_funding_timestamp_one_second_after_candle_boundary_maps_to_containing_mark_candle(self):
         signal = SimpleNamespace(direction="LONG", entry_index=1, signal_index=0, invalidation=90)
