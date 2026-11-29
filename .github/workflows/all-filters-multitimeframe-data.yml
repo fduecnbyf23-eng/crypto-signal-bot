@@ -1,0 +1,50 @@
+name: Frozen all_filters — Multi-Timeframe Data Probe
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - reliable-backtest-engine
+    paths:
+      - 'research/okx_all_filters_data_probe_v1.py'
+      - 'research/okx_all_filters_data_import_v1.py'
+      - '.github/workflows/all-filters-multitimeframe-data.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  collect-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: reliable-backtest-engine
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Compile read-only data tools
+        run: python -m py_compile research/okx_all_filters_data_probe_v1.py research/okx_all_filters_data_import_v1.py
+
+      - name: Collect 15m, 1H, 4H Trade Price and 15m Mark Price
+        run: python research/okx_all_filters_data_probe_v1.py
+
+      - name: Re-verify raw snapshots and create CSV datasets
+        run: |
+          python research/okx_all_filters_data_import_v1.py \
+            --input okx_all_filters_data_probe_artifacts \
+            --output-dir verified_all_filters_datasets
+
+      - name: Upload raw archive and verified datasets
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frozen-all-filters-multitimeframe-data
+          path: |
+            okx_all_filters_data_probe_artifacts/
+            verified_all_filters_datasets/
+          if-no-files-found: warn
+          retention-days: 30
