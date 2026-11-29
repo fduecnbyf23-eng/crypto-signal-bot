@@ -11,9 +11,13 @@
     "target": 1587.4007142857147,
     "target_r": 2.0,
     "risk": 23.13964285714269,
-    "status": "OPEN",
-    "realized_r": null,
-    "paper_only": true
+    "status": "LOSS",
+    "realized_r": -1.0995412835115996,
+    "paper_only": true,
+    "exit_ts": 1795957200000,
+    "exit_price": 1656.8196428571428,
+    "gross_r": -1.0,
+    "cost_r": 0.09954128351159956
   },
   {
     "strategy": "ascending_wedge",
@@ -27,8 +31,12 @@
     "target": 1587.4007142857147,
     "target_r": 2.0,
     "risk": 23.13964285714269,
-    "status": "OPEN",
-    "realized_r": null,
-    "paper_only": true
+    "status": "LOSS",
+    "realized_r": -1.0995412835115996,
+    "paper_only": true,
+    "exit_ts": 1795957200000,
+    "exit_price": 1656.8196428571428,
+    "gross_r": -1.0,
+    "cost_r": 0.09954128351159956
   }
 ]
