@@ -1,5 +1,6 @@
 name: Five Chart Pattern Virtual Paper Simulator
 
+# Isolated live-market observation; virtual orders only, no exchange order endpoints.
 on:
   push:
     branches:
