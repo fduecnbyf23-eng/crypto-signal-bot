@@ -35,12 +35,44 @@ class MarkPriceExecutionTests(unittest.TestCase):
         signal = SimpleNamespace(direction="LONG", entry_index=1, signal_index=0, invalidation=90)
         for step in (3_600_000, 14_400_000):
             with self.subTest(bar_ms=step):
-                trade = [Candle(i * step, 100, 101, 99, 100, 10) for i in range(4)]
+                entry = [Candle(i * step, 100, 101, 99, 100, 10) for i in range(4)]
                 mark = [Candle(i * step, 100, 101, 99, 100, 0) for i in range(4)]
                 settlement = 2 * step + 1_000
-                result = simulate_signal(signal, trade, mark, {settlement: 0.001}, 4, 0.0)
+                result = simulate_signal(signal, entry, mark, mark, {settlement: 0.001}, 4, 0.0)
                 self.assertEqual(result["funding_events"], 1)
                 self.assertAlmostEqual(result["funding_cost_per_unit"], 0.1)
+
+    def test_funding_one_second_after_boundary_is_conservatively_charged_for_intrabar_exit(self):
+        step = 3_600_000
+        entry = [Candle(i * step, 100, 101, 99, 100, 10) for i in range(4)]
+        mark = [
+            Candle(0, 100, 101, 99, 100, 0),
+            Candle(step, 100, 101, 99, 100, 0),
+            Candle(2*step, 100, 101, 75, 80, 0),
+            Candle(3*step, 80, 81, 79, 80, 0),
+        ]
+        signal = SimpleNamespace(direction="SHORT", entry_index=1, signal_index=0, invalidation=110)
+        settlement = 2*step + 1_000
+        result = simulate_signal(signal, entry, mark, mark, {settlement: 0.001}, 4, 0.0)
+        self.assertEqual(result["exit_reason"], "TARGET")
+        self.assertEqual(result["funding_events"], 1)
+        self.assertEqual(result["funding_ambiguous_events"], 1)
+        self.assertAlmostEqual(result["funding_cost_per_unit"], -0.1)
+
+    def test_funding_one_second_after_boundary_is_not_charged_after_gap_exit_at_open(self):
+        step = 3_600_000
+        entry = [Candle(i * step, 100, 101, 99, 100, 10) for i in range(4)]
+        mark = [
+            Candle(0, 100, 101, 99, 100, 0),
+            Candle(step, 100, 101, 99, 100, 0),
+            Candle(2*step, 120, 121, 119, 120, 0),
+            Candle(3*step, 120, 121, 119, 120, 0),
+        ]
+        signal = SimpleNamespace(direction="SHORT", entry_index=1, signal_index=0, invalidation=110)
+        settlement = 2*step + 1_000
+        result = simulate_signal(signal, entry, mark, mark, {settlement: 0.001}, 4, 0.0)
+        self.assertEqual(result["exit_reason"], "STOP_GAP")
+        self.assertEqual(result["funding_events"], 0)
 
 if __name__ == "__main__":
     unittest.main()

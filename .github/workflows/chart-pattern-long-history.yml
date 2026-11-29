@@ -10,6 +10,7 @@ on:
       - "research/audit_mark_price_data.py"
       - "research/chart_pattern_detectors.py"
       - "research/chart_pattern_backtest.py"
+      - "research/chart_pattern_detectors.py"
       - "tests/test_chart_pattern_long_history.py"
       - "tests/test_chart_pattern_detectors.py"
       - "tests/test_chart_pattern_backtest.py"

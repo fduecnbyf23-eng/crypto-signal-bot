@@ -36,12 +36,12 @@ def adverse_fill(price: float, direction: str, is_entry: bool, slip: float) -> f
         return price * (1 + slip if direction == "LONG" else 1 - slip)
     return price * (1 - slip if direction == "LONG" else 1 + slip)
 
-def simulate_signal(signal, trade_bars, mark_bars, funding, segment_end, slip):
+def simulate_signal(signal, entry_bars, trigger_bars, funding_bars, funding, segment_end, slip):
     direction = signal.direction
     entry_i = signal.entry_index
     if entry_i >= segment_end or entry_i >= len(trade_bars):
         return None
-    entry_trade = trade_bars[entry_i].open
+    entry_trade = entry_bars[entry_i].open
     stop = float(signal.invalidation)
     risk = stop - entry_trade if direction == "SHORT" else entry_trade - stop
     if not math.isfinite(risk) or risk <= 0 or entry_trade <= 0:
@@ -56,7 +56,7 @@ def simulate_signal(signal, trade_bars, mark_bars, funding, segment_end, slip):
     exit_mark = None
     exit_reason = None
     for i in range(entry_i, segment_end):
-        m = mark_bars[i]
+        m = trigger_bars[i]
         if direction == "LONG":
             stop_hit, target_hit = m.low <= stop, m.high >= target
             if m.open <= stop:
@@ -83,7 +83,7 @@ def simulate_signal(signal, trade_bars, mark_bars, funding, segment_end, slip):
             exit_i, exit_mark, exit_reason = i, target, "TARGET"
             break
     if exit_i is None:
-        exit_i, exit_mark, exit_reason = segment_end - 1, mark_bars[segment_end - 1].close, "SEGMENT_END"
+        exit_i, exit_mark, exit_reason = segment_end - 1, trigger_bars[segment_end - 1].close, "SEGMENT_END"
 
     exit_fill = adverse_fill(float(exit_mark), direction, False, slip)
     side = 1.0 if direction == "LONG" else -1.0
@@ -91,29 +91,37 @@ def simulate_signal(signal, trade_bars, mark_bars, funding, segment_end, slip):
     fees = FEE_PER_SIDE * (abs(entry_fill) + abs(exit_fill))
 
     # Funding is charged at exact OKX settlement timestamps only while already open.
-    funding_cost, funding_count = 0.0, 0
-    entry_ts, exit_ts = trade_bars[entry_i].ts, mark_bars[exit_i].ts
-    mark_by_ts = {b.ts: b for b in mark_bars}
+    funding_cost, funding_count, funding_ambiguous_count = 0.0, 0, 0
+    entry_ts, exit_ts = entry_bars[entry_i].ts, trigger_bars[exit_i].ts
+    mark_by_ts = {b.ts: b for b in funding_bars}
     if len(mark_bars) < 2:
         raise ValueError("At least two Mark Price candles are required to map funding settlements")
-    bar_ms = mark_bars[1].ts - mark_bars[0].ts
+    bar_ms = funding_bars[1].ts - funding_bars[0].ts
     if bar_ms <= 0:
         raise ValueError("Mark Price candle timestamps are not increasing")
     for ts, rate in funding.items():
-        if entry_ts < ts <= exit_ts:
-            # OKX funding_time may be stamped one second after the candle boundary
-            # (for example 00:00:01). Map it to the candle interval containing the
-            # exact settlement timestamp; retain the exact timestamp for position
-            # open/close eligibility above.
-            candle_ts = (int(ts) // bar_ms) * bar_ms
-            bar = mark_by_ts.get(candle_ts)
-            if bar is None or not (bar.ts <= ts < bar.ts + bar_ms):
-                raise ValueError(
-                    f"Funding timestamp {ts} falls in a missing Mark Price candle interval "
-                    f"starting at {candle_ts}"
-                )
+        if ts <= entry_ts:
+            continue
+        # Funding is mapped to the Mark Price interval containing its exact
+        # settlement timestamp (OKX may use HH:00:01). For an intrabar exit,
+        # OHLC cannot reveal whether settlement preceded the trigger. Charge
+        # settlements in that exit candle conservatively, except gap exits,
+        # which occur at the candle open before a later HH:00:01 settlement.
+        candle_ts = (int(ts) // bar_ms) * bar_ms
+        bar = mark_by_ts.get(candle_ts)
+        if bar is None or not (bar.ts <= ts < bar.ts + bar_ms):
+            raise ValueError(
+                f"Funding timestamp {ts} falls in a missing Mark Price candle interval "
+                f"starting at {candle_ts}"
+            )
+        certain = ts <= exit_ts
+        ambiguous = (exit_ts < ts <= exit_ts + bar_ms
+                     and exit_reason not in ("STOP_GAP", "TARGET_GAP"))
+        if certain or ambiguous:
             funding_cost += side * float(rate) * float(bar.open)
             funding_count += 1
+            if ambiguous:
+                funding_ambiguous_count += 1
     net = gross - fees - funding_cost
     return {
         "signal_ts": trade_bars[signal.signal_index].ts,
@@ -123,7 +131,7 @@ def simulate_signal(signal, trade_bars, mark_bars, funding, segment_end, slip):
         "exit_mark_price": float(exit_mark), "exit_reason": exit_reason,
         "hold_bars": exit_i - entry_i + 1, "gross_pnl_per_unit": gross,
         "fees_per_unit": fees, "funding_cost_per_unit": funding_cost,
-        "funding_events": funding_count, "net_pnl_per_unit": net,
+        "funding_events": funding_count, "funding_ambiguous_events": funding_ambiguous_count, "net_pnl_per_unit": net,
         "net_r": net / risk_unit,
     }
 
@@ -146,16 +154,16 @@ def metrics(trades):
         "status": "RANKABLE" if len(rs) >= 30 else "INCONCLUSIVE_LOW_SAMPLE",
     }
 
-def run_one(trade_bars, mark_bars, signals, funding, start_i, end_i, slip):
+def run_one(entry_bars, trigger_bars, funding_bars, signals, funding, start_i, end_i, slip):
     candidates = sorted((s for s in signals if start_i <= s.entry_index < end_i),
                         key=lambda s: (s.entry_index, s.signal_index))
     trades, next_free, collisions = [], start_i, 0
-    index_by_ts = {b.ts: i for i, b in enumerate(mark_bars)}
+    index_by_ts = {b.ts: i for i, b in enumerate(trigger_bars)}
     for signal in candidates:
         if signal.entry_index < next_free:
             collisions += 1
             continue
-        trade = simulate_signal(signal, trade_bars, mark_bars, funding, end_i, slip)
+        trade = simulate_signal(signal, entry_bars, trigger_bars, funding_bars, funding, end_i, slip)
         if trade is None:
             continue
         trades.append(trade)
@@ -190,34 +198,42 @@ def main():
                 if raw in (None, ""):
                     raise SystemExit(f"Missing funding rate: {symbol} {row.get('fundingTime')}")
                 funding[int(row["fundingTime"])] = float(raw)
-            signals = detect(trade_bars, max_span=120 if timeframe == "1H" else 90)
             n = len(trade_bars)
             splits = [("train", 0, int(n * .60)), ("validation", int(n * .60), int(n * .80)), ("holdout", int(n * .80), n)]
-            for pattern in PATTERNS:
-                for direction in DIRECTIONS[pattern]:
-                    own = [s for s in signals if s.pattern == pattern and s.direction == direction]
-                    for split, start_i, end_i in splits:
-                        for cost_name, slip in (("baseline", BASE_SLIPPAGE), ("stress", STRESS_SLIPPAGE)):
-                            trades, collisions = run_one(trade_bars, mark_bars, own, funding, start_i, end_i, slip)
-                            all_groups.append({
-                                "symbol": symbol, "timeframe": timeframe, "pattern": pattern,
-                                "direction": direction, "split": split, "cost_scenario": cost_name,
-                                "collisions_skipped": collisions, **metrics(trades),
-                            })
-                            for t in trades:
-                                all_trades.append({"symbol": symbol, "timeframe": timeframe,
-                                    "pattern": pattern, "split": split, "cost_scenario": cost_name, **t})
+            price_bases = (
+                ("trade_price", trade_bars, trade_bars, trade_bars),
+                ("mark_price", mark_bars, mark_bars, mark_bars),
+                ("trade_signal_mark_execution", trade_bars, trade_bars, mark_bars),
+            )
+            for price_basis, signal_bars, entry_bars, trigger_bars in price_bases:
+                signals = detect(signal_bars, max_span=120 if timeframe == "1H" else 90)
+                for pattern in PATTERNS:
+                    for direction in DIRECTIONS[pattern]:
+                        own = [s for s in signals if s.pattern == pattern and s.direction == direction]
+                        for split, start_i, end_i in splits:
+                            for cost_name, slip in (("baseline", BASE_SLIPPAGE), ("stress", STRESS_SLIPPAGE)):
+                                trades, collisions = run_one(entry_bars, trigger_bars, mark_bars, own, funding, start_i, end_i, slip)
+                                all_groups.append({
+                                    "symbol": symbol, "timeframe": timeframe, "price_basis": price_basis,
+                                    "pattern": pattern, "direction": direction, "split": split,
+                                    "cost_scenario": cost_name, "collisions_skipped": collisions, **metrics(trades),
+                                })
+                                for t in trades:
+                                    all_trades.append({"symbol": symbol, "timeframe": timeframe,
+                                        "price_basis": price_basis, "pattern": pattern, "split": split,
+                                        "cost_scenario": cost_name, **t})
     summary = {
         "generated_at_utc": manifest.get("generated_at_utc"),
         "data_days": manifest.get("days_requested"),
         "price_model": {
             "entry": "Trade Price next-candle open",
-            "stop_target_trigger": "Mark Price OHLC",
+            "price_basis_modes": ["Trade Price signals/entry/exits", "Mark Price signals/entry/exits", "Trade Price signals/entry with Mark Price exits"],
+            "funding": "exact OKX settlement timestamps; Mark Price open notional; conservative charge for settlement in intrabar exit candle",
             "exit_valuation": "Mark Price trigger/open/close",
             "fee_per_side": FEE_PER_SIDE,
             "baseline_slippage_per_side": BASE_SLIPPAGE,
             "stress_slippage_per_side": STRESS_SLIPPAGE,
-            "funding": "exact OKX settlement timestamps; Mark Price open notional",
+            "funding": "exact OKX settlement timestamps; Mark Price open notional; conservative charge for settlement in intrabar exit candle",
         },
         "split_policy": "chronological 60% train / 20% validation / 20% holdout; detector parameters frozen",
         "minimum_sample_for_ranking": 30,
