@@ -5,22 +5,10 @@
   "accounts": {
     "DONCHIAN_ENSEMBLE_BTC_1H": {
       "starting_balance_usdt": 1000.0,
-      "balance_usdt": 999.8080544090229,
-      "realized_pnl_usdt": -0.1919455909771218,
-      "last_processed_candle": 1795953600000,
-      "position": {
-        "entry_ts": 1795942800000,
-        "entry_time_utc": "2026-11-29T09:00:00+00:00",
-        "entry_fill": 58679.16182,
-        "qty": 0.00017041824882699049,
-        "stop": 59339.59878477688,
-        "target": null,
-        "entry_fee": 0.005,
-        "funding_usdt": 0.0,
-        "last_funding_time": 1795942800000,
-        "direction": "SHORT",
-        "exit_period": 20
-      },
+      "balance_usdt": 999.6834241014122,
+      "realized_pnl_usdt": -0.3165758985877587,
+      "last_processed_candle": 1795960800000,
+      "position": null,
       "pending_signal": null,
       "trades": [
         {
@@ -39,9 +27,26 @@
           "funding_usdt": -5.67e-06,
           "net_pnl_usdt": -0.19194559,
           "balance_after_usdt": 999.80805441
+        },
+        {
+          "strategy_id": "DONCHIAN_ENSEMBLE_BTC_1H",
+          "symbol": "BTC-USDT-SWAP",
+          "direction": "SHORT",
+          "entry_time_utc": "2026-11-29T09:00:00+00:00",
+          "exit_time_utc": "2026-11-29T14:00:00+00:00",
+          "entry_price": 58679.16182,
+          "exit_price": 59351.4667045338,
+          "stop": 59339.59878477688,
+          "target": null,
+          "exit_reason": "STOP",
+          "gross_pnl_usdt": -0.11457302,
+          "fees_usdt": 0.01005729,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": -0.12463031,
+          "balance_after_usdt": 999.6834241
         }
       ],
-      "latest_closed_candle_utc": "2026-11-29T12:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T14:00:00+00:00"
     },
     "DONCHIAN_ENSEMBLE_BTC_4H": {
       "starting_balance_usdt": 1000.0,
@@ -55,22 +60,10 @@
     },
     "DONCHIAN_ENSEMBLE_ETH_1H": {
       "starting_balance_usdt": 1000.0,
-      "balance_usdt": 1000.001987426988,
-      "realized_pnl_usdt": 0.001987426987995273,
-      "last_processed_candle": 1795953600000,
-      "position": {
-        "entry_ts": 1795942800000,
-        "entry_time_utc": "2026-11-29T09:00:00+00:00",
-        "entry_fill": 1624.5550240000002,
-        "qty": 0.006155531731623268,
-        "stop": 1647.2813852901277,
-        "target": null,
-        "entry_fee": 0.005,
-        "funding_usdt": 0.0,
-        "last_funding_time": 1795942800000,
-        "direction": "SHORT",
-        "exit_period": 20
-      },
+      "balance_usdt": 999.8499956499463,
+      "realized_pnl_usdt": -0.1500043500536482,
+      "last_processed_candle": 1795960800000,
+      "position": null,
       "pending_signal": null,
       "trades": [
         {
@@ -89,9 +82,26 @@
           "funding_usdt": 0.00061727,
           "net_pnl_usdt": 0.00198743,
           "balance_after_usdt": 1000.00198743
+        },
+        {
+          "strategy_id": "DONCHIAN_ENSEMBLE_ETH_1H",
+          "symbol": "ETH-USDT-SWAP",
+          "direction": "SHORT",
+          "entry_time_utc": "2026-11-29T09:00:00+00:00",
+          "exit_time_utc": "2026-11-29T14:00:00+00:00",
+          "entry_price": 1624.555024,
+          "exit_price": 1647.6108415672,
+          "stop": 1647.2813852901277,
+          "target": null,
+          "exit_reason": "STOP",
+          "gross_pnl_usdt": -0.14192082,
+          "fees_usdt": 0.01007096,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": -0.15199178,
+          "balance_after_usdt": 999.84999565
         }
       ],
-      "latest_closed_candle_utc": "2026-11-29T12:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T14:00:00+00:00"
     },
     "DONCHIAN_ENSEMBLE_ETH_4H": {
       "starting_balance_usdt": 1000.0,
@@ -105,21 +115,21 @@
     },
     "DONCHIAN_ENSEMBLE_SOL_1H": {
       "starting_balance_usdt": 1000.0,
-      "balance_usdt": 999.8986593117089,
-      "realized_pnl_usdt": -0.10134068829107612,
-      "last_processed_candle": 1795953600000,
+      "balance_usdt": 999.7275305689905,
+      "realized_pnl_usdt": -0.27246943100950144,
+      "last_processed_candle": 1795960800000,
       "position": {
-        "entry_ts": 1795942800000,
-        "entry_time_utc": "2026-11-29T09:00:00+00:00",
-        "entry_fill": 69.726052,
-        "qty": 0.14341841697849178,
-        "stop": 70.83481068438782,
+        "entry_ts": 1795960800000,
+        "entry_time_utc": "2026-11-29T14:00:00+00:00",
+        "entry_fill": 71.61431999999999,
+        "qty": 0.139636877093855,
+        "stop": 70.32239987673138,
         "target": null,
         "entry_fee": 0.005,
         "funding_usdt": 0.0,
-        "last_funding_time": 1795942800000,
-        "direction": "SHORT",
-        "exit_period": 20
+        "last_funding_time": 1795960800000,
+        "direction": "LONG",
+        "exit_period": 10
       },
       "pending_signal": null,
       "trades": [
@@ -139,9 +149,26 @@
           "funding_usdt": 0.00101037,
           "net_pnl_usdt": -0.10134069,
           "balance_after_usdt": 999.89865931
+        },
+        {
+          "strategy_id": "DONCHIAN_ENSEMBLE_SOL_1H",
+          "symbol": "SOL-USDT-SWAP",
+          "direction": "SHORT",
+          "entry_time_utc": "2026-11-29T09:00:00+00:00",
+          "exit_time_utc": "2026-11-29T14:00:00+00:00",
+          "entry_price": 69.726052,
+          "exit_price": 70.8489776465,
+          "stop": 70.83481068438782,
+          "target": null,
+          "exit_reason": "STOP",
+          "gross_pnl_usdt": -0.16104822,
+          "fees_usdt": 0.01008052,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": -0.17112874,
+          "balance_after_usdt": 999.72753057
         }
       ],
-      "latest_closed_candle_utc": "2026-11-29T12:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T14:00:00+00:00"
     },
     "DONCHIAN_ENSEMBLE_SOL_4H": {
       "starting_balance_usdt": 1000.0,
@@ -155,22 +182,10 @@
     },
     "DONCHIAN_ENSEMBLE_BNB_1H": {
       "starting_balance_usdt": 1000.0,
-      "balance_usdt": 999.8368312991605,
-      "realized_pnl_usdt": -0.16316870083947033,
-      "last_processed_candle": 1795953600000,
-      "position": {
-        "entry_ts": 1795942800000,
-        "entry_time_utc": "2026-11-29T09:00:00+00:00",
-        "entry_fill": 545.94079,
-        "qty": 0.01831700467004856,
-        "stop": 551.5255130381126,
-        "target": null,
-        "entry_fee": 0.005,
-        "funding_usdt": 0.0,
-        "last_funding_time": 1795942800000,
-        "direction": "SHORT",
-        "exit_period": 10
-      },
+      "balance_usdt": 999.7224632841824,
+      "realized_pnl_usdt": -0.2775367158176268,
+      "last_processed_candle": 1795960800000,
+      "position": null,
       "pending_signal": null,
       "trades": [
         {
@@ -189,9 +204,26 @@
           "funding_usdt": 0.0,
           "net_pnl_usdt": -0.1631687,
           "balance_after_usdt": 999.8368313
+        },
+        {
+          "strategy_id": "DONCHIAN_ENSEMBLE_BNB_1H",
+          "symbol": "BNB-USDT-SWAP",
+          "direction": "SHORT",
+          "entry_time_utc": "2026-11-29T09:00:00+00:00",
+          "exit_time_utc": "2026-11-29T14:00:00+00:00",
+          "entry_price": 545.94079,
+          "exit_price": 551.6358181407,
+          "stop": 551.5255130381126,
+          "target": null,
+          "exit_reason": "STOP",
+          "gross_pnl_usdt": -0.10431586,
+          "fees_usdt": 0.01005216,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": -0.11436801,
+          "balance_after_usdt": 999.72246328
         }
       ],
-      "latest_closed_candle_utc": "2026-11-29T12:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T14:00:00+00:00"
     },
     "DONCHIAN_ENSEMBLE_BNB_4H": {
       "starting_balance_usdt": 1000.0,
@@ -205,22 +237,10 @@
     },
     "DONCHIAN_ENSEMBLE_XRP_1H": {
       "starting_balance_usdt": 1000.0,
-      "balance_usdt": 999.8212115248185,
-      "realized_pnl_usdt": -0.17878847518148153,
-      "last_processed_candle": 1795953600000,
-      "position": {
-        "entry_ts": 1795791600000,
-        "entry_time_utc": "2026-11-27T15:00:00+00:00",
-        "entry_fill": 0.9378124,
-        "qty": 10.663113432921126,
-        "stop": 0.9565235567604408,
-        "target": null,
-        "entry_fee": 0.005,
-        "funding_usdt": 0.0025347656555960003,
-        "last_funding_time": 1795939200000,
-        "direction": "SHORT",
-        "exit_period": 10
-      },
+      "balance_usdt": 999.7745305802745,
+      "realized_pnl_usdt": -0.22546941972549447,
+      "last_processed_candle": 1795960800000,
+      "position": null,
       "pending_signal": null,
       "trades": [
         {
@@ -239,9 +259,26 @@
           "funding_usdt": 0.0,
           "net_pnl_usdt": -0.17878848,
           "balance_after_usdt": 999.82121152
+        },
+        {
+          "strategy_id": "DONCHIAN_ENSEMBLE_XRP_1H",
+          "symbol": "XRP-USDT-SWAP",
+          "direction": "SHORT",
+          "entry_time_utc": "2026-11-27T15:00:00+00:00",
+          "exit_time_utc": "2026-11-29T14:00:00+00:00",
+          "entry_price": 0.9378124,
+          "exit_price": 0.94148826,
+          "stop": 0.9565235567604408,
+          "target": null,
+          "exit_reason": "CHANNEL_EXIT",
+          "gross_pnl_usdt": -0.03919611,
+          "fees_usdt": 0.0100196,
+          "funding_usdt": 0.00253477,
+          "net_pnl_usdt": -0.04668094,
+          "balance_after_usdt": 999.77453058
         }
       ],
-      "latest_closed_candle_utc": "2026-11-29T12:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T14:00:00+00:00"
     },
     "DONCHIAN_ENSEMBLE_XRP_4H": {
       "starting_balance_usdt": 1000.0,
@@ -255,22 +292,10 @@
     },
     "TURTLE_STYLE_BTC_1H": {
       "starting_balance_usdt": 1000.0,
-      "balance_usdt": 999.6421528368561,
-      "realized_pnl_usdt": -0.35784716314392395,
-      "last_processed_candle": 1795953600000,
-      "position": {
-        "entry_ts": 1795942800000,
-        "entry_time_utc": "2026-11-29T09:00:00+00:00",
-        "entry_fill": 58679.16182,
-        "qty": 0.00017041824882699049,
-        "stop": 59339.59878477688,
-        "target": null,
-        "entry_fee": 0.005,
-        "funding_usdt": 0.0,
-        "last_funding_time": 1795942800000,
-        "direction": "SHORT",
-        "exit_period": 20
-      },
+      "balance_usdt": 999.5175225292454,
+      "realized_pnl_usdt": -0.4824774707545609,
+      "last_processed_candle": 1795960800000,
+      "position": null,
       "pending_signal": null,
       "trades": [
         {
@@ -306,9 +331,26 @@
           "funding_usdt": -5.67e-06,
           "net_pnl_usdt": -0.19194559,
           "balance_after_usdt": 999.64215284
+        },
+        {
+          "strategy_id": "TURTLE_STYLE_BTC_1H",
+          "symbol": "BTC-USDT-SWAP",
+          "direction": "SHORT",
+          "entry_time_utc": "2026-11-29T09:00:00+00:00",
+          "exit_time_utc": "2026-11-29T14:00:00+00:00",
+          "entry_price": 58679.16182,
+          "exit_price": 59351.4667045338,
+          "stop": 59339.59878477688,
+          "target": null,
+          "exit_reason": "STOP",
+          "gross_pnl_usdt": -0.11457302,
+          "fees_usdt": 0.01005729,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": -0.12463031,
+          "balance_after_usdt": 999.51752253
         }
       ],
-      "latest_closed_candle_utc": "2026-11-29T12:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T14:00:00+00:00"
     },
     "TURTLE_STYLE_BTC_4H": {
       "starting_balance_usdt": 1000.0,
@@ -322,22 +364,10 @@
     },
     "TURTLE_STYLE_ETH_1H": {
       "starting_balance_usdt": 1000.0,
-      "balance_usdt": 999.8118979310398,
-      "realized_pnl_usdt": -0.18810206896018575,
-      "last_processed_candle": 1795953600000,
-      "position": {
-        "entry_ts": 1795942800000,
-        "entry_time_utc": "2026-11-29T09:00:00+00:00",
-        "entry_fill": 1624.5550240000002,
-        "qty": 0.006155531731623268,
-        "stop": 1647.2813852901277,
-        "target": null,
-        "entry_fee": 0.005,
-        "funding_usdt": 0.0,
-        "last_funding_time": 1795942800000,
-        "direction": "SHORT",
-        "exit_period": 20
-      },
+      "balance_usdt": 999.6599061539981,
+      "realized_pnl_usdt": -0.34009384600182924,
+      "last_processed_candle": 1795960800000,
+      "position": null,
       "pending_signal": null,
       "trades": [
         {
@@ -373,9 +403,26 @@
           "funding_usdt": 0.00061727,
           "net_pnl_usdt": 0.00198743,
           "balance_after_usdt": 999.81189793
+        },
+        {
+          "strategy_id": "TURTLE_STYLE_ETH_1H",
+          "symbol": "ETH-USDT-SWAP",
+          "direction": "SHORT",
+          "entry_time_utc": "2026-11-29T09:00:00+00:00",
+          "exit_time_utc": "2026-11-29T14:00:00+00:00",
+          "entry_price": 1624.555024,
+          "exit_price": 1647.6108415672,
+          "stop": 1647.2813852901277,
+          "target": null,
+          "exit_reason": "STOP",
+          "gross_pnl_usdt": -0.14192082,
+          "fees_usdt": 0.01007096,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": -0.15199178,
+          "balance_after_usdt": 999.65990615
         }
       ],
-      "latest_closed_candle_utc": "2026-11-29T12:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T14:00:00+00:00"
     },
     "TURTLE_STYLE_ETH_4H": {
       "starting_balance_usdt": 1000.0,
@@ -389,21 +436,21 @@
     },
     "TURTLE_STYLE_SOL_1H": {
       "starting_balance_usdt": 1000.0,
-      "balance_usdt": 999.7799849781642,
-      "realized_pnl_usdt": -0.22001502183577842,
-      "last_processed_candle": 1795953600000,
+      "balance_usdt": 999.6088562354457,
+      "realized_pnl_usdt": -0.39114376455420374,
+      "last_processed_candle": 1795960800000,
       "position": {
-        "entry_ts": 1795942800000,
-        "entry_time_utc": "2026-11-29T09:00:00+00:00",
-        "entry_fill": 69.726052,
-        "qty": 0.14341841697849178,
-        "stop": 70.83481068438782,
+        "entry_ts": 1795960800000,
+        "entry_time_utc": "2026-11-29T14:00:00+00:00",
+        "entry_fill": 71.61431999999999,
+        "qty": 0.139636877093855,
+        "stop": 70.32239987673138,
         "target": null,
         "entry_fee": 0.005,
         "funding_usdt": 0.0,
-        "last_funding_time": 1795942800000,
-        "direction": "SHORT",
-        "exit_period": 20
+        "last_funding_time": 1795960800000,
+        "direction": "LONG",
+        "exit_period": 10
       },
       "pending_signal": null,
       "trades": [
@@ -440,9 +487,26 @@
           "funding_usdt": 0.00101037,
           "net_pnl_usdt": -0.10134069,
           "balance_after_usdt": 999.77998498
+        },
+        {
+          "strategy_id": "TURTLE_STYLE_SOL_1H",
+          "symbol": "SOL-USDT-SWAP",
+          "direction": "SHORT",
+          "entry_time_utc": "2026-11-29T09:00:00+00:00",
+          "exit_time_utc": "2026-11-29T14:00:00+00:00",
+          "entry_price": 69.726052,
+          "exit_price": 70.8489776465,
+          "stop": 70.83481068438782,
+          "target": null,
+          "exit_reason": "STOP",
+          "gross_pnl_usdt": -0.16104822,
+          "fees_usdt": 0.01008052,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": -0.17112874,
+          "balance_after_usdt": 999.60885624
         }
       ],
-      "latest_closed_candle_utc": "2026-11-29T12:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T14:00:00+00:00"
     },
     "TURTLE_STYLE_SOL_4H": {
       "starting_balance_usdt": 1000.0,
@@ -456,22 +520,10 @@
     },
     "TURTLE_STYLE_BNB_1H": {
       "starting_balance_usdt": 1000.0,
-      "balance_usdt": 999.6909761606281,
-      "realized_pnl_usdt": -0.30902383937181865,
-      "last_processed_candle": 1795953600000,
-      "position": {
-        "entry_ts": 1795942800000,
-        "entry_time_utc": "2026-11-29T09:00:00+00:00",
-        "entry_fill": 545.94079,
-        "qty": 0.01831700467004856,
-        "stop": 551.5255130381126,
-        "target": null,
-        "entry_fee": 0.005,
-        "funding_usdt": 0.0,
-        "last_funding_time": 1795942800000,
-        "direction": "SHORT",
-        "exit_period": 10
-      },
+      "balance_usdt": 999.57660814565,
+      "realized_pnl_usdt": -0.4233918543499751,
+      "last_processed_candle": 1795960800000,
+      "position": null,
       "pending_signal": null,
       "trades": [
         {
@@ -507,9 +559,26 @@
           "funding_usdt": 0.0,
           "net_pnl_usdt": -0.1631687,
           "balance_after_usdt": 999.69097616
+        },
+        {
+          "strategy_id": "TURTLE_STYLE_BNB_1H",
+          "symbol": "BNB-USDT-SWAP",
+          "direction": "SHORT",
+          "entry_time_utc": "2026-11-29T09:00:00+00:00",
+          "exit_time_utc": "2026-11-29T14:00:00+00:00",
+          "entry_price": 545.94079,
+          "exit_price": 551.6358181407,
+          "stop": 551.5255130381126,
+          "target": null,
+          "exit_reason": "STOP",
+          "gross_pnl_usdt": -0.10431586,
+          "fees_usdt": 0.01005216,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": -0.11436801,
+          "balance_after_usdt": 999.57660815
         }
       ],
-      "latest_closed_candle_utc": "2026-11-29T12:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T14:00:00+00:00"
     },
     "TURTLE_STYLE_BNB_4H": {
       "starting_balance_usdt": 1000.0,
@@ -523,22 +592,10 @@
     },
     "TURTLE_STYLE_XRP_1H": {
       "starting_balance_usdt": 1000.0,
-      "balance_usdt": 999.8180252445483,
-      "realized_pnl_usdt": -0.18197475545176972,
-      "last_processed_candle": 1795953600000,
-      "position": {
-        "entry_ts": 1795791600000,
-        "entry_time_utc": "2026-11-27T15:00:00+00:00",
-        "entry_fill": 0.9378124,
-        "qty": 10.663113432921126,
-        "stop": 0.9565235567604408,
-        "target": null,
-        "entry_fee": 0.005,
-        "funding_usdt": 0.0025347656555960003,
-        "last_funding_time": 1795939200000,
-        "direction": "SHORT",
-        "exit_period": 10
-      },
+      "balance_usdt": 999.7713443000042,
+      "realized_pnl_usdt": -0.22865569999578267,
+      "last_processed_candle": 1795960800000,
+      "position": null,
       "pending_signal": null,
       "trades": [
         {
@@ -557,9 +614,26 @@
           "funding_usdt": -0.00059723,
           "net_pnl_usdt": -0.18197476,
           "balance_after_usdt": 999.81802524
+        },
+        {
+          "strategy_id": "TURTLE_STYLE_XRP_1H",
+          "symbol": "XRP-USDT-SWAP",
+          "direction": "SHORT",
+          "entry_time_utc": "2026-11-27T15:00:00+00:00",
+          "exit_time_utc": "2026-11-29T14:00:00+00:00",
+          "entry_price": 0.9378124,
+          "exit_price": 0.94148826,
+          "stop": 0.9565235567604408,
+          "target": null,
+          "exit_reason": "CHANNEL_EXIT",
+          "gross_pnl_usdt": -0.03919611,
+          "fees_usdt": 0.0100196,
+          "funding_usdt": 0.00253477,
+          "net_pnl_usdt": -0.04668094,
+          "balance_after_usdt": 999.7713443
         }
       ],
-      "latest_closed_candle_utc": "2026-11-29T12:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T14:00:00+00:00"
     },
     "TURTLE_STYLE_XRP_4H": {
       "starting_balance_usdt": 1000.0,
@@ -599,22 +673,10 @@
     },
     "HOLY_GRAIL_BTC_1H": {
       "starting_balance_usdt": 1000.0,
-      "balance_usdt": 1000.1372422773829,
-      "realized_pnl_usdt": 0.13724227738288425,
-      "last_processed_candle": 1795953600000,
-      "position": {
-        "entry_ts": 1795942800000,
-        "entry_time_utc": "2026-11-29T09:00:00+00:00",
-        "entry_fill": 58679.16182,
-        "qty": 0.00017041824882699049,
-        "stop": 59174.489543582655,
-        "target": 57688.506372834694,
-        "entry_fee": 0.005,
-        "funding_usdt": 0.0,
-        "last_funding_time": 1795942800000,
-        "direction": "SHORT",
-        "exit_period": 0
-      },
+      "balance_usdt": 1000.040769296675,
+      "realized_pnl_usdt": 0.04076929667490656,
+      "last_processed_candle": 1795960800000,
+      "position": null,
       "pending_signal": null,
       "trades": [
         {
@@ -633,9 +695,26 @@
           "funding_usdt": 0.0,
           "net_pnl_usdt": 0.13724228,
           "balance_after_usdt": 1000.13724228
+        },
+        {
+          "strategy_id": "HOLY_GRAIL_BTC_1H",
+          "symbol": "BTC-USDT-SWAP",
+          "direction": "SHORT",
+          "entry_time_utc": "2026-11-29T09:00:00+00:00",
+          "exit_time_utc": "2026-11-29T14:00:00+00:00",
+          "entry_price": 58679.16182,
+          "exit_price": 59186.3244414914,
+          "stop": 59174.489543582655,
+          "target": 57688.506372834694,
+          "exit_reason": "STOP",
+          "gross_pnl_usdt": -0.08642977,
+          "fees_usdt": 0.01004321,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": -0.09647298,
+          "balance_after_usdt": 1000.0407693
         }
       ],
-      "latest_closed_candle_utc": "2026-11-29T12:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T14:00:00+00:00"
     },
     "HOLY_GRAIL_BTC_4H": {
       "starting_balance_usdt": 1000.0,
@@ -649,22 +728,10 @@
     },
     "HOLY_GRAIL_ETH_1H": {
       "starting_balance_usdt": 1000.0,
-      "balance_usdt": 1000.1685579626626,
-      "realized_pnl_usdt": 0.16855796266259296,
-      "last_processed_candle": 1795953600000,
-      "position": {
-        "entry_ts": 1795942800000,
-        "entry_time_utc": "2026-11-29T09:00:00+00:00",
-        "entry_fill": 1624.5550240000002,
-        "qty": 0.006155531731623268,
-        "stop": 1641.5997949675957,
-        "target": 1590.4654820648093,
-        "entry_fee": 0.005,
-        "funding_usdt": 0.0,
-        "last_funding_time": 1795942800000,
-        "direction": "SHORT",
-        "exit_period": 0
-      },
+      "balance_usdt": 1000.0515638798813,
+      "realized_pnl_usdt": 0.05156387988136102,
+      "last_processed_candle": 1795960800000,
+      "position": null,
       "pending_signal": null,
       "trades": [
         {
@@ -683,9 +750,26 @@
           "funding_usdt": 0.0,
           "net_pnl_usdt": 0.16855796,
           "balance_after_usdt": 1000.16855796
+        },
+        {
+          "strategy_id": "HOLY_GRAIL_ETH_1H",
+          "symbol": "ETH-USDT-SWAP",
+          "direction": "SHORT",
+          "entry_time_utc": "2026-11-29T09:00:00+00:00",
+          "exit_time_utc": "2026-11-29T14:00:00+00:00",
+          "entry_price": 1624.555024,
+          "exit_price": 1641.9281149266,
+          "stop": 1641.5997949675957,
+          "target": 1590.4654820648093,
+          "exit_reason": "STOP",
+          "gross_pnl_usdt": -0.10694061,
+          "fees_usdt": 0.01005347,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": -0.11699408,
+          "balance_after_usdt": 1000.05156388
         }
       ],
-      "latest_closed_candle_utc": "2026-11-29T12:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T14:00:00+00:00"
     },
     "HOLY_GRAIL_ETH_4H": {
       "starting_balance_usdt": 1000.0,
@@ -701,7 +785,7 @@
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 999.8686531929612,
       "realized_pnl_usdt": -0.13134680703882137,
-      "last_processed_candle": 1795953600000,
+      "last_processed_candle": 1795960800000,
       "position": null,
       "pending_signal": null,
       "trades": [
@@ -723,7 +807,7 @@
           "balance_after_usdt": 999.86865319
         }
       ],
-      "latest_closed_candle_utc": "2026-11-29T12:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T14:00:00+00:00"
     },
     "HOLY_GRAIL_SOL_4H": {
       "starting_balance_usdt": 1000.0,
@@ -739,7 +823,7 @@
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1000.1598467971826,
       "realized_pnl_usdt": 0.15984679718261752,
-      "last_processed_candle": 1795953600000,
+      "last_processed_candle": 1795960800000,
       "position": null,
       "pending_signal": null,
       "trades": [
@@ -761,7 +845,7 @@
           "balance_after_usdt": 1000.1598468
         }
       ],
-      "latest_closed_candle_utc": "2026-11-29T12:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T14:00:00+00:00"
     },
     "HOLY_GRAIL_BNB_4H": {
       "starting_balance_usdt": 1000.0,
@@ -777,11 +861,11 @@
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1000.0,
       "realized_pnl_usdt": 0.0,
-      "last_processed_candle": 1795953600000,
+      "last_processed_candle": 1795960800000,
       "position": null,
       "pending_signal": null,
       "trades": [],
-      "latest_closed_candle_utc": "2026-11-29T12:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-29T14:00:00+00:00"
     },
     "HOLY_GRAIL_XRP_4H": {
       "starting_balance_usdt": 1000.0,
