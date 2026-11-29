@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fail-closed audit that Mark Price candles align exactly with Trade Price candles."""
 from __future__ import annotations
+import argparse
 import json
 from pathlib import Path
 
@@ -8,7 +9,10 @@ SYMBOLS = ["BTC-USDT-SWAP", "ETH-USDT-SWAP", "SOL-USDT-SWAP", "BNB-USDT-SWAP", "
 BARS = {"1H": 3_600_000, "4H": 14_400_000}
 
 def main() -> None:
-    root = Path("chart-pattern-data")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("directory", nargs="?", default="chart-pattern-data")
+    args = parser.parse_args()
+    root = Path(args.directory)
     report_path = root / "audit_report.json"
     report = json.loads(report_path.read_text(encoding="utf-8"))
     errors = []
