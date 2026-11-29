@@ -9,6 +9,8 @@ on:
       - "research/chart_pattern_detectors.py"
       - "tests/test_chart_pattern_backtest.py"
       - "tests/test_chart_pattern_detectors.py"
+      - "research/merge_chart_pattern_archives.py"
+      - "tests/test_chart_pattern_merge.py"
       - ".github/workflows/chart-pattern-long-history-replay-from-archive.yml"
   workflow_dispatch:
 
@@ -48,6 +50,20 @@ jobs:
             --name chart-pattern-okx-long-history-jul2023-oct2026 \
             --dir .
           test -f chart-pattern-data-long/manifest.json
+      - name: Restore verified 85-day extension through November 29
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 46248844994 \
+            --repo "$GITHUB_REPOSITORY" \
+            --name chart-pattern-okx-replay-85-days \
+            --dir archive-85d
+          test -f archive-85d/chart-pattern-data/manifest.json
+      - name: Merge archives after exact overlap validation
+        run: |
+          python research/merge_chart_pattern_archives.py \
+            --base chart-pattern-data-long \
+            --extension archive-85d/chart-pattern-data
       - name: Re-audit Trade Price candles and funding
         run: python research/audit_chart_pattern_data.py chart-pattern-data-long
       - name: Re-audit exact Trade and Mark candle alignment
