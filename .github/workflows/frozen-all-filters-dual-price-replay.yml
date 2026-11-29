@@ -1,0 +1,55 @@
+name: Frozen all_filters — Dual Price Historical Replay
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - reliable-backtest-engine
+    paths:
+      - 'research/frozen_all_filters_dual_price_replay_v1.py'
+      - 'research/portfolio_simulator_v2.py'
+      - '.github/workflows/frozen-all-filters-dual-price-replay.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  frozen-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: reliable-backtest-engine
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Download verified multi-timeframe data artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: frozen-all-filters-multitimeframe-data
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 46245213796
+          path: inputs
+
+      - name: Compile frozen replay
+        run: python -m py_compile research/frozen_all_filters_dual_price_replay_v1.py research/portfolio_simulator_v2.py
+
+      - name: Run frozen all_filters dual-price replay
+        run: |
+          python -m research.frozen_all_filters_dual_price_replay_v1 \
+            --data-dir inputs/verified_all_filters_datasets \
+            --output-dir frozen_all_filters_results
+
+      - name: Upload historical replay report and trades
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frozen-all-filters-dual-price-replay
+          path: frozen_all_filters_results/
+          if-no-files-found: warn
+          retention-days: 30
