@@ -78,6 +78,8 @@ class SimConfig:
     max_leverage: float = 1.0
     require_liquidation_model: bool = False
     require_mark_price_data: bool = False
+    discard_signals_while_position_open: bool = False
+    daily_entry_utc_offset_ms: int = 0
 
     def validate(self) -> None:
         if not 0 < self.risk_fraction < 1:
@@ -96,6 +98,8 @@ class SimConfig:
             raise ValueError("max_leverage must be between 1 and 20")
         if self.expected_interval_ms is not None and self.expected_interval_ms <= 0:
             raise ValueError("expected_interval_ms must be positive")
+        if self.daily_entry_utc_offset_ms < 0:
+            raise ValueError("daily_entry_utc_offset_ms must be non-negative")
 
 
 @dataclass
@@ -284,6 +288,7 @@ def simulate_portfolio(
 
     for ts in timeline:
         current = by_time[ts]
+        exited_this_timestamp: set[str] = set()
         # Mark every instrument at the same event time before processing any entry;
         # this avoids symbol-order bias in cross-portfolio collateral calculations.
         for symbol, candle in current.items():
@@ -344,12 +349,13 @@ def simulate_portfolio(
                         ts, pos.entry_price, exit_price, pos.quantity, gross, total_fees,
                         pos.funding_cashflow, net, reason))
                     del positions[symbol]
+                    exited_this_timestamp.add(symbol)
                 else:
                     # Entry fee already deducted from cash; unrealized PnL is marked below.
                     pass
             if symbol not in positions and symbol in pending:
                 for sig in pending.pop(symbol):
-                    day = str(ts // 86_400_000)
+                    day = str((ts + config.daily_entry_utc_offset_ms) // 86_400_000)
                     day_key = (symbol, day)
                     total_day = sum(v for (s, d), v in daily_entries.items() if d == day)
                     if total_day >= config.max_entries_per_utc_day:
@@ -440,7 +446,15 @@ def simulate_portfolio(
                             exit_price, qty, gross, fee + exit_fee, 0.0, net, reason))
                         del positions[symbol]
             # New signals created at this candle close are queued for the next bar.
-            pending.setdefault(symbol, []).extend(signal_map.get((symbol, ts), ()))
+            new_signals = signal_map.get((symbol, ts), ())
+            if config.discard_signals_while_position_open and (
+                symbol in positions or symbol in exited_this_timestamp
+            ):
+                result.rejected_signals.extend(
+                    (sig, "SIGNAL_WHILE_POSITION_OPEN_OR_EXITED") for sig in new_signals
+                )
+            else:
+                pending.setdefault(symbol, []).extend(new_signals)
             mark_candle = (
                 mark_bars[symbol][ts] if mark_candles is not None else None
             )
