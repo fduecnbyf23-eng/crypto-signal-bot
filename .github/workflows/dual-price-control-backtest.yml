@@ -1,0 +1,74 @@
+name: Dual Price — Historical Data Integration Control
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - reliable-backtest-engine
+    paths:
+      - 'research/okx_dual_price_dataset_v1.py'
+      - 'research/dual_price_control_run_v1.py'
+      - '.github/workflows/dual-price-control-backtest.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  dual-price-control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: reliable-backtest-engine
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Download frozen mark-price probe artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: okx-public-data-probe
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 46187393300
+          path: inputs/mark
+
+      - name: Download frozen trade-price probe artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: okx-trade-price-probe
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 46243963188
+          path: inputs/trade
+
+      - name: Compile integration modules
+        run: python -m py_compile research/okx_dual_price_dataset_v1.py research/dual_price_control_run_v1.py
+
+      - name: Import and verify both source datasets
+        run: |
+          python -m research.okx_mark_price_dataset_v1 --input inputs/mark --output-dir datasets/mark
+          python -m research.okx_trade_price_dataset_v1 --input inputs/trade --output-dir datasets/trade
+
+      - name: Run no-signal baseline and fixed-signal plumbing control
+        run: |
+          python -m research.dual_price_control_run_v1 \
+            --trade-csv datasets/trade/trade_price_4h.csv \
+            --trade-manifest datasets/trade/manifest.json \
+            --mark-csv datasets/mark/mark_price_4h.csv \
+            --mark-manifest datasets/mark/manifest.json \
+            --output dual-price-control-result.json
+
+      - name: Upload validated datasets and control report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dual-price-control-report
+          path: |
+            datasets/
+            dual-price-control-result.json
+          if-no-files-found: warn
+          retention-days: 30
