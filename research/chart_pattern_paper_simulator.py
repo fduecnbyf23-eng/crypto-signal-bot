@@ -27,6 +27,7 @@ FEE_PER_SIDE = 0.0005
 COSTS = {"baseline": 0.0002, "stress": 0.001}
 STATE_PATH = "research/chart_pattern_paper_state.json"
 REPORT_PATH = "research/chart_pattern_paper_report.json"
+MARKDOWN_REPORT_PATH = "research/chart_pattern_paper_report.md"
 CONFIGS = [
     {"id": "rounding_top_mark_1h", "name": "Rounding top — Mark Price 1H", "pattern": "rounding_top", "direction": "SHORT", "timeframe": "1H", "basis": "mark", "historical_reference": {"holdout_trades": 61, "holdout_net_r_baseline": 15.7655, "holdout_net_r_stress": 12.7884, "train_net_r_baseline": -18.3634, "train_net_r_stress": -24.2599, "validation_net_r_baseline": 17.4891, "validation_net_r_stress": 14.919}},
     {"id": "ascending_wedge_mark_1h", "name": "Ascending wedge — Mark Price 1H", "pattern": "ascending_wedge", "direction": "SHORT", "timeframe": "1H", "basis": "mark", "historical_reference": {"holdout_trades": 71, "holdout_net_r_baseline": 13.5971, "holdout_net_r_stress": 7.4147, "train_net_r_baseline": 2.812, "train_net_r_stress": -15.1019, "validation_net_r_baseline": 23.0961, "validation_net_r_stress": 17.4025}},
@@ -420,6 +421,57 @@ def compute_report(state, datasets):
     return report
 
 
+
+def format_markdown(report):
+    lines = [
+        "# Five chart-pattern strategies — virtual paper report",
+        "",
+        f"Updated (UTC): {report['updated_utc']}",
+        "",
+        "**Mode:** virtual only — no real orders, no account API, no API credentials.",
+        f"**Starting balance:** {START_BALANCE:.2f} USDT per strategy and cost scenario.",
+        f"**Virtual position notional:** {ORDER_USDT:.2f} USDT.",
+        f"**Costs:** fee {FEE_PER_SIDE * 100:.3f}% per side; baseline slippage {COSTS['baseline'] * 100:.3f}% per side; stress slippage {COSTS['stress'] * 100:.3f}% per side.",
+        "",
+        "**Forward execution:** signal on a completed 1H/4H candle; entry at the first public ticker quote observed after the signal; stop/target checked on subsequent closed 1-minute candles. This avoids backdated fills but differs from the historical next-timeframe-candle-open replay.",
+        "",
+        "## Strategy results",
+        "",
+    ]
+    for strategy in report["strategies"]:
+        lines.extend([f"### {strategy['name']}", "",
+                      f"- Pattern: {strategy['pattern']} | {strategy['timeframe']} | {strategy['price_basis']} price | {strategy['direction']}",
+                      f"- Historical holdout reference: {strategy['historical_reference']['holdout_trades']} trades; {strategy['historical_reference']['holdout_net_r_baseline']:+.2f}R baseline / {strategy['historical_reference']['holdout_net_r_stress']:+.2f}R stress.",
+                      f"- Historical caution: {strategy['historical_warning']}", ""])
+        for scenario in ("baseline", "stress"):
+            item = strategy["scenarios"][scenario]
+            lines.extend([
+                f"**{scenario.title()} costs**",
+                f"- Closed trades: {item['closed_trades']} | Wins: {item['wins']} | Losses: {item['losses']} | Win rate: {item['win_rate_pct'] if item['win_rate_pct'] is not None else '—'}%",
+                f"- Profit factor: {item['profit_factor'] if item['profit_factor'] is not None else '—'}",
+                f"- Realized PnL: {item['realized_pnl_usdt']:+.4f} USDT | Open-position PnL estimate: {item['unrealized_pnl_usdt_estimate']:+.4f} USDT",
+                f"- Maximum realized drawdown: {item['max_drawdown_realized_usdt']:.4f} USDT",
+                f"- Open positions: {len(item['open_positions'])}",
+                f"- {item['balance_line']}",
+                "",
+            ])
+        if strategy["scenarios"]["baseline"]["open_positions"]:
+            lines.append("Open baseline positions:")
+            for pos in strategy["scenarios"]["baseline"]["open_positions"]:
+                lines.append(f"- {pos['symbol']} {pos['direction']}: entry {pos['entry_price']:.8g}, current {pos['current_price']:.8g}, SL {pos['stop']:.8g}, TP {pos['target']:.8g}, unrealized estimate {pos['unrealized_pnl_usdt_estimate']:+.4f} USDT")
+            lines.append("")
+    lines.extend([
+        "## Interpretation",
+        "",
+        "The historical candidate results are pooled across five symbols. Every individual symbol group was below the 30-trade ranking threshold, and several candidates had negative training results. The historical holdout figures are a selection reference, not proof of a durable edge. Forward virtual results must be evaluated independently before any further decision.",
+        "",
+        "All five strategies have separate virtual accounts. Baseline and stress cost scenarios are also separate accounts; their balances must not be added together.",
+        "",
+    ])
+    return "\n".join(lines)
+
+
+
 def main():
     state = load_state()
     datasets = {}
@@ -466,6 +518,8 @@ def main():
     save_json(STATE_PATH, state)
     report = compute_report(state, datasets)
     save_json(REPORT_PATH, report)
+    with open(MARKDOWN_REPORT_PATH, "w", encoding="utf-8") as f:
+        f.write(format_markdown(report))
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 
