@@ -1,0 +1,64 @@
+name: Crypto Trading Room AI — six-agent paper simulator
+
+on:
+  push:
+    branches:
+      - crypto-trading-room-ai
+    paths:
+      - "research/trading_room_ai.py"
+      - "tests/test_trading_room_ai.py"
+      - ".github/workflows/crypto-trading-room-ai.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crypto-trading-room-ai-paper
+  cancel-in-progress: false
+
+jobs:
+  paper-room:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout isolated research branch
+        uses: actions/checkout@v4
+        with:
+          ref: crypto-trading-room-ai
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile
+        run: python -m py_compile research/trading_room_ai.py
+
+      - name: Run offline tests
+        run: python -m unittest discover -s tests -p "test_trading_room_ai.py" -v
+
+      - name: Run six-agent virtual trading room
+        run: python research/trading_room_ai.py
+
+      - name: Save virtual state and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/trading_room_state.json research/trading_room_report.json research/trading_room_report.md
+          git diff --cached --quiet || git commit -m "Update six-agent paper trading room"
+          git push origin HEAD:crypto-trading-room-ai
+
+      - name: Upload report and state
+        uses: actions/upload-artifact@v4
+        with:
+          name: crypto-trading-room-ai-report
+          path: |
+            research/trading_room_report.json
+            research/trading_room_report.md
+            research/trading_room_state.json
+          if-no-files-found: error
+          retention-days: 30
