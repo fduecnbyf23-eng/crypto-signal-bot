@@ -477,7 +477,9 @@ def main():
         for cfg in CONFIGS:
             for scenario in COSTS:
                 position = state["accounts"][cfg["id"]][scenario]["symbols"][symbol]["position"]
-                if position and funding and int(position["last_funding_time"]) < funding[0]["ts"] - 12 * 60 * 60 * 1000:
+                if position and not funding:
+                    raise RuntimeError(f"Funding history unavailable for open position {cfg['id']} {symbol}; refusing incomplete PnL")
+                if position and int(position["last_funding_time"]) < funding[0]["ts"] - 12 * 60 * 60 * 1000:
                     raise RuntimeError(f"Funding history gap for open position {cfg['id']} {symbol}; refusing incomplete PnL")
 
         mark_1h = fetch_candles(symbol, "1H", "mark")
