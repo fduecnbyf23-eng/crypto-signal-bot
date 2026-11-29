@@ -1,6 +1,6 @@
 # Five chart-pattern strategies — virtual paper report
 
-Updated (UTC): 2026-11-29T14:30:14.373309+00:00
+Updated (UTC): 2026-11-29T15:12:49.175402+00:00
 
 **Mode:** virtual only — no real orders, no account API, no API credentials.
 **Starting balance:** 1000.00 USDT per strategy and cost scenario.
