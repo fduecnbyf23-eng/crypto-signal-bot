@@ -1,1 +1,34 @@
-[]
+[
+  {
+    "strategy": "double_top",
+    "symbol": "ETH-USDT-SWAP",
+    "timeframe": "1H",
+    "direction": "SHORT",
+    "signal_ts": 1795953600000,
+    "entry_ts": 1795957200000,
+    "entry": 1633.68,
+    "stop": 1656.8196428571428,
+    "target": 1587.4007142857147,
+    "target_r": 2.0,
+    "risk": 23.13964285714269,
+    "status": "OPEN",
+    "realized_r": null,
+    "paper_only": true
+  },
+  {
+    "strategy": "ascending_wedge",
+    "symbol": "ETH-USDT-SWAP",
+    "timeframe": "1H",
+    "direction": "SHORT",
+    "signal_ts": 1795953600000,
+    "entry_ts": 1795957200000,
+    "entry": 1633.68,
+    "stop": 1656.8196428571428,
+    "target": 1587.4007142857147,
+    "target_r": 2.0,
+    "risk": 23.13964285714269,
+    "status": "OPEN",
+    "realized_r": null,
+    "paper_only": true
+  }
+]
