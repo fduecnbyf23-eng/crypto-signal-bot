@@ -1,4 +1,4 @@
-name: Chart Pattern Data Archive (Read Only)
+name: Chart Pattern Data Archive and Historical Replay
 
 on:
   push:
@@ -6,9 +6,13 @@ on:
       - chart-pattern-research
     paths:
       - "research/download_chart_pattern_data.py"
+      - "research/download_mark_price_data.py"
       - "research/audit_chart_pattern_data.py"
+      - "research/audit_mark_price_data.py"
       - "research/chart_pattern_detectors.py"
+      - "research/chart_pattern_backtest.py"
       - "tests/test_chart_pattern_detectors.py"
+      - "tests/test_chart_pattern_backtest.py"
       - ".github/workflows/chart-pattern-data-archive.yml"
   workflow_dispatch:
     inputs:
@@ -30,9 +34,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  archive-and-audit:
+  archive-audit-replay:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - name: Checkout isolated research branch
         uses: actions/checkout@v4
@@ -42,21 +46,32 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Compile downloader, audit and detector
+      - name: Compile research modules
         run: |
           python -m py_compile research/download_chart_pattern_data.py
+          python -m py_compile research/download_mark_price_data.py
           python -m py_compile research/audit_chart_pattern_data.py
+          python -m py_compile research/audit_mark_price_data.py
           python -m py_compile research/chart_pattern_detectors.py
-      - name: Run detector unit tests
-        run: python -m unittest discover -s tests -p "test_chart_pattern_detectors.py" -v
-      - name: Download closed 1H/4H candles and historical funding
+          python -m py_compile research/chart_pattern_backtest.py
+      - name: Run detector and execution unit tests
+        run: python -m unittest discover -s tests -p "test_chart_pattern_*.py" -v
+      - name: Download closed Trade Price candles and historical funding
         run: python research/download_chart_pattern_data.py --days "${{ inputs.days || '85' }}" --out chart-pattern-data
-      - name: Audit archive completeness
+      - name: Download closed Mark Price candles
+        run: python research/download_mark_price_data.py
+      - name: Audit Trade Price candles and funding
         run: python research/audit_chart_pattern_data.py chart-pattern-data
-      - name: Upload archive and audit report
+      - name: Audit exact Trade and Mark candle alignment
+        run: python research/audit_mark_price_data.py
+      - name: Run independent pattern replays
+        run: python research/chart_pattern_backtest.py --data chart-pattern-data --out chart-pattern-results
+      - name: Upload archive, audit and replay results
         uses: actions/upload-artifact@v4
         with:
-          name: chart-pattern-okx-data-${{ inputs.days || '85' }}-days
-          path: chart-pattern-data/
+          name: chart-pattern-okx-replay-${{ inputs.days || '85' }}-days
+          path: |
+            chart-pattern-data/
+            chart-pattern-results/
           if-no-files-found: error
           retention-days: 30
