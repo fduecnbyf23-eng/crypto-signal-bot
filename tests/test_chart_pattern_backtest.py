@@ -11,7 +11,7 @@ class MarkPriceExecutionTests(unittest.TestCase):
         trade = bars([(100,101,99,100,10), (100,101,99,100,10), (100,101,99,100,10)])
         mark = bars([(100,101,99,100,0), (100,112,75,100,0), (100,101,99,100,0)])
         signal = SimpleNamespace(direction="SHORT", entry_index=1, signal_index=0, invalidation=110)
-        result = simulate_signal(signal, trade, mark, {}, 3, 0.0)
+        result = simulate_signal(signal, trade, mark, mark, {}, 3, 0.0)
         self.assertEqual(result["exit_reason"], "STOP_BOTH_TOUCHED")
         self.assertEqual(result["exit_mark_price"], 110)
 
@@ -19,7 +19,7 @@ class MarkPriceExecutionTests(unittest.TestCase):
         trade = bars([(100,101,99,100,10), (100,101,99,100,10), (100,101,99,100,10)])
         mark = bars([(100,101,99,100,0), (100,101,99,100,0), (90,95,85,90,0)])
         signal = SimpleNamespace(direction="LONG", entry_index=1, signal_index=0, invalidation=95)
-        result = simulate_signal(signal, trade, mark, {}, 3, 0.0)
+        result = simulate_signal(signal, trade, mark, mark, {}, 3, 0.0)
         self.assertEqual(result["exit_reason"], "STOP_GAP")
         self.assertEqual(result["exit_mark_price"], 90)
 
@@ -27,7 +27,7 @@ class MarkPriceExecutionTests(unittest.TestCase):
         trade = bars([(100,101,99,100,10), (100,101,99,100,10), (100,101,99,100,10)])
         mark = bars([(100,101,99,100,0), (100,105,95,100,0), (90,95,75,90,0)])
         signal = SimpleNamespace(direction="SHORT", entry_index=1, signal_index=0, invalidation=110)
-        result = simulate_signal(signal, trade, mark, {}, 3, 0.0)
+        result = simulate_signal(signal, trade, mark, mark, {}, 3, 0.0)
         self.assertEqual(result["exit_reason"], "TARGET")
         self.assertEqual(result["exit_mark_price"], 80)
 

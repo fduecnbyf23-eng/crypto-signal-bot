@@ -39,7 +39,7 @@ def adverse_fill(price: float, direction: str, is_entry: bool, slip: float) -> f
 def simulate_signal(signal, entry_bars, trigger_bars, funding_bars, funding, segment_end, slip):
     direction = signal.direction
     entry_i = signal.entry_index
-    if entry_i >= segment_end or entry_i >= len(trade_bars):
+    if entry_i >= segment_end or entry_i >= len(entry_bars):
         return None
     entry_trade = entry_bars[entry_i].open
     stop = float(signal.invalidation)
@@ -94,7 +94,7 @@ def simulate_signal(signal, entry_bars, trigger_bars, funding_bars, funding, seg
     funding_cost, funding_count, funding_ambiguous_count = 0.0, 0, 0
     entry_ts, exit_ts = entry_bars[entry_i].ts, trigger_bars[exit_i].ts
     mark_by_ts = {b.ts: b for b in funding_bars}
-    if len(mark_bars) < 2:
+    if len(funding_bars) < 2:
         raise ValueError("At least two Mark Price candles are required to map funding settlements")
     bar_ms = funding_bars[1].ts - funding_bars[0].ts
     if bar_ms <= 0:
@@ -124,11 +124,11 @@ def simulate_signal(signal, entry_bars, trigger_bars, funding_bars, funding, seg
                 funding_ambiguous_count += 1
     net = gross - fees - funding_cost
     return {
-        "signal_ts": trade_bars[signal.signal_index].ts,
+        "signal_ts": entry_bars[signal.signal_index].ts,
         "entry_ts": entry_ts, "exit_ts": exit_ts, "direction": direction,
-        "entry_trade_price": entry_trade, "entry_fill_after_slippage": entry_fill,
-        "stop_mark_price": stop, "target_mark_price": target,
-        "exit_mark_price": float(exit_mark), "exit_reason": exit_reason,
+        "entry_price": entry_trade, "entry_fill_after_slippage": entry_fill,
+        "stop_price": stop, "target_price": target,
+        "exit_price": float(exit_mark), "exit_reason": exit_reason,
         "hold_bars": exit_i - entry_i + 1, "gross_pnl_per_unit": gross,
         "fees_per_unit": fees, "funding_cost_per_unit": funding_cost,
         "funding_events": funding_count, "funding_ambiguous_events": funding_ambiguous_count, "net_pnl_per_unit": net,
@@ -226,10 +226,9 @@ def main():
         "generated_at_utc": manifest.get("generated_at_utc"),
         "data_days": manifest.get("days_requested"),
         "price_model": {
-            "entry": "Trade Price next-candle open",
+            "entry": "next-candle open of selected price basis",
             "price_basis_modes": ["Trade Price signals/entry/exits", "Mark Price signals/entry/exits", "Trade Price signals/entry with Mark Price exits"],
-            "funding": "exact OKX settlement timestamps; Mark Price open notional; conservative charge for settlement in intrabar exit candle",
-            "exit_valuation": "Mark Price trigger/open/close",
+            "exit_valuation": "trigger/open/close of selected price basis",
             "fee_per_side": FEE_PER_SIDE,
             "baseline_slippage_per_side": BASE_SLIPPAGE,
             "stress_slippage_per_side": STRESS_SLIPPAGE,
