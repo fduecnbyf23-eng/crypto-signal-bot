@@ -1,0 +1,36 @@
+name: OKX all_filters — New Holdout Data Probe v2
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - reliable-backtest-engine
+    paths:
+      - 'research/okx_all_filters_data_probe_v2.py'
+      - '.github/workflows/okx-all-filters-new-holdout-data-probe-v2.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  data-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: reliable-backtest-engine
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Collect public OKX historical candles
+        run: python research/okx_all_filters_data_probe_v2.py
+      - name: Upload raw verified-source pages
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frozen-all-filters-new-holdout-raw-v2
+          path: okx_all_filters_data_probe_v2_artifacts/
+          if-no-files-found: warn
+          retention-days: 30
