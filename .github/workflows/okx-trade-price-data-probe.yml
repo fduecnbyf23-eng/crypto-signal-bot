@@ -6,6 +6,7 @@ on:
       - reliable-backtest-engine
     paths:
       - 'research/okx_trade_price_probe_v1.py'
+      - 'research/okx_trade_price_dataset_v1.py'
       - '.github/workflows/okx-trade-price-data-probe.yml'
   workflow_dispatch:
 
@@ -23,11 +24,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Compile read-only probe
-        run: python -m py_compile research/okx_trade_price_probe_v1.py
+      - name: Compile read-only probe and dataset importer
+        run: python -m py_compile research/okx_trade_price_probe_v1.py research/okx_trade_price_dataset_v1.py
       - name: Probe historical OKX trade-price candles
         run: python research/okx_trade_price_probe_v1.py
-      - name: Upload raw responses, manifests, and coverage summary
+      - name: Import and verify the actual probe artifact
+        run: python -m research.okx_trade_price_dataset_v1 --input okx_trade_price_probe_artifacts --output-dir okx_trade_price_probe_artifacts/imported_dataset
+      - name: Upload raw responses, manifests, coverage summary, and verified CSV
         if: always()
         uses: actions/upload-artifact@v4
         with:
