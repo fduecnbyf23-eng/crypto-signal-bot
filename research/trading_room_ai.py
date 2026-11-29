@@ -248,7 +248,8 @@ def risk_plan(candidate, balance):
     stop = price - stop_distance if direction == "LONG" else price + stop_distance
     target = price + REWARD_RISK * stop_distance if direction == "LONG" else price - REWARD_RISK * stop_distance
     risk_budget = balance * RISK_FRACTION
-    quantity_by_risk = risk_budget / stop_distance
+    risk_per_unit = stop_distance + price * (FEE_PER_SIDE * 2 + SLIPPAGE["stress"] * 2)
+    quantity_by_risk = risk_budget / risk_per_unit
     quantity_by_notional = balance * MAX_NOTIONAL_FRACTION / price
     quantity = min(quantity_by_risk, quantity_by_notional)
     notional = quantity * price
@@ -290,7 +291,7 @@ def update_positions(state, symbol, candles):
     last = candles[-1]
     for scenario, account in state["accounts"].items():
         pos = account["positions"].get(symbol)
-        if not pos:
+        if not pos or last["ts"] < int(pos["entry_ts"]):
             continue
         exit_price, reason = None, None
         if pos["direction"] == "LONG":
