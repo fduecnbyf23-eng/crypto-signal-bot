@@ -342,6 +342,8 @@ def compute_report(state, datasets):
     for cfg in CONFIGS:
         entry = {"strategy_id": cfg["id"], "name": cfg["name"], "pattern": cfg["pattern"],
                  "timeframe": cfg["timeframe"], "price_basis": cfg["basis"], "direction": cfg["direction"],
+                 "historical_reference": cfg["historical_reference"],
+                 "historical_warning": "Holdout totals are pooled across five symbols; every individual symbol group was below the 30-trade ranking threshold. Several candidates also had negative training results.",
                  "scenarios": {}}
         for scenario in COSTS:
             account = state["accounts"][cfg["id"]][scenario]
