@@ -94,11 +94,24 @@ def simulate_signal(signal, trade_bars, mark_bars, funding, segment_end, slip):
     funding_cost, funding_count = 0.0, 0
     entry_ts, exit_ts = trade_bars[entry_i].ts, mark_bars[exit_i].ts
     mark_by_ts = {b.ts: b for b in mark_bars}
+    if len(mark_bars) < 2:
+        raise ValueError("At least two Mark Price candles are required to map funding settlements")
+    bar_ms = mark_bars[1].ts - mark_bars[0].ts
+    if bar_ms <= 0:
+        raise ValueError("Mark Price candle timestamps are not increasing")
     for ts, rate in funding.items():
         if entry_ts < ts <= exit_ts:
-            bar = mark_by_ts.get(ts)
-            if bar is None:
-                raise ValueError(f"Funding timestamp {ts} has no aligned Mark Price candle")
+            # OKX funding_time may be stamped one second after the candle boundary
+            # (for example 00:00:01). Map it to the candle interval containing the
+            # exact settlement timestamp; retain the exact timestamp for position
+            # open/close eligibility above.
+            candle_ts = (int(ts) // bar_ms) * bar_ms
+            bar = mark_by_ts.get(candle_ts)
+            if bar is None or not (bar.ts <= ts < bar.ts + bar_ms):
+                raise ValueError(
+                    f"Funding timestamp {ts} falls in a missing Mark Price candle interval "
+                    f"starting at {candle_ts}"
+                )
             funding_cost += side * float(rate) * float(bar.open)
             funding_count += 1
     net = gross - fees - funding_cost
