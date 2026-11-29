@@ -146,7 +146,7 @@ def pattern_fixture(anchors, *, direction="SHORT", close_shape=None, breakout_pr
             closes[start + j] = 100.0 + 10.0 * (1.0 - abs(2.0*x - 1.0))
         # A modest upward handle after the right rim, below the rounded top.
         for j in range(break_index - 8, break_index):
-            closes[j] = 101.8 + 0.05 * (j % 2)
+            closes[j] = 100.3 + 0.05 * (j % 2)
     elif close_shape == "normal_cup":
         start = break_index - 40
         for j in range(40):
@@ -265,7 +265,7 @@ class NegativeGeometryTests(unittest.TestCase):
             ("bearish_broadening", [(140,"L",95),(150,"H",105),(160,"L",100),(170,"H",102)], "SHORT", None, 70),
             ("bullish_broadening", [(140,"L",95),(150,"H",105),(160,"L",100),(170,"H",102)], "LONG", None, 130),
             ("rounding_top", [(140,"H",110),(155,"L",95),(170,"H",110)], "SHORT", "inverted_cup", 70),
-            ("inverted_cup_and_handle", [(140,"H",110),(155,"L",95),(170,"H",110)], "SHORT", "rounding_top", 70),
+            ("inverted_cup_and_handle", [(140,"H",110),(155,"L",95),(170,"H",110)], "SHORT", None, 70),
             ("inverted_cup_and_handle", [(145,"L",95),(160,"H",110),(175,"L",95)], "SHORT", "normal_cup", 70),
             ("trend_reversal_structure_break", [(140,"H",110),(155,"L",95),(170,"H",108)], "SHORT", None, 100),
         ]
