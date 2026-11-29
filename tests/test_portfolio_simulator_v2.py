@@ -553,5 +553,36 @@ class PortfolioSimulatorV2Tests(unittest.TestCase):
         self.assertAlmostEqual(quantities["ETH"], 1.0)
 
 
+    def test_strategy_can_discard_signals_while_position_open_or_on_exit_bar(self):
+        bars = [
+            Candle("BTC", 0, 100, 101, 99, 100),
+            Candle("BTC", 900000, 100, 105, 99, 102),
+            Candle("BTC", 1800000, 100, 105, 85, 90),
+            Candle("BTC", 2700000, 100, 105, 99, 102),
+            Candle("BTC", 3600000, 100, 105, 99, 102),
+            Candle("BTC", 4500000, 100, 105, 99, 102),
+        ]
+        signals = [
+            Signal("BTC", 0, "LONG", 90, 120),
+            Signal("BTC", 900000, "LONG", 90, 120),
+            Signal("BTC", 1800000, "LONG", 80, 120),
+            Signal("BTC", 2700000, "LONG", 80, 120),
+        ]
+        result = simulate_portfolio(
+            bars, signals, {}, 1000,
+            self.config(discard_signals_while_position_open=True),
+        )
+        self.assertEqual(len(result.trades), 1)
+        self.assertEqual(len(result.open_positions), 1)
+        self.assertEqual(
+            [reason for _, reason in result.rejected_signals],
+            [
+                "SIGNAL_WHILE_POSITION_OPEN_OR_EXITED",
+                "SIGNAL_WHILE_POSITION_OPEN_OR_EXITED",
+            ],
+        )
+        self.assertEqual(result.open_positions[0].entry_timestamp_ms, 3600000)
+
+
 if __name__ == "__main__":
     unittest.main()
