@@ -107,17 +107,19 @@ def simulate_signal(signal, entry_bars, trigger_bars, funding_bars, funding, seg
         # OHLC cannot reveal whether settlement preceded the trigger. Charge
         # settlements in that exit candle conservatively, except gap exits,
         # which occur at the candle open before a later HH:00:01 settlement.
-        candle_ts = (int(ts) // bar_ms) * bar_ms
-        bar = mark_by_ts.get(candle_ts)
-        if bar is None or not (bar.ts <= ts < bar.ts + bar_ms):
-            raise ValueError(
-                f"Funding timestamp {ts} falls in a missing Mark Price candle interval "
-                f"starting at {candle_ts}"
-            )
         certain = ts <= exit_ts
-        ambiguous = (exit_ts < ts <= exit_ts + bar_ms
+        # The right boundary is the simulated candle close. A settlement at
+        # exactly that timestamp occurs after the position is closed.
+        ambiguous = (exit_ts < ts < exit_ts + bar_ms
                      and exit_reason not in ("STOP_GAP", "TARGET_GAP"))
         if certain or ambiguous:
+            candle_ts = (int(ts) // bar_ms) * bar_ms
+            bar = mark_by_ts.get(candle_ts)
+            if bar is None or not (bar.ts <= ts < bar.ts + bar_ms):
+                raise ValueError(
+                    f"Funding timestamp {ts} falls in a missing Mark Price candle interval "
+                    f"starting at {candle_ts}"
+                )
             funding_cost += side * float(rate) * float(bar.open)
             funding_count += 1
             if ambiguous:

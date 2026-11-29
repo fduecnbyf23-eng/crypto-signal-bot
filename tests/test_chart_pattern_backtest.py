@@ -59,6 +59,17 @@ class MarkPriceExecutionTests(unittest.TestCase):
         self.assertEqual(result["funding_ambiguous_events"], 1)
         self.assertAlmostEqual(result["funding_cost_per_unit"], -0.1)
 
+    def test_funding_at_exact_exit_candle_boundary_is_not_charged(self):
+        step = 3_600_000
+        entry = [Candle(i * step, 100, 101, 99, 100, 10) for i in range(3)]
+        mark = [Candle(i * step, 100, 101, 99, 100, 0) for i in range(3)]
+        signal = SimpleNamespace(direction="LONG", entry_index=1, signal_index=0, invalidation=90)
+        settlement = 3 * step  # exact close of the final available candle; no next Mark candle
+        result = simulate_signal(signal, entry, mark, mark, {settlement: 0.001}, 3, 0.0)
+        self.assertEqual(result["exit_reason"], "SEGMENT_END")
+        self.assertEqual(result["funding_events"], 0)
+        self.assertAlmostEqual(result["funding_cost_per_unit"], 0.0)
+
     def test_funding_one_second_after_boundary_is_not_charged_after_gap_exit_at_open(self):
         step = 3_600_000
         entry = [Candle(i * step, 100, 101, 99, 100, 10) for i in range(4)]
