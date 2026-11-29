@@ -4,11 +4,11 @@
   "created_utc": "2026-11-29T14:41:45.481893+00:00",
   "starting_balance_usdt": 1000.0,
   "last_processed": {
-    "BTC-USDT": 1795968000000,
-    "ETH-USDT": 1795968000000,
-    "SOL-USDT": 1795968000000,
-    "BNB-USDT": 1795968000000,
-    "XRP-USDT": 1795968000000
+    "BTC-USDT": 1795971600000,
+    "ETH-USDT": 1795971600000,
+    "SOL-USDT": 1795971600000,
+    "BNB-USDT": 1795971600000,
+    "XRP-USDT": 1795971600000
   },
   "accounts": {
     "baseline": {
@@ -1445,6 +1445,473 @@
           "median_return_pct": -0.114,
           "p10_return_pct": -3.098,
           "p90_return_pct": 2.358,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Экстремальный страх: 11/100",
+            "Машина времени не показывает достаточного преимущества"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "neutral",
+            "Настроение": "CAUTION",
+            "Графики": "LONG",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Экстремальный страх: 11/100; Машина времени не показывает достаточного преимущества"
+        }
+      }
+    },
+    {
+      "symbol": "BTC-USDT",
+      "direction": "LONG",
+      "decision": "REJECT",
+      "price": 60095.2,
+      "candle_ts": 1795971600000,
+      "plan": {
+        "entry_reference": 60095.2,
+        "stop": 59373.38928571428,
+        "target": 61538.82142857143,
+        "quantity": 0.0016640264114272023,
+        "notional_usdt": 100.0,
+        "risk_budget_usdt": 10.0,
+        "planned_loss_stress_usdt": 1.5011120926225643,
+        "risk_pct_balance": 0.15011120926225643,
+        "reward_risk": 2.0
+      },
+      "agents": {
+        "Разведчик": {
+          "verdict": "FOUND",
+          "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "positive",
+          "score": 1,
+          "headlines": [
+            {
+              "title": "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization",
+              "published": "Sat, 28 Nov 2026 19:06:11 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Bitcoin not delivering: The bear market has digital asset veteran questioning BTC's value",
+              "published": "Sat, 28 Nov 2026 13:02:18 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Trump-linked crypto token WLFI plunges 50% to record lows",
+              "published": "Sat, 28 Nov 2026 09:32:51 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Bitcoin 'death cross' is coming. Here's what happened after previous 13.",
+              "published": "Fri, 27 Nov 2026 12:16:07 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Bitcoin on course to end seven-week losing streak while trailing stock rebound",
+              "published": "Fri, 27 Nov 2026 11:45:47 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Экстремальный страх: 11/100"
+        },
+        "Графики": {
+          "direction": "LONG",
+          "price": 60095.2,
+          "rsi": 61.87629056615408,
+          "atr": 481.2071428571435
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 43.27,
+          "median_return_pct": -0.258,
+          "p10_return_pct": -3.655,
+          "p90_return_pct": 1.709,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Экстремальный страх: 11/100",
+            "Машина времени не показывает достаточного преимущества"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "positive",
+            "Настроение": "CAUTION",
+            "Графики": "LONG",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Экстремальный страх: 11/100; Машина времени не показывает достаточного преимущества"
+        }
+      }
+    },
+    {
+      "symbol": "ETH-USDT",
+      "direction": "LONG",
+      "decision": "REJECT",
+      "price": 1657.59,
+      "candle_ts": 1795971600000,
+      "plan": {
+        "entry_reference": 1657.59,
+        "stop": 1633.2739285714285,
+        "target": 1706.222142857143,
+        "quantity": 0.06032854927937548,
+        "notional_usdt": 100.0,
+        "risk_budget_usdt": 10.0,
+        "planned_loss_stress_usdt": 1.766953313459386,
+        "risk_pct_balance": 0.1766953313459386,
+        "reward_risk": 2.0
+      },
+      "agents": {
+        "Разведчик": {
+          "verdict": "FOUND",
+          "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "negative",
+          "score": -1,
+          "headlines": [
+            {
+              "title": "Tether adds $10 million in Bitdeer stock after holding through an 87% drop",
+              "published": "Sat, 28 Nov 2026 16:01:54 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Trump-linked crypto token WLFI plunges 50% to record lows",
+              "published": "Sat, 28 Nov 2026 09:32:51 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Tether can freeze stolen crypto in minutes. Getting it back can take years.",
+              "published": "Fri, 27 Nov 2026 10:00:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Ethereum's much-awaited Glamsterdam upgrade cleared for December test. Here's what to know",
+              "published": "Fri, 27 Nov 2026 04:29:47 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Crypto for Advisors: Four questions to ask before trusting a crypto exchange",
+              "published": "Thu, 26 Nov 2026 15:42:43 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Экстремальный страх: 11/100"
+        },
+        "Графики": {
+          "direction": "LONG",
+          "price": 1657.59,
+          "rsi": 56.687014428412894,
+          "atr": 16.21071428571429
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 35.33,
+          "median_return_pct": -0.625,
+          "p10_return_pct": -4.328,
+          "p90_return_pct": 1.458,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Негативный новостной фон против LONG",
+            "Экстремальный страх: 11/100",
+            "Машина времени не показывает достаточного преимущества"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "negative",
+            "Настроение": "CAUTION",
+            "Графики": "LONG",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Негативный новостной фон против LONG; Экстремальный страх: 11/100; Машина времени не показывает достаточного преимущества"
+        }
+      }
+    },
+    {
+      "symbol": "SOL-USDT",
+      "direction": "LONG",
+      "decision": "REJECT",
+      "price": 71.9,
+      "candle_ts": 1795971600000,
+      "plan": {
+        "entry_reference": 71.9,
+        "stop": 70.81678571428571,
+        "target": 74.06642857142857,
+        "quantity": 1.3908205841446453,
+        "notional_usdt": 100.0,
+        "risk_budget_usdt": 10.0,
+        "planned_loss_stress_usdt": 1.8065567256109654,
+        "risk_pct_balance": 0.18065567256109655,
+        "reward_risk": 2.0
+      },
+      "agents": {
+        "Разведчик": {
+          "verdict": "FOUND",
+          "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "neutral",
+          "score": 0,
+          "headlines": [
+            {
+              "title": "Trump-linked crypto token WLFI plunges 50% to record lows",
+              "published": "Sat, 28 Nov 2026 09:32:51 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Tether can freeze stolen crypto in minutes. Getting it back can take years.",
+              "published": "Fri, 27 Nov 2026 10:00:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Crypto for Advisors: Four questions to ask before trusting a crypto exchange",
+              "published": "Thu, 26 Nov 2026 15:42:43 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Spain gives anti-laundering unit power to freeze crypto accounts without a judge",
+              "published": "Thu, 26 Nov 2026 14:05:58 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Here’s what happened in crypto today",
+              "published": "Sun, 29 Nov 2026 13:22:00 +0000",
+              "source": "https://cointelegraph.com/rss"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Экстремальный страх: 11/100"
+        },
+        "Графики": {
+          "direction": "LONG",
+          "price": 71.9,
+          "rsi": 67.00404858299592,
+          "atr": 0.7221428571428561
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 46.68,
+          "median_return_pct": -0.156,
+          "p10_return_pct": -3.347,
+          "p90_return_pct": 2.474,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Экстремальный страх: 11/100",
+            "Машина времени не показывает достаточного преимущества"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "neutral",
+            "Настроение": "CAUTION",
+            "Графики": "LONG",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Экстремальный страх: 11/100; Машина времени не показывает достаточного преимущества"
+        }
+      }
+    },
+    {
+      "symbol": "BNB-USDT",
+      "direction": "LONG",
+      "decision": "REJECT",
+      "price": 554.71,
+      "candle_ts": 1795971600000,
+      "plan": {
+        "entry_reference": 554.71,
+        "stop": 549.1760714285715,
+        "target": 565.7778571428572,
+        "quantity": 0.1802743776027113,
+        "notional_usdt": 100.0,
+        "risk_budget_usdt": 10.0,
+        "planned_loss_stress_usdt": 1.2976255289121488,
+        "risk_pct_balance": 0.12976255289121488,
+        "reward_risk": 2.0
+      },
+      "agents": {
+        "Разведчик": {
+          "verdict": "FOUND",
+          "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "negative",
+          "score": -1,
+          "headlines": [
+            {
+              "title": "Trump-linked crypto token WLFI plunges 50% to record lows",
+              "published": "Sat, 28 Nov 2026 09:32:51 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Tether can freeze stolen crypto in minutes. Getting it back can take years.",
+              "published": "Fri, 27 Nov 2026 10:00:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Crypto for Advisors: Four questions to ask before trusting a crypto exchange",
+              "published": "Thu, 26 Nov 2026 15:42:43 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Spain gives anti-laundering unit power to freeze crypto accounts without a judge",
+              "published": "Thu, 26 Nov 2026 14:05:58 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Here’s what happened in crypto today",
+              "published": "Sun, 29 Nov 2026 13:22:00 +0000",
+              "source": "https://cointelegraph.com/rss"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Экстремальный страх: 11/100"
+        },
+        "Графики": {
+          "direction": "LONG",
+          "price": 554.71,
+          "rsi": 56.29602356406474,
+          "atr": 3.6892857142857207
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 42.13,
+          "median_return_pct": -0.276,
+          "p10_return_pct": -2.922,
+          "p90_return_pct": 1.545,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Негативный новостной фон против LONG",
+            "Экстремальный страх: 11/100",
+            "Машина времени не показывает достаточного преимущества"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "negative",
+            "Настроение": "CAUTION",
+            "Графики": "LONG",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Негативный новостной фон против LONG; Экстремальный страх: 11/100; Машина времени не показывает достаточного преимущества"
+        }
+      }
+    },
+    {
+      "symbol": "XRP-USDT",
+      "direction": "LONG",
+      "decision": "REJECT",
+      "price": 0.9436,
+      "candle_ts": 1795971600000,
+      "plan": {
+        "entry_reference": 0.9436,
+        "stop": 0.9317285714285715,
+        "target": 0.9673428571428572,
+        "quantity": 105.977108944468,
+        "notional_usdt": 100.0,
+        "risk_budget_usdt": 10.0,
+        "planned_loss_stress_usdt": 1.5580996790407562,
+        "risk_pct_balance": 0.1558099679040756,
+        "reward_risk": 2.0
+      },
+      "agents": {
+        "Разведчик": {
+          "verdict": "FOUND",
+          "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "neutral",
+          "score": 0,
+          "headlines": [
+            {
+              "title": "Trump-linked crypto token WLFI plunges 50% to record lows",
+              "published": "Sat, 28 Nov 2026 09:32:51 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Tether can freeze stolen crypto in minutes. Getting it back can take years.",
+              "published": "Fri, 27 Nov 2026 10:00:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Ripple's lending plan moves closer to tapping XRP Ledger's $800 million in stablecoins",
+              "published": "Fri, 27 Nov 2026 05:06:32 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Crypto for Advisors: Four questions to ask before trusting a crypto exchange",
+              "published": "Thu, 26 Nov 2026 15:42:43 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Spain gives anti-laundering unit power to freeze crypto accounts without a judge",
+              "published": "Thu, 26 Nov 2026 14:05:58 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Экстремальный страх: 11/100"
+        },
+        "Графики": {
+          "direction": "LONG",
+          "price": 0.9436,
+          "rsi": 58.37563451776653,
+          "atr": 0.007914285714285716
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 40.81,
+          "median_return_pct": -0.434,
+          "p10_return_pct": -3.325,
+          "p90_return_pct": 1.936,
           "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
         },
         "Скептик": {
