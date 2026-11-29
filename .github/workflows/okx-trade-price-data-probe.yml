@@ -1,0 +1,37 @@
+name: OKX Trade Price Historical Data Probe
+
+on:
+  push:
+    branches:
+      - reliable-backtest-engine
+    paths:
+      - 'research/okx_trade_price_probe_v1.py'
+      - '.github/workflows/okx-trade-price-data-probe.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trade-price-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: reliable-backtest-engine
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile read-only probe
+        run: python -m py_compile research/okx_trade_price_probe_v1.py
+      - name: Probe historical OKX trade-price candles
+        run: python research/okx_trade_price_probe_v1.py
+      - name: Upload raw responses, manifests, and coverage summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: okx-trade-price-probe
+          path: okx_trade_price_probe_artifacts/
+          if-no-files-found: warn
+          retention-days: 30
