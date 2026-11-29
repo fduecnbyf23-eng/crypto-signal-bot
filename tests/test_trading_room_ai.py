@@ -70,6 +70,16 @@ class TradingRoomTests(unittest.TestCase):
             self.assertEqual(account["trades"][0]["reason"], "STOP")
             self.assertNotIn("BTC-USDT", account["positions"])
 
+    def test_entry_candle_starts_after_actual_quote_time(self):
+        state = room.fresh_state()
+        candidate = self.candidate("LONG")
+        candidate["quote_ts"] = 10 * 3600000 + 15 * 60000
+        plan = room.risk_plan(candidate, 1000.0)
+        room.open_paper_position(state, "BTC-USDT", candidate, plan)
+        expected = 11 * 3600000
+        for account in state["accounts"].values():
+            self.assertEqual(account["positions"]["BTC-USDT"]["entry_ts"], expected)
+
     def test_balance_report_includes_russian_words(self):
         self.assertEqual(room.russian_balance_line(1000.0), "ИТОГ: 1,000.00 USDT (одна тысяча долларов)")
 
