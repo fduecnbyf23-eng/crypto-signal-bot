@@ -1,0 +1,58 @@
+name: Five Chart Pattern Virtual Paper Simulator
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: chart-pattern-paper-simulator
+  cancel-in-progress: false
+
+jobs:
+  virtual-paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout isolated research branch
+        uses: actions/checkout@v4
+        with:
+          ref: chart-pattern-research
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile simulator and detector
+        run: |
+          python -m py_compile research/chart_pattern_detectors.py
+          python -m py_compile research/chart_pattern_paper_simulator.py
+
+      - name: Run simulator tests
+        run: python -m unittest tests.test_chart_pattern_paper_simulator -v
+
+      - name: Run five-strategy virtual simulation
+        run: python research/chart_pattern_paper_simulator.py
+
+      - name: Save virtual balances and report to research branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/chart_pattern_paper_state.json research/chart_pattern_paper_report.json
+          git diff --cached --quiet || git commit -m "Update chart-pattern virtual paper results"
+          git push origin HEAD:chart-pattern-research
+
+      - name: Upload readable report and state
+        uses: actions/upload-artifact@v4
+        with:
+          name: five-chart-pattern-paper-report
+          path: |
+            research/chart_pattern_paper_report.json
+            research/chart_pattern_paper_state.json
+          if-no-files-found: error
+          retention-days: 30
