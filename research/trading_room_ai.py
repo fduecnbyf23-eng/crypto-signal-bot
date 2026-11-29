@@ -440,6 +440,7 @@ def build_report(state, decisions, data_errors, news_errors, fng):
             "max_notional_pct_balance": MAX_NOTIONAL_FRACTION * 100,
             "time_machine": "10,000 bootstrap paths over 12 hourly bars, using last 60 hourly returns; scenario analysis only",
             "agents": AGENTS, "decisions_this_run": decisions,
+            "recent_decisions": state["decision_log"][-10:],
             "data_errors": data_errors, "news_errors": news_errors,
             "accounts": accounts}
 
@@ -495,8 +496,8 @@ def render_markdown(report):
              "**Машина времени:** 10 000 bootstrap-сценариев, а не предсказание будущего.", "",
              "## Решения шести агентов", ""]
     if not report["decisions_this_run"]:
-        lines.append("В этом цикле нет новых торговых кандидатов.")
-    for item in report["decisions_this_run"]:
+        lines.append("В этом цикле нет новых торговых кандидатов. Ниже показаны последние сохранённые решения.")
+    for item in (report["decisions_this_run"] or report.get("recent_decisions", [])):
         lines.extend([f"### {item['symbol']} — {item['decision']}",
                       f"- Направление: {item.get('direction', '—')}",
                       f"- Причина: {item.get('agents', {}).get('Шеф', {}).get('reason', item.get('reason', '—'))}"])
