@@ -2507,7 +2507,7 @@
     "target": 69.85071428571429,
     "rsi": 43.66197183098618,
     "bar": "1795876200000",
-    "status": "PENDING"
+    "status": "LOSS"
   },
   {
     "symbol": "BNB-USDT",
@@ -2597,7 +2597,7 @@
     "target": 58941.71428571428,
     "rsi": 38.82943585678357,
     "bar": "1795893300000",
-    "status": "PENDING"
+    "status": "LOSS"
   },
   {
     "symbol": "ETH-USDT",
@@ -2607,7 +2607,7 @@
     "target": 1632.51,
     "rsi": 39.56127080181549,
     "bar": "1795893300000",
-    "status": "PENDING"
+    "status": "LOSS"
   },
   {
     "symbol": "BNB-USDT",
@@ -2637,7 +2637,7 @@
     "target": 58964.96428571428,
     "rsi": 39.863071119183964,
     "bar": "1795896000000",
-    "status": "PENDING"
+    "status": "LOSS"
   },
   {
     "symbol": "ETH-USDT",
@@ -2647,7 +2647,7 @@
     "target": 1634.9985714285713,
     "rsi": 44.24061433447096,
     "bar": "1795896000000",
-    "status": "PENDING"
+    "status": "LOSS"
   },
   {
     "symbol": "BNB-USDT",
@@ -2667,7 +2667,7 @@
     "target": 59030.69285714286,
     "rsi": 37.56505576208152,
     "bar": "1795899600000",
-    "status": "PENDING"
+    "status": "LOSS"
   },
   {
     "symbol": "ETH-USDT",
@@ -2677,7 +2677,7 @@
     "target": 1636.4735714285714,
     "rsi": 43.08744504152445,
     "bar": "1795899600000",
-    "status": "PENDING"
+    "status": "LOSS"
   },
   {
     "symbol": "BNB-USDT",
@@ -2747,7 +2747,7 @@
     "target": 1634.8164285714283,
     "rsi": 45.96456692913386,
     "bar": "1795904100000",
-    "status": "PENDING"
+    "status": "LOSS"
   },
   {
     "symbol": "XRP-USDT",
@@ -2897,7 +2897,7 @@
     "target": 59052.58571428571,
     "rsi": 45.33038021410124,
     "bar": "1795917600000",
-    "status": "PENDING"
+    "status": "LOSS"
   },
   {
     "symbol": "ETH-USDT",
@@ -2907,7 +2907,7 @@
     "target": 1634.3221428571428,
     "rsi": 45.52616769836762,
     "bar": "1795917600000",
-    "status": "PENDING"
+    "status": "LOSS"
   },
   {
     "symbol": "SOL-USDT",
@@ -2927,7 +2927,7 @@
     "target": 548.395,
     "rsi": 43.278084714548434,
     "bar": "1795917600000",
-    "status": "PENDING"
+    "status": "LOSS"
   },
   {
     "symbol": "XRP-USDT",
@@ -3007,6 +3007,46 @@
     "target": 0.9280785714285714,
     "rsi": 32.17391304347839,
     "bar": "1795928400000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "BUY",
+    "price": 59497.7,
+    "stop": 59342.76071428571,
+    "target": 59807.578571428574,
+    "rsi": 61.8701837581503,
+    "bar": "1795932000000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "BUY",
+    "price": 1650.5,
+    "stop": 1645.3528571428571,
+    "target": 1660.7942857142857,
+    "rsi": 65.23476523476502,
+    "bar": "1795932000000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "BUY",
+    "price": 70.82,
+    "stop": 70.53285714285714,
+    "target": 71.3942857142857,
+    "rsi": 63.15789473684177,
+    "bar": "1795932000000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "BUY",
+    "price": 552.53,
+    "stop": 551.2603571428571,
+    "target": 555.0692857142857,
+    "rsi": 67.79999999999973,
+    "bar": "1795932000000",
     "status": "PENDING"
   }
 ]
