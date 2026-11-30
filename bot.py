@@ -30,6 +30,14 @@ def main():
     except Exception as error:
         print(f"Indicator Futures V2.0 PAPER runner failed: {error}")
 
+    # EMA 200 + UT Bot PAPER simulator.
+    # Its own module handles Telegram notifications and separate history/state.
+    try:
+        from research.utbot_ema200_paper import main as run_utbot_ema200_paper
+        run_utbot_ema200_paper()
+    except Exception as error:
+        print(f"EMA 200 + UT Bot PAPER runner failed: {error}")
+
 
 if __name__ == "__main__":
     main()
