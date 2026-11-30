@@ -1,8 +1,10 @@
 import unittest
+from unittest.mock import patch
 
 from indicator_futures_paper import (
     _ema_series, _rsi_series, _macd_series, _net_r, _net_pnl_usdt,
-    _is_within_entry_window,
+    _is_within_entry_window, _settle_open_trades, _balance,
+    _max_drawdown, _daily_report,
 )
 
 
@@ -54,6 +56,92 @@ class EntryTimingTests(unittest.TestCase):
 
     def test_entry_rejected_before_candle_open(self):
         self.assertFalse(_is_within_entry_window(1_000_000, 999_999))
+
+
+class TradeSettlementTests(unittest.TestCase):
+    def make_trade(self, direction="BUY"):
+        if direction == "BUY":
+            stop, target = 99.0, 102.0
+        else:
+            stop, target = 101.0, 98.0
+        return {
+            "symbol": "BTC-USDT-SWAP", "direction": direction,
+            "entry_ts": 1_000, "entry_price": 100.0,
+            "stop": stop, "target": target, "risk_distance": 1.0,
+            "position_notional": 10.0, "status": "PENDING",
+            "signal_bar_ts": 1_000,
+        }
+
+    def settle_with(self, trade, candle):
+        with patch("indicator_futures_paper._fetch_candles",
+                   return_value=([candle], [])):
+            _settle_open_trades([trade])
+        return trade
+
+    def test_buy_take_profit_closes_as_win(self):
+        trade = self.make_trade("BUY")
+        candle = {"ts": 1_000, "high": 102.5, "low": 99.5}
+        self.settle_with(trade, candle)
+        self.assertEqual(trade["status"], "WIN")
+        self.assertEqual(trade["exit_reason"], "TAKE_PROFIT")
+        self.assertAlmostEqual(trade["exit_price"], 102.0)
+
+    def test_buy_stop_loss_closes_as_loss(self):
+        trade = self.make_trade("BUY")
+        candle = {"ts": 1_000, "high": 100.5, "low": 98.5}
+        self.settle_with(trade, candle)
+        self.assertEqual(trade["status"], "LOSS")
+        self.assertEqual(trade["exit_reason"], "STOP_LOSS")
+        self.assertAlmostEqual(trade["exit_price"], 99.0)
+
+    def test_both_stop_and_target_same_candle_is_conservative_loss(self):
+        trade = self.make_trade("BUY")
+        candle = {"ts": 1_000, "high": 102.5, "low": 98.5}
+        self.settle_with(trade, candle)
+        self.assertEqual(trade["status"], "AMBIGUOUS")
+        self.assertEqual(trade["result"], "LOSS")
+        self.assertEqual(trade["exit_reason"], "BOTH_SL_AND_TP_TOUCHED_STOP_ASSUMED")
+        self.assertAlmostEqual(trade["exit_price"], 99.0)
+        self.assertLess(trade["net_pnl_usdt"], 0)
+
+    def test_sell_take_profit_closes_as_win(self):
+        trade = self.make_trade("SELL")
+        candle = {"ts": 1_000, "high": 100.5, "low": 97.5}
+        self.settle_with(trade, candle)
+        self.assertEqual(trade["status"], "WIN")
+        self.assertEqual(trade["exit_reason"], "TAKE_PROFIT")
+        self.assertAlmostEqual(trade["exit_price"], 98.0)
+
+
+class ReportingTests(unittest.TestCase):
+    def test_balance_uses_only_closed_trade_net_pnl(self):
+        history = [
+            {"status": "WIN", "net_pnl_usdt": 0.5},
+            {"status": "LOSS", "net_pnl_usdt": -0.2},
+            {"status": "PENDING", "net_pnl_usdt": 99.0},
+        ]
+        self.assertAlmostEqual(_balance(history), 1000.3)
+
+    def test_max_drawdown_after_closed_trade_sequence(self):
+        history = [
+            {"status": "WIN", "net_pnl_usdt": 10.0, "exit_ts": 1},
+            {"status": "LOSS", "net_pnl_usdt": -5.0, "exit_ts": 2},
+        ]
+        self.assertAlmostEqual(_max_drawdown(history), 5.0 / 1010.0 * 100.0)
+
+    def test_daily_report_shows_open_and_closed_counts(self):
+        signal_ts = 1767312000 * 1000  # 2026-01-02 00:00:00 UTC
+        history = [
+            {"signal_bar_ts": signal_ts, "status": "WIN", "result": "WIN",
+             "net_pnl_usdt": 0.2},
+            {"signal_bar_ts": signal_ts, "status": "LOSS", "result": "LOSS",
+             "net_pnl_usdt": -0.1},
+            {"signal_bar_ts": signal_ts, "status": "PENDING"},
+        ]
+        report = _daily_report(history, "2026-01-02")
+        self.assertIn("Сделок: 3 | WIN: 1 | LOSS: 1 | OPEN: 1", report)
+        self.assertIn("Net PnL: +0.1000 USDT", report)
+        self.assertIn("Режим: PAPER", report)
 
 
 if __name__ == "__main__":
