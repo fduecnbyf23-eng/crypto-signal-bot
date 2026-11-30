@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-30T05:20:26.256766+00:00",
+  "updated_utc": "2026-11-30T09:34:54.047993+00:00",
   "mode": "PAPER_ONLY_NO_ORDERS",
   "stop_anchor": "SIGNAL_CANDLE_CLOSE_PROVISIONAL",
   "stop_anchor_note": "The recovered notes specify 1.5 ATR but do not identify the anchor. For safe, consistent paper-only operation this simulator provisionally anchors the stop 1.5*ATR from the signal candle close; this is an explicit assumption, not a claim that the original historical test used this exact convention.",
@@ -23,13 +23,19 @@
         "losses": 2,
         "win_rate_pct": 0.0,
         "profit_factor": 0.0,
-        "open_position": null,
-        "pending_signal": {
-          "signal_ts": 1795996800000,
-          "atr": 8.528828412751116,
-          "signal_close": 558.61
+        "open_position": {
+          "entry_ts": 1796011200000,
+          "entry_time_utc": "2026-11-30T04:00:00+00:00",
+          "entry_fill": 558.721722,
+          "quantity": 0.017897997529439172,
+          "stop": 545.8167573808734,
+          "target": 584.5316512382533,
+          "entry_fee": 0.005,
+          "funding_usdt": 0.0,
+          "last_funding_time": 1796011200000
         },
-        "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00",
+        "pending_signal": null,
+        "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
         "trades": [
           {
             "strategy_id": "BNB_LONG_4H",
@@ -107,7 +113,7 @@
           "last_funding_time": 1795996800000
         },
         "pending_signal": null,
-        "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00",
+        "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
         "trades": []
       },
       "historical_reference": {
@@ -151,7 +157,7 @@
           "last_funding_time": 1795996800000
         },
         "pending_signal": null,
-        "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00",
+        "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
         "trades": []
       },
       "historical_reference": {

@@ -6,13 +6,19 @@
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 999.4970693348436,
       "realized_pnl_usdt": -0.502930665156494,
-      "last_processed_candle": 1795996800000,
-      "pending_signal": {
-        "signal_ts": 1795996800000,
-        "atr": 8.528828412751116,
-        "signal_close": 558.61
+      "last_processed_candle": 1796011200000,
+      "pending_signal": null,
+      "position": {
+        "entry_ts": 1796011200000,
+        "entry_time_utc": "2026-11-30T04:00:00+00:00",
+        "entry_fill": 558.721722,
+        "quantity": 0.017897997529439172,
+        "stop": 545.8167573808734,
+        "target": 584.5316512382533,
+        "entry_fee": 0.005,
+        "funding_usdt": 0.0,
+        "last_funding_time": 1796011200000
       },
-      "position": null,
       "trades": [
         {
           "strategy_id": "BNB_LONG_4H",
@@ -51,13 +57,13 @@
           "balance_after_usdt": 999.49706933
         }
       ],
-      "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00"
     },
     "XRP_SHORT_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1000.0,
       "realized_pnl_usdt": 0.0,
-      "last_processed_candle": 1795996800000,
+      "last_processed_candle": 1796011200000,
       "pending_signal": null,
       "position": {
         "entry_ts": 1795852800000,
@@ -71,13 +77,13 @@
         "last_funding_time": 1795996800000
       },
       "trades": [],
-      "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00"
     },
     "SOL_SHORT_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1000.0,
       "realized_pnl_usdt": 0.0,
-      "last_processed_candle": 1795996800000,
+      "last_processed_candle": 1796011200000,
       "pending_signal": null,
       "position": {
         "entry_ts": 1795867200000,
@@ -91,7 +97,7 @@
         "last_funding_time": 1795996800000
       },
       "trades": [],
-      "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00"
     }
   }
 }
