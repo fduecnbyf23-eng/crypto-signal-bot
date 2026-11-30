@@ -238,5 +238,20 @@
     "entry_notified": true,
     "status": "LOSS",
     "resolved_time_utc": "2026-11-30 15:20:00 UTC"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "signal_bar": 1796056200000,
+    "entry_bar": 1796056500000,
+    "entry_time_utc": "2026-11-30 16:35:00 UTC",
+    "entry_price": 70.63,
+    "ema200": 71.34865334749428,
+    "signal_close": 70.63,
+    "expiry_bar": 1796057100000,
+    "expiry_time_utc": "2026-11-30 16:45:00 UTC",
+    "expiry_price": null,
+    "entry_notified": true,
+    "status": "PENDING"
   }
 ]
