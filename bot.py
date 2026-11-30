@@ -15,12 +15,20 @@ def send_message(message):
 
 
 def main():
-    # Chart-pattern paper simulator remains separate and keeps its existing 15m cadence.
+    # Existing chart-pattern simulator remains independent.
     try:
         from chart_pattern_paper import run as run_chart_pattern_paper
         run_chart_pattern_paper(send_message)
     except Exception as error:
         print(f"Paper chart-pattern runner failed: {error}")
+
+    # Independent Indicator Futures V2.0 PAPER simulator.
+    # It reads public OKX candles and never submits exchange orders.
+    try:
+        from indicator_futures_paper import run as run_indicator_futures_paper
+        run_indicator_futures_paper(send_message)
+    except Exception as error:
+        print(f"Indicator Futures V2.0 PAPER runner failed: {error}")
 
 
 if __name__ == "__main__":

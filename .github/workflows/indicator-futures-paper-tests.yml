@@ -1,0 +1,30 @@
+name: Indicator Futures V2 Paper Tests
+
+on:
+  push:
+    branches:
+      - indicator-futures-v2-paper
+    paths:
+      - "indicator_futures_paper.py"
+      - "tests/test_indicator_futures_paper.py"
+      - "bot.py"
+      - ".github/workflows/indicator-futures-paper-tests.yml"
+  pull_request:
+    paths:
+      - "indicator_futures_paper.py"
+      - "tests/test_indicator_futures_paper.py"
+      - "bot.py"
+      - ".github/workflows/indicator-futures-paper-tests.yml"
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout isolated paper branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run unit tests only
+        run: python -m unittest discover -s tests -v
