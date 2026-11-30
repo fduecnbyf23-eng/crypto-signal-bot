@@ -1,27 +1,47 @@
-"""Paper-only OKX monitor for four selected chart patterns."""
+"""Paper-only OKX monitor for selected bearish chart patterns.
+
+V2 collects every symbol/timeframe candidate before opening any paper position.
+It never submits exchange orders.
+"""
 from __future__ import annotations
+
 import json
 import os
 import urllib.parse
 import urllib.request
+from collections import defaultdict
 from datetime import datetime, timezone, timedelta
 
 from research.chart_pattern_detectors import Candle, detect
 
-SYMBOLS = ["BTC-USDT-SWAP", "ETH-USDT-SWAP", "SOL-USDT-SWAP", "BNB-USDT-SWAP", "XRP-USDT-SWAP"]
+SYMBOLS = ["BTC-USDT-SWAP", "ETH-USDT-SWAP", "BNB-USDT-SWAP", "SOL-USDT-SWAP", "XRP-USDT-SWAP"]
+SYMBOL_PRIORITY = {symbol: i for i, symbol in enumerate(SYMBOLS)}
 TIMEFRAMES = {"1H": "1H", "4H": "4H"}
+TIMEFRAME_PRIORITY = {"4H": 0, "1H": 1}
 SELECTED = {
     "ascending_wedge": "Восходящий клин",
     "rounding_top": "Круглая вершина",
     "double_top": "Двойная вершина",
     "triple_top": "Тройная вершина",
 }
+
+MAX_OPEN_TRADES = 2
+CANDLE_LIMIT = 300
+BREAKOUT_ATR = 0.20
+STOP_ATR = 0.40
+MIN_RSI = 35.0
+MIN_STOP_PCT = 0.007
+EMA_PERIOD = 200
+RSI_PERIOD = 14
+SAMPLE_VERSION = "short_v2_ema200_4h"
+LEGACY_SAMPLE = "legacy_pre_v2"
+
 STATE_FILE = "chart_pattern_paper_state.json"
 HISTORY_FILE = "chart_pattern_paper_history.json"
 
 
 def api(symbol, bar):
-    query = urllib.parse.urlencode({"instId": symbol, "bar": bar, "limit": "100"})
+    query = urllib.parse.urlencode({"instId": symbol, "bar": bar, "limit": str(CANDLE_LIMIT)})
     req = urllib.request.Request(
         "https://www.okx.com/api/v5/market/candles?" + query,
         headers={"User-Agent": "CryptoSignalBot-PaperResearch"},
@@ -30,6 +50,7 @@ def api(symbol, bar):
         payload = json.loads(response.read().decode())
     if payload.get("code") != "0":
         raise RuntimeError(f"OKX {symbol} {bar}: {payload}")
+    # OKX returns newest first; internal processing is oldest to newest.
     return list(reversed(payload.get("data", [])))
 
 
@@ -61,6 +82,35 @@ def atr(bars, end, period=14):
     return sum(values) / len(values) if values else 0.0
 
 
+def ema(values, period):
+    """Return the latest EMA value; caller supplies confirmed closes only."""
+    if len(values) < period:
+        return None
+    alpha = 2.0 / (period + 1.0)
+    value = sum(values[:period]) / period
+    for price in values[period:]:
+        value = alpha * price + (1.0 - alpha) * value
+    return value
+
+
+def rsi(values, period=RSI_PERIOD):
+    """Wilder RSI calculated only from the supplied closed-candle closes."""
+    if len(values) < period + 1:
+        return None
+    changes = [values[i] - values[i - 1] for i in range(1, len(values))]
+    gains = [max(change, 0.0) for change in changes]
+    losses = [max(-change, 0.0) for change in changes]
+    avg_gain = sum(gains[:period]) / period
+    avg_loss = sum(losses[:period]) / period
+    for gain, loss in zip(gains[period:], losses[period:]):
+        avg_gain = ((period - 1) * avg_gain + gain) / period
+        avg_loss = ((period - 1) * avg_loss + loss) / period
+    if avg_loss == 0:
+        return 100.0 if avg_gain > 0 else 50.0
+    rs = avg_gain / avg_loss
+    return 100.0 - (100.0 / (1.0 + rs))
+
+
 def settle(history, symbol, tf, closed_bars):
     pending = [x for x in history if x["symbol"] == symbol
                and x["timeframe"] == tf and x["status"] == "OPEN"]
@@ -77,21 +127,19 @@ def settle(history, symbol, tf, closed_bars):
             else:
                 stop_hit, target_hit = bar.low <= item["stop"], bar.high >= item["target"]
                 gap_stop = bar.open <= item["stop"]
-            if stop_hit:  # stop wins if both levels touch in one candle
+            if stop_hit:  # conservative rule: stop wins if both levels touch in one candle
                 exit_price = bar.open if gap_stop else item["stop"]
                 exit_ts = bar.ts
                 break
-            elif target_hit:
+            if target_hit:
                 exit_price = item["target"]
                 exit_ts = bar.ts
                 break
-            else:
-                continue
         if exit_price is None:
             continue
         sign = -1 if item["direction"] == "SHORT" else 1
         gross_r = (exit_price - item["entry"]) * sign / item["risk"]
-        # Estimated taker fee 0.05% + slippage 0.02% per side.
+        # Estimated taker fee 0.05% + slippage 0.02% per side; funding is excluded.
         cost_r = 0.0007 * (item["entry"] + exit_price) / item["risk"]
         item.update({
             "status": "LOSS" if stop_hit else "WIN",
@@ -103,97 +151,300 @@ def settle(history, symbol, tf, closed_bars):
         })
 
 
-def detect_new(symbol, tf, raw, history, state, send_message):
-    closed_rows = [r for r in raw if r[8] == "1"]
-    forming_rows = [r for r in raw if r[8] != "1"]
-    if not forming_rows or len(closed_rows) < 60:
-        return
-    closed = [candle(r) for r in closed_rows]
+def structure_key(symbol, tf, sig):
+    return "|".join(map(str, [symbol, tf, sig.pattern, sig.direction, *sig.pivot_indices]))
+
+
+def collect_candidates(symbol, tf, raw, closed_4h, state):
+    """Return eligible SHORT candidates using confirmed candles only."""
+    closed_rows = [row for row in raw if row[8] == "1"]
+    forming_rows = [row for row in raw if row[8] != "1"]
+    if not forming_rows or len(closed_rows) < 60 or len(closed_4h) < EMA_PERIOD:
+        return []
+
+    closed = [candle(row) for row in closed_rows]
     entry_bar = candle(forming_rows[-1])
-    bars = closed + [entry_bar]
-    seen = set(state["seen_structures"])
-    for sig in detect(bars):
-        if sig.pattern not in SELECTED or sig.entry_index != len(bars) - 1:
+    bars_for_detector = closed + [entry_bar]
+    ema_value = ema([bar.close for bar in closed_4h], EMA_PERIOD)
+    last_4h_close = closed_4h[-1].close
+    # Trend filter is read from the latest fully closed 4H candle.
+    if ema_value is None or not last_4h_close < ema_value:
+        return []
+
+    seen = set(state["seen_structures_v2"])
+    candidates = []
+    for sig in detect(
+        bars_for_detector,
+        breakout_atr=BREAKOUT_ATR,
+        sl_buffer_atr=STOP_ATR,
+    ):
+        if sig.pattern not in SELECTED or sig.direction != "SHORT":
             continue
-        buf = 0.10 * atr(closed, sig.signal_index)
-        prev_close = closed[sig.signal_index - 1].close
-        first_cross = (prev_close >= sig.boundary - buf if sig.direction == "SHORT"
-                       else prev_close <= sig.boundary + buf)
-        if not first_cross:
+        if sig.entry_index != len(bars_for_detector) - 1:
             continue
-        key = "|".join(map(str, [symbol, tf, sig.pattern, sig.direction, *sig.pivot_indices]))
+
+        signal_rsi = rsi([bar.close for bar in closed[:sig.signal_index + 1]])
+        if signal_rsi is None or signal_rsi < MIN_RSI:
+            continue
+
+        breakout_atr = atr(closed, sig.signal_index)
+        if breakout_atr <= 0:
+            continue
+        breakout_buffer = BREAKOUT_ATR * breakout_atr
+        previous_close = closed[sig.signal_index - 1].close
+        if previous_close < sig.boundary - breakout_buffer:
+            continue
+
+        key = structure_key(symbol, tf, sig)
         if key in seen:
             continue
+
         entry, stop = entry_bar.open, sig.invalidation
-        risk = abs(entry - stop)
-        if risk <= 0:
+        risk = abs(stop - entry)
+        if entry <= 0 or risk <= 0 or risk / entry < MIN_STOP_PCT:
             continue
-        target = entry - 2*risk if sig.direction == "SHORT" else entry + 2*risk
-        item = {
-            "strategy": sig.pattern, "symbol": symbol, "timeframe": tf,
-            "direction": sig.direction, "signal_ts": closed[sig.signal_index].ts,
-            "entry_ts": entry_bar.ts, "entry": entry, "stop": stop,
-            "target": target, "target_r": 2.0, "risk": risk,
-            "status": "OPEN", "realized_r": None, "paper_only": True,
+        target = entry - 2.0 * risk
+        candidates.append({
+            "symbol": symbol,
+            "timeframe": tf,
+            "direction": "SHORT",
+            "entry_ts": entry_bar.ts,
+            "signal_ts": closed[sig.signal_index].ts,
+            "entry": entry,
+            "stop": stop,
+            "target": target,
+            "target_r": 2.0,
+            "risk": risk,
+            "rsi": signal_rsi,
+            "ema200_4h": ema_value,
+            "last_4h_close": last_4h_close,
+            "pattern": sig.pattern,
+            "key": key,
+            "pivot_indices": list(sig.pivot_indices),
+        })
+    return candidates
+
+
+def merge_symbol_candidates(candidates):
+    """One candidate per symbol; prefer 4H parameters and merge same-entry patterns."""
+    by_symbol = defaultdict(list)
+    for candidate in candidates:
+        by_symbol[candidate["symbol"]].append(candidate)
+
+    merged = []
+    for symbol, rows in by_symbol.items():
+        rows.sort(key=lambda x: (
+            TIMEFRAME_PRIORITY[x["timeframe"]],
+            x["entry_ts"],
+            x["pattern"],
+        ))
+        preferred = rows[0]
+        matching = [
+            row for row in rows
+            if row["entry_ts"] == preferred["entry_ts"]
+            and row["direction"] == preferred["direction"]
+        ]
+        patterns = sorted({row["pattern"] for row in matching})
+        pattern_timeframes = {}
+        for row in matching:
+            pattern_timeframes.setdefault(row["pattern"], set()).add(row["timeframe"])
+        item = dict(preferred)
+        item["patterns"] = patterns
+        item["pattern_timeframes"] = {
+            pattern: sorted(timeframes, key=lambda tf: TIMEFRAME_PRIORITY[tf])
+            for pattern, timeframes in pattern_timeframes.items()
         }
-        result = send_message(
-            f"🧪 PAPER — ГРАФИЧЕСКАЯ МОДЕЛЬ\n"
-            f"Модель: {SELECTED[sig.pattern]} ({sig.pattern})\n"
-            f"Пара: {symbol}\nТаймфрейм: {tf}\nНаправление: {sig.direction}\n"
-            f"Вход (open следующей свечи): {entry:.8g}\n"
-            f"Стоп: {stop:.8g}\nЦель: {target:.8g} (2R)\n"
-            f"Статус: PAPER / без реальных ордеров"
+        item["source_keys"] = sorted({row["key"] for row in matching})
+        item["source_timeframes"] = sorted(
+            {row["timeframe"] for row in matching},
+            key=lambda tf: TIMEFRAME_PRIORITY[tf],
         )
-        if isinstance(result, dict) and result.get("ok"):
-            history.append(item)
-            seen.add(key)
-    state["seen_structures"] = sorted(seen)
+        item["strategy"] = patterns[0]
+        merged.append(item)
+    return merged
+
+
+def active_symbols(history):
+    return {item["symbol"] for item in history if item.get("status") == "OPEN"}
+
+
+def max_drawdown_r(closed_trades):
+    equity = 0.0
+    peak = 0.0
+    drawdown = 0.0
+    for trade in sorted(closed_trades, key=lambda x: x.get("exit_ts", 0)):
+        equity += float(trade.get("realized_r") or 0.0)
+        peak = max(peak, equity)
+        drawdown = max(drawdown, peak - equity)
+    return drawdown
 
 
 def daily_report(history, state, send_message):
     day = (datetime.now(timezone.utc).date() - timedelta(days=1)).isoformat()
     if state.get("last_reported_day") == day:
         return
-    rows_day = [x for x in history
-                if datetime.fromtimestamp(x["signal_ts"]/1000, timezone.utc).date().isoformat() == day]
-    lines = [f"🧪 PAPER-ОТЧЁТ ПО ГРАФИЧЕСКИМ МОДЕЛЯМ — {day} UTC"]
-    for tf in ("1H", "4H"):
-        lines.append(f"\n⏱ {tf}")
+    sample = [x for x in history if x.get("sample") == SAMPLE_VERSION]
+    rows_day = [
+        x for x in sample
+        if datetime.fromtimestamp(x["signal_ts"] / 1000, timezone.utc).date().isoformat() == day
+    ]
+    closed_sample = [x for x in sample if x["status"] in ("WIN", "LOSS")]
+    wins = [x for x in closed_sample if x["status"] == "WIN"]
+    losses = [x for x in closed_sample if x["status"] == "LOSS"]
+    opened = sum(x["status"] == "OPEN" for x in sample)
+    net_r = sum(float(x.get("realized_r") or 0.0) for x in closed_sample)
+    gross_wins = sum(max(0.0, float(x.get("realized_r") or 0.0)) for x in closed_sample)
+    gross_losses = abs(sum(min(0.0, float(x.get("realized_r") or 0.0)) for x in closed_sample))
+    pf = gross_wins / gross_losses if gross_losses else (float("inf") if gross_wins else 0.0)
+    win_rate = len(wins) / len(closed_sample) * 100 if closed_sample else 0.0
+    dd = max_drawdown_r(closed_sample)
+
+    lines = [
+        f"🧪 PAPER V2 — ОТЧЁТ {day} UTC",
+        f"Новая выборка: {len(sample)} сделок | закрыто {len(closed_sample)} | открыто {opened}",
+        f"WIN {len(wins)} | LOSS {len(losses)} | Win Rate {win_rate:.1f}%",
+        f"Суммарный результат: {net_r:+.2f}R | PF {pf:.2f} | Max DD {dd:.2f}R",
+        f"До первой оценки (30 сделок): {max(0, 30-len(sample))}",
+        f"До расширенной оценки (50 сделок): {max(0, 50-len(sample))}",
+        f"За {day}: новых сделок {len(rows_day)}",
+    ]
+    for tf in ("4H", "1H"):
+        tf_rows = [x for x in rows_day if x["timeframe"] == tf]
+        lines.append(f"\n⏱ {tf}: {len(tf_rows)} сделок")
         for pattern, label in SELECTED.items():
-            daily = [x for x in rows_day if x["timeframe"] == tf and x["strategy"] == pattern]
-            wins = sum(x["status"] == "WIN" for x in daily)
-            losses = sum(x["status"] == "LOSS" for x in daily)
-            opened = sum(x["status"] == "OPEN" for x in daily)
-            closed = wins + losses
-            rate = wins / closed * 100 if closed else 0.0
-            net = sum(x.get("realized_r") or 0.0 for x in daily)
-            all_model = [x for x in history if x["timeframe"] == tf and x["strategy"] == pattern]
-            all_closed = [x for x in all_model if x["status"] in ("WIN", "LOSS")]
-            cumulative_r = sum(x.get("realized_r") or 0.0 for x in all_closed)
-            lines.append(
-                f"{label}: за день {len(daily)} | WIN {wins} | LOSS {losses} | OPEN {opened} "
-                f"| win rate {rate:.1f}% | R за день {net:+.2f} | всего закрыто {len(all_closed)} "
-                f"| накопленный R {cumulative_r:+.2f}"
-            )
-    lines.append("\nРасчёт R учитывает оценочные комиссии 0,05% и проскальзывание 0,02% на сторону; funding не включён.")
+            group = [x for x in tf_rows if pattern in x.get("patterns", [x.get("strategy")])]
+            if not group:
+                continue
+            lines.append(f"{label}: {len(group)}")
+    lines.append(
+        "\nКомиссия/проскальзывание в модели: 0,05% + 0,02% на сторону; funding не включён. "
+        "Старая выборка не учитывается."
+    )
     result = send_message("\n".join(lines))
     if isinstance(result, dict) and result.get("ok"):
         state["last_reported_day"] = day
 
 
 def run(send_message):
-    """Paper only: fetch market candles, record hypothetical trades, never send orders."""
-    state = load_json(STATE_FILE, {"seen_structures": [], "last_reported_day": ""})
-    state.setdefault("seen_structures", [])
+    """Paper only: fetch data, settle paper positions, rank candidates, never send orders."""
+    state = load_json(STATE_FILE, {"seen_structures": [], "seen_structures_v2": [], "last_reported_day": ""})
+    state.setdefault("seen_structures", [])  # legacy deduplication remains untouched
+    state.setdefault("seen_structures_v2", [])
+    state.setdefault("last_reported_day", "")
     history = load_json(HISTORY_FILE, [])
+
+    # Preserve the two pre-v2 records, but exclude them from every v2 statistic.
+    for item in history:
+        if "sample" not in item:
+            item["sample"] = LEGACY_SAMPLE
+            item.setdefault("patterns", [item.get("strategy", "unknown")])
+
+    raw_by_key = {}
+    closed_by_key = {}
+    all_candidates = []
+
+    # Phase 1: fetch all five markets and both timeframes; settle existing paper trades.
     for symbol in SYMBOLS:
         for tf, bar in TIMEFRAMES.items():
             try:
                 raw = api(symbol, bar)
-                closed = [candle(r) for r in raw if r[8] == "1"]
+                closed = [candle(row) for row in raw if row[8] == "1"]
+                raw_by_key[(symbol, tf)] = raw
+                closed_by_key[(symbol, tf)] = closed
                 settle(history, symbol, tf, closed)
-                detect_new(symbol, tf, raw, history, state, send_message)
             except Exception as exc:
-                print(f"Paper chart-pattern error {symbol} {tf}: {exc}")
+                print(f"Paper chart-pattern fetch/settle error {symbol} {tf}: {exc}")
+
+    # Phase 2: build every eligible candidate only after all 4H context is available.
+    for symbol in SYMBOLS:
+        closed_4h = closed_by_key.get((symbol, "4H"), [])
+        for tf in ("1H", "4H"):
+            raw = raw_by_key.get((symbol, tf))
+            if raw is None:
+                continue
+            try:
+                all_candidates.extend(
+                    collect_candidates(symbol, tf, raw, closed_4h, state)
+                )
+            except Exception as exc:
+                print(f"Paper chart-pattern detection error {symbol} {tf}: {exc}")
+
+    # Phase 3: merge duplicate pattern/timeframe signals per symbol.
+    candidates = merge_symbol_candidates(all_candidates)
+
+    # Rank by number of agreeing patterns, then fixed symbol priority.
+    candidates.sort(key=lambda x: (
+        -len(x["patterns"]),
+        SYMBOL_PRIORITY.get(x["symbol"], 999),
+    ))
+
+    seen = set(state["seen_structures_v2"])
+    open_coins = active_symbols(history)
+    for candidate in candidates:
+        symbol = candidate["symbol"]
+        source_keys = candidate["source_keys"]
+
+        # A blocked one-candle opportunity is consumed; never enter it late on a later tick.
+        if symbol in open_coins:
+            seen.update(source_keys)
+            print(f"Paper candidate skipped: {symbol} already has an open paper position")
+            continue
+        if len(open_coins) >= MAX_OPEN_TRADES:
+            seen.update(source_keys)
+            print(f"Paper candidate skipped: global open-position cap reached ({MAX_OPEN_TRADES})")
+            continue
+
+        pattern_labels = ", ".join(
+            f"{SELECTED.get(name, name)} ({name})" for name in candidate["patterns"]
+        )
+        message = (
+            "🧪 PAPER V2 — ГРАФИЧЕСКАЯ МОДЕЛЬ\n"
+            f"Модели: {pattern_labels}\n"
+            f"Пара: {symbol}\nТаймфрейм сделки: {candidate['timeframe']}\n"
+            f"Совпавшие таймфреймы: {', '.join(candidate['source_timeframes'])}\n"
+            f"Направление: SHORT\n"
+            f"Вход (open следующей свечи): {candidate['entry']:.8g}\n"
+            f"Stop-Loss: {candidate['stop']:.8g}\n"
+            f"Take-Profit: {candidate['target']:.8g} (2R)\n"
+            f"RSI(14): {candidate['rsi']:.1f}\n"
+            f"EMA200 4H: {candidate['ema200_4h']:.8g}\n"
+            f"Буфер пробоя: {BREAKOUT_ATR:.2f} ATR | буфер SL: {STOP_ATR:.2f} ATR\n"
+            f"Риск до SL: {abs(candidate['stop']-candidate['entry'])/candidate['entry']*100:.2f}%\n"
+            "Статус: PAPER / без реальных ордеров"
+        )
+        try:
+            result = send_message(message)
+        except Exception as exc:
+            print(f"Paper chart-pattern Telegram error {symbol}: {exc}")
+            continue
+
+        if isinstance(result, dict) and result.get("ok"):
+            item = {
+                "strategy": candidate["strategy"],
+                "patterns": candidate["patterns"],
+                "pattern_timeframes": candidate["pattern_timeframes"],
+                "symbol": symbol,
+                "timeframe": candidate["timeframe"],
+                "source_timeframes": candidate["source_timeframes"],
+                "direction": "SHORT",
+                "signal_ts": candidate["signal_ts"],
+                "entry_ts": candidate["entry_ts"],
+                "entry": candidate["entry"],
+                "stop": candidate["stop"],
+                "target": candidate["target"],
+                "target_r": 2.0,
+                "risk": candidate["risk"],
+                "rsi": candidate["rsi"],
+                "ema200_4h": candidate["ema200_4h"],
+                "status": "OPEN",
+                "realized_r": None,
+                "paper_only": True,
+                "sample": SAMPLE_VERSION,
+            }
+            history.append(item)
+            open_coins.add(symbol)
+            seen.update(source_keys)
+
+    state["seen_structures_v2"] = sorted(seen)
     daily_report(history, state, send_message)
     save(state, history)

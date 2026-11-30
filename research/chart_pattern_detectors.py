@@ -88,7 +88,7 @@ def _line_value(p1: Pivot, p2: Pivot, at: int) -> float:
 def detect(candles: Iterable[Candle], *, left: int = 3, right: int = 3,
            min_separation: int = 5, max_span: int = 120,
            tolerance_atr: float = 0.50, breakout_atr: float = 0.10,
-           max_breakout_wait: int = 30, target_r: float = 2.0) -> list[Signal]:
+           sl_buffer_atr: float = 0.10, max_breakout_wait: int = 30, target_r: float = 2.0) -> list[Signal]:
     """Detect all configured patterns causally; one signal per pattern and bar."""
     bars = list(candles)
     pivots_all = confirmed_pivots(bars, left, right)
