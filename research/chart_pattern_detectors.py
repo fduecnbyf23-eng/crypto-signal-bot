@@ -87,8 +87,8 @@ def _line_value(p1: Pivot, p2: Pivot, at: int) -> float:
 
 def detect(candles: Iterable[Candle], *, left: int = 3, right: int = 3,
            min_separation: int = 5, max_span: int = 120,
-           tolerance_atr: float = 0.50, breakout_atr: float = 0.10,
-           max_breakout_wait: int = 30, target_r: float = 2.0) -> list[Signal]:
+           tolerance_atr: float = 0.50, breakout_atr: float = 0.20,
+           sl_buffer_atr: float = 0.40, max_breakout_wait: int = 30, target_r: float = 2.0) -> list[Signal]:
     """Detect all configured patterns causally; one signal per pattern and bar."""
     bars = list(candles)
     pivots_all = confirmed_pivots(bars, left, right)
@@ -100,6 +100,7 @@ def detect(candles: Iterable[Candle], *, left: int = 3, right: int = 3,
         if not atr or atr <= 0:
             continue
         tol, buf = tolerance_atr * atr, breakout_atr * atr
+        sl_buf = sl_buffer_atr * atr
         ps = [p for p in pivots_all if p.confirmed_at <= i and i - p.index <= max_span]
         ps = ps[-12:]
         if len(ps) < 3:
@@ -119,11 +120,11 @@ def detect(candles: Iterable[Candle], *, left: int = 3, right: int = 3,
             if not broke:
                 return
             entry = bars[i + 1].open
-            risk = (extreme + buf - entry) if direction == "SHORT" else (entry - (extreme - buf))
+            risk = (extreme + sl_buf - entry) if direction == "SHORT" else (entry - (extreme - sl_buf))
             if risk <= 0:
                 return
             signals.append(Signal(name, direction, i, i + 1, boundary,
-                                  extreme + buf if direction == "SHORT" else extreme - buf,
+                                  extreme + sl_buf if direction == "SHORT" else extreme - sl_buf,
                                   target_r, tuple(p.index for p in chosen), note))
             seen.add(key)
 
