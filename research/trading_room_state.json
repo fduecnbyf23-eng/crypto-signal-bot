@@ -4,11 +4,11 @@
   "created_utc": "2026-11-29T14:41:45.481893+00:00",
   "starting_balance_usdt": 1000.0,
   "last_processed": {
-    "BTC-USDT": 1796043600000,
-    "ETH-USDT": 1796043600000,
-    "SOL-USDT": 1796043600000,
-    "BNB-USDT": 1796043600000,
-    "XRP-USDT": 1796043600000
+    "BTC-USDT": 1796047200000,
+    "ETH-USDT": 1796047200000,
+    "SOL-USDT": 1796047200000,
+    "BNB-USDT": 1796047200000,
+    "XRP-USDT": 1796047200000
   },
   "accounts": {
     "baseline": {
@@ -5650,6 +5650,36 @@
       "decision": "NO_TRADE",
       "reason": "Сигнал устарел или время котировки некорректно",
       "signal_age_ms": 3231572
+    },
+    {
+      "symbol": "BTC-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 3392261
+    },
+    {
+      "symbol": "ETH-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 3392565
+    },
+    {
+      "symbol": "SOL-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 3393068
+    },
+    {
+      "symbol": "BNB-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 3392965
+    },
+    {
+      "symbol": "XRP-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 3393870
     }
   ]
 }
