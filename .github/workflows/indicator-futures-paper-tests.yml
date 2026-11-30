@@ -7,6 +7,13 @@ on:
     paths:
       - "indicator_futures_paper.py"
       - "tests/test_indicator_futures_paper.py"
+      - "bot.py"
+      - ".github/workflows/indicator-futures-paper-tests.yml"
+  pull_request:
+    paths:
+      - "indicator_futures_paper.py"
+      - "tests/test_indicator_futures_paper.py"
+      - "bot.py"
       - ".github/workflows/indicator-futures-paper-tests.yml"
 
 jobs:
