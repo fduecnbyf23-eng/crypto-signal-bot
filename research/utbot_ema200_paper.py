@@ -269,15 +269,15 @@ def process_symbol(symbol, state, history):
             }
             history.append(trade)
             message = (
-                "📊 PAPER SIGNAL — EMA 200 + UT Bot\\n"
-                + symbol + "\\n"
-                + "Направление: " + candidate["direction"] + "\\n"
-                + "EMA 200 Close: " + format(candidate["ema200"], ".8f") + "\\n"
-                + "Цена закрытия сигнальной свечи: " + format(candidate["signal_close"], ".8f") + "\\n"
-                + "Виртуальный вход (open следующей 5м свечи): " + format(entry_price, ".8f") + "\\n"
-                + "Время входа: " + utc_text(expected_ts) + "\\n"
-                + "Экспирация: 10 минут — " + utc_text(expected_ts + EXPIRY_MS) + "\\n"
-                + "UT Bot: Sensitivity 2 / ATR 10 / Source Close\\n"
+                "📊 PAPER SIGNAL — EMA 200 + UT Bot\n"
+                + symbol + "\n"
+                + "Направление: " + candidate["direction"] + "\n"
+                + "EMA 200 Close: " + format(candidate["ema200"], ".8f") + "\n"
+                + "Цена закрытия сигнальной свечи: " + format(candidate["signal_close"], ".8f") + "\n"
+                + "Виртуальный вход (open следующей 5м свечи): " + format(entry_price, ".8f") + "\n"
+                + "Время входа: " + utc_text(expected_ts) + "\n"
+                + "Экспирация: 10 минут — " + utc_text(expected_ts + EXPIRY_MS) + "\n"
+                + "UT Bot: Sensitivity 2 / ATR 10 / Source Close\n"
                 + "Только виртуальная сделка, реальные ордера не отправляются."
             )
             try:
@@ -316,11 +316,11 @@ def process_symbol(symbol, state, history):
         trade["status"] = outcome
         trade["resolved_time_utc"] = utc_text(expiry_ts)
         result_message = (
-            "⏱ PAPER RESULT — EMA 200 + UT Bot\\n"
-            + symbol + " " + trade["direction"] + "\\n"
-            + "Результат: " + outcome + "\\n"
-            + "Вход: " + format(trade["entry_price"], ".8f") + "\\n"
-            + "Цена через 10 минут: " + format(expiry_price, ".8f") + "\\n"
+            "⏱ PAPER RESULT — EMA 200 + UT Bot\n"
+            + symbol + " " + trade["direction"] + "\n"
+            + "Результат: " + outcome + "\n"
+            + "Вход: " + format(trade["entry_price"], ".8f") + "\n"
+            + "Цена через 10 минут: " + format(expiry_price, ".8f") + "\n"
             + "Сигнальная свеча: " + utc_text(trade["signal_bar"])
         )
         try:
