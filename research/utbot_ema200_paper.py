@@ -454,8 +454,8 @@ def send_daily_report(state, history):
     draws = sum(1 for item in daily if item["status"] == "DRAW")
     opened = sum(1 for item in daily if item["status"] == "PENDING")
     missed = sum(1 for item in daily if item["status"] == "MISSED")
-    completed = wins + losses
-    accuracy = wins / completed * 100 if completed else 0.0
+    decided = wins + losses + draws
+    accuracy = wins / decided * 100 if decided else 0.0
     message = (
         "📊 ОТЧЁТ EMA 200 + UT BOT ЗА " + report_day + " UTC\n\n"
         + "Всего сигналов: " + str(len(daily)) + "\n"
