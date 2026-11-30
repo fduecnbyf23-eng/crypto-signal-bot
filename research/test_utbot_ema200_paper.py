@@ -2,7 +2,7 @@ import unittest
 
 from research.utbot_ema200_paper import (
     calculate_ema, calculate_atr, calculate_rsi, trend_filter,
-    passes_entry_filters, candidate_sort_key, classify_expiry,
+    passes_entry_filters, candidate_sort_key, classify_expiry, expiry_is_due,
     MAX_ACTIVE_TRADES, UT_KEY_VALUE, UT_ATR_PERIOD,
 )
 
@@ -58,6 +58,11 @@ class UTBotPaperTests(unittest.TestCase):
             {"body_atr": 0.2, "priority_index": 1},
         ]
         self.assertEqual(sorted(candidates, key=candidate_sort_key)[0]["priority_index"], 1)
+
+    def test_expiry_unlocks_at_or_after_exact_timestamp(self):
+        self.assertFalse(expiry_is_due(119999, 120000))
+        self.assertTrue(expiry_is_due(120000, 120000))
+        self.assertTrue(expiry_is_due(120001, 120000))
 
     def test_ten_minute_expiry_outcome(self):
         self.assertEqual(classify_expiry("BUY", 100, 101), "WIN")
