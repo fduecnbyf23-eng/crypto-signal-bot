@@ -1,6 +1,6 @@
 # Crypto Trading Room AI — виртуальный отчёт
 
-Обновлено UTC: 2026-11-30T21:11:32.871951+00:00
+Обновлено UTC: 2026-11-30T22:20:46.480458+00:00
 
 **Режим:** только виртуальная торговля. Реальные ордера отключены.
 **Источники:** публичные рыночные данные OKX; новостные RSS; Alternative.me Fear & Greed.
@@ -10,45 +10,32 @@
 
 ## Решения шести агентов
 
-### BTC-USDT — NO_TRADE
-- Направление: —
-- Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "BTC-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 58311.0, "atr": 580.1071428571439, "rsi": 25.260475016804875, "candle_ts": 1796068800000}
-
-### ETH-USDT — REJECT
-- Направление: SHORT
-- Причина: Очень высокий страх: 19/100
-- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "neutral", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Очень высокий страх: 19/100"}
-- **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 4}
-- **Новости:** {"mood": "neutral", "score": 0, "headlines": [{"title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe", "published": "Mon, 30 Nov 2026 20:38:01 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash", "published": "Mon, 30 Nov 2026 16:50:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Crypto powers daily payments across Latin America, frequently without users knowing", "published": "Mon, 30 Nov 2026 15:08:11 +0000", "source": "https://www.coindesk.com/arc/outbo
-- **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 19/100"}
-- **Графики:** {"direction": "SHORT", "price": 1640.24, "rsi": 32.08668005354765, "atr": 17.950714285714266}
-- **Скептик:** {"verdict": "BLOCK", "objections": ["Очень высокий страх: 19/100"]}
-
-### SOL-USDT — REJECT
-- Направление: SHORT
-- Причина: Позитивный новостной фон против SHORT; Очень высокий страх: 19/100; Машина времени не показывает достаточного преимущества
-- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "positive", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Позитивный новостной фон против SHORT; Очень высокий страх: 19/100; Машина времени не показывает достаточного преимущества"}
-- **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 4}
-- **Новости:** {"mood": "positive", "score": 1, "headlines": [{"title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe", "published": "Mon, 30 Nov 2026 20:38:01 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash", "published": "Mon, 30 Nov 2026 16:50:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Crypto powers daily payments across Latin America, frequently without users knowing", "published": "Mon, 30 Nov 2026 15:08:11 +0000", "source": "https://www.coindesk.com/arc/outb
-- **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 19/100"}
-- **Графики:** {"direction": "SHORT", "price": 71.14, "rsi": 36.45621181262734, "atr": 0.7185714285714278}
-- **Скептик:** {"verdict": "BLOCK", "objections": ["Позитивный новостной фон против SHORT", "Очень высокий страх: 19/100", "Машина времени не показывает достаточного преимущества"]}
-
-### BNB-USDT — NO_TRADE
-- Направление: —
-- Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "BNB-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 547.63, "atr": 3.9857142857142827, "rsi": 31.859099804305288, "candle_ts": 1796068800000}
-
-### XRP-USDT — REJECT
+### BTC-USDT — REJECT
 - Направление: SHORT
 - Причина: Позитивный новостной фон против SHORT; Очень высокий страх: 19/100
 - **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "positive", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Позитивный новостной фон против SHORT; Очень высокий страх: 19/100"}
 - **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 4}
-- **Новости:** {"mood": "positive", "score": 1, "headlines": [{"title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe", "published": "Mon, 30 Nov 2026 20:38:01 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash", "published": "Mon, 30 Nov 2026 16:50:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Crypto powers daily payments across Latin America, frequently without users knowing", "published": "Mon, 30 Nov 2026 15:08:11 +0000", "source": "https://www.coindesk.com/arc/outb
+- **Новости:** {"mood": "positive", "score": 2, "headlines": [{"title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe", "published": "Mon, 30 Nov 2026 20:38:01 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Quantum-resistant signatures for bitcoin wallets proposed by Localhost", "published": "Mon, 30 Nov 2026 17:02:15 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash", "published": "Mon, 30 Nov 2026 16:50:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss
 - **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 19/100"}
-- **Графики:** {"direction": "SHORT", "price": 0.9331, "rsi": 32.72727272727268, "atr": 0.008935714285714269}
+- **Графики:** {"direction": "SHORT", "price": 59254.7, "rsi": 41.278637214910574, "atr": 591.278571428572}
 - **Скептик:** {"verdict": "BLOCK", "objections": ["Позитивный новостной фон против SHORT", "Очень высокий страх: 19/100"]}
+
+### ETH-USDT — NO_TRADE
+- Направление: —
+- Причина: Цена ушла против сигнала; вход пропущен
+
+### SOL-USDT — NO_TRADE
+- Направление: —
+- Причина: Условия тренда и импульса не совпали
+- **Разведчик:** {"symbol": "SOL-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 71.46, "atr": 0.7328571428571412, "rsi": 47.201492537313335, "candle_ts": 1796072400000}
+
+### BNB-USDT — NO_TRADE
+- Направление: —
+- Причина: Цена ушла против сигнала; вход пропущен
+
+### XRP-USDT — NO_TRADE
+- Направление: —
+- Причина: Цена ушла против сигнала; вход пропущен
 
 ## Виртуальные счета
 
