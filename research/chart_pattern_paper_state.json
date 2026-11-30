@@ -12,32 +12,32 @@
         "trades": [],
         "symbols": {
           "BTC-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996560000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001060000,
             "last_exit_ts": null,
             "position": null
           },
           "ETH-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "SOL-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "BNB-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "XRP-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           }
@@ -49,32 +49,32 @@
         "trades": [],
         "symbols": {
           "BTC-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996560000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001060000,
             "last_exit_ts": null,
             "position": null
           },
           "ETH-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "SOL-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "BNB-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "XRP-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           }
@@ -88,32 +88,32 @@
         "trades": [],
         "symbols": {
           "BTC-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996560000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001060000,
             "last_exit_ts": null,
             "position": null
           },
           "ETH-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "SOL-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "BNB-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "XRP-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           }
@@ -125,32 +125,32 @@
         "trades": [],
         "symbols": {
           "BTC-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996560000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001060000,
             "last_exit_ts": null,
             "position": null
           },
           "ETH-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "SOL-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "BNB-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "XRP-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           }
@@ -164,32 +164,32 @@
         "trades": [],
         "symbols": {
           "BTC-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996560000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001060000,
             "last_exit_ts": null,
             "position": null
           },
           "ETH-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "SOL-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "BNB-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "XRP-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           }
@@ -201,32 +201,32 @@
         "trades": [],
         "symbols": {
           "BTC-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996560000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001060000,
             "last_exit_ts": null,
             "position": null
           },
           "ETH-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "SOL-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "BNB-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "XRP-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           }
@@ -240,32 +240,32 @@
         "trades": [],
         "symbols": {
           "BTC-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996560000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001060000,
             "last_exit_ts": null,
             "position": null
           },
           "ETH-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "SOL-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "BNB-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "XRP-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           }
@@ -277,32 +277,32 @@
         "trades": [],
         "symbols": {
           "BTC-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996560000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001060000,
             "last_exit_ts": null,
             "position": null
           },
           "ETH-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "SOL-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "BNB-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "XRP-USDT-SWAP": {
-            "last_processed_candle": 1795989600000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795996800000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           }
@@ -316,32 +316,32 @@
         "trades": [],
         "symbols": {
           "BTC-USDT-SWAP": {
-            "last_processed_candle": 1795968000000,
-            "last_trigger_candle": 1795996560000,
+            "last_processed_candle": 1795982400000,
+            "last_trigger_candle": 1796001060000,
             "last_exit_ts": null,
             "position": null
           },
           "ETH-USDT-SWAP": {
-            "last_processed_candle": 1795968000000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795982400000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "SOL-USDT-SWAP": {
-            "last_processed_candle": 1795968000000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795982400000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "BNB-USDT-SWAP": {
-            "last_processed_candle": 1795968000000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795982400000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "XRP-USDT-SWAP": {
-            "last_processed_candle": 1795968000000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795982400000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           }
@@ -353,32 +353,32 @@
         "trades": [],
         "symbols": {
           "BTC-USDT-SWAP": {
-            "last_processed_candle": 1795968000000,
-            "last_trigger_candle": 1795996560000,
+            "last_processed_candle": 1795982400000,
+            "last_trigger_candle": 1796001060000,
             "last_exit_ts": null,
             "position": null
           },
           "ETH-USDT-SWAP": {
-            "last_processed_candle": 1795968000000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795982400000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "SOL-USDT-SWAP": {
-            "last_processed_candle": 1795968000000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795982400000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "BNB-USDT-SWAP": {
-            "last_processed_candle": 1795968000000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795982400000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           },
           "XRP-USDT-SWAP": {
-            "last_processed_candle": 1795968000000,
-            "last_trigger_candle": 1795996620000,
+            "last_processed_candle": 1795982400000,
+            "last_trigger_candle": 1796001120000,
             "last_exit_ts": null,
             "position": null
           }
