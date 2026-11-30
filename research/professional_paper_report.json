@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-30T05:53:39.296736+00:00",
+  "updated_utc": "2026-11-30T08:20:17.291003+00:00",
   "mode": "PAPER_ONLY_NO_ORDERS",
   "fee_per_side_pct": 0.05,
   "slippage_per_side_pct": 0.02,
@@ -18,7 +18,7 @@
       "profit_factor": 0.0,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T07:00:00+00:00",
       "trades": [
         {
           "strategy_id": "DONCHIAN_ENSEMBLE_BTC_1H",
@@ -85,7 +85,7 @@
       "profit_factor": null,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
       "trades": []
     },
     "DONCHIAN_ENSEMBLE_ETH_1H": {
@@ -100,7 +100,7 @@
       "profit_factor": 0.0131,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T07:00:00+00:00",
       "trades": [
         {
           "strategy_id": "DONCHIAN_ENSEMBLE_ETH_1H",
@@ -150,7 +150,7 @@
       "profit_factor": null,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
       "trades": []
     },
     "DONCHIAN_ENSEMBLE_SOL_1H": {
@@ -165,7 +165,7 @@
       "profit_factor": 0.0,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T07:00:00+00:00",
       "trades": [
         {
           "strategy_id": "DONCHIAN_ENSEMBLE_SOL_1H",
@@ -232,7 +232,7 @@
       "profit_factor": null,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
       "trades": []
     },
     "DONCHIAN_ENSEMBLE_BNB_1H": {
@@ -247,7 +247,7 @@
       "profit_factor": 0.0,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T07:00:00+00:00",
       "trades": [
         {
           "strategy_id": "DONCHIAN_ENSEMBLE_BNB_1H",
@@ -314,7 +314,7 @@
       "profit_factor": null,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
       "trades": []
     },
     "DONCHIAN_ENSEMBLE_XRP_1H": {
@@ -329,7 +329,7 @@
       "profit_factor": 0.0,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T07:00:00+00:00",
       "trades": [
         {
           "strategy_id": "DONCHIAN_ENSEMBLE_XRP_1H",
@@ -379,7 +379,7 @@
       "profit_factor": null,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
       "trades": []
     },
     "TURTLE_STYLE_BTC_1H": {
@@ -394,7 +394,7 @@
       "profit_factor": 0.0,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T07:00:00+00:00",
       "trades": [
         {
           "strategy_id": "TURTLE_STYLE_BTC_1H",
@@ -478,7 +478,7 @@
       "profit_factor": null,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
       "trades": []
     },
     "TURTLE_STYLE_ETH_1H": {
@@ -493,7 +493,7 @@
       "profit_factor": 0.0038,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T07:00:00+00:00",
       "trades": [
         {
           "strategy_id": "TURTLE_STYLE_ETH_1H",
@@ -577,7 +577,7 @@
       "profit_factor": null,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
       "trades": []
     },
     "TURTLE_STYLE_SOL_1H": {
@@ -592,7 +592,7 @@
       "profit_factor": 0.0,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T07:00:00+00:00",
       "trades": [
         {
           "strategy_id": "TURTLE_STYLE_SOL_1H",
@@ -676,7 +676,7 @@
       "profit_factor": null,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
       "trades": []
     },
     "TURTLE_STYLE_BNB_1H": {
@@ -691,7 +691,7 @@
       "profit_factor": 0.0,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T07:00:00+00:00",
       "trades": [
         {
           "strategy_id": "TURTLE_STYLE_BNB_1H",
@@ -775,7 +775,7 @@
       "profit_factor": null,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
       "trades": []
     },
     "TURTLE_STYLE_XRP_1H": {
@@ -790,7 +790,7 @@
       "profit_factor": 0.0,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T07:00:00+00:00",
       "trades": [
         {
           "strategy_id": "TURTLE_STYLE_XRP_1H",
@@ -852,7 +852,7 @@
         "exit_period": 10
       },
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
       "trades": [
         {
           "strategy_id": "TURTLE_STYLE_XRP_4H",
@@ -885,7 +885,7 @@
       "profit_factor": 1.4226,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T07:00:00+00:00",
       "trades": [
         {
           "strategy_id": "HOLY_GRAIL_BTC_1H",
@@ -935,7 +935,7 @@
       "profit_factor": null,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
       "trades": []
     },
     "HOLY_GRAIL_ETH_1H": {
@@ -950,7 +950,7 @@
       "profit_factor": 1.4407,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T07:00:00+00:00",
       "trades": [
         {
           "strategy_id": "HOLY_GRAIL_ETH_1H",
@@ -1000,7 +1000,7 @@
       "profit_factor": null,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
       "trades": []
     },
     "HOLY_GRAIL_SOL_1H": {
@@ -1015,7 +1015,7 @@
       "profit_factor": 0.0,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T07:00:00+00:00",
       "trades": [
         {
           "strategy_id": "HOLY_GRAIL_SOL_1H",
@@ -1048,7 +1048,7 @@
       "profit_factor": null,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
       "trades": []
     },
     "HOLY_GRAIL_BNB_1H": {
@@ -1063,7 +1063,7 @@
       "profit_factor": "INF",
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T07:00:00+00:00",
       "trades": [
         {
           "strategy_id": "HOLY_GRAIL_BNB_1H",
@@ -1096,7 +1096,7 @@
       "profit_factor": null,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
       "trades": []
     },
     "HOLY_GRAIL_XRP_1H": {
@@ -1111,7 +1111,7 @@
       "profit_factor": null,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T07:00:00+00:00",
       "trades": []
     },
     "HOLY_GRAIL_XRP_4H": {
@@ -1126,7 +1126,7 @@
       "profit_factor": null,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00",
+      "latest_closed_candle_utc": "2026-11-30T04:00:00+00:00",
       "trades": []
     }
   }
