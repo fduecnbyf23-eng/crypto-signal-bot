@@ -1,6 +1,6 @@
 # Crypto Trading Room AI — виртуальный отчёт
 
-Обновлено UTC: 2026-11-30T12:16:38.357247+00:00
+Обновлено UTC: 2026-11-30T13:48:40.836151+00:00
 
 **Режим:** только виртуальная торговля. Реальные ордера отключены.
 **Источники:** публичные рыночные данные OKX; новостные RSS; Alternative.me Fear & Greed.
@@ -10,35 +10,30 @@
 
 ## Решения шести агентов
 
-### BTC-USDT — REJECT
-- Направление: SHORT
-- Причина: Очень высокий страх: 19/100
-- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "neutral", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Очень высокий страх: 19/100"}
-- **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 3}
-- **Новости:** {"mood": "neutral", "score": 0, "headlines": [{"title": "Live updates: Tech futures rise premarket as bitcoin holds near $59,000", "published": "Mon, 30 Nov 2026 12:10:44 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Bitcoin set for November drop as stocks rebound, options traders turn to puts", "published": "Mon, 30 Nov 2026 11:30:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "U.S. jobs, Strategy exits MSCI, Nasdaq extends hours: Crypto Week Ahead", "published": "Mon, 30 Nov 2026 09:59:46 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Bitcoin drops to $59,000 as AI rebound lifts Asian s
-- **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 19/100"}
-- **Графики:** {"direction": "SHORT", "price": 59323.5, "rsi": 48.33721550248366, "atr": 537.8428571428574}
-- **Скептик:** {"verdict": "BLOCK", "objections": ["Очень высокий страх: 19/100"]}
+### BTC-USDT — NO_TRADE
+- Направление: —
+- Причина: Условия тренда и импульса не совпали
+- **Разведчик:** {"symbol": "BTC-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 59609.2, "atr": 577.8857142857144, "rsi": 52.71959733723006, "candle_ts": 1796040000000}
 
 ### ETH-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "ETH-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 1656.11, "atr": 17.704285714285724, "rsi": 55.67632850241539, "candle_ts": 1796036400000}
+- **Разведчик:** {"symbol": "ETH-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 1659.63, "atr": 18.66428571428571, "rsi": 58.69771453212593, "candle_ts": 1796040000000}
 
 ### SOL-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "SOL-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 71.03, "atr": 0.7428571428571422, "rsi": 52.98013245033107, "candle_ts": 1796036400000}
+- **Разведчик:** {"symbol": "SOL-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 71.44, "atr": 0.7664285714285707, "rsi": 59.7872340425532, "candle_ts": 1796040000000}
 
 ### BNB-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "BNB-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 552.19, "atr": 4.28285714285713, "rsi": 52.92439372325268, "candle_ts": 1796036400000}
+- **Разведчик:** {"symbol": "BNB-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 552.91, "atr": 4.44571428571427, "rsi": 56.09228550829129, "candle_ts": 1796040000000}
 
 ### XRP-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "XRP-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 0.9367, "atr": 0.009607142857142861, "rsi": 52.89634146341466, "candle_ts": 1796036400000}
+- **Разведчик:** {"symbol": "XRP-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 0.9424, "atr": 0.009957142857142855, "rsi": 59.58702064896756, "candle_ts": 1796040000000}
 
 ## Виртуальные счета
 
