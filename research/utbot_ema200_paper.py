@@ -233,13 +233,41 @@ def has_active_trade(state, history):
     ) >= MAX_ACTIVE_TRADES
 
 
+
+def expiry_is_due(now_ms, expiry_ts):
+    return now_ms >= int(expiry_ts)
+
+
+def notify_pending_signal(state):
+    for candidate in state.get("pending_entries", []):
+        if candidate.get("signal_notified", False):
+            continue
+        message = (
+            "📡 НОВЫЙ PAPER SIGNAL — EMA 200 + UT Bot\\n"
+            + candidate["symbol"] + "\\n"
+            + "Направление: " + candidate["direction"] + "\\n"
+            + "EMA 200: " + format(candidate["ema200"], ".8f") + "\\n"
+            + "RSI(14): " + format(candidate["rsi14"], ".2f") + "\\n"
+            + "Тело/ATR: " + format(candidate["body_atr"], ".3f") + "\\n"
+            + "Закрытие сигнальной свечи: " + format(candidate["signal_close"], ".8f") + "\\n"
+            + "Время сигнала: " + utc_text(candidate["signal_bar"]) + "\\n"
+            + "Плановый виртуальный вход: " + utc_text(candidate["expected_entry_bar"]) + "\\n"
+            + "Экспирация: 10 минут. Только бумажная торговля."
+        )
+        try:
+            if send_telegram(message):
+                candidate["signal_notified"] = True
+        except Exception as error:
+            print(candidate["symbol"], "Telegram signal notification failed:", error)
+
+
 def resolve_expired_trades(history, candles_by_symbol, now_ms):
     """Resolve only once expiry time has arrived, using the expiry candle open."""
     for trade in history:
         if trade.get("status") != "PENDING":
             continue
         expiry_ts = int(trade["expiry_bar"])
-        if now_ms < expiry_ts:
+        if not expiry_is_due(now_ms, expiry_ts):
             continue
         expiry_candle = next(
             (item for item in candles_by_symbol.get(trade["symbol"], [])
@@ -462,6 +490,7 @@ def main():
 
     now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     resolve_expired_trades(history, candles_by_symbol, now_ms)
+    notify_pending_signal(state)
     materialize_pending_entry(state, history, candles_by_symbol, now_ms)
     notify_entries(history)
 
