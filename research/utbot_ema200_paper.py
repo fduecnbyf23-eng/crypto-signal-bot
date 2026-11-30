@@ -284,7 +284,7 @@ def process_symbol(symbol, state, history):
                 send_telegram(message)
             except Exception as error:
                 print(symbol, "Telegram entry notification failed:", error)
-        elif current_ts is not None and current_ts > expected_ts:
+        elif (entry_candle is not None and entry_candle["confirmed"]) or (current_ts is not None and current_ts > expected_ts):
             history.append({
                 "symbol": symbol,
                 "direction": candidate["direction"],
