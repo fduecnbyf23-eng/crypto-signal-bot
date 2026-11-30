@@ -171,7 +171,7 @@ def collect_candidates(symbol, tf, raw, closed_4h, state):
     if ema_value is None or not last_4h_close < ema_value:
         return []
 
-    seen = set(state["seen_structures"])
+    seen = set(state["seen_structures_v2"])
     candidates = []
     for sig in detect(
         bars_for_detector,
@@ -327,8 +327,9 @@ def daily_report(history, state, send_message):
 
 def run(send_message):
     """Paper only: fetch data, settle paper positions, rank candidates, never send orders."""
-    state = load_json(STATE_FILE, {"seen_structures": [], "last_reported_day": ""})
-    state.setdefault("seen_structures", [])
+    state = load_json(STATE_FILE, {"seen_structures": [], "seen_structures_v2": [], "last_reported_day": ""})
+    state.setdefault("seen_structures", [])  # legacy deduplication remains untouched
+    state.setdefault("seen_structures_v2", [])
     state.setdefault("last_reported_day", "")
     history = load_json(HISTORY_FILE, [])
 
@@ -377,7 +378,7 @@ def run(send_message):
         SYMBOL_PRIORITY.get(x["symbol"], 999),
     ))
 
-    seen = set(state["seen_structures"])
+    seen = set(state["seen_structures_v2"])
     open_coins = active_symbols(history)
     for candidate in candidates:
         symbol = candidate["symbol"]
@@ -444,6 +445,6 @@ def run(send_message):
             open_coins.add(symbol)
             seen.update(source_keys)
 
-    state["seen_structures"] = sorted(seen)
+    state["seen_structures_v2"] = sorted(seen)
     daily_report(history, state, send_message)
     save(state, history)
