@@ -28,6 +28,7 @@ STATE_FILE = "indicator_futures_paper_state.json"
 HISTORY_FILE = "indicator_futures_paper_history.json"
 SYMBOL_PRIORITY = {symbol: i for i, symbol in enumerate(SYMBOLS)}
 BAR_MS = 15 * 60 * 1000
+ENTRY_WINDOW_MS = 60 * 1000  # Only the first 60 seconds of the next candle.
 
 
 def _ema_series(values, period):
@@ -180,7 +181,12 @@ def _fetch_candles(symbol, bar):
     return closed, raw
 
 
-def _candidate(symbol, candles_15m, raw_15m, candles_1h):
+def _is_within_entry_window(entry_ts, now_ms):
+    """True only from the scheduled candle open through its first 60 seconds."""
+    return entry_ts <= now_ms <= entry_ts + ENTRY_WINDOW_MS
+
+
+def _candidate(symbol, candles_15m, raw_15m, candles_1h, now_ms=None):
     if len(candles_15m) < 220 or len(candles_1h) < 220:
         return None
 
@@ -227,6 +233,13 @@ def _candidate(symbol, candles_15m, raw_15m, candles_1h):
 
     risk_distance = 1.5 * atr14[i]
     entry_ts = current["ts"] + BAR_MS
+    # Never enter late: GitHub Actions cron can start several minutes after schedule.
+    # Only the first 60 seconds after the next candle opens are eligible.
+    if now_ms is None:
+        now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
+    if not _is_within_entry_window(entry_ts, now_ms):
+        return None
+
     # The next candle must actually exist and still be the live candle.
     next_candle = next((c for c in raw_15m if c["ts"] == entry_ts), None)
     if next_candle is None or next_candle["confirm"] != "0":
