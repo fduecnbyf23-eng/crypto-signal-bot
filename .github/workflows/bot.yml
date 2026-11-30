@@ -1,9 +1,8 @@
- 
 name: Crypto Signal Bot
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
     - cron: "59 23 * * *"
   workflow_dispatch:
 
@@ -25,16 +24,16 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run bot
+      - name: Run all three paper strategies
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python bot.py
 
-      - name: Save simulator states
+      - name: Save all simulator states
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bot_state.json signals_history.json chart_pattern_paper_state.json chart_pattern_paper_history.json indicator_futures_paper_state.json indicator_futures_paper_history.json
-          git diff --cached --quiet || git commit -m "Update paper simulator states"
+          git add bot_state.json signals_history.json chart_pattern_paper_state.json chart_pattern_paper_history.json indicator_futures_paper_state.json indicator_futures_paper_history.json research/utbot_ema200_paper_state.json research/utbot_ema200_paper_history.json
+          git diff --cached --quiet || git commit -m "Update all paper simulator states"
           git push
