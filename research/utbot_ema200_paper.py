@@ -329,11 +329,49 @@ def process_symbol(symbol, state, history):
             print(symbol, "Telegram result notification failed:", error)
 
 
+def send_daily_report(state, history):
+    """Send one UTC daily summary for the active EMA200 + UT Bot paper strategy."""
+    from datetime import timedelta
+    report_day = (datetime.now(timezone.utc).date() - timedelta(days=1)).isoformat()
+    if state.get("last_reported_day") == report_day:
+        return
+
+    daily = [
+        item for item in history
+        if datetime.fromtimestamp(int(item["signal_bar"]) / 1000, timezone.utc).date().isoformat() == report_day
+    ]
+    wins = sum(1 for item in daily if item["status"] == "WIN")
+    losses = sum(1 for item in daily if item["status"] == "LOSS")
+    draws = sum(1 for item in daily if item["status"] == "DRAW")
+    opened = sum(1 for item in daily if item["status"] == "PENDING")
+    missed = sum(1 for item in daily if item["status"] == "MISSED")
+    completed = wins + losses
+    accuracy = wins / completed * 100 if completed else 0.0
+
+    message = (
+        "📊 ОТЧЁТ EMA 200 + UT BOT ЗА " + report_day + " UTC\n\n"
+        + "Всего сигналов: " + str(len(daily)) + "\n"
+        + "✅ WIN: " + str(wins) + "\n"
+        + "❌ LOSS: " + str(losses) + "\n"
+        + "➖ DRAW: " + str(draws) + "\n"
+        + "⏳ OPEN: " + str(opened) + "\n"
+        + "🚫 MISSED (вход упущен): " + str(missed) + "\n\n"
+        + "Успешность: " + format(accuracy, ".1f") + "%\n"
+        + "Только бумажная торговля."
+    )
+    if not TOKEN or not CHAT_ID:
+        print("Daily report not sent: Telegram secrets are missing.")
+        return
+    send_telegram(message)
+    state["last_reported_day"] = report_day
+
+
 def main():
     state = load_json(STATE_PATH, {
         "version": 1,
         "last_scanned_bar": {},
         "pending_entries": [],
+        "last_reported_day": "",
     })
     history = load_json(HISTORY_PATH, [])
     save_json(STATE_PATH, state)
@@ -348,6 +386,9 @@ def main():
             save_json(STATE_PATH, state)
             save_json(HISTORY_PATH, history)
         time.sleep(0.25)
+
+    send_daily_report(state, history)
+    save_json(STATE_PATH, state)
 
     wins = sum(1 for item in history if item["status"] == "WIN")
     losses = sum(1 for item in history if item["status"] == "LOSS")
