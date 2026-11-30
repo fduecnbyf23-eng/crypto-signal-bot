@@ -398,14 +398,14 @@ def _daily_report(history, report_day):
     decided = wins + losses + draws
     win_rate = 100.0 * wins / decided if decided else 0.0
     return (
-        f"📊 ОТЧЁТ — ИНДИКАТОРНАЯ СТРАТЕГИЯ ФЬЮЧЕРСОВ ЗА {report_day} UTC\\n\\n"
-        f"Всего сигналов: {len(daily)}\\n"
-        f"✅ WIN: {wins}\\n"
-        f"❌ LOSS: {losses}\\n"
-        f"➖ DRAW: {draws}\\n"
-        f"⏳ OPEN: {opened}\\n"
-        f"🚫 MISSED (вход упущен): {missed}\\n\\n"
-        f"Успешность: {win_rate:.1f}%\\n"
+        f"📊 ОТЧЁТ — ИНДИКАТОРНАЯ СТРАТЕГИЯ ФЬЮЧЕРСОВ ЗА {report_day} UTC\n\n"
+        f"Всего сигналов: {len(daily)}\n"
+        f"✅ WIN: {wins}\n"
+        f"❌ LOSS: {losses}\n"
+        f"➖ DRAW: {draws}\n"
+        f"⏳ OPEN: {opened}\n"
+        f"🚫 MISSED (вход упущен): {missed}\n\n"
+        f"Успешность: {win_rate:.1f}%\n"
         "Только бумажная торговля."
     )
 
