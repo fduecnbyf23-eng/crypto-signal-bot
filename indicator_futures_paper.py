@@ -389,18 +389,24 @@ def _daily_report(history, report_day):
         if datetime.fromtimestamp(t["signal_bar_ts"] / 1000, timezone.utc).date().isoformat()
         == report_day
     ]
-    wins = sum(1 for t in daily if t.get("result") == "WIN")
-    losses = sum(1 for t in daily if t.get("result") == "LOSS")
+    wins = sum(1 for t in daily if t.get("result") == "WIN" or t.get("status") == "WIN")
+    # Ambiguous candles are conservatively recorded as a LOSS by this simulator.
+    losses = sum(1 for t in daily if t.get("result") == "LOSS" or t.get("status") == "LOSS")
+    draws = sum(1 for t in daily if t.get("result") == "DRAW" or t.get("status") == "DRAW")
     opened = sum(1 for t in daily if t.get("status") == "PENDING")
-    decided = wins + losses
+    missed = sum(1 for t in daily if t.get("status") == "MISSED")
+    decided = wins + losses + draws
     win_rate = 100.0 * wins / decided if decided else 0.0
     return (
-        f"📊 INDICATOR FUTURES V2.0 PAPER — {report_day} UTC\n"
-        f"Сделок: {len(daily)} | WIN: {wins} | LOSS: {losses} | OPEN: {opened}\n"
-        f"Баланс: {_balance(history):.4f} USDT\n"
-        f"Net PnL: {sum(float(t.get('net_pnl_usdt', 0)) for t in daily):+.4f} USDT\n"
-        f"Win rate: {win_rate:.1f}% | Max DD: {_max_drawdown(history):.2f}%\n"
-        f"Режим: PAPER — реальные ордера не отправляются."
+        f"📊 ОТЧЁТ — ИНДИКАТОРНАЯ СТРАТЕГИЯ ФЬЮЧЕРСОВ ЗА {report_day} UTC\\n\\n"
+        f"Всего сигналов: {len(daily)}\\n"
+        f"✅ WIN: {wins}\\n"
+        f"❌ LOSS: {losses}\\n"
+        f"➖ DRAW: {draws}\\n"
+        f"⏳ OPEN: {opened}\\n"
+        f"🚫 MISSED (вход упущен): {missed}\\n\\n"
+        f"Успешность: {win_rate:.1f}%\\n"
+        "Только бумажная торговля."
     )
 
 
