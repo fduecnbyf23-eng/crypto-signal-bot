@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-30T01:21:27.634026+00:00",
+  "updated_utc": "2026-11-30T05:20:26.256766+00:00",
   "mode": "PAPER_ONLY_NO_ORDERS",
   "stop_anchor": "SIGNAL_CANDLE_CLOSE_PROVISIONAL",
   "stop_anchor_note": "The recovered notes specify 1.5 ATR but do not identify the anchor. For safe, consistent paper-only operation this simulator provisionally anchors the stop 1.5*ATR from the signal candle close; this is an explicit assumption, not a claim that the original historical test used this exact convention.",
@@ -24,8 +24,12 @@
         "win_rate_pct": 0.0,
         "profit_factor": 0.0,
         "open_position": null,
-        "pending_signal": null,
-        "latest_closed_candle_utc": "2026-11-29T20:00:00+00:00",
+        "pending_signal": {
+          "signal_ts": 1795996800000,
+          "atr": 8.528828412751116,
+          "signal_close": 558.61
+        },
+        "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00",
         "trades": [
           {
             "strategy_id": "BNB_LONG_4H",
@@ -99,11 +103,11 @@
           "stop": 0.9749386598328728,
           "target": 0.8830559803342547,
           "entry_fee": 0.005,
-          "funding_usdt": 0.000575118648255,
-          "last_funding_time": 1795968000000
+          "funding_usdt": 0.000774406972399,
+          "last_funding_time": 1795996800000
         },
         "pending_signal": null,
-        "latest_closed_candle_utc": "2026-11-29T20:00:00+00:00",
+        "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00",
         "trades": []
       },
       "historical_reference": {
@@ -143,11 +147,11 @@
           "stop": 73.19856175912572,
           "target": 66.35031848174859,
           "entry_fee": 0.005,
-          "funding_usdt": 0.0005232903498460001,
-          "last_funding_time": 1795968000000
+          "funding_usdt": 0.0009354358407530001,
+          "last_funding_time": 1795996800000
         },
         "pending_signal": null,
-        "latest_closed_candle_utc": "2026-11-29T20:00:00+00:00",
+        "latest_closed_candle_utc": "2026-11-30T00:00:00+00:00",
         "trades": []
       },
       "historical_reference": {
