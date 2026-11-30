@@ -4,21 +4,11 @@
   "accounts": {
     "BNB_LONG_4H": {
       "starting_balance_usdt": 1000.0,
-      "balance_usdt": 999.4970693348436,
-      "realized_pnl_usdt": -0.502930665156494,
-      "last_processed_candle": 1796040000000,
+      "balance_usdt": 999.252534439209,
+      "realized_pnl_usdt": -0.7474655607911068,
+      "last_processed_candle": 1796054400000,
       "pending_signal": null,
-      "position": {
-        "entry_ts": 1796011200000,
-        "entry_time_utc": "2026-11-30T04:00:00+00:00",
-        "entry_fill": 558.721722,
-        "quantity": 0.017897997529439172,
-        "stop": 545.8167573808734,
-        "target": 584.5316512382533,
-        "entry_fee": 0.005,
-        "funding_usdt": -0.000930946405667,
-        "last_funding_time": 1796025600000
-      },
+      "position": null,
       "trades": [
         {
           "strategy_id": "BNB_LONG_4H",
@@ -55,15 +45,33 @@
           "funding_usdt": 0.0,
           "net_pnl_usdt": -0.23004483,
           "balance_after_usdt": 999.49706933
+        },
+        {
+          "strategy_id": "BNB_LONG_4H",
+          "symbol": "BNB-USDT-SWAP",
+          "direction": "LONG",
+          "entry_time_utc": "2026-11-30T04:00:00+00:00",
+          "exit_time_utc": "2026-11-30T20:00:00+00:00",
+          "entry_price": 558.721722,
+          "exit_price": 545.7075940294,
+          "quantity": 0.017897997529439172,
+          "stop": 545.8167573808734,
+          "target": 584.5316512382533,
+          "exit_reason": "STOP",
+          "gross_pnl_usdt": -0.23292683,
+          "fees_usdt": 0.00988354,
+          "funding_usdt": -0.00172453,
+          "net_pnl_usdt": -0.2445349,
+          "balance_after_usdt": 999.25253444
         }
       ],
-      "latest_closed_candle_utc": "2026-11-30T12:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-30T16:00:00+00:00"
     },
     "XRP_SHORT_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1000.0,
       "realized_pnl_usdt": 0.0,
-      "last_processed_candle": 1796040000000,
+      "last_processed_candle": 1796054400000,
       "pending_signal": null,
       "position": {
         "entry_ts": 1795852800000,
@@ -73,17 +81,17 @@
         "stop": 0.9749386598328728,
         "target": 0.8830559803342547,
         "entry_fee": 0.005,
-        "funding_usdt": 0.0014332091047930002,
-        "last_funding_time": 1796025600000
+        "funding_usdt": 0.002018885646054,
+        "last_funding_time": 1796054400000
       },
       "trades": [],
-      "latest_closed_candle_utc": "2026-11-30T12:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-30T16:00:00+00:00"
     },
     "SOL_SHORT_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1000.0,
       "realized_pnl_usdt": 0.0,
-      "last_processed_candle": 1796040000000,
+      "last_processed_candle": 1796054400000,
       "pending_signal": null,
       "position": {
         "entry_ts": 1795867200000,
@@ -93,11 +101,11 @@
         "stop": 73.19856175912572,
         "target": 66.35031848174859,
         "entry_fee": 0.005,
-        "funding_usdt": 0.001545155715293,
-        "last_funding_time": 1796025600000
+        "funding_usdt": 0.002112949754603,
+        "last_funding_time": 1796054400000
       },
       "trades": [],
-      "latest_closed_candle_utc": "2026-11-30T12:00:00+00:00"
+      "latest_closed_candle_utc": "2026-11-30T16:00:00+00:00"
     }
   }
 }
