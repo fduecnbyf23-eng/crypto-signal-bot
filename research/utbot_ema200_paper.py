@@ -250,8 +250,8 @@ def process_symbol(symbol, state, history):
             continue
 
         expected_ts = candidate["expected_entry_bar"]
-        if expected_ts in candle_by_ts:
-            entry_candle = candle_by_ts[expected_ts]
+        entry_candle = candle_by_ts.get(expected_ts)
+        if entry_candle is not None and current_ts == expected_ts and not entry_candle["confirmed"]:
             entry_price = entry_candle["open"]
             trade = {
                 "symbol": symbol,
