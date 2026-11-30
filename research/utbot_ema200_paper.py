@@ -168,7 +168,7 @@ def save_json(path, value):
 def send_telegram(message):
     if not TOKEN or not CHAT_ID:
         print("Telegram secrets are not configured; message not sent.")
-        return
+        return False
     url = "https://api.telegram.org/bot" + TOKEN + "/sendMessage"
     body = urllib.parse.urlencode({"chat_id": CHAT_ID, "text": message}).encode("utf-8")
     request = urllib.request.Request(url, data=body)
@@ -176,6 +176,7 @@ def send_telegram(message):
         result = json.loads(response.read().decode("utf-8"))
     if not result.get("ok"):
         raise RuntimeError("Telegram did not accept the message")
+    return True
 
 
 def signal_key(symbol, signal_ts, direction):
@@ -237,12 +238,14 @@ def process_symbol(symbol, state, history):
             "ema200": ema_values[index],
             "signal_close": closed[index]["close"],
             "expected_entry_bar": signal_ts + BAR_MS,
+            "signal_notified": False,
         })
         known_keys.add(key)
 
     state["last_scanned_bar"][symbol] = closed[-1]["ts"]
 
-    # One attempt only: entry is the open of the immediately following 5m candle.
+    # Notify immediately when a signal is detected; do not rely on the
+    # Actions runner starting during the next 5m candle.
     remaining_entries = []
     for candidate in state["pending_entries"]:
         if candidate["symbol"] != symbol:
@@ -251,59 +254,70 @@ def process_symbol(symbol, state, history):
 
         expected_ts = candidate["expected_entry_bar"]
         entry_candle = candle_by_ts.get(expected_ts)
-        if entry_candle is not None and current_ts == expected_ts and not entry_candle["confirmed"]:
-            entry_price = entry_candle["open"]
-            trade = {
-                "symbol": symbol,
-                "direction": candidate["direction"],
-                "signal_bar": candidate["signal_bar"],
-                "entry_bar": expected_ts,
-                "entry_time_utc": utc_text(expected_ts),
-                "entry_price": entry_price,
-                "ema200": candidate["ema200"],
-                "signal_close": candidate["signal_close"],
-                "expiry_bar": expected_ts + EXPIRY_MS,
-                "expiry_time_utc": utc_text(expected_ts + EXPIRY_MS),
-                "expiry_price": None,
-                "status": "PENDING",
-            }
-            history.append(trade)
+
+        if not candidate.get("signal_notified", False):
+            delayed = current_ts is not None and current_ts > expected_ts
             message = (
-                "📊 PAPER SIGNAL — EMA 200 + UT Bot\n"
+                "📡 НОВЫЙ PAPER SIGNAL — EMA 200 + UT Bot\n"
                 + symbol + "\n"
                 + "Направление: " + candidate["direction"] + "\n"
-                + "EMA 200 Close: " + format(candidate["ema200"], ".8f") + "\n"
-                + "Цена закрытия сигнальной свечи: " + format(candidate["signal_close"], ".8f") + "\n"
-                + "Виртуальный вход (open следующей 5м свечи): " + format(entry_price, ".8f") + "\n"
-                + "Время входа: " + utc_text(expected_ts) + "\n"
-                + "Экспирация: 10 минут — " + utc_text(expected_ts + EXPIRY_MS) + "\n"
-                + "UT Bot: Sensitivity 2 / ATR 10 / Source Close\n"
-                + "Только виртуальная сделка, реальные ордера не отправляются."
+                + "EMA 200: " + format(candidate["ema200"], ".8f") + "\n"
+                + "Закрытие сигнальной свечи: " + format(candidate["signal_close"], ".8f") + "\n"
+                + "Время сигнала: " + utc_text(candidate["signal_bar"]) + "\n"
+                + "Плановый виртуальный вход: следующая 5м свеча, " + utc_text(expected_ts) + "\n"
+                + ("Обнаружен с задержкой GitHub Actions; сделка будет рассчитана по историческим свечам.\n" if delayed else "")
+                + "Экспирация: 10 минут. Только бумажная торговля."
             )
             try:
-                send_telegram(message)
+                if send_telegram(message):
+                    candidate["signal_notified"] = True
             except Exception as error:
-                print(symbol, "Telegram entry notification failed:", error)
-        elif (entry_candle is not None and entry_candle["confirmed"]) or (current_ts is not None and current_ts > expected_ts):
+                print(symbol, "Telegram signal notification failed:", error)
+
+        # Use the exact next candle's open even if that candle has already closed.
+        if entry_candle is not None:
             history.append({
                 "symbol": symbol,
                 "direction": candidate["direction"],
                 "signal_bar": candidate["signal_bar"],
                 "entry_bar": expected_ts,
-                "entry_price": None,
+                "entry_time_utc": utc_text(expected_ts),
+                "entry_price": entry_candle["open"],
+                "ema200": candidate["ema200"],
+                "signal_close": candidate["signal_close"],
                 "expiry_bar": expected_ts + EXPIRY_MS,
+                "expiry_time_utc": utc_text(expected_ts + EXPIRY_MS),
                 "expiry_price": None,
-                "status": "MISSED",
+                "entry_notified": False,
+                "status": "PENDING",
             })
-            print(symbol, "missed entry; no chasing:", utc_text(expected_ts))
+            print(symbol, "paper entry recorded at", utc_text(expected_ts))
         else:
             remaining_entries.append(candidate)
 
     state["pending_entries"] = remaining_entries
 
-    # Resolve each paper position at the open of the candle starting exactly 10m after entry.
+    # Notify about the virtual entry, then resolve at the exact 10m candle open.
     for trade in history:
-        if trade["symbol"] != symbol or trade["status"] != "PENDING":
+        if trade["symbol"] != symbol:
+            continue
+
+        if trade["status"] == "PENDING" and not trade.get("entry_notified", False):
+            entry_message = (
+                "🟢 PAPER ENTRY — EMA 200 + UT Bot\n"
+                + symbol + " " + trade["direction"] + "\n"
+                + "Виртуальная цена входа: " + format(trade["entry_price"], ".8f") + "\n"
+                + "Время входа: " + utc_text(trade["entry_bar"]) + "\n"
+                + "Экспирация 10 минут: " + trade["expiry_time_utc"] + "\n"
+                + "Только виртуальная сделка."
+            )
+            try:
+                if send_telegram(entry_message):
+                    trade["entry_notified"] = True
+            except Exception as error:
+                print(symbol, "Telegram entry notification failed:", error)
+
+        if trade["status"] != "PENDING":
             continue
         expiry_ts = trade["expiry_bar"]
         expiry_candle = candle_by_ts.get(expiry_ts)
@@ -327,7 +341,6 @@ def process_symbol(symbol, state, history):
             send_telegram(result_message)
         except Exception as error:
             print(symbol, "Telegram result notification failed:", error)
-
 
 def send_daily_report(state, history):
     """Send one UTC daily summary for the active EMA200 + UT Bot paper strategy."""
