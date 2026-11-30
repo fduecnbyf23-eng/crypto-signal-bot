@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "symbol": "XRP-USDT",
+    "direction": "BUY",
+    "signal_bar": 1796025600000,
+    "entry_bar": 1796025900000,
+    "entry_price": null,
+    "expiry_bar": 1796026500000,
+    "expiry_price": null,
+    "status": "MISSED"
+  }
+]
