@@ -38,5 +38,55 @@
     "expiry_bar": 1796034600000,
     "expiry_price": null,
     "status": "MISSED"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "SELL",
+    "signal_bar": 1796039400000,
+    "entry_bar": 1796039700000,
+    "entry_price": null,
+    "expiry_bar": 1796040300000,
+    "expiry_price": null,
+    "status": "MISSED"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "SELL",
+    "signal_bar": 1796039400000,
+    "entry_bar": 1796039700000,
+    "entry_price": null,
+    "expiry_bar": 1796040300000,
+    "expiry_price": null,
+    "status": "MISSED"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "signal_bar": 1796038200000,
+    "entry_bar": 1796038500000,
+    "entry_price": null,
+    "expiry_bar": 1796039100000,
+    "expiry_price": null,
+    "status": "MISSED"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "SELL",
+    "signal_bar": 1796039400000,
+    "entry_bar": 1796039700000,
+    "entry_price": null,
+    "expiry_bar": 1796040300000,
+    "expiry_price": null,
+    "status": "MISSED"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "SELL",
+    "signal_bar": 1796038200000,
+    "entry_bar": 1796038500000,
+    "entry_price": null,
+    "expiry_bar": 1796039100000,
+    "expiry_price": null,
+    "status": "MISSED"
   }
 ]
