@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-30T02:32:04.967832+00:00",
+  "updated_utc": "2026-11-30T03:43:39.566885+00:00",
   "mode": "PAPER_ONLY_NO_ORDERS",
   "real_orders_enabled": false,
   "api_access": "public market-data GET only",
@@ -45,11 +45,11 @@
           "max_drawdown_realized_usdt": 0.0,
           "open_positions": [],
           "last_closed_candles_utc": {
-            "BTC-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "ETH-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "SOL-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "BNB-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "XRP-USDT-SWAP": "2026-11-30T01:00:00+00:00"
+            "BTC-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "ETH-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "SOL-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "BNB-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "XRP-USDT-SWAP": "2026-11-30T02:00:00+00:00"
           }
         },
         "stress": {
@@ -67,11 +67,11 @@
           "max_drawdown_realized_usdt": 0.0,
           "open_positions": [],
           "last_closed_candles_utc": {
-            "BTC-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "ETH-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "SOL-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "BNB-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "XRP-USDT-SWAP": "2026-11-30T01:00:00+00:00"
+            "BTC-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "ETH-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "SOL-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "BNB-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "XRP-USDT-SWAP": "2026-11-30T02:00:00+00:00"
           }
         }
       }
@@ -109,11 +109,11 @@
           "max_drawdown_realized_usdt": 0.0,
           "open_positions": [],
           "last_closed_candles_utc": {
-            "BTC-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "ETH-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "SOL-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "BNB-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "XRP-USDT-SWAP": "2026-11-30T01:00:00+00:00"
+            "BTC-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "ETH-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "SOL-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "BNB-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "XRP-USDT-SWAP": "2026-11-30T02:00:00+00:00"
           }
         },
         "stress": {
@@ -131,11 +131,11 @@
           "max_drawdown_realized_usdt": 0.0,
           "open_positions": [],
           "last_closed_candles_utc": {
-            "BTC-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "ETH-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "SOL-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "BNB-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "XRP-USDT-SWAP": "2026-11-30T01:00:00+00:00"
+            "BTC-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "ETH-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "SOL-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "BNB-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "XRP-USDT-SWAP": "2026-11-30T02:00:00+00:00"
           }
         }
       }
@@ -173,11 +173,11 @@
           "max_drawdown_realized_usdt": 0.0,
           "open_positions": [],
           "last_closed_candles_utc": {
-            "BTC-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "ETH-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "SOL-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "BNB-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "XRP-USDT-SWAP": "2026-11-30T01:00:00+00:00"
+            "BTC-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "ETH-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "SOL-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "BNB-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "XRP-USDT-SWAP": "2026-11-30T02:00:00+00:00"
           }
         },
         "stress": {
@@ -195,11 +195,11 @@
           "max_drawdown_realized_usdt": 0.0,
           "open_positions": [],
           "last_closed_candles_utc": {
-            "BTC-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "ETH-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "SOL-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "BNB-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "XRP-USDT-SWAP": "2026-11-30T01:00:00+00:00"
+            "BTC-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "ETH-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "SOL-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "BNB-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "XRP-USDT-SWAP": "2026-11-30T02:00:00+00:00"
           }
         }
       }
@@ -237,11 +237,11 @@
           "max_drawdown_realized_usdt": 0.0,
           "open_positions": [],
           "last_closed_candles_utc": {
-            "BTC-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "ETH-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "SOL-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "BNB-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "XRP-USDT-SWAP": "2026-11-30T01:00:00+00:00"
+            "BTC-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "ETH-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "SOL-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "BNB-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "XRP-USDT-SWAP": "2026-11-30T02:00:00+00:00"
           }
         },
         "stress": {
@@ -259,11 +259,11 @@
           "max_drawdown_realized_usdt": 0.0,
           "open_positions": [],
           "last_closed_candles_utc": {
-            "BTC-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "ETH-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "SOL-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "BNB-USDT-SWAP": "2026-11-30T01:00:00+00:00",
-            "XRP-USDT-SWAP": "2026-11-30T01:00:00+00:00"
+            "BTC-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "ETH-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "SOL-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "BNB-USDT-SWAP": "2026-11-30T02:00:00+00:00",
+            "XRP-USDT-SWAP": "2026-11-30T02:00:00+00:00"
           }
         }
       }
