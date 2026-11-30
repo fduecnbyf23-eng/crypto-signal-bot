@@ -457,7 +457,7 @@ def send_daily_report(state, history):
     decided = wins + losses + draws
     accuracy = wins / decided * 100 if decided else 0.0
     message = (
-        "📊 ОТЧЁТ EMA 200 + UT BOT ЗА " + report_day + " UTC\n\n"
+        "📊 ОТЧЁТ — EMA 200 + UT BOT ЗА " + report_day + " UTC\n\n"
         + "Всего сигналов: " + str(len(daily)) + "\n"
         + "✅ WIN: " + str(wins) + "\n"
         + "❌ LOSS: " + str(losses) + "\n"
