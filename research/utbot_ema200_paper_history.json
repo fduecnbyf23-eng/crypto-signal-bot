@@ -8,5 +8,35 @@
     "expiry_bar": 1796026500000,
     "expiry_price": null,
     "status": "MISSED"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "BUY",
+    "signal_bar": 1796033700000,
+    "entry_bar": 1796034000000,
+    "entry_price": null,
+    "expiry_bar": 1796034600000,
+    "expiry_price": null,
+    "status": "MISSED"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "BUY",
+    "signal_bar": 1796033700000,
+    "entry_bar": 1796034000000,
+    "entry_price": null,
+    "expiry_bar": 1796034600000,
+    "expiry_price": null,
+    "status": "MISSED"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "BUY",
+    "signal_bar": 1796033700000,
+    "entry_bar": 1796034000000,
+    "entry_price": null,
+    "expiry_bar": 1796034600000,
+    "expiry_price": null,
+    "status": "MISSED"
   }
 ]
