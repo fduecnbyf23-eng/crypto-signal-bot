@@ -349,7 +349,7 @@ def main():
             save_json(HISTORY_PATH, history)
         time.sleep(0.25)
 
-    wins = sum(1 for item in history if item["status"] == "WIN")
+    send_daily_report(state, history)\n    save_json(STATE_PATH, state)\n\n    wins = sum(1 for item in history if item["status"] == "WIN")
     losses = sum(1 for item in history if item["status"] == "LOSS")
     draws = sum(1 for item in history if item["status"] == "DRAW")
     pending = sum(1 for item in history if item["status"] == "PENDING")
