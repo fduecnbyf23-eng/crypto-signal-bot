@@ -3237,7 +3237,7 @@
     "target": 1686.2314285714288,
     "rsi": 59.514336671697144,
     "bar": "1796003100000",
-    "status": "PENDING"
+    "status": "WIN"
   },
   {
     "symbol": "SOL-USDT",
@@ -3307,6 +3307,26 @@
     "target": 0.9569857142857143,
     "rsi": 53.95480225988707,
     "bar": "1796011200000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "BUY",
+    "price": 71.93,
+    "stop": 71.4607142857143,
+    "target": 72.86857142857143,
+    "rsi": 65.21739130434821,
+    "bar": "1796015700000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "BUY",
+    "price": 0.9429,
+    "stop": 0.9371035714285714,
+    "target": 0.9544928571428571,
+    "rsi": 64.5914396887159,
+    "bar": "1796015700000",
     "status": "PENDING"
   }
 ]
