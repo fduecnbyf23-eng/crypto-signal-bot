@@ -4,11 +4,11 @@
   "created_utc": "2026-11-29T14:41:45.481893+00:00",
   "starting_balance_usdt": 1000.0,
   "last_processed": {
-    "BTC-USDT": 1796061600000,
-    "ETH-USDT": 1796061600000,
-    "SOL-USDT": 1796061600000,
-    "BNB-USDT": 1796061600000,
-    "XRP-USDT": 1796061600000
+    "BTC-USDT": 1796065200000,
+    "ETH-USDT": 1796065200000,
+    "SOL-USDT": 1796065200000,
+    "BNB-USDT": 1796065200000,
+    "XRP-USDT": 1796065200000
   },
   "accounts": {
     "baseline": {
@@ -6672,6 +6672,243 @@
           "median_return_pct": 0.459,
           "p10_return_pct": -1.947,
           "p90_return_pct": 2.72,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Позитивный новостной фон против SHORT",
+            "Очень высокий страх: 19/100"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "positive",
+            "Настроение": "CAUTION",
+            "Графики": "SHORT",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Позитивный новостной фон против SHORT; Очень высокий страх: 19/100"
+        }
+      }
+    },
+    {
+      "symbol": "BTC-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "BTC-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 58099.2,
+          "atr": 561.2428571428583,
+          "rsi": 20.40448242216371,
+          "candle_ts": 1796065200000
+        }
+      }
+    },
+    {
+      "symbol": "ETH-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "ETH-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 1622.85,
+          "atr": 17.624285714285698,
+          "rsi": 27.248560035445337,
+          "candle_ts": 1796065200000
+        }
+      }
+    },
+    {
+      "symbol": "SOL-USDT",
+      "direction": "SHORT",
+      "decision": "REJECT",
+      "price": 70.34,
+      "candle_ts": 1796065200000,
+      "plan": {
+        "entry_reference": 70.34,
+        "stop": 71.40178571428572,
+        "target": 68.21642857142858,
+        "quantity": 1.419142591720879,
+        "notional_usdt": 99.82248990164663,
+        "risk_budget_usdt": 9.982248990164662,
+        "planned_loss_stress_usdt": 1.8062928001285705,
+        "risk_pct_balance": 0.180950485397457,
+        "reward_risk": 2.0
+      },
+      "agents": {
+        "Разведчик": {
+          "verdict": "FOUND",
+          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "positive",
+          "score": 1,
+          "headlines": [
+            {
+              "title": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash",
+              "published": "Mon, 30 Nov 2026 16:50:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Crypto powers daily payments across Latin America, frequently without users knowing",
+              "published": "Mon, 30 Nov 2026 15:08:11 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "U.S. jobs, Strategy exits MSCI, Nasdaq extends hours: Crypto Week Ahead",
+              "published": "Mon, 30 Nov 2026 09:59:46 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Russia's crypto pivot shows sanctions work as evasion networks evolve, Latvia FIU says",
+              "published": "Sun, 29 Nov 2026 22:37:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Prediction market court moves will take some time: State of Crypto",
+              "published": "Sun, 29 Nov 2026 22:22:44 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Очень высокий страх: 19/100"
+        },
+        "Графики": {
+          "direction": "SHORT",
+          "price": 70.34,
+          "rsi": 34.03805496828748,
+          "atr": 0.7078571428571416
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 54.78,
+          "median_return_pct": 0.236,
+          "p10_return_pct": -2.305,
+          "p90_return_pct": 2.823,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Позитивный новостной фон против SHORT",
+            "Очень высокий страх: 19/100"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "positive",
+            "Настроение": "CAUTION",
+            "Графики": "SHORT",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Позитивный новостной фон против SHORT; Очень высокий страх: 19/100"
+        }
+      }
+    },
+    {
+      "symbol": "BNB-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "BNB-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 546.21,
+          "atr": 3.945714285714278,
+          "rsi": 31.83241973375101,
+          "candle_ts": 1796065200000
+        }
+      }
+    },
+    {
+      "symbol": "XRP-USDT",
+      "direction": "SHORT",
+      "decision": "REJECT",
+      "price": 0.9243,
+      "candle_ts": 1796065200000,
+      "plan": {
+        "entry_reference": 0.9243,
+        "stop": 0.9376821428571428,
+        "target": 0.8975357142857143,
+        "quantity": 107.9979334649428,
+        "notional_usdt": 99.82248990164663,
+        "risk_budget_usdt": 9.982248990164662,
+        "planned_loss_stress_usdt": 1.7447112436090113,
+        "risk_pct_balance": 0.17478137895859394,
+        "reward_risk": 2.0
+      },
+      "agents": {
+        "Разведчик": {
+          "verdict": "FOUND",
+          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "positive",
+          "score": 1,
+          "headlines": [
+            {
+              "title": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash",
+              "published": "Mon, 30 Nov 2026 16:50:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Crypto powers daily payments across Latin America, frequently without users knowing",
+              "published": "Mon, 30 Nov 2026 15:08:11 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "U.S. jobs, Strategy exits MSCI, Nasdaq extends hours: Crypto Week Ahead",
+              "published": "Mon, 30 Nov 2026 09:59:46 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Ripple's lending system wins enough votes to bring interest payments to XRP Ledger",
+              "published": "Mon, 30 Nov 2026 05:13:26 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Russia's crypto pivot shows sanctions work as evasion networks evolve, Latvia FIU says",
+              "published": "Sun, 29 Nov 2026 22:37:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Очень высокий страх: 19/100"
+        },
+        "Графики": {
+          "direction": "SHORT",
+          "price": 0.9243,
+          "rsi": 35.29411764705884,
+          "atr": 0.008921428571428556
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 60.29,
+          "median_return_pct": 0.472,
+          "p10_return_pct": -1.913,
+          "p90_return_pct": 2.718,
           "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
         },
         "Скептик": {
