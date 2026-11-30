@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T20:55:15.092484+00:00",
+  "updated_utc": "2026-11-30T01:21:27.634026+00:00",
   "mode": "PAPER_ONLY_NO_ORDERS",
   "stop_anchor": "SIGNAL_CANDLE_CLOSE_PROVISIONAL",
   "stop_anchor_note": "The recovered notes specify 1.5 ATR but do not identify the anchor. For safe, consistent paper-only operation this simulator provisionally anchors the stop 1.5*ATR from the signal candle close; this is an explicit assumption, not a claim that the original historical test used this exact convention.",
@@ -15,21 +15,17 @@
       "direction": "LONG",
       "metrics": {
         "starting_balance_usdt": 1000.0,
-        "balance_usdt": 999.72711417,
-        "realized_pnl_usdt": -0.27288583,
+        "balance_usdt": 999.49706933,
+        "realized_pnl_usdt": -0.50293067,
         "order_size_usdt": 10.0,
-        "closed_trades": 1,
+        "closed_trades": 2,
         "wins": 0,
-        "losses": 1,
+        "losses": 2,
         "win_rate_pct": 0.0,
         "profit_factor": 0.0,
         "open_position": null,
-        "pending_signal": {
-          "signal_ts": 1795968000000,
-          "atr": 8.03739863220825,
-          "signal_close": 557.98
-        },
-        "latest_closed_candle_utc": "2026-11-29T16:00:00+00:00",
+        "pending_signal": null,
+        "latest_closed_candle_utc": "2026-11-29T20:00:00+00:00",
         "trades": [
           {
             "strategy_id": "BNB_LONG_4H",
@@ -48,6 +44,24 @@
             "funding_usdt": -0.00058373,
             "net_pnl_usdt": -0.27288583,
             "balance_after_usdt": 999.72711417
+          },
+          {
+            "strategy_id": "BNB_LONG_4H",
+            "symbol": "BNB-USDT-SWAP",
+            "direction": "LONG",
+            "entry_time_utc": "2026-11-29T20:00:00+00:00",
+            "exit_time_utc": "2026-11-30T00:00:00+00:00",
+            "entry_price": 558.101598,
+            "exit_price": 545.8147172713,
+            "quantity": 0.017917884549758987,
+            "stop": 545.9239020516876,
+            "target": 582.4569898966247,
+            "exit_reason": "STOP",
+            "gross_pnl_usdt": -0.22015491,
+            "fees_usdt": 0.00988992,
+            "funding_usdt": 0.0,
+            "net_pnl_usdt": -0.23004483,
+            "balance_after_usdt": 999.49706933
           }
         ]
       },
@@ -89,7 +103,7 @@
           "last_funding_time": 1795968000000
         },
         "pending_signal": null,
-        "latest_closed_candle_utc": "2026-11-29T16:00:00+00:00",
+        "latest_closed_candle_utc": "2026-11-29T20:00:00+00:00",
         "trades": []
       },
       "historical_reference": {
@@ -133,7 +147,7 @@
           "last_funding_time": 1795968000000
         },
         "pending_signal": null,
-        "latest_closed_candle_utc": "2026-11-29T16:00:00+00:00",
+        "latest_closed_candle_utc": "2026-11-29T20:00:00+00:00",
         "trades": []
       },
       "historical_reference": {
