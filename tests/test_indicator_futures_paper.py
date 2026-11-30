@@ -2,6 +2,7 @@ import unittest
 
 from indicator_futures_paper import (
     _ema_series, _rsi_series, _macd_series, _net_r, _net_pnl_usdt,
+    _is_within_entry_window,
 )
 
 
@@ -39,6 +40,20 @@ class IndicatorMathTests(unittest.TestCase):
             "position_notional": 10.0,
         }
         self.assertAlmostEqual(_net_pnl_usdt(trade, 101.0), 0.086)
+
+
+class EntryTimingTests(unittest.TestCase):
+    def test_entry_allowed_at_exact_candle_open(self):
+        self.assertTrue(_is_within_entry_window(1_000_000, 1_000_000))
+
+    def test_entry_allowed_at_60_second_boundary(self):
+        self.assertTrue(_is_within_entry_window(1_000_000, 1_060_000))
+
+    def test_entry_rejected_after_60_seconds(self):
+        self.assertFalse(_is_within_entry_window(1_000_000, 1_060_001))
+
+    def test_entry_rejected_before_candle_open(self):
+        self.assertFalse(_is_within_entry_window(1_000_000, 999_999))
 
 
 if __name__ == "__main__":
