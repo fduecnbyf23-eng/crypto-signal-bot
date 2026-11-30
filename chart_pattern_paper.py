@@ -283,44 +283,30 @@ def daily_report(history, state, send_message):
     day = (datetime.now(timezone.utc).date() - timedelta(days=1)).isoformat()
     if state.get("last_reported_day") == day:
         return
-    sample = [x for x in history if x.get("sample") == SAMPLE_VERSION]
     rows_day = [
-        x for x in sample
-        if datetime.fromtimestamp(x["signal_ts"] / 1000, timezone.utc).date().isoformat() == day
+        x for x in history
+        if x.get("sample") == SAMPLE_VERSION
+        and datetime.fromtimestamp(x["signal_ts"] / 1000, timezone.utc).date().isoformat() == day
     ]
-    closed_sample = [x for x in sample if x["status"] in ("WIN", "LOSS")]
-    wins = [x for x in closed_sample if x["status"] == "WIN"]
-    losses = [x for x in closed_sample if x["status"] == "LOSS"]
-    opened = sum(x["status"] == "OPEN" for x in sample)
-    net_r = sum(float(x.get("realized_r") or 0.0) for x in closed_sample)
-    gross_wins = sum(max(0.0, float(x.get("realized_r") or 0.0)) for x in closed_sample)
-    gross_losses = abs(sum(min(0.0, float(x.get("realized_r") or 0.0)) for x in closed_sample))
-    pf = gross_wins / gross_losses if gross_losses else (float("inf") if gross_wins else 0.0)
-    win_rate = len(wins) / len(closed_sample) * 100 if closed_sample else 0.0
-    dd = max_drawdown_r(closed_sample)
-
-    lines = [
-        f"🧪 PAPER V2 — ОТЧЁТ {day} UTC",
-        f"Новая выборка: {len(sample)} сделок | закрыто {len(closed_sample)} | открыто {opened}",
-        f"WIN {len(wins)} | LOSS {len(losses)} | Win Rate {win_rate:.1f}%",
-        f"Суммарный результат: {net_r:+.2f}R | PF {pf:.2f} | Max DD {dd:.2f}R",
-        f"До первой оценки (30 сделок): {max(0, 30-len(sample))}",
-        f"До расширенной оценки (50 сделок): {max(0, 50-len(sample))}",
-        f"За {day}: новых сделок {len(rows_day)}",
-    ]
-    for tf in ("4H", "1H"):
-        tf_rows = [x for x in rows_day if x["timeframe"] == tf]
-        lines.append(f"\n⏱ {tf}: {len(tf_rows)} сделок")
-        for pattern, label in SELECTED.items():
-            group = [x for x in tf_rows if pattern in x.get("patterns", [x.get("strategy")])]
-            if not group:
-                continue
-            lines.append(f"{label}: {len(group)}")
-    lines.append(
-        "\nКомиссия/проскальзывание в модели: 0,05% + 0,02% на сторону; funding не включён. "
-        "Старая выборка не учитывается."
+    wins = sum(x.get("status") == "WIN" for x in rows_day)
+    losses = sum(x.get("status") == "LOSS" for x in rows_day)
+    draws = sum(x.get("status") == "DRAW" for x in rows_day)
+    opened = sum(x.get("status") == "OPEN" for x in rows_day)
+    missed = sum(x.get("status") == "MISSED" for x in rows_day)
+    decided = wins + losses + draws
+    win_rate = wins / decided * 100 if decided else 0.0
+    message = (
+        f"📊 ОТЧЁТ — ГРАФИЧЕСКИЕ МОДЕЛИ ЗА {day} UTC\n\n"
+        f"Всего сигналов: {len(rows_day)}\n"
+        f"✅ WIN: {wins}\n"
+        f"❌ LOSS: {losses}\n"
+        f"➖ DRAW: {draws}\n"
+        f"⏳ OPEN: {opened}\n"
+        f"🚫 MISSED (вход упущен): {missed}\n\n"
+        f"Успешность: {win_rate:.1f}%\n"
+        "Только бумажная торговля."
     )
-    result = send_message("\n".join(lines))
+    result = send_message(message)
     if isinstance(result, dict) and result.get("ok"):
         state["last_reported_day"] = day
 
