@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-30T01:54:40.382930+00:00",
+  "updated_utc": "2026-11-30T02:56:00.753220+00:00",
   "mode": "PAPER_ONLY_NO_ORDERS",
   "real_orders_enabled": false,
   "market_data": "OKX public endpoints only",
@@ -28,148 +28,8 @@
     {
       "symbol": "BTC-USDT",
       "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "BTC-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 60197.4,
-          "atr": 628.2642857142855,
-          "rsi": 68.73136652872336,
-          "candle_ts": 1795996800000
-        }
-      }
-    },
-    {
-      "symbol": "ETH-USDT",
-      "decision": "NO_TRADE",
       "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 3278763
-    },
-    {
-      "symbol": "SOL-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "SOL-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 71.49,
-          "atr": 0.8635714285714278,
-          "rsi": 65.74500768049151,
-          "candle_ts": 1795996800000
-        }
-      }
-    },
-    {
-      "symbol": "BNB-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 3279766
-    },
-    {
-      "symbol": "XRP-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 3279471
-    }
-  ],
-  "recent_decisions": [
-    {
-      "symbol": "BTC-USDT",
-      "direction": "LONG",
-      "decision": "REJECT",
-      "price": 59886.7,
-      "candle_ts": 1795993200000,
-      "plan": {
-        "entry_reference": 59886.7,
-        "stop": 58942.48214285714,
-        "target": 61775.135714285716,
-        "quantity": 0.001669819843137124,
-        "notional_usdt": 100.0,
-        "risk_budget_usdt": 10.0,
-        "planned_loss_stress_usdt": 1.876673714101558,
-        "risk_pct_balance": 0.1876673714101558,
-        "reward_risk": 2.0
-      },
-      "agents": {
-        "Разведчик": {
-          "verdict": "FOUND",
-          "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне",
-          "score": 4
-        },
-        "Новости": {
-          "mood": "positive",
-          "score": 1,
-          "headlines": [
-            {
-              "title": "Russia's crypto pivot shows sanctions work as evasion networks evolve, Latvia FIU says",
-              "published": "Sun, 29 Nov 2026 22:37:00 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Prediction market court moves will take some time: State of Crypto",
-              "published": "Sun, 29 Nov 2026 22:22:44 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Top cryptographers form review group as rumors swirl over AI breakthroughs in encryption",
-              "published": "Sun, 29 Nov 2026 18:27:05 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization",
-              "published": "Sat, 28 Nov 2026 19:06:11 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Bitcoin not delivering: The bear market has digital asset veteran questioning BTC's value",
-              "published": "Sat, 28 Nov 2026 13:02:18 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            }
-          ]
-        },
-        "Настроение": {
-          "status": "OK",
-          "note": "Extreme Fear: 19/100"
-        },
-        "Графики": {
-          "direction": "LONG",
-          "price": 59886.7,
-          "rsi": 65.3996167286664,
-          "atr": 629.4785714285717
-        },
-        "Машина времени": {
-          "runs": 10000,
-          "horizon_bars": 12,
-          "probability_positive_pct": 44.14,
-          "median_return_pct": -0.265,
-          "p10_return_pct": -3.503,
-          "p90_return_pct": 2.027,
-          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
-        },
-        "Скептик": {
-          "verdict": "BLOCK",
-          "objections": [
-            "Машина времени не показывает достаточного преимущества"
-          ]
-        },
-        "Шеф": {
-          "decision": "REJECT",
-          "votes": {
-            "Разведчик": "FOUND",
-            "Новости": "positive",
-            "Настроение": "OK",
-            "Графики": "LONG",
-            "Скептик": "BLOCK"
-          },
-          "reason": "Машина времени не показывает достаточного преимущества"
-        }
-      }
+      "signal_age_ms": 3358773
     },
     {
       "symbol": "ETH-USDT",
@@ -181,10 +41,10 @@
           "direction": "NONE",
           "score": 0,
           "reason": "Условия тренда и импульса не совпали",
-          "price": 1656.13,
-          "atr": 19.361428571428583,
-          "rsi": 63.023238210582086,
-          "candle_ts": 1795993200000
+          "price": 1653.96,
+          "atr": 18.966428571428587,
+          "rsi": 56.67625655779318,
+          "candle_ts": 1796000400000
         }
       }
     },
@@ -198,105 +58,18 @@
           "direction": "NONE",
           "score": 0,
           "reason": "Условия тренда и импульса не совпали",
-          "price": 71.4,
-          "atr": 0.8699999999999994,
-          "rsi": 63.48484848484845,
-          "candle_ts": 1795993200000
+          "price": 71.3,
+          "atr": 0.8614285714285695,
+          "rsi": 57.09219858156026,
+          "candle_ts": 1796000400000
         }
       }
     },
     {
       "symbol": "BNB-USDT",
-      "direction": "LONG",
-      "decision": "REJECT",
-      "price": 554.65,
-      "candle_ts": 1795993200000,
-      "plan": {
-        "entry_reference": 554.65,
-        "stop": 547.1328571428571,
-        "target": 569.6842857142857,
-        "quantity": 0.1802938790228072,
-        "notional_usdt": 100.0,
-        "risk_budget_usdt": 10.0,
-        "planned_loss_stress_usdt": 1.6552948448828748,
-        "risk_pct_balance": 0.1655294844882875,
-        "reward_risk": 2.0
-      },
-      "agents": {
-        "Разведчик": {
-          "verdict": "FOUND",
-          "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне",
-          "score": 4
-        },
-        "Новости": {
-          "mood": "negative",
-          "score": -1,
-          "headlines": [
-            {
-              "title": "Russia's crypto pivot shows sanctions work as evasion networks evolve, Latvia FIU says",
-              "published": "Sun, 29 Nov 2026 22:37:00 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Prediction market court moves will take some time: State of Crypto",
-              "published": "Sun, 29 Nov 2026 22:22:44 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Top cryptographers form review group as rumors swirl over AI breakthroughs in encryption",
-              "published": "Sun, 29 Nov 2026 18:27:05 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Trump-linked crypto token WLFI plunges 50% to record lows",
-              "published": "Sat, 28 Nov 2026 09:32:51 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Tether can freeze stolen crypto in minutes. Getting it back can take years.",
-              "published": "Fri, 27 Nov 2026 10:00:00 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            }
-          ]
-        },
-        "Настроение": {
-          "status": "OK",
-          "note": "Extreme Fear: 19/100"
-        },
-        "Графики": {
-          "direction": "LONG",
-          "price": 554.65,
-          "rsi": 64.83372610631062,
-          "atr": 5.011428571428577
-        },
-        "Машина времени": {
-          "runs": 10000,
-          "horizon_bars": 12,
-          "probability_positive_pct": 46.0,
-          "median_return_pct": -0.171,
-          "p10_return_pct": -2.806,
-          "p90_return_pct": 2.032,
-          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
-        },
-        "Скептик": {
-          "verdict": "BLOCK",
-          "objections": [
-            "Негативный новостной фон против LONG",
-            "Машина времени не показывает достаточного преимущества"
-          ]
-        },
-        "Шеф": {
-          "decision": "REJECT",
-          "votes": {
-            "Разведчик": "FOUND",
-            "Новости": "negative",
-            "Настроение": "OK",
-            "Графики": "LONG",
-            "Скептик": "BLOCK"
-          },
-          "reason": "Негативный новостной фон против LONG; Машина времени не показывает достаточного преимущества"
-        }
-      }
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 3359469
     },
     {
       "symbol": "XRP-USDT",
@@ -308,13 +81,15 @@
           "direction": "NONE",
           "score": 0,
           "reason": "Условия тренда и импульса не совпали",
-          "price": 0.9395,
-          "atr": 0.009964285714285719,
-          "rsi": 62.84953395472705,
-          "candle_ts": 1795993200000
+          "price": 0.9354,
+          "atr": 0.0103,
+          "rsi": 56.15835777126101,
+          "candle_ts": 1796000400000
         }
       }
-    },
+    }
+  ],
+  "recent_decisions": [
     {
       "symbol": "BTC-USDT",
       "decision": "NO_TRADE",
@@ -366,6 +141,69 @@
       "decision": "NO_TRADE",
       "reason": "Сигнал устарел или время котировки некорректно",
       "signal_age_ms": 3279471
+    },
+    {
+      "symbol": "BTC-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 3358773
+    },
+    {
+      "symbol": "ETH-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "ETH-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 1653.96,
+          "atr": 18.966428571428587,
+          "rsi": 56.67625655779318,
+          "candle_ts": 1796000400000
+        }
+      }
+    },
+    {
+      "symbol": "SOL-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "SOL-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 71.3,
+          "atr": 0.8614285714285695,
+          "rsi": 57.09219858156026,
+          "candle_ts": 1796000400000
+        }
+      }
+    },
+    {
+      "symbol": "BNB-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 3359469
+    },
+    {
+      "symbol": "XRP-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "XRP-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 0.9354,
+          "atr": 0.0103,
+          "rsi": 56.15835777126101,
+          "candle_ts": 1796000400000
+        }
+      }
     }
   ],
   "data_errors": [],
