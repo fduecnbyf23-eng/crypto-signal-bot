@@ -19,6 +19,9 @@ UT_ATR_PERIOD = 14
 EMA_PERIOD = 200
 RSI_PERIOD = 14
 MAX_ACTIVE_TRADES = 1
+INITIAL_BALANCE = 1000.0
+STAKE_FRACTION = 0.01
+WIN_PAYOUT = 0.80
 BODY_ATR_MAX = 1.2
 EMA_DISTANCE_LIMITS = {
     "BTC-USDT": 0.006, "ETH-USDT": 0.006, "BNB-USDT": 0.006,
@@ -194,6 +197,16 @@ def classify_expiry(direction, entry_price, expiry_price):
     return "WIN" if expiry_price < entry_price else "LOSS"
 
 
+def paper_balance(history):
+    """Balance starts at deployment; only explicitly accounted trades affect it."""
+    return INITIAL_BALANCE + sum(
+        float(item.get("pnl_usdt", 0.0))
+        for item in history
+        if item.get("accounting_enabled")
+        and item.get("status") in ("WIN", "LOSS", "DRAW")
+    )
+
+
 def load_json(path, default):
     try:
         with open(path, "r", encoding="utf-8") as file:
@@ -288,16 +301,41 @@ def resolve_expired_trades(history, candles_by_symbol, now_ms):
         trade["expiry_price"] = expiry_price
         trade["status"] = outcome
         trade["resolved_time_utc"] = utc_text(expiry_ts)
-        result_message = (
+        trade["result_notified"] = False
+        if trade.get("accounting_enabled"):
+            stake = float(trade.get("stake_usdt", 0.0))
+            trade["pnl_usdt"] = (
+                stake * WIN_PAYOUT if outcome == "WIN"
+                else -stake if outcome == "LOSS"
+                else 0.0
+            )
+
+
+def notify_results(history):
+    """Retry result messages until Telegram confirms delivery."""
+    for trade in history:
+        if trade.get("status") not in ("WIN", "LOSS", "DRAW"):
+            continue
+        if trade.get("result_notified") is not False:
+            continue
+        pnl_line = (
+            f"Виртуальный PnL: {trade['pnl_usdt']:+.4f} USDT"
+            if trade.get("accounting_enabled")
+            else "Денежный учёт: сделка открыта до начала учёта"
+        )
+        message = (
             "⏱ PAPER RESULT — EMA 200 + UT Bot\n"
             + trade["symbol"] + " " + trade["direction"] + "\n"
-            + "Результат: " + outcome + "\n"
+            + "Результат: " + trade["status"] + "\n"
             + "Вход: " + format(trade["entry_price"], ".8f") + "\n"
-            + "Цена через 10 минут: " + format(expiry_price, ".8f") + "\n"
-            + "Сигнальная свеча: " + utc_text(trade["signal_bar"])
+            + "Цена через 10 минут: " + format(trade["expiry_price"], ".8f") + "\n"
+            + pnl_line + "\n"
+            + "Баланс: " + format(paper_balance(history), ".2f") + " USDT\n"
+            + "Только виртуальная сделка."
         )
         try:
-            send_telegram(result_message)
+            if send_telegram(message):
+                trade["result_notified"] = True
         except Exception as error:
             print(trade["symbol"], "Telegram result notification failed:", error)
 
@@ -428,6 +466,7 @@ def materialize_pending_entry(state, history, candles_by_symbol, now_ms):
     )
     if entry_candle is None or entry_candle.get("confirmed", False):
         return
+    stake_usdt = paper_balance(history) * STAKE_FRACTION
     trade = {
         "symbol": candidate["symbol"],
         "direction": candidate["direction"],
@@ -445,6 +484,9 @@ def materialize_pending_entry(state, history, candles_by_symbol, now_ms):
         "expiry_time_utc": utc_text(entry_ts + EXPIRY_MS),
         "expiry_price": None,
         "entry_notified": False,
+        "stake_usdt": stake_usdt,
+        "accounting_enabled": True,
+        "result_notified": False,
         "status": "PENDING",
     }
     history.append(trade)
@@ -495,6 +537,7 @@ def send_daily_report(state, history):
         + "⏳ OPEN: " + str(opened) + "\n"
         + "🚫 MISSED (вход упущен): " + str(missed) + "\n\n"
         + "Успешность: " + format(accuracy, ".1f") + "%\n"
+        + "Баланс: " + format(paper_balance(history), ".2f") + " USDT\n"
         + "Только бумажная торговля."
     )
     if not TOKEN or not CHAT_ID:
@@ -520,6 +563,7 @@ def main():
 
     now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     resolve_expired_trades(history, candles_by_symbol, now_ms)
+    notify_results(history)
     notify_pending_signal(state)
     materialize_pending_entry(
         state, history, candles_by_symbol,
