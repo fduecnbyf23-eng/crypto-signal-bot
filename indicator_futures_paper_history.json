@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "symbol": "XRP-USDT-SWAP",
+    "direction": "BUY",
+    "signal_bar_ts": 1796139900000,
+    "entry_ts": 1796140800000,
+    "risk_distance": 0.006888701666238847,
+    "rsi": 54.54886482725579,
+    "adx": 24.488832897127086,
+    "atr": 0.0045924677774925645,
+    "macd": -0.00047960483050391023,
+    "macd_signal": -0.0005579038814547571,
+    "ema50_15m": 0.9520946161142114,
+    "ema200_1h": 0.9405098378363432,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "position_notional": 10.0,
+    "delay_sec": 41.368,
+    "entry_price": 0.9562,
+    "stop": 0.9493112983337612,
+    "target": 0.9699774033324777,
+    "status": "PENDING",
+    "opened_at_utc": "2026-12-01T16:00:00+00:00"
+  }
+]
