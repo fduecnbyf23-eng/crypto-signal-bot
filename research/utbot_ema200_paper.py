@@ -374,7 +374,7 @@ def accept_best_candidate(candidates, state, history, candles_by_symbol, now_ms)
     chosen = candidates[0]
     state["pending_entries"] = [chosen]
     message = (
-        "📡 НОВЫЙ PAPER SIGNAL — EMA 200 + UT Bot\n"
+        "📡 НОВЫЙ СИГНАЛ — EMA 200 + UT Bot\n"
         + chosen["symbol"] + "\n"
         + "Направление: " + chosen["direction"] + "\n"
         + "EMA 200: " + format(chosen["ema200"], ".8f") + "\n"
@@ -383,7 +383,7 @@ def accept_best_candidate(candidates, state, history, candles_by_symbol, now_ms)
         + "Закрытие сигнальной свечи: " + format(chosen["signal_close"], ".8f") + "\n"
         + "Время сигнала: " + utc_text(chosen["signal_bar"]) + "\n"
         + "Плановый виртуальный вход: " + utc_text(chosen["expected_entry_bar"]) + "\n"
-        + "Экспирация: 10 минут. Только бумажная торговля."
+        + "Экспирация: 10 минут. Только сигналы; реальные ордера не открываются."
     )
     try:
         if send_telegram(message):
@@ -457,7 +457,7 @@ def notify_entries(history):
         if trade.get("status") != "PENDING" or trade.get("entry_notified", False):
             continue
         entry_message = (
-            "🟢 PAPER ENTRY — EMA 200 + UT Bot\n"
+            "🟢 ВИРТУАЛЬНЫЙ ВХОД ПО СИГНАЛУ — EMA 200 + UT Bot\n"
             + trade["symbol"] + " " + trade["direction"] + "\n"
             + "Виртуальная цена входа: " + format(trade["entry_price"], ".8f") + "\n"
             + "Время входа: " + trade["entry_time_utc"] + "\n"
@@ -495,7 +495,7 @@ def send_daily_report(state, history):
         + "⏳ OPEN: " + str(opened) + "\n"
         + "🚫 MISSED (вход упущен): " + str(missed) + "\n\n"
         + "Успешность: " + format(accuracy, ".1f") + "%\n"
-        + "Только бумажная торговля."
+        + "Только сигналы; реальные ордера не открываются."
     )
     if not TOKEN or not CHAT_ID:
         print("Daily report not sent: Telegram secrets are missing.")
