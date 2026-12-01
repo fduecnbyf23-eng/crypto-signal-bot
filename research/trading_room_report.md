@@ -1,6 +1,6 @@
 # Crypto Trading Room AI — виртуальный отчёт
 
-Обновлено UTC: 2026-12-01T20:29:35.109166+00:00
+Обновлено UTC: 2026-12-01T22:15:31.357786+00:00
 
 **Режим:** только виртуальная торговля. Реальные ордера отключены.
 **Источники:** публичные рыночные данные OKX; новостные RSS; Alternative.me Fear & Greed.
@@ -13,26 +13,31 @@
 ### BTC-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "BTC-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 60659.0, "atr": 496.985714285714, "rsi": 53.57327898863598, "candle_ts": 1796151600000}
+- **Разведчик:** {"symbol": "BTC-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 60400.3, "atr": 490.235714285714, "rsi": 44.89634544641948, "candle_ts": 1796158800000}
 
 ### ETH-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "ETH-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 1689.28, "atr": 16.31642857142856, "rsi": 44.69658976930792, "candle_ts": 1796151600000}
+- **Разведчик:** {"symbol": "ETH-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 1680.89, "atr": 16.159999999999986, "rsi": 35.56701030927836, "candle_ts": 1796158800000}
 
 ### SOL-USDT — NO_TRADE_ALREADY_OPEN
 - Направление: —
 - Причина: Уже есть открытая виртуальная позиция в одном из сценариев
 
-### BNB-USDT — NO_TRADE
-- Направление: —
-- Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "BNB-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 562.83, "atr": 3.6307142857142725, "rsi": 50.586166471277984, "candle_ts": 1796151600000}
+### BNB-USDT — REJECT
+- Направление: LONG
+- Причина: Негативный новостной фон против LONG; Экстремальный страх: 12/100
+- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "negative", "Настроение": "CAUTION", "Графики": "LONG", "Скептик": "BLOCK"}, "reason": "Негативный новостной фон против LONG; Экстремальный страх: 12/100"}
+- **Разведчик:** {"verdict": "FOUND", "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне", "score": 4}
+- **Новости:** {"mood": "negative", "score": -1, "headlines": [{"title": "Las Vegas fraudster gets 12 years in prison for $24 million fake AI crypto mining scheme", "published": "Tue, 01 Dec 2026 14:05:47 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Bitcoin investor’s Caribbean enclave would allow only crypto-focused banks", "published": "Tue, 01 Dec 2026 12:29:12 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Russia blocks crypto purchases by investors from 'unfriendly' countries for six months", "published": "Tue, 01 Dec 2026 10:46:47 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "WisdomTree wins UK re
+- **Настроение:** {"status": "CAUTION", "note": "Экстремальный страх: 12/100"}
+- **Графики:** {"direction": "LONG", "price": 569.99, "rsi": 63.10218978102208, "atr": 4.442142857142845}
+- **Скептик:** {"verdict": "BLOCK", "objections": ["Негативный новостной фон против LONG", "Экстремальный страх: 12/100"]}
 
 ### XRP-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "XRP-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 0.9582, "atr": 0.0077642857142857, "rsi": 58.18181818181823, "candle_ts": 1796151600000}
+- **Разведчик:** {"symbol": "XRP-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 0.9579, "atr": 0.007899999999999994, "rsi": 53.07125307125299, "candle_ts": 1796158800000}
 
 ## Виртуальные счета
 
