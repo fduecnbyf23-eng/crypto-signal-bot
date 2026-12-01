@@ -202,7 +202,11 @@ def collect_candidates(symbol, tf, raw, closed_4h, state, now_ms=None):
 
         if now_ms is None:
             now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
-        window_status, delay_sec = classify_entry_window(entry_bar.ts, now_ms)
+        check_now_ms = (
+            int(datetime.now(timezone.utc).timestamp() * 1000)
+            if now_ms is None else now_ms
+        )
+        window_status, delay_sec = classify_entry_window(entry_bar.ts, check_now_ms)
         if window_status == "WAITING":
             continue
 
@@ -351,9 +355,6 @@ def run(send_message):
             except Exception as exc:
                 print(f"Paper chart-pattern fetch/settle error {symbol} {tf}: {exc}")
 
-    # Sample time after market fetches so entry-window checks use execution time.
-    now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
-
     # Phase 2: build every eligible candidate only after all 4H context is available.
     for symbol in SYMBOLS:
         closed_4h = closed_by_key.get((symbol, "4H"), [])
@@ -363,7 +364,7 @@ def run(send_message):
                 continue
             try:
                 all_candidates.extend(
-                    collect_candidates(symbol, tf, raw, closed_4h, state, now_ms=now_ms)
+                    collect_candidates(symbol, tf, raw, closed_4h, state)
                 )
             except Exception as exc:
                 print(f"Paper chart-pattern detection error {symbol} {tf}: {exc}")
