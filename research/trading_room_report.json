@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-30T23:29:40.757649+00:00",
+  "updated_utc": "2026-12-01T00:30:19.244180+00:00",
   "mode": "PAPER_ONLY_NO_ORDERS",
   "real_orders_enabled": false,
   "market_data": "OKX public endpoints only",
@@ -8,7 +8,7 @@
     "https://cointelegraph.com/rss"
   ],
   "fear_greed": {
-    "value": 19,
+    "value": 12,
     "classification": "Extreme Fear",
     "source": "Alternative.me Fear & Greed"
   },
@@ -27,439 +27,36 @@
   "decisions_this_run": [
     {
       "symbol": "BTC-USDT",
-      "direction": "SHORT",
-      "decision": "REJECT",
-      "price": 59613.8,
-      "candle_ts": 1796076000000,
-      "plan": {
-        "entry_reference": 59613.8,
-        "stop": 60521.83571428572,
-        "target": 57797.728571428575,
-        "quantity": 0.0016744862750176406,
-        "notional_usdt": 99.82248990164663,
-        "risk_budget_usdt": 9.982248990164662,
-        "planned_loss_stress_usdt": 1.8199608105022096,
-        "risk_pct_balance": 0.1823197169591127,
-        "reward_risk": 2.0
-      },
-      "agents": {
-        "Разведчик": {
-          "verdict": "FOUND",
-          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
-          "score": 4
-        },
-        "Новости": {
-          "mood": "neutral",
-          "score": 0,
-          "headlines": [
-            {
-              "title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe",
-              "published": "Mon, 30 Nov 2026 20:38:01 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Quantum-resistant signatures for bitcoin wallets proposed by Localhost",
-              "published": "Mon, 30 Nov 2026 17:02:15 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash",
-              "published": "Mon, 30 Nov 2026 16:50:00 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Malaysia’s first spot bitcoin ETF gives retail investors a Shariah-compliant way to buy in",
-              "published": "Mon, 30 Nov 2026 15:25:16 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Crypto powers daily payments across Latin America, frequently without users knowing",
-              "published": "Mon, 30 Nov 2026 15:08:11 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            }
-          ]
-        },
-        "Настроение": {
-          "status": "CAUTION",
-          "note": "Очень высокий страх: 19/100"
-        },
-        "Графики": {
-          "direction": "SHORT",
-          "price": 59613.8,
-          "rsi": 47.191784187509235,
-          "atr": 605.3571428571433
-        },
-        "Машина времени": {
-          "runs": 10000,
-          "horizon_bars": 12,
-          "probability_positive_pct": 49.87,
-          "median_return_pct": -0.004,
-          "p10_return_pct": -2.24,
-          "p90_return_pct": 2.209,
-          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
-        },
-        "Скептик": {
-          "verdict": "BLOCK",
-          "objections": [
-            "Очень высокий страх: 19/100",
-            "Машина времени не показывает достаточного преимущества"
-          ]
-        },
-        "Шеф": {
-          "decision": "REJECT",
-          "votes": {
-            "Разведчик": "FOUND",
-            "Новости": "neutral",
-            "Настроение": "CAUTION",
-            "Графики": "SHORT",
-            "Скептик": "BLOCK"
-          },
-          "reason": "Очень высокий страх: 19/100; Машина времени не показывает достаточного преимущества"
-        }
-      }
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 1817271
     },
     {
       "symbol": "ETH-USDT",
       "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "ETH-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 1660.69,
-          "atr": 19.112857142857106,
-          "rsi": 50.77355836849514,
-          "candle_ts": 1796076000000
-        }
-      }
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 1817466
     },
     {
       "symbol": "SOL-USDT",
-      "direction": "LONG",
-      "decision": "OPENED_VIRTUALLY",
-      "price": 72.44,
-      "candle_ts": 1796076000000,
-      "plan": {
-        "entry_reference": 72.44,
-        "stop": 71.2925,
-        "target": 74.735,
-        "quantity": 1.3780023454120187,
-        "notional_usdt": 99.82248990164663,
-        "risk_budget_usdt": 9.982248990164662,
-        "planned_loss_stress_usdt": 1.8807251610652282,
-        "risk_pct_balance": 0.1884069574820538,
-        "reward_risk": 2.0
-      },
-      "agents": {
-        "Разведчик": {
-          "verdict": "FOUND",
-          "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне",
-          "score": 3
-        },
-        "Новости": {
-          "mood": "neutral",
-          "score": 0,
-          "headlines": [
-            {
-              "title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe",
-              "published": "Mon, 30 Nov 2026 20:38:01 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash",
-              "published": "Mon, 30 Nov 2026 16:50:00 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Crypto powers daily payments across Latin America, frequently without users knowing",
-              "published": "Mon, 30 Nov 2026 15:08:11 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "U.S. jobs, Strategy exits MSCI, Nasdaq extends hours: Crypto Week Ahead",
-              "published": "Mon, 30 Nov 2026 09:59:46 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Russia's crypto pivot shows sanctions work as evasion networks evolve, Latvia FIU says",
-              "published": "Sun, 29 Nov 2026 22:37:00 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            }
-          ]
-        },
-        "Настроение": {
-          "status": "OK",
-          "note": "Extreme Fear: 19/100"
-        },
-        "Графики": {
-          "direction": "LONG",
-          "price": 72.44,
-          "rsi": 52.9513888888889,
-          "atr": 0.7649999999999986
-        },
-        "Машина времени": {
-          "runs": 10000,
-          "horizon_bars": 12,
-          "probability_positive_pct": 55.8,
-          "median_return_pct": 0.3,
-          "p10_return_pct": -2.368,
-          "p90_return_pct": 3.0,
-          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
-        },
-        "Скептик": {
-          "verdict": "NO_BLOCK",
-          "objections": [
-            "Критических возражений по заданным правилам не найдено"
-          ]
-        },
-        "Шеф": {
-          "decision": "APPROVE_PAPER",
-          "votes": {
-            "Разведчик": "FOUND",
-            "Новости": "neutral",
-            "Настроение": "OK",
-            "Графики": "LONG",
-            "Скептик": "NO_BLOCK"
-          },
-          "reason": "Все обязательные проверки пройдены"
-        }
-      }
+      "decision": "NO_TRADE_ALREADY_OPEN",
+      "reason": "Уже есть открытая виртуальная позиция в одном из сценариев"
     },
     {
       "symbol": "BNB-USDT",
       "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "BNB-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 554.2,
-          "atr": 4.104999999999994,
-          "rsi": 52.51695822920401,
-          "candle_ts": 1796076000000
-        }
-      }
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 1818268
     },
     {
       "symbol": "XRP-USDT",
-      "direction": "LONG",
-      "decision": "REJECT",
-      "price": 0.9429,
-      "candle_ts": 1796076000000,
-      "plan": {
-        "entry_reference": 0.9429,
-        "stop": 0.9288,
-        "target": 0.9711,
-        "quantity": 105.86752561421852,
-        "notional_usdt": 99.82248990164663,
-        "risk_budget_usdt": 9.982248990164662,
-        "planned_loss_stress_usdt": 1.7921995808654192,
-        "risk_pct_balance": 0.1795386573337574,
-        "reward_risk": 2.0
-      },
-      "agents": {
-        "Разведчик": {
-          "verdict": "FOUND",
-          "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне",
-          "score": 2
-        },
-        "Новости": {
-          "mood": "neutral",
-          "score": 0,
-          "headlines": [
-            {
-              "title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe",
-              "published": "Mon, 30 Nov 2026 20:38:01 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash",
-              "published": "Mon, 30 Nov 2026 16:50:00 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Crypto powers daily payments across Latin America, frequently without users knowing",
-              "published": "Mon, 30 Nov 2026 15:08:11 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "U.S. jobs, Strategy exits MSCI, Nasdaq extends hours: Crypto Week Ahead",
-              "published": "Mon, 30 Nov 2026 09:59:46 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Ripple's lending system wins enough votes to bring interest payments to XRP Ledger",
-              "published": "Mon, 30 Nov 2026 05:13:26 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            }
-          ]
-        },
-        "Настроение": {
-          "status": "OK",
-          "note": "Extreme Fear: 19/100"
-        },
-        "Графики": {
-          "direction": "LONG",
-          "price": 0.9429,
-          "rsi": 50.589970501474944,
-          "atr": 0.009399999999999988
-        },
-        "Машина времени": {
-          "runs": 10000,
-          "horizon_bars": 12,
-          "probability_positive_pct": 50.31,
-          "median_return_pct": 0.016,
-          "p10_return_pct": -2.283,
-          "p90_return_pct": 2.467,
-          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
-        },
-        "Скептик": {
-          "verdict": "BLOCK",
-          "objections": [
-            "Слабый технический балл",
-            "Машина времени не показывает достаточного преимущества"
-          ]
-        },
-        "Шеф": {
-          "decision": "REJECT",
-          "votes": {
-            "Разведчик": "FOUND",
-            "Новости": "neutral",
-            "Настроение": "OK",
-            "Графики": "LONG",
-            "Скептик": "BLOCK"
-          },
-          "reason": "Слабый технический балл; Машина времени не показывает достаточного преимущества"
-        }
-      }
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 1819063
     }
   ],
   "recent_decisions": [
     {
-      "symbol": "BTC-USDT",
-      "direction": "SHORT",
-      "decision": "REJECT",
-      "price": 59254.7,
-      "candle_ts": 1796072400000,
-      "plan": {
-        "entry_reference": 59254.7,
-        "stop": 60141.61785714285,
-        "target": 57480.864285714284,
-        "quantity": 0.0016846341286285583,
-        "notional_usdt": 99.82248990164663,
-        "risk_budget_usdt": 9.982248990164662,
-        "planned_loss_stress_usdt": 1.793599561137907,
-        "risk_pct_balance": 0.17967890431355796,
-        "reward_risk": 2.0
-      },
-      "agents": {
-        "Разведчик": {
-          "verdict": "FOUND",
-          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
-          "score": 4
-        },
-        "Новости": {
-          "mood": "positive",
-          "score": 2,
-          "headlines": [
-            {
-              "title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe",
-              "published": "Mon, 30 Nov 2026 20:38:01 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Quantum-resistant signatures for bitcoin wallets proposed by Localhost",
-              "published": "Mon, 30 Nov 2026 17:02:15 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash",
-              "published": "Mon, 30 Nov 2026 16:50:00 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Malaysia’s first spot bitcoin ETF gives retail investors a Shariah-compliant way to buy in",
-              "published": "Mon, 30 Nov 2026 15:25:16 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Crypto powers daily payments across Latin America, frequently without users knowing",
-              "published": "Mon, 30 Nov 2026 15:08:11 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            }
-          ]
-        },
-        "Настроение": {
-          "status": "CAUTION",
-          "note": "Очень высокий страх: 19/100"
-        },
-        "Графики": {
-          "direction": "SHORT",
-          "price": 59254.7,
-          "rsi": 41.278637214910574,
-          "atr": 591.278571428572
-        },
-        "Машина времени": {
-          "runs": 10000,
-          "horizon_bars": 12,
-          "probability_positive_pct": 53.83,
-          "median_return_pct": 0.164,
-          "p10_return_pct": -2.104,
-          "p90_return_pct": 2.368,
-          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
-        },
-        "Скептик": {
-          "verdict": "BLOCK",
-          "objections": [
-            "Позитивный новостной фон против SHORT",
-            "Очень высокий страх: 19/100"
-          ]
-        },
-        "Шеф": {
-          "decision": "REJECT",
-          "votes": {
-            "Разведчик": "FOUND",
-            "Новости": "positive",
-            "Настроение": "CAUTION",
-            "Графики": "SHORT",
-            "Скептик": "BLOCK"
-          },
-          "reason": "Позитивный новостной фон против SHORT; Очень высокий страх: 19/100"
-        }
-      }
-    },
-    {
-      "symbol": "ETH-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Цена ушла против сигнала; вход пропущен"
-    },
-    {
-      "symbol": "SOL-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "SOL-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 71.46,
-          "atr": 0.7328571428571412,
-          "rsi": 47.201492537313335,
-          "candle_ts": 1796072400000
-        }
-      }
-    },
-    {
-      "symbol": "BNB-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Цена ушла против сигнала; вход пропущен"
-    },
-    {
       "symbol": "XRP-USDT",
       "decision": "NO_TRADE",
       "reason": "Цена ушла против сигнала; вход пропущен"
@@ -775,6 +372,30 @@
           "reason": "Слабый технический балл; Машина времени не показывает достаточного преимущества"
         }
       }
+    },
+    {
+      "symbol": "BTC-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 1817271
+    },
+    {
+      "symbol": "ETH-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 1817466
+    },
+    {
+      "symbol": "BNB-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 1818268
+    },
+    {
+      "symbol": "XRP-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 1819063
     }
   ],
   "data_errors": [],

@@ -1,6 +1,6 @@
 # Crypto Trading Room AI — виртуальный отчёт
 
-Обновлено UTC: 2026-11-30T23:29:40.757649+00:00
+Обновлено UTC: 2026-12-01T00:30:19.244180+00:00
 
 **Режим:** только виртуальная торговля. Реальные ордера отключены.
 **Источники:** публичные рыночные данные OKX; новостные RSS; Alternative.me Fear & Greed.
@@ -10,45 +10,25 @@
 
 ## Решения шести агентов
 
-### BTC-USDT — REJECT
-- Направление: SHORT
-- Причина: Очень высокий страх: 19/100; Машина времени не показывает достаточного преимущества
-- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "neutral", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Очень высокий страх: 19/100; Машина времени не показывает достаточного преимущества"}
-- **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 4}
-- **Новости:** {"mood": "neutral", "score": 0, "headlines": [{"title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe", "published": "Mon, 30 Nov 2026 20:38:01 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Quantum-resistant signatures for bitcoin wallets proposed by Localhost", "published": "Mon, 30 Nov 2026 17:02:15 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash", "published": "Mon, 30 Nov 2026 16:50:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/
-- **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 19/100"}
-- **Графики:** {"direction": "SHORT", "price": 59613.8, "rsi": 47.191784187509235, "atr": 605.3571428571433}
-- **Скептик:** {"verdict": "BLOCK", "objections": ["Очень высокий страх: 19/100", "Машина времени не показывает достаточного преимущества"]}
+### BTC-USDT — NO_TRADE
+- Направление: —
+- Причина: Сигнал устарел или время котировки некорректно
 
 ### ETH-USDT — NO_TRADE
 - Направление: —
-- Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "ETH-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 1660.69, "atr": 19.112857142857106, "rsi": 50.77355836849514, "candle_ts": 1796076000000}
+- Причина: Сигнал устарел или время котировки некорректно
 
-### SOL-USDT — OPENED_VIRTUALLY
-- Направление: LONG
-- Причина: Все обязательные проверки пройдены
-- **Шеф:** {"decision": "APPROVE_PAPER", "votes": {"Разведчик": "FOUND", "Новости": "neutral", "Настроение": "OK", "Графики": "LONG", "Скептик": "NO_BLOCK"}, "reason": "Все обязательные проверки пройдены"}
-- **Разведчик:** {"verdict": "FOUND", "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне", "score": 3}
-- **Новости:** {"mood": "neutral", "score": 0, "headlines": [{"title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe", "published": "Mon, 30 Nov 2026 20:38:01 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash", "published": "Mon, 30 Nov 2026 16:50:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Crypto powers daily payments across Latin America, frequently without users knowing", "published": "Mon, 30 Nov 2026 15:08:11 +0000", "source": "https://www.coindesk.com/arc/outbo
-- **Настроение:** {"status": "OK", "note": "Extreme Fear: 19/100"}
-- **Графики:** {"direction": "LONG", "price": 72.44, "rsi": 52.9513888888889, "atr": 0.7649999999999986}
-- **Скептик:** {"verdict": "NO_BLOCK", "objections": ["Критических возражений по заданным правилам не найдено"]}
+### SOL-USDT — NO_TRADE_ALREADY_OPEN
+- Направление: —
+- Причина: Уже есть открытая виртуальная позиция в одном из сценариев
 
 ### BNB-USDT — NO_TRADE
 - Направление: —
-- Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "BNB-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 554.2, "atr": 4.104999999999994, "rsi": 52.51695822920401, "candle_ts": 1796076000000}
+- Причина: Сигнал устарел или время котировки некорректно
 
-### XRP-USDT — REJECT
-- Направление: LONG
-- Причина: Слабый технический балл; Машина времени не показывает достаточного преимущества
-- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "neutral", "Настроение": "OK", "Графики": "LONG", "Скептик": "BLOCK"}, "reason": "Слабый технический балл; Машина времени не показывает достаточного преимущества"}
-- **Разведчик:** {"verdict": "FOUND", "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне", "score": 2}
-- **Новости:** {"mood": "neutral", "score": 0, "headlines": [{"title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe", "published": "Mon, 30 Nov 2026 20:38:01 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash", "published": "Mon, 30 Nov 2026 16:50:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Crypto powers daily payments across Latin America, frequently without users knowing", "published": "Mon, 30 Nov 2026 15:08:11 +0000", "source": "https://www.coindesk.com/arc/outbo
-- **Настроение:** {"status": "OK", "note": "Extreme Fear: 19/100"}
-- **Графики:** {"direction": "LONG", "price": 0.9429, "rsi": 50.589970501474944, "atr": 0.009399999999999988}
-- **Скептик:** {"verdict": "BLOCK", "objections": ["Слабый технический балл", "Машина времени не показывает достаточного преимущества"]}
+### XRP-USDT — NO_TRADE
+- Направление: —
+- Причина: Сигнал устарел или время котировки некорректно
 
 ## Виртуальные счета
 
