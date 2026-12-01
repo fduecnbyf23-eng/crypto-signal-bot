@@ -1777,7 +1777,7 @@
     "target": 59265.764285714286,
     "rsi": 34.345357494985166,
     "bar": "1795492800000",
-    "status": "PENDING"
+    "status": "WIN"
   },
   {
     "symbol": "BNB-USDT",
@@ -1838,5 +1838,1505 @@
     "rsi": 41.4438502673798,
     "bar": "1795505400000",
     "status": "WIN"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "SELL",
+    "price": 59618.6,
+    "stop": 59851.83928571428,
+    "target": 59152.12142857143,
+    "rsi": 45.50922874093608,
+    "bar": "1795566600000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "SELL",
+    "price": 1673.32,
+    "stop": 1681.0835714285713,
+    "target": 1657.792857142857,
+    "rsi": 48.565299007776666,
+    "bar": "1795566600000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "SELL",
+    "price": 546.62,
+    "stop": 548.5764285714286,
+    "target": 542.7071428571428,
+    "rsi": 38.342541436464394,
+    "bar": "1795566600000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "SELL",
+    "price": 59722.2,
+    "stop": 59962.832142857136,
+    "target": 59240.93571428572,
+    "rsi": 43.56483262793371,
+    "bar": "1795568400000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "SELL",
+    "price": 1674.1,
+    "stop": 1682.3167857142857,
+    "target": 1657.6664285714285,
+    "rsi": 41.17036011080306,
+    "bar": "1795568400000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "SELL",
+    "price": 59454.2,
+    "stop": 59864.49285714285,
+    "target": 58633.614285714284,
+    "rsi": 36.85989997886869,
+    "bar": "1795576500000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "price": 69.15,
+    "stop": 69.71892857142858,
+    "target": 68.01214285714286,
+    "rsi": 37.20930232558141,
+    "bar": "1795576500000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "SELL",
+    "price": 59112.6,
+    "stop": 59500.875,
+    "target": 58336.049999999996,
+    "rsi": 43.343547837929854,
+    "bar": "1795583700000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "price": 68.55,
+    "stop": 69.15,
+    "target": 67.35,
+    "rsi": 38.23529411764684,
+    "bar": "1795583700000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "price": 68.59,
+    "stop": 69.18892857142858,
+    "target": 67.39214285714286,
+    "rsi": 44.4444444444446,
+    "bar": "1795587300000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "SELL",
+    "price": 0.9173,
+    "stop": 0.9228285714285714,
+    "target": 0.9062428571428571,
+    "rsi": 47.87878787878778,
+    "bar": "1795587300000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "SELL",
+    "price": 58739.4,
+    "stop": 59130.94285714286,
+    "target": 57956.31428571428,
+    "rsi": 35.4826422896942,
+    "bar": "1795592700000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "SELL",
+    "price": 539.25,
+    "stop": 542.5971428571429,
+    "target": 532.5557142857142,
+    "rsi": 37.83085861846377,
+    "bar": "1795592700000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "SELL",
+    "price": 0.9145,
+    "stop": 0.9205321428571429,
+    "target": 0.9024357142857142,
+    "rsi": 36.603773584905596,
+    "bar": "1795592700000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "SELL",
+    "price": 1643.42,
+    "stop": 1656.8460714285713,
+    "target": 1616.5678571428573,
+    "rsi": 40.62709590878617,
+    "bar": "1795597200000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "BUY",
+    "price": 60647.9,
+    "stop": 60229.892857142855,
+    "target": 61483.91428571429,
+    "rsi": 61.811455985203295,
+    "bar": "1795653000000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "BUY",
+    "price": 1697.98,
+    "stop": 1686.3292857142858,
+    "target": 1721.2814285714287,
+    "rsi": 61.536777583187394,
+    "bar": "1795653000000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "BUY",
+    "price": 555.45,
+    "stop": 552.2067857142857,
+    "target": 561.9364285714287,
+    "rsi": 55.68862275449114,
+    "bar": "1795653000000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "BUY",
+    "price": 60805.7,
+    "stop": 60377.396428571425,
+    "target": 61662.30714285714,
+    "rsi": 62.2814858959078,
+    "bar": "1795654800000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "BUY",
+    "price": 1704.46,
+    "stop": 1692.4578571428572,
+    "target": 1728.4642857142858,
+    "rsi": 65.54814506044193,
+    "bar": "1795654800000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "BUY",
+    "price": 557.12,
+    "stop": 553.8789285714286,
+    "target": 563.6021428571429,
+    "rsi": 58.77862595419844,
+    "bar": "1795654800000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "SELL",
+    "price": 1689.04,
+    "stop": 1696.932142857143,
+    "target": 1673.2557142857142,
+    "rsi": 35.78255675029892,
+    "bar": "1795673700000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "BUY",
+    "price": 1701.11,
+    "stop": 1692.1839285714284,
+    "target": 1718.9621428571427,
+    "rsi": 51.00242344128647,
+    "bar": "1795682700000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "BUY",
+    "price": 60961.9,
+    "stop": 60685.86785714286,
+    "target": 61513.96428571429,
+    "rsi": 67.90223373259963,
+    "bar": "1795687200000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "BUY",
+    "price": 71.15,
+    "stop": 70.82107142857143,
+    "target": 71.80785714285715,
+    "rsi": 65.64885496183263,
+    "bar": "1795687200000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "SELL",
+    "price": 553.89,
+    "stop": 556.0039285714286,
+    "target": 549.6621428571428,
+    "rsi": 39.04034896401322,
+    "bar": "1795687200000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "price": 70.64,
+    "stop": 70.97642857142857,
+    "target": 69.96714285714286,
+    "rsi": 39.87341772151929,
+    "bar": "1795690800000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "SELL",
+    "price": 552.03,
+    "stop": 554.5007142857143,
+    "target": 547.0885714285714,
+    "rsi": 35.24271844660167,
+    "bar": "1795694400000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "BUY",
+    "price": 0.9513,
+    "stop": 0.9461464285714286,
+    "target": 0.9616071428571429,
+    "rsi": 51.83486238532116,
+    "bar": "1795703400000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "SELL",
+    "price": 60452.1,
+    "stop": 60788.20714285714,
+    "target": 59779.885714285716,
+    "rsi": 41.989342806394404,
+    "bar": "1795707000000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "SELL",
+    "price": 60539.5,
+    "stop": 60761.328571428574,
+    "target": 60095.84285714285,
+    "rsi": 36.32065334193,
+    "bar": "1795737600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "price": 71.02,
+    "stop": 71.40142857142857,
+    "target": 70.25714285714285,
+    "rsi": 39.99999999999984,
+    "bar": "1795737600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "SELL",
+    "price": 0.9466,
+    "stop": 0.9513142857142857,
+    "target": 0.9371714285714285,
+    "rsi": 37.81512605042014,
+    "bar": "1795739400000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "BUY",
+    "price": 60701.7,
+    "stop": 60469.767857142855,
+    "target": 61165.56428571428,
+    "rsi": 57.63398541497817,
+    "bar": "1795743000000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "BUY",
+    "price": 1700.09,
+    "stop": 1692.0874999999999,
+    "target": 1716.095,
+    "rsi": 54.881345749474264,
+    "bar": "1795743000000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "BUY",
+    "price": 71.4,
+    "stop": 71.05607142857143,
+    "target": 72.08785714285716,
+    "rsi": 59.33333333333337,
+    "bar": "1795743000000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "BUY",
+    "price": 556.34,
+    "stop": 554.4575000000001,
+    "target": 560.105,
+    "rsi": 60.74972436604195,
+    "bar": "1795743000000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "BUY",
+    "price": 61752.5,
+    "stop": 61357.37857142857,
+    "target": 62542.74285714285,
+    "rsi": 66.07752956636017,
+    "bar": "1795757400000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "BUY",
+    "price": 0.9681,
+    "stop": 0.9613607142857142,
+    "target": 0.9815785714285714,
+    "rsi": 67.83439490445872,
+    "bar": "1795757400000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "BUY",
+    "price": 0.9713,
+    "stop": 0.9658571428571429,
+    "target": 0.9821857142857143,
+    "rsi": 64.48598130841145,
+    "bar": "1795761000000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "BUY",
+    "price": 73.67,
+    "stop": 73.22,
+    "target": 74.57,
+    "rsi": 67.07317073170753,
+    "bar": "1795770900000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "SELL",
+    "price": 1721.02,
+    "stop": 1729.0417857142857,
+    "target": 1704.9764285714286,
+    "rsi": 33.50275307073291,
+    "bar": "1795786200000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "SELL",
+    "price": 562.56,
+    "stop": 564.5217857142857,
+    "target": 558.6364285714285,
+    "rsi": 44.21252371916506,
+    "bar": "1795786200000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "price": 72.03,
+    "stop": 72.97178571428572,
+    "target": 70.14642857142857,
+    "rsi": 36.276849642004706,
+    "bar": "1795796100000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "SELL",
+    "price": 553.99,
+    "stop": 559.81,
+    "target": 542.35,
+    "rsi": 32.07948899929035,
+    "bar": "1795796100000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "price": 71.52,
+    "stop": 71.84035714285714,
+    "target": 70.8792857142857,
+    "rsi": 41.1111111111109,
+    "bar": "1795816800000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "BUY",
+    "price": 555.77,
+    "stop": 554.2346428571428,
+    "target": 558.8407142857143,
+    "rsi": 66.71850699844416,
+    "bar": "1795825800000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "BUY",
+    "price": 556.21,
+    "stop": 554.5171428571429,
+    "target": 559.5957142857144,
+    "rsi": 66.46341463414652,
+    "bar": "1795827600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "price": 71.7,
+    "stop": 72.05892857142857,
+    "target": 70.98214285714286,
+    "rsi": 47.13375796178332,
+    "bar": "1795838400000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "SELL",
+    "price": 0.9463,
+    "stop": 0.9503607142857143,
+    "target": 0.9381785714285715,
+    "rsi": 33.4883720930234,
+    "bar": "1795842000000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "SELL",
+    "price": 59773.6,
+    "stop": 59952.646428571425,
+    "target": 59415.50714285714,
+    "rsi": 34.80701754385997,
+    "bar": "1795845600000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "SELL",
+    "price": 1657.54,
+    "stop": 1663.815357142857,
+    "target": 1644.9892857142856,
+    "rsi": 33.94886363636378,
+    "bar": "1795845600000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "price": 71.35,
+    "stop": 71.70035714285714,
+    "target": 70.64928571428571,
+    "rsi": 36.434108527131514,
+    "bar": "1795845600000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "SELL",
+    "price": 0.946,
+    "stop": 0.950542857142857,
+    "target": 0.9369142857142857,
+    "rsi": 39.59390862944167,
+    "bar": "1795845600000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "SELL",
+    "price": 0.9445,
+    "stop": 0.9497071428571429,
+    "target": 0.9340857142857143,
+    "rsi": 33.70165745856349,
+    "bar": "1795850100000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "SELL",
+    "price": 59671.7,
+    "stop": 59966.19285714286,
+    "target": 59082.71428571428,
+    "rsi": 33.16067543768776,
+    "bar": "1795853700000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "price": 71.18,
+    "stop": 71.58178571428573,
+    "target": 70.37642857142856,
+    "rsi": 35.41666666666737,
+    "bar": "1795853700000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "SELL",
+    "price": 59643.0,
+    "stop": 59908.54285714286,
+    "target": 59111.91428571429,
+    "rsi": 44.05005107252325,
+    "bar": "1795857300000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "SELL",
+    "price": 1651.7,
+    "stop": 1659.5996428571427,
+    "target": 1635.9007142857145,
+    "rsi": 40.54997817546951,
+    "bar": "1795857300000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "price": 71.02,
+    "stop": 71.35857142857142,
+    "target": 70.34285714285713,
+    "rsi": 40.74074074074084,
+    "bar": "1795857300000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "SELL",
+    "price": 551.0,
+    "stop": 553.2317857142857,
+    "target": 546.5364285714285,
+    "rsi": 46.23803009575963,
+    "bar": "1795857300000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "SELL",
+    "price": 0.9417,
+    "stop": 0.9457285714285714,
+    "target": 0.9336428571428572,
+    "rsi": 33.33333333333333,
+    "bar": "1795857300000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "price": 70.77,
+    "stop": 71.10321428571429,
+    "target": 70.10357142857143,
+    "rsi": 33.33333333333333,
+    "bar": "1795863600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "SELL",
+    "price": 549.5,
+    "stop": 551.2903571428571,
+    "target": 545.9192857142857,
+    "rsi": 38.13443072702314,
+    "bar": "1795863600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "SELL",
+    "price": 1648.27,
+    "stop": 1655.3060714285714,
+    "target": 1634.1978571428572,
+    "rsi": 35.69946035699461,
+    "bar": "1795866300000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "SELL",
+    "price": 549.7,
+    "stop": 551.4346428571429,
+    "target": 546.2307142857144,
+    "rsi": 34.58781362007194,
+    "bar": "1795866300000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "price": 70.59,
+    "stop": 70.95964285714287,
+    "target": 69.85071428571429,
+    "rsi": 43.66197183098618,
+    "bar": "1795876200000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "BUY",
+    "price": 551.69,
+    "stop": 549.4710714285715,
+    "target": 556.1278571428572,
+    "rsi": 61.88769414575887,
+    "bar": "1795878900000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "BUY",
+    "price": 59497.2,
+    "stop": 59257.73571428571,
+    "target": 59976.12857142857,
+    "rsi": 66.18757612667409,
+    "bar": "1795881600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "BUY",
+    "price": 552.16,
+    "stop": 549.8907142857142,
+    "target": 556.6985714285714,
+    "rsi": 61.00427350427306,
+    "bar": "1795881600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "price": 70.31,
+    "stop": 70.655,
+    "target": 69.62,
+    "rsi": 40.14084507042261,
+    "bar": "1795887900000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "BUY",
+    "price": 551.9,
+    "stop": 549.895357142857,
+    "target": 555.9092857142857,
+    "rsi": 50.88495575221223,
+    "bar": "1795887900000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "SELL",
+    "price": 0.9366,
+    "stop": 0.9407357142857142,
+    "target": 0.9283285714285714,
+    "rsi": 38.92215568862275,
+    "bar": "1795887900000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "SELL",
+    "price": 1648.48,
+    "stop": 1655.4207142857144,
+    "target": 1634.5985714285714,
+    "rsi": 47.65550239234447,
+    "bar": "1795890600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "SELL",
+    "price": 0.9396,
+    "stop": 0.9433714285714285,
+    "target": 0.9320571428571429,
+    "rsi": 44.11764705882357,
+    "bar": "1795890600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "SELL",
+    "price": 59326.7,
+    "stop": 59519.19285714286,
+    "target": 58941.71428571428,
+    "rsi": 38.82943585678357,
+    "bar": "1795893300000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "SELL",
+    "price": 1645.26,
+    "stop": 1651.635,
+    "target": 1632.51,
+    "rsi": 39.56127080181549,
+    "bar": "1795893300000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "SELL",
+    "price": 551.19,
+    "stop": 552.8807142857144,
+    "target": 547.8085714285714,
+    "rsi": 42.16027874564483,
+    "bar": "1795893300000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "SELL",
+    "price": 0.9375,
+    "stop": 0.9409285714285714,
+    "target": 0.9306428571428571,
+    "rsi": 34.24657534246565,
+    "bar": "1795893300000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "SELL",
+    "price": 59328.5,
+    "stop": 59510.267857142855,
+    "target": 58964.96428571428,
+    "rsi": 39.863071119183964,
+    "bar": "1795896000000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "SELL",
+    "price": 1646.93,
+    "stop": 1652.8957142857143,
+    "target": 1634.9985714285713,
+    "rsi": 44.24061433447096,
+    "bar": "1795896000000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "SELL",
+    "price": 550.42,
+    "stop": 552.0389285714285,
+    "target": 547.1821428571427,
+    "rsi": 43.532338308457106,
+    "bar": "1795896000000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "SELL",
+    "price": 59318.5,
+    "stop": 59462.40357142857,
+    "target": 59030.69285714286,
+    "rsi": 37.56505576208152,
+    "bar": "1795899600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "SELL",
+    "price": 1646.17,
+    "stop": 1651.0182142857143,
+    "target": 1636.4735714285714,
+    "rsi": 43.08744504152445,
+    "bar": "1795899600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "SELL",
+    "price": 550.77,
+    "stop": 552.0310714285714,
+    "target": 548.2478571428571,
+    "rsi": 34.55497382198912,
+    "bar": "1795899600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "SELL",
+    "price": 0.9367,
+    "stop": 0.9395071428571429,
+    "target": 0.9310857142857143,
+    "rsi": 44.5312499999997,
+    "bar": "1795899600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "SELL",
+    "price": 1638.59,
+    "stop": 1643.45,
+    "target": 1628.87,
+    "rsi": 36.965632858340456,
+    "bar": "1795901400000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "price": 70.13,
+    "stop": 70.35821428571428,
+    "target": 69.67357142857142,
+    "rsi": 38.59649122807024,
+    "bar": "1795901400000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "SELL",
+    "price": 549.81,
+    "stop": 551.0442857142857,
+    "target": 547.3414285714284,
+    "rsi": 32.89036544850411,
+    "bar": "1795901400000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "SELL",
+    "price": 0.9357,
+    "stop": 0.9384535714285713,
+    "target": 0.9301928571428572,
+    "rsi": 43.80165289256163,
+    "bar": "1795901400000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "SELL",
+    "price": 1646.24,
+    "stop": 1651.9517857142857,
+    "target": 1634.8164285714283,
+    "rsi": 45.96456692913386,
+    "bar": "1795904100000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "BUY",
+    "price": 0.9413,
+    "stop": 0.9382571428571429,
+    "target": 0.9473857142857143,
+    "rsi": 59.859154929577635,
+    "bar": "1795904100000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "BUY",
+    "price": 59417.3,
+    "stop": 59278.18571428572,
+    "target": 59695.52857142858,
+    "rsi": 57.94990229170376,
+    "bar": "1795906800000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "BUY",
+    "price": 70.63,
+    "stop": 70.37714285714286,
+    "target": 71.13571428571429,
+    "rsi": 55.55555555555556,
+    "bar": "1795906800000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "BUY",
+    "price": 552.45,
+    "stop": 551.1514285714286,
+    "target": 555.047142857143,
+    "rsi": 63.27868852459015,
+    "bar": "1795906800000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "BUY",
+    "price": 0.9396,
+    "stop": 0.9363428571428571,
+    "target": 0.9461142857142857,
+    "rsi": 56.57894736842101,
+    "bar": "1795906800000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "BUY",
+    "price": 552.32,
+    "stop": 551.0246428571429,
+    "target": 554.9107142857143,
+    "rsi": 65.13470681458081,
+    "bar": "1795909500000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "BUY",
+    "price": 0.9399,
+    "stop": 0.9365142857142857,
+    "target": 0.9466714285714285,
+    "rsi": 54.216867469879375,
+    "bar": "1795909500000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "SELL",
+    "price": 59197.7,
+    "stop": 59340.767857142855,
+    "target": 58911.56428571428,
+    "rsi": 40.1371652514693,
+    "bar": "1795912200000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "SELL",
+    "price": 1641.48,
+    "stop": 1647.4060714285715,
+    "target": 1629.627857142857,
+    "rsi": 42.15981277164827,
+    "bar": "1795912200000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "price": 70.23,
+    "stop": 70.50750000000001,
+    "target": 69.675,
+    "rsi": 46.34146341463451,
+    "bar": "1795912200000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "SELL",
+    "price": 550.62,
+    "stop": 551.9517857142857,
+    "target": 547.9564285714285,
+    "rsi": 48.847926267281295,
+    "bar": "1795912200000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "SELL",
+    "price": 59244.9,
+    "stop": 59388.77142857143,
+    "target": 58957.15714285714,
+    "rsi": 45.39116963594113,
+    "bar": "1795913100000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "SELL",
+    "price": 1642.39,
+    "stop": 1648.2560714285717,
+    "target": 1630.6578571428572,
+    "rsi": 45.59865092748757,
+    "bar": "1795913100000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "price": 70.28,
+    "stop": 70.56285714285714,
+    "target": 69.71428571428572,
+    "rsi": 49.599999999999795,
+    "bar": "1795913100000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "SELL",
+    "price": 59318.9,
+    "stop": 59452.05714285714,
+    "target": 59052.58571428571,
+    "rsi": 45.33038021410124,
+    "bar": "1795917600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "SELL",
+    "price": 1644.04,
+    "stop": 1648.8989285714285,
+    "target": 1634.3221428571428,
+    "rsi": 45.52616769836762,
+    "bar": "1795917600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "BUY",
+    "price": 70.56,
+    "stop": 70.29321428571428,
+    "target": 71.09357142857142,
+    "rsi": 51.08695652173891,
+    "bar": "1795917600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "SELL",
+    "price": 551.26,
+    "stop": 552.6925,
+    "target": 548.395,
+    "rsi": 43.278084714548434,
+    "bar": "1795917600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "SELL",
+    "price": 0.9385,
+    "stop": 0.9413178571428571,
+    "target": 0.9328642857142858,
+    "rsi": 42.57425742574276,
+    "bar": "1795917600000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "BUY",
+    "price": 59408.7,
+    "stop": 59276.19642857143,
+    "target": 59673.70714285714,
+    "rsi": 53.316062176165296,
+    "bar": "1795921200000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "BUY",
+    "price": 70.67,
+    "stop": 70.38928571428572,
+    "target": 71.23142857142857,
+    "rsi": 52.50000000000006,
+    "bar": "1795921200000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "SELL",
+    "price": 0.935,
+    "stop": 0.9377107142857143,
+    "target": 0.9295785714285715,
+    "rsi": 40.196078431372314,
+    "bar": "1795924800000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "BUY",
+    "price": 59407.7,
+    "stop": 59267.91071428571,
+    "target": 59687.27857142857,
+    "rsi": 65.70991847826079,
+    "bar": "1795928400000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "BUY",
+    "price": 1645.54,
+    "stop": 1640.77,
+    "target": 1655.0800000000002,
+    "rsi": 64.48538754764934,
+    "bar": "1795928400000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "BUY",
+    "price": 551.74,
+    "stop": 550.2871428571428,
+    "target": 554.6457142857142,
+    "rsi": 50.094161958568655,
+    "bar": "1795928400000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "SELL",
+    "price": 0.9338,
+    "stop": 0.9366607142857143,
+    "target": 0.9280785714285714,
+    "rsi": 32.17391304347839,
+    "bar": "1795928400000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "BUY",
+    "price": 59497.7,
+    "stop": 59342.76071428571,
+    "target": 59807.578571428574,
+    "rsi": 61.8701837581503,
+    "bar": "1795932000000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "BUY",
+    "price": 1650.5,
+    "stop": 1645.3528571428571,
+    "target": 1660.7942857142857,
+    "rsi": 65.23476523476502,
+    "bar": "1795932000000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "BUY",
+    "price": 70.82,
+    "stop": 70.53285714285714,
+    "target": 71.3942857142857,
+    "rsi": 63.15789473684177,
+    "bar": "1795932000000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "BUY",
+    "price": 552.53,
+    "stop": 551.2603571428571,
+    "target": 555.0692857142857,
+    "rsi": 67.79999999999973,
+    "bar": "1795932000000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "price": 70.0,
+    "stop": 70.49178571428571,
+    "target": 69.01642857142858,
+    "rsi": 42.08333333333354,
+    "bar": "1795940100000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "price": 69.96,
+    "stop": 70.55571428571427,
+    "target": 68.76857142857142,
+    "rsi": 34.274193548387004,
+    "bar": "1795950900000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "BUY",
+    "price": 70.49,
+    "stop": 69.99178571428571,
+    "target": 71.48642857142856,
+    "rsi": 62.13592233009708,
+    "bar": "1795953600000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "BUY",
+    "price": 552.81,
+    "stop": 549.1071428571428,
+    "target": 560.2157142857143,
+    "rsi": 64.96781115879837,
+    "bar": "1795966200000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "BUY",
+    "price": 1662.87,
+    "stop": 1653.8753571428572,
+    "target": 1680.8592857142855,
+    "rsi": 60.6127996046453,
+    "bar": "1795971600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "BUY",
+    "price": 554.66,
+    "stop": 552.3553571428571,
+    "target": 559.2692857142857,
+    "rsi": 56.059285091543266,
+    "bar": "1795971600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "BUY",
+    "price": 1671.84,
+    "stop": 1661.4621428571427,
+    "target": 1692.5957142857142,
+    "rsi": 63.89143590684015,
+    "bar": "1795977000000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "BUY",
+    "price": 60409.4,
+    "stop": 60056.16071428572,
+    "target": 61115.87857142858,
+    "rsi": 64.28023243065456,
+    "bar": "1795980600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "BUY",
+    "price": 1667.06,
+    "stop": 1656.9767857142856,
+    "target": 1687.2264285714286,
+    "rsi": 60.45711974110018,
+    "bar": "1795980600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "SELL",
+    "price": 1655.01,
+    "stop": 1665.1767857142856,
+    "target": 1634.6764285714285,
+    "rsi": 49.82997052822479,
+    "bar": "1795986000000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "price": 71.4,
+    "stop": 71.89285714285715,
+    "target": 70.41428571428573,
+    "rsi": 39.07563025210084,
+    "bar": "1795986000000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "SELL",
+    "price": 0.9394,
+    "stop": 0.9451107142857142,
+    "target": 0.9279785714285715,
+    "rsi": 39.843750000000014,
+    "bar": "1795986000000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "SELL",
+    "price": 0.9372,
+    "stop": 0.9452678571428572,
+    "target": 0.9210642857142857,
+    "rsi": 40.17660044150108,
+    "bar": "1795995000000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "BUY",
+    "price": 60055.3,
+    "stop": 59558.83214285714,
+    "target": 61048.23571428572,
+    "rsi": 51.35529193452189,
+    "bar": "1795998600000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "BUY",
+    "price": 1659.82,
+    "stop": 1643.9092857142857,
+    "target": 1691.6414285714286,
+    "rsi": 52.809907699497586,
+    "bar": "1795998600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "BUY",
+    "price": 71.44,
+    "stop": 70.74142857142857,
+    "target": 72.83714285714287,
+    "rsi": 50.476190476190375,
+    "bar": "1795998600000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "BUY",
+    "price": 555.45,
+    "stop": 551.4557142857143,
+    "target": 563.4385714285714,
+    "rsi": 52.85016286644971,
+    "bar": "1795998600000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "BUY",
+    "price": 59924.7,
+    "stop": 59423.62499999999,
+    "target": 60926.85,
+    "rsi": 58.89177348693811,
+    "bar": "1796003100000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "BUY",
+    "price": 1653.96,
+    "stop": 1637.8242857142857,
+    "target": 1686.2314285714288,
+    "rsi": 59.514336671697144,
+    "bar": "1796003100000",
+    "status": "WIN"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "BUY",
+    "price": 71.3,
+    "stop": 70.58535714285715,
+    "target": 72.72928571428571,
+    "rsi": 61.25654450261778,
+    "bar": "1796003100000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "BUY",
+    "price": 554.13,
+    "stop": 550.1453571428572,
+    "target": 562.0992857142857,
+    "rsi": 59.94449583718774,
+    "bar": "1796003100000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "BUY",
+    "price": 60368.3,
+    "stop": 59967.275,
+    "target": 61170.350000000006,
+    "rsi": 59.64263709180539,
+    "bar": "1796011200000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "BUY",
+    "price": 1674.35,
+    "stop": 1660.2371428571428,
+    "target": 1702.5757142857142,
+    "rsi": 62.408198121263865,
+    "bar": "1796011200000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "BUY",
+    "price": 71.87,
+    "stop": 71.26250000000002,
+    "target": 73.085,
+    "rsi": 57.70609318996431,
+    "bar": "1796011200000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "BUY",
+    "price": 557.47,
+    "stop": 554.1410714285714,
+    "target": 564.1278571428571,
+    "rsi": 56.36822194199242,
+    "bar": "1796011200000",
+    "status": "LOSS"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "BUY",
+    "price": 0.9422,
+    "stop": 0.9348071428571428,
+    "target": 0.9569857142857143,
+    "rsi": 53.95480225988707,
+    "bar": "1796011200000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "BUY",
+    "price": 71.93,
+    "stop": 71.4607142857143,
+    "target": 72.86857142857143,
+    "rsi": 65.21739130434821,
+    "bar": "1796015700000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "BUY",
+    "price": 0.9429,
+    "stop": 0.9371035714285714,
+    "target": 0.9544928571428571,
+    "rsi": 64.5914396887159,
+    "bar": "1796015700000",
+    "status": "PENDING"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "BUY",
+    "price": 0.9486,
+    "stop": 0.9429857142857143,
+    "target": 0.9598285714285714,
+    "rsi": 58.06451612903222,
+    "bar": "1796020200000",
+    "status": "PENDING"
   }
 ]

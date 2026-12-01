@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "created_utc": "2026-11-26T20:12:59.460656+00:00",
+  "accounts": {
+    "BNB_LONG_4H": {
+      "starting_balance_usdt": 1000.0,
+      "balance_usdt": 999.252534439209,
+      "realized_pnl_usdt": -0.7474655607911068,
+      "last_processed_candle": 1796083200000,
+      "pending_signal": {
+        "signal_ts": 1796083200000,
+        "atr": 8.85769408984185,
+        "signal_close": 565.64
+      },
+      "position": null,
+      "trades": [
+        {
+          "strategy_id": "BNB_LONG_4H",
+          "symbol": "BNB-USDT-SWAP",
+          "direction": "LONG",
+          "entry_time_utc": "2026-11-27T04:00:00+00:00",
+          "exit_time_utc": "2026-11-27T16:00:00+00:00",
+          "entry_price": 562.452468,
+          "exit_price": 547.6918409517,
+          "quantity": 0.017779280150656215,
+          "stop": 547.8014012319853,
+          "target": 591.7546015360296,
+          "exit_reason": "STOP",
+          "gross_pnl_usdt": -0.26243332,
+          "fees_usdt": 0.00986878,
+          "funding_usdt": -0.00058373,
+          "net_pnl_usdt": -0.27288583,
+          "balance_after_usdt": 999.72711417
+        },
+        {
+          "strategy_id": "BNB_LONG_4H",
+          "symbol": "BNB-USDT-SWAP",
+          "direction": "LONG",
+          "entry_time_utc": "2026-11-29T20:00:00+00:00",
+          "exit_time_utc": "2026-11-30T00:00:00+00:00",
+          "entry_price": 558.101598,
+          "exit_price": 545.8147172713,
+          "quantity": 0.017917884549758987,
+          "stop": 545.9239020516876,
+          "target": 582.4569898966247,
+          "exit_reason": "STOP",
+          "gross_pnl_usdt": -0.22015491,
+          "fees_usdt": 0.00988992,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": -0.23004483,
+          "balance_after_usdt": 999.49706933
+        },
+        {
+          "strategy_id": "BNB_LONG_4H",
+          "symbol": "BNB-USDT-SWAP",
+          "direction": "LONG",
+          "entry_time_utc": "2026-11-30T04:00:00+00:00",
+          "exit_time_utc": "2026-11-30T20:00:00+00:00",
+          "entry_price": 558.721722,
+          "exit_price": 545.7075940294,
+          "quantity": 0.017897997529439172,
+          "stop": 545.8167573808734,
+          "target": 584.5316512382533,
+          "exit_reason": "STOP",
+          "gross_pnl_usdt": -0.23292683,
+          "fees_usdt": 0.00988354,
+          "funding_usdt": -0.00172453,
+          "net_pnl_usdt": -0.2445349,
+          "balance_after_usdt": 999.25253444
+        }
+      ],
+      "latest_closed_candle_utc": "2026-12-01T00:00:00+00:00"
+    },
+    "XRP_SHORT_4H": {
+      "starting_balance_usdt": 1000.0,
+      "balance_usdt": 1000.0,
+      "realized_pnl_usdt": 0.0,
+      "last_processed_candle": 1796083200000,
+      "pending_signal": null,
+      "position": {
+        "entry_ts": 1795852800000,
+        "entry_time_utc": "2026-11-28T08:00:00+00:00",
+        "entry_fill": 0.9443111000000001,
+        "quantity": 10.589730439470635,
+        "stop": 0.9749386598328728,
+        "target": 0.8830559803342547,
+        "entry_fee": 0.005,
+        "funding_usdt": 0.002667673210531,
+        "last_funding_time": 1796083200000
+      },
+      "trades": [],
+      "latest_closed_candle_utc": "2026-12-01T00:00:00+00:00"
+    },
+    "SOL_SHORT_4H": {
+      "starting_balance_usdt": 1000.0,
+      "balance_usdt": 999.6688742238506,
+      "realized_pnl_usdt": -0.3311257761493682,
+      "last_processed_candle": 1796083200000,
+      "pending_signal": null,
+      "position": null,
+      "trades": [
+        {
+          "strategy_id": "SOL_SHORT_4H",
+          "symbol": "SOL-USDT-SWAP",
+          "direction": "SHORT",
+          "entry_time_utc": "2026-11-28T12:00:00+00:00",
+          "exit_time_utc": "2026-12-01T04:00:00+00:00",
+          "entry_price": 70.915814,
+          "exit_price": 73.2132014715,
+          "quantity": 0.14101227125447643,
+          "stop": 73.19856175912572,
+          "target": 66.35031848174859,
+          "exit_reason": "STOP",
+          "gross_pnl_usdt": -0.32395983,
+          "fees_usdt": 0.01016198,
+          "funding_usdt": 0.00299603,
+          "net_pnl_usdt": -0.33112578,
+          "balance_after_usdt": 999.66887422
+        }
+      ],
+      "latest_closed_candle_utc": "2026-12-01T00:00:00+00:00"
+    }
+  }
+}

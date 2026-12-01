@@ -1,0 +1,162 @@
+{
+  "updated_utc": "2026-12-01T07:30:28.697940+00:00",
+  "mode": "PAPER_ONLY_NO_ORDERS",
+  "strategy": "RSI(14) crosses down through 70; SHORT next 1H candle",
+  "stop_anchor": "SIGNAL_CANDLE_CLOSE_PROVISIONAL",
+  "stop_anchor_note": "Recovered notes specify 1.5 ATR but do not confirm the stop anchor. This simulator provisionally anchors the stop 1.5*ATR above the signal-candle close. This is an explicit paper-only assumption, not a verified original rule.",
+  "stop_distance": "1.5 * ATR(14)",
+  "take_profit": "2R from actual next-candle entry",
+  "fee_per_side_pct": 0.05,
+  "slippage_per_side_pct": 0.02,
+  "funding": "Actual OKX historical funding; missing/insufficient records fail closed.",
+  "same_candle_stop_and_target": "STOP_FIRST",
+  "strategy_accounts": {
+    "RSI70_BTC_SHORT_1H": {
+      "strategy_name": "RSI70 BTC SHORT 1H",
+      "enabled": true,
+      "status": "ACTIVE_PAPER_PROVISIONAL_STOP_ANCHOR",
+      "symbol": "BTC-USDT-SWAP",
+      "direction": "SHORT",
+      "timeframe": "1H",
+      "metrics": {
+        "starting_balance_usdt": 1000.0,
+        "balance_usdt": 1000.20730715,
+        "realized_pnl_usdt": 0.20730715,
+        "order_size_usdt": 10.0,
+        "closed_trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "profit_factor": "INF",
+        "open_position": null,
+        "pending_signal": null,
+        "latest_closed_candle_utc": "2026-12-01T06:00:00+00:00",
+        "trades": [
+          {
+            "strategy_id": "RSI70_BTC_SHORT_1H",
+            "symbol": "BTC-USDT-SWAP",
+            "direction": "SHORT",
+            "entry_time_utc": "2026-11-27T08:00:00+00:00",
+            "exit_time_utc": "2026-11-27T15:00:00+00:00",
+            "entry_price": 61611.27528,
+            "exit_price": 60273.0873191307,
+            "quantity": 0.00016230795344770535,
+            "stop": 62286.39536394584,
+            "target": 60261.03511210832,
+            "exit_reason": "TARGET_2R",
+            "gross_pnl_usdt": 0.21719855,
+            "fees_usdt": 0.0098914,
+            "funding_usdt": 0.0,
+            "net_pnl_usdt": 0.20730715,
+            "balance_after_usdt": 1000.20730715
+          }
+        ]
+      },
+      "historical_reference": {
+        "status": "conversation_recovered_not_source_verified",
+        "closed_trades": 26,
+        "net_R": 8.4,
+        "profit_factor": 1.538,
+        "note": "Per-symbol metrics recalled from the earlier RSI70 cross-down research summary; original source report/trade log not yet verified. Not a guarantee of future performance."
+      }
+    },
+    "RSI70_BNB_SHORT_1H": {
+      "strategy_name": "RSI70 BNB SHORT 1H",
+      "enabled": true,
+      "status": "ACTIVE_PAPER_PROVISIONAL_STOP_ANCHOR",
+      "symbol": "BNB-USDT-SWAP",
+      "direction": "SHORT",
+      "timeframe": "1H",
+      "metrics": {
+        "starting_balance_usdt": 1000.0,
+        "balance_usdt": 1000.1836425,
+        "realized_pnl_usdt": 0.1836425,
+        "order_size_usdt": 10.0,
+        "closed_trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "profit_factor": "INF",
+        "open_position": null,
+        "pending_signal": null,
+        "latest_closed_candle_utc": "2026-12-01T06:00:00+00:00",
+        "trades": [
+          {
+            "strategy_id": "RSI70_BNB_SHORT_1H",
+            "symbol": "BNB-USDT-SWAP",
+            "direction": "SHORT",
+            "entry_time_utc": "2026-11-27T08:00:00+00:00",
+            "exit_time_utc": "2026-11-27T15:00:00+00:00",
+            "entry_price": 564.667044,
+            "exit_price": 553.7381547931,
+            "quantity": 0.01770955132986298,
+            "stop": 570.1868513463559,
+            "target": 553.6274293072884,
+            "exit_reason": "TARGET_2R",
+            "gross_pnl_usdt": 0.19354572,
+            "fees_usdt": 0.00990323,
+            "funding_usdt": 0.0,
+            "net_pnl_usdt": 0.1836425,
+            "balance_after_usdt": 1000.1836425
+          }
+        ]
+      },
+      "historical_reference": {
+        "status": "conversation_recovered_not_source_verified",
+        "closed_trades": 39,
+        "net_R": 8.78,
+        "profit_factor": 1.359,
+        "note": "Per-symbol metrics recalled from the earlier RSI70 cross-down research summary; original source report/trade log not yet verified. Not a guarantee of future performance."
+      }
+    },
+    "RSI70_XRP_SHORT_1H": {
+      "strategy_name": "RSI70 XRP SHORT 1H",
+      "enabled": true,
+      "status": "ACTIVE_PAPER_PROVISIONAL_STOP_ANCHOR",
+      "symbol": "XRP-USDT-SWAP",
+      "direction": "SHORT",
+      "timeframe": "1H",
+      "metrics": {
+        "starting_balance_usdt": 1000.0,
+        "balance_usdt": 1000.24145702,
+        "realized_pnl_usdt": 0.24145702,
+        "order_size_usdt": 10.0,
+        "closed_trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "profit_factor": "INF",
+        "open_position": null,
+        "pending_signal": null,
+        "latest_closed_candle_utc": "2026-12-01T06:00:00+00:00",
+        "trades": [
+          {
+            "strategy_id": "RSI70_XRP_SHORT_1H",
+            "symbol": "XRP-USDT-SWAP",
+            "direction": "SHORT",
+            "entry_time_utc": "2026-11-27T12:00:00+00:00",
+            "exit_time_utc": "2026-11-27T15:00:00+00:00",
+            "entry_price": 0.9753049,
+            "exit_price": 0.9507924303,
+            "quantity": 10.253203895520262,
+            "stop": 0.9876561950781568,
+            "target": 0.9506023098436864,
+            "exit_reason": "TARGET_2R",
+            "gross_pnl_usdt": 0.25133135,
+            "fees_usdt": 0.00987433,
+            "funding_usdt": 0.0,
+            "net_pnl_usdt": 0.24145702,
+            "balance_after_usdt": 1000.24145702
+          }
+        ]
+      },
+      "historical_reference": {
+        "status": "conversation_recovered_not_source_verified",
+        "closed_trades": 30,
+        "net_R": 15.55,
+        "profit_factor": 2.034,
+        "note": "Per-symbol metrics recalled from the earlier RSI70 cross-down research summary; original source report/trade log not yet verified. Not a guarantee of future performance."
+      }
+    }
+  }
+}
