@@ -445,11 +445,11 @@ def run(send_message):
         t["symbol"] for t in history if t.get("status") == "PENDING"
     }
     candidates = []
-    now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     for symbol in SYMBOLS:
         try:
             candles_15m, raw_15m = _fetch_candles(symbol, TIMEFRAME)
             candles_1h, _ = _fetch_candles(symbol, HIGHER_TIMEFRAME)
+            now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
             candidate = _candidate(symbol, candles_15m, raw_15m, candles_1h, now_ms=now_ms)
             if candidate:
                 candidates.append(candidate)
