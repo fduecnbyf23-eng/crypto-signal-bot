@@ -521,7 +521,10 @@ def main():
     now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     resolve_expired_trades(history, candles_by_symbol, now_ms)
     notify_pending_signal(state)
-    materialize_pending_entry(state, history, candles_by_symbol, now_ms)
+    materialize_pending_entry(
+        state, history, candles_by_symbol,
+        int(datetime.now(timezone.utc).timestamp() * 1000),
+    )
     notify_entries(history)
 
     latest_closed = {
@@ -548,7 +551,10 @@ def main():
     # All symbols are scanned before selecting one best candidate.
     if not has_active_trade(state, history):
         accept_best_candidate(candidates, state, history, candles_by_symbol, now_ms)
-        materialize_pending_entry(state, history, candles_by_symbol, now_ms)
+        materialize_pending_entry(
+            state, history, candles_by_symbol,
+            int(datetime.now(timezone.utc).timestamp() * 1000),
+        )
         notify_entries(history)
 
     send_daily_report(state, history)
