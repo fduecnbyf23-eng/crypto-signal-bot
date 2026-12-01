@@ -1,0 +1,45 @@
+name: Professional Strategies Paper V2 Check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: professional-strategies-paper-v2
+  cancel-in-progress: false
+
+jobs:
+  paper-v2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout isolated research branch
+        uses: actions/checkout@v4
+        with:
+          ref: professional-strategies-paper
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check simulator syntax
+        run: python -m py_compile research/professional_strategies_paper_simulator.py
+
+      - name: Run paper simulator and create V2 report
+        run: python research/professional_strategies_paper_simulator.py
+
+      - name: Save incremental paper state and versioned report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/professional_paper_state.json research/professional_paper_report_v2.json
+          if git diff --cached --quiet; then
+            echo "No state or report changes to commit."
+          else
+            git commit -m "Update professional paper state and V2 report"
+            git push origin professional-strategies-paper
+          fi
