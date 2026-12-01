@@ -14,6 +14,7 @@ FEE=0.0005
 SLIP=0.0002
 STATE="research/professional_paper_state.json"
 REPORT="research/professional_paper_report.json"
+REPORT_V2="research/professional_paper_report_v2.json"
 REGISTRY="research/professional_paper_registry.json"
 
 def now():
@@ -196,7 +197,11 @@ def process_account(state,sid,kind,symbol,tf,candles,fundings):
             stop_hit=(hi>=pos["stop"]) if d=="SHORT" else (lo<=pos["stop"])
             target_hit=pos["target"] is not None and ((lo<=pos["target"]) if d=="SHORT" else (hi>=pos["target"]))
             if stop_hit:
-                close_trade(acc,sid,symbol,d,pos,pos["stop"],"STOP",ts+interval)
+                # Gap-through stops fill from the candle open when it is already
+                # beyond the stop; close_trade applies the normal adverse slippage.
+                gap_through=(d=="LONG" and op<=pos["stop"]) or (d=="SHORT" and op>=pos["stop"])
+                stop_raw=op if gap_through else pos["stop"]
+                close_trade(acc,sid,symbol,d,pos,stop_raw,"STOP",ts+interval)
             elif target_hit:
                 close_trade(acc,sid,symbol,d,pos,pos["target"],"TARGET_2R",ts+interval)
             else:
@@ -212,16 +217,53 @@ def process_account(state,sid,kind,symbol,tf,candles,fundings):
         acc["last_processed_candle"]=ts
     acc["latest_closed_candle_utc"]=datetime.fromtimestamp(int(candles[-1][0])/1000,timezone.utc).isoformat()
 
-def metrics(acc):
+def mark_to_market(acc,mark_price):
+    pos=acc.get("position")
+    if not pos:
+        return 0.0
+    d=pos["direction"]
+    # Estimated exit fill includes adverse exit slippage; exit commission is
+    # charged on that estimated fill. Entry fee and accrued funding are included.
+    exit_fill=mark_price*(1+SLIP if d=="SHORT" else 1-SLIP)
+    gross=((pos["entry_fill"]-exit_fill)*pos["qty"] if d=="SHORT"
+           else (exit_fill-pos["entry_fill"])*pos["qty"])
+    exit_fee=exit_fill*pos["qty"]*FEE
+    return gross+pos.get("funding_usdt",0.0)-pos.get("entry_fee",0.0)-exit_fee
+
+def metrics(acc,mark_price):
     t=acc["trades"]; w=[x for x in t if x["net_pnl_usdt"]>0]; l=[x for x in t if x["net_pnl_usdt"]<0]
     gp=sum(x["net_pnl_usdt"] for x in w); gl=abs(sum(x["net_pnl_usdt"] for x in l))
-    return {"starting_balance_usdt":START_BALANCE,"balance_usdt":round(acc["balance_usdt"],8),
-        "realized_pnl_usdt":round(acc["realized_pnl_usdt"],8),"order_size_usdt":ORDER_USDT,
+    unrealized=mark_to_market(acc,mark_price)
+    balance=acc["balance_usdt"]
+    return {"starting_balance_usdt":START_BALANCE,"balance_usdt":round(balance,8),
+        "realized_pnl_usdt":round(acc["realized_pnl_usdt"],8),
+        "unrealized_pnl_usdt":round(unrealized,8),"equity_usdt":round(balance+unrealized,8),
+        "mark_price":mark_price,"order_size_usdt":ORDER_USDT,
         "closed_trades":len(t),"wins":len(w),"losses":len(l),
         "win_rate_pct":round(100*len(w)/len(t),2) if t else None,
         "profit_factor":round(gp/gl,4) if gl else (None if not gp else "INF"),
         "open_position":acc["position"],"pending_signal":acc["pending_signal"],
         "latest_closed_candle_utc":acc.get("latest_closed_candle_utc"),"trades":t}
+
+def strategy_totals(accounts):
+    out={}
+    for kind in ("DONCHIAN_ENSEMBLE","TURTLE_STYLE","HOLY_GRAIL"):
+        rows=[v for k,v in accounts.items() if k.startswith(kind+"_")]
+        balance=sum(x["balance_usdt"] for x in rows)
+        unrealized=sum(x["unrealized_pnl_usdt"] for x in rows)
+        closed=sum(x["closed_trades"] for x in rows)
+        wins=sum(x["wins"] for x in rows)
+        losses=sum(x["losses"] for x in rows)
+        out[kind]={"accounts":len(rows),
+            "starting_balance_usdt":round(sum(x["starting_balance_usdt"] for x in rows),8),
+            "balance_usdt":round(balance,8),
+            "realized_pnl_usdt":round(sum(x["realized_pnl_usdt"] for x in rows),8),
+            "unrealized_pnl_usdt":round(unrealized,8),
+            "equity_usdt":round(balance+unrealized,8),
+            "open_positions":sum(1 for x in rows if x["open_position"] is not None),
+            "closed_trades":closed,"wins":wins,"losses":losses,
+            "win_rate_pct":round(100*wins/closed,2) if closed else None}
+    return out
 
 def main():
     state=json.load(open(STATE,encoding="utf-8")) if os.path.exists(STATE) else fresh_state()
@@ -243,12 +285,20 @@ def main():
                 sid=f"{kind}_{symbol.split('-')[0]}_{tf}"
                 process_account(state,sid,kind,symbol,tf,candles,fundings)
     save(STATE,state)
-    report={"updated_utc":now(),"mode":"PAPER_ONLY_NO_ORDERS",
+    account_reports={}
+    for sid,acc in state["accounts"].items():
+        kind,symbol,tf=sid.split("_",2)
+        symbol_full=next(x for x in SYMBOLS if x.startswith(symbol+"-"))
+        mark_price=float(data[(symbol_full,tf)][0][-1][4])
+        account_reports[sid]=metrics(acc,mark_price)
+    report={"report_revision":"v2","updated_utc":now(),"mode":"PAPER_ONLY_NO_ORDERS",
         "fee_per_side_pct":0.05,"slippage_per_side_pct":0.02,
         "funding":"Actual OKX historical funding-rate records; fail-closed if open-position coverage is insufficient.",
+        "mark_to_market":"Last available closed candle close; unrealized PnL includes accrued funding, entry fee, estimated adverse exit slippage and estimated exit fee.",
         "first_run_policy":"Starts from latest closed candle; no historical backfill.",
-        "accounts":{sid:metrics(acc) for sid,acc in state["accounts"].items()}}
-    save(REPORT,report)
+        "accounts":account_reports,"strategy_totals":strategy_totals(account_reports)}
+    # Keep the original report immutable for before/after comparison.
+    save(REPORT_V2,report)
     print(json.dumps({"updated_utc":report["updated_utc"],"accounts":len(report["accounts"]),
         "closed_trades":sum(x["closed_trades"] for x in report["accounts"].values()),
         "mode":report["mode"]},indent=2))
