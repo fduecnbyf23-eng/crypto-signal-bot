@@ -4,12 +4,6 @@ on:
   push:
     branches:
       - paper-trading-simulation
-    paths:
-      - "chart_pattern_paper.py"
-      - "indicator_futures_paper.py"
-      - "research/**"
-      - "tests/**"
-      - ".github/workflows/paper-trading-entry-window-tests.yml"
   workflow_dispatch:
 
 permissions:
