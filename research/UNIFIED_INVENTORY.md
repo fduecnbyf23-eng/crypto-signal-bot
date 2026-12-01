@@ -104,3 +104,16 @@ The research detector, quality/holdout validation, and forward paper monitor are
 - Resolve the two slash-named fix branches and verify their exact differences.
 - Build a complete machine-readable manifest with strategy IDs, source branch/path, version, exact parameters, market/timeframe, status, account model, and state/report paths.
 - Only then wire the strategies into the unified runner and test them.
+
+
+## Explicit exclusions by user decision (2026-12-01)
+The following entries are excluded from the unified simulator because their original rules could not be fully recovered/verified. Do not implement them or create substitute rules:
+- `EMA200_ADX_4H` — direction, ADX parameters, entry/exit and risk rules are missing.
+- `XRP_SHORT_4H` — stop-loss anchor remains provisional/unverified.
+- `SOL_SHORT_4H` — stop-loss anchor remains provisional/unverified.
+- `BNB_LONG_4H` — stop-loss anchor remains provisional/unverified.
+- `RSI70_BTC_SHORT_1H` — stop-loss anchor remains provisional/unverified.
+- `RSI70_BNB_SHORT_1H` — stop-loss anchor remains provisional/unverified.
+- `RSI70_XRP_SHORT_1H` — stop-loss anchor remains provisional/unverified.
+
+Scope: remove these configurations from the new unified simulator's inclusion/registry. Preserve original source files, historical records, old simulator states, branches, and workflows; do not delete repository history or legacy artifacts. Other strategies remain subject to the full source audit and are included only when their executable rules are recoverable.
