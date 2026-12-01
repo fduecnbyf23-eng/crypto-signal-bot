@@ -1,4 +1,4 @@
-"""Indicator Futures V2.0 — isolated PAPER-only simulator.
+"""Indicator Futures V2.0 — active Telegram signal engine with virtual outcome tracking.
 
 This module never submits exchange orders. It reads public OKX market candles
 and maintains its own virtual balance, state, and trade history.
@@ -415,12 +415,12 @@ def _daily_report(history, report_day):
         f"⏳ OPEN: {opened}\n"
         f"🚫 MISSED (вход упущен): {missed}\n\n"
         f"Успешность: {win_rate:.1f}%\n"
-        "Только бумажная торговля."
+        "Только сигналы; реальные ордера не открываются."
     )
 
 
 def run(send_message):
-    """One 15-minute PAPER cycle. Not connected to the active bot yet."""
+    """One 15-minute signal-analysis cycle for the active Telegram bot."""
     state = _load_json(STATE_FILE, {
         "current_day": "", "daily_count": 0, "last_reported_day": "",
         "last_opened_signal_keys": [],
@@ -490,13 +490,13 @@ def run(send_message):
         open_count += 1
         state["daily_count"] += 1
         message = (
-            f"🧪 INDICATOR FUTURES V2.0 PAPER: {trade['symbol']}\n"
+            f"📡 СИГНАЛ — INDICATOR FUTURES V2.0: {trade['symbol']}\n"
             f"Направление: {trade['direction']}\n"
             f"Вход (open следующей 15m свечи): {trade['entry_price']:.8f}\n"
             f"SL: {trade['stop']:.8f} | TP: {trade['target']:.8f}\n"
             f"RSI: {trade['rsi']:.2f} | ADX: {trade['adx']:.2f}\n"
             f"Позиция: {POSITION_NOTIONAL:.2f} USDT (виртуально)\n"
-            f"Только PAPER — реальных ордеров нет."
+            f"Только сигнал и виртуальный учёт. Реальные ордера не открываются."
         )
         send_message(message)
 
