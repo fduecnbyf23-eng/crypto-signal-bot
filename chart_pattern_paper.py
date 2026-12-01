@@ -13,6 +13,7 @@ from collections import defaultdict
 from datetime import datetime, timezone, timedelta
 
 from research.chart_pattern_detectors import Candle, detect
+from research.paper_entry_window import classify_entry_window
 
 SYMBOLS = ["BTC-USDT-SWAP", "ETH-USDT-SWAP", "BNB-USDT-SWAP", "SOL-USDT-SWAP", "XRP-USDT-SWAP"]
 SYMBOL_PRIORITY = {symbol: i for i, symbol in enumerate(SYMBOLS)}
@@ -155,7 +156,7 @@ def structure_key(symbol, tf, sig):
     return "|".join(map(str, [symbol, tf, sig.pattern, sig.direction, *sig.pivot_indices]))
 
 
-def collect_candidates(symbol, tf, raw, closed_4h, state):
+def collect_candidates(symbol, tf, raw, closed_4h, state, now_ms=None):
     """Return eligible SHORT candidates using confirmed candles only."""
     closed_rows = [row for row in raw if row[8] == "1"]
     forming_rows = [row for row in raw if row[8] != "1"]
@@ -199,6 +200,14 @@ def collect_candidates(symbol, tf, raw, closed_4h, state):
         if key in seen:
             continue
 
+        check_now_ms = (
+            int(datetime.now(timezone.utc).timestamp() * 1000)
+            if now_ms is None else now_ms
+        )
+        window_status, delay_sec = classify_entry_window(entry_bar.ts, check_now_ms)
+        if window_status == "WAITING":
+            continue
+
         entry, stop = entry_bar.open, sig.invalidation
         risk = abs(stop - entry)
         if entry <= 0 or risk <= 0 or risk / entry < MIN_STOP_PCT:
@@ -221,6 +230,9 @@ def collect_candidates(symbol, tf, raw, closed_4h, state):
             "pattern": sig.pattern,
             "key": key,
             "pivot_indices": list(sig.pivot_indices),
+            "entry_window_status": window_status,
+            "delay_sec": delay_sec,
+            "missed_reason": "ENTRY_WINDOW_EXPIRED" if window_status == "MISSED" else None,
         })
     return candidates
 
@@ -369,6 +381,31 @@ def run(send_message):
     for candidate in candidates:
         symbol = candidate["symbol"]
         source_keys = candidate["source_keys"]
+
+        if candidate.get("entry_window_status") == "MISSED":
+            if not set(source_keys).issubset(seen):
+                history.append({
+                    "strategy": candidate["strategy"],
+                    "patterns": candidate["patterns"],
+                    "pattern_timeframes": candidate["pattern_timeframes"],
+                    "symbol": symbol,
+                    "timeframe": candidate["timeframe"],
+                    "source_timeframes": candidate["source_timeframes"],
+                    "direction": "SHORT",
+                    "signal_ts": candidate["signal_ts"],
+                    "entry_ts": candidate["entry_ts"],
+                    "status": "MISSED",
+                    "delay_sec": candidate["delay_sec"],
+                    "missed_reason": candidate["missed_reason"],
+                    "paper_only": True,
+                    "sample": SAMPLE_VERSION,
+                })
+                seen.update(source_keys)
+                print(
+                    f"Paper chart-pattern entry missed: {symbol}, "
+                    f"delay_sec={candidate['delay_sec']}"
+                )
+            continue
 
         # A blocked one-candle opportunity is consumed; never enter it late on a later tick.
         if symbol in open_coins:
