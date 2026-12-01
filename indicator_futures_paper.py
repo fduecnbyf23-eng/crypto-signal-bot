@@ -366,7 +366,33 @@ def _settle_open_trades(history):
                 trade["closed_at_utc"] = datetime.fromtimestamp(
                     candle["ts"] / 1000, timezone.utc
                 ).isoformat()
+                trade.setdefault("result_notified", False)
                 break
+
+
+def _notify_settled_trades(history, send_message):
+    """Send each settlement once; retry on later runs if Telegram fails."""
+    for trade in history:
+        if trade.get("status") not in ("WIN", "LOSS", "AMBIGUOUS"):
+            continue
+        if trade.get("result_notified") is not False:
+            continue
+        message = (
+            f"📌 PAPER RESULT — INDICATOR FUTURES V2.0\n"
+            f"{trade['symbol']} {trade['direction']}\n"
+            f"Результат: {trade['status']}\n"
+            f"Вход: {trade['entry_price']:.8f} | Выход: {trade['exit_price']:.8f}\n"
+            f"Net R: {trade['net_r']:+.4f}\n"
+            f"Net PnL: {trade['net_pnl_usdt']:+.4f} USDT\n"
+            f"Баланс: {_balance(history):.2f} USDT\n"
+            "Только PAPER — реальных ордеров нет."
+        )
+        try:
+            result = send_message(message)
+            if isinstance(result, dict) and result.get("ok"):
+                trade["result_notified"] = True
+        except Exception as error:
+            print("Telegram settlement notification failed", trade["symbol"], error)
 
 
 def _balance(history):
@@ -427,6 +453,7 @@ def run(send_message):
     })
     history = _load_json(HISTORY_FILE, [])
     _settle_open_trades(history)
+    _notify_settled_trades(history, send_message)
     _save_json(HISTORY_FILE, history)
 
     now = datetime.now(timezone.utc)
