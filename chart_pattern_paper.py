@@ -32,6 +32,8 @@ BREAKOUT_ATR = 0.20
 STOP_ATR = 0.40
 MIN_RSI = 35.0
 MIN_STOP_PCT = 0.007
+INITIAL_BALANCE = 1000.0
+RISK_FRACTION = 0.01
 EMA_PERIOD = 200
 RSI_PERIOD = 14
 SAMPLE_VERSION = "short_v2_ema200_4h"
@@ -112,6 +114,16 @@ def rsi(values, period=RSI_PERIOD):
     return 100.0 - (100.0 / (1.0 + rs))
 
 
+def chart_balance(history):
+    """Virtual balance from the accounting start; legacy trades are excluded."""
+    return INITIAL_BALANCE + sum(
+        float(item.get("pnl_usdt", 0.0))
+        for item in history
+        if item.get("accounting_enabled")
+        and item.get("status") in ("WIN", "LOSS")
+    )
+
+
 def settle(history, symbol, tf, closed_bars):
     pending = [x for x in history if x["symbol"] == symbol
                and x["timeframe"] == tf and x["status"] == "OPEN"]
@@ -149,7 +161,39 @@ def settle(history, symbol, tf, closed_bars):
             "gross_r": gross_r,
             "cost_r": cost_r,
             "realized_r": gross_r - cost_r,
+            "result_notified": False,
         })
+        if item.get("accounting_enabled"):
+            item["pnl_usdt"] = float(item.get("risk_usdt", 0.0)) * item["realized_r"]
+
+
+def notify_settlements(history, send_message):
+    """Retry close notifications until Telegram confirms successful delivery."""
+    for item in history:
+        if item.get("status") not in ("WIN", "LOSS"):
+            continue
+        if item.get("result_notified") is not False:
+            continue
+        pnl_line = (
+            f"Net PnL: {item['pnl_usdt']:+.4f} USDT"
+            if item.get("accounting_enabled")
+            else "Денежный учёт: сделка открыта до начала учёта"
+        )
+        message = (
+            "📌 PAPER RESULT — ГРАФИЧЕСКИЕ МОДЕЛИ\n"
+            f"Пара: {item['symbol']} | {item['direction']}\n"
+            f"Результат: {item['status']}\n"
+            f"Вход: {item['entry']:.8g} | Выход: {item['exit_price']:.8g}\n"
+            f"Net R: {item['realized_r']:+.4f}\n"
+            f"{pnl_line}\n"
+            "Только виртуальная сделка."
+        )
+        try:
+            result = send_message(message)
+            if isinstance(result, dict) and result.get("ok"):
+                item["result_notified"] = True
+        except Exception as exc:
+            print(f"Paper chart-pattern result notification failed {item['symbol']}: {exc}")
 
 
 def structure_key(symbol, tf, sig):
@@ -316,6 +360,7 @@ def daily_report(history, state, send_message):
         f"⏳ OPEN: {opened}\n"
         f"🚫 MISSED (вход упущен): {missed}\n\n"
         f"Успешность: {win_rate:.1f}%\n"
+        f"Текущий баланс: {chart_balance(history):.2f} USDT\n"
         "Только бумажная торговля."
     )
     result = send_message(message)
@@ -352,6 +397,8 @@ def run(send_message):
                 settle(history, symbol, tf, closed)
             except Exception as exc:
                 print(f"Paper chart-pattern fetch/settle error {symbol} {tf}: {exc}")
+
+    notify_settlements(history, send_message)
 
     # Phase 2: build every eligible candidate only after all 4H context is available.
     for symbol in SYMBOLS:
@@ -420,6 +467,7 @@ def run(send_message):
         pattern_labels = ", ".join(
             f"{SELECTED.get(name, name)} ({name})" for name in candidate["patterns"]
         )
+        risk_usdt = chart_balance(history) * RISK_FRACTION
         message = (
             "🧪 PAPER V2 — ГРАФИЧЕСКАЯ МОДЕЛЬ\n"
             f"Модели: {pattern_labels}\n"
@@ -433,6 +481,7 @@ def run(send_message):
             f"EMA200 4H: {candidate['ema200_4h']:.8g}\n"
             f"Буфер пробоя: {BREAKOUT_ATR:.2f} ATR | буфер SL: {STOP_ATR:.2f} ATR\n"
             f"Риск до SL: {abs(candidate['stop']-candidate['entry'])/candidate['entry']*100:.2f}%\n"
+            f"Виртуальный риск: {risk_usdt:.2f} USDT (1% баланса)\n"
             "Статус: PAPER / без реальных ордеров"
         )
         try:
@@ -457,6 +506,9 @@ def run(send_message):
                 "target": candidate["target"],
                 "target_r": 2.0,
                 "risk": candidate["risk"],
+                "risk_usdt": risk_usdt,
+                "accounting_enabled": True,
+                "result_notified": False,
                 "rsi": candidate["rsi"],
                 "ema200_4h": candidate["ema200_4h"],
                 "status": "OPEN",
