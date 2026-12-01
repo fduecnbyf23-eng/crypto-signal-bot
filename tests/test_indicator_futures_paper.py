@@ -129,7 +129,7 @@ class ReportingTests(unittest.TestCase):
         ]
         self.assertAlmostEqual(_max_drawdown(history), 5.0 / 1010.0 * 100.0)
 
-    def test_daily_report_shows_open_and_closed_counts(self):
+    def test_daily_report_counts_missed_but_excludes_them_from_win_rate(self):
         signal_ts = 1767312000 * 1000  # 2026-01-02 00:00:00 UTC
         history = [
             {"signal_bar_ts": signal_ts, "status": "WIN", "result": "WIN",
@@ -137,11 +137,17 @@ class ReportingTests(unittest.TestCase):
             {"signal_bar_ts": signal_ts, "status": "LOSS", "result": "LOSS",
              "net_pnl_usdt": -0.1},
             {"signal_bar_ts": signal_ts, "status": "PENDING"},
+            {"signal_bar_ts": signal_ts, "status": "MISSED",
+             "delay_sec": 61.25, "missed_reason": "ENTRY_WINDOW_EXPIRED"},
         ]
         report = _daily_report(history, "2026-01-02")
-        self.assertIn("Сделок: 3 | WIN: 1 | LOSS: 1 | OPEN: 1", report)
-        self.assertIn("Net PnL: +0.1000 USDT", report)
-        self.assertIn("Режим: PAPER", report)
+        self.assertIn("Всего сигналов: 4", report)
+        self.assertIn("✅ WIN: 1", report)
+        self.assertIn("❌ LOSS: 1", report)
+        self.assertIn("⏳ OPEN: 1", report)
+        self.assertIn("🚫 MISSED (вход упущен): 1", report)
+        self.assertIn("Успешность: 50.0%", report)
+        self.assertIn("Только бумажная торговля.", report)
 
 
 if __name__ == "__main__":
