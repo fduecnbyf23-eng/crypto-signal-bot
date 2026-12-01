@@ -24,22 +24,23 @@ jobs:
           python-version: "3.11"
       - name: Validate simulator
         run: python -m py_compile research/professional_strategies_paper_simulator.py
-      - name: Run virtual-only simulator
+      - name: Run virtual-only simulator and create V2 report
         run: python research/professional_strategies_paper_simulator.py
-      - name: Persist paper accounts on isolated branch
+      - name: Persist paper accounts and versioned V2 report on isolated branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add research/professional_paper_state.json research/professional_paper_report.json
+          git add research/professional_paper_state.json research/professional_paper_report_v2.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update professional strategies paper accounts"
+            git commit -m "Update professional strategies paper V2 report"
             git push origin HEAD:professional-strategies-paper
           fi
-      - name: Upload report and account state
+      - name: Upload reports and account state
         uses: actions/upload-artifact@v4
         with:
-          name: professional-strategies-paper-report
+          name: professional-strategies-paper-v2-report
           path: |
+            research/professional_paper_report_v2.json
             research/professional_paper_report.json
             research/professional_paper_state.json
             research/PROFESSIONAL_STRATEGIES_PAPER_SPEC.md
