@@ -240,8 +240,14 @@ def expiry_is_due(now_ms, expiry_ts):
 
 
 def notify_pending_signal(state):
+    now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     for candidate in state.get("pending_entries", []):
         if candidate.get("signal_notified", False):
+            continue
+        window_status, _ = classify_entry_window(
+            int(candidate["expected_entry_bar"]), now_ms
+        )
+        if window_status == "MISSED":
             continue
         message = (
             "📡 НОВЫЙ PAPER SIGNAL — EMA 200 + UT Bot\\n"
