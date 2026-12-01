@@ -6,9 +6,19 @@
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1000.2073071485316,
       "realized_pnl_usdt": 0.2073071485316764,
-      "last_processed_candle": 1796115600000,
+      "last_processed_candle": 1796126400000,
       "pending_signal": null,
-      "position": null,
+      "position": {
+        "entry_ts": 1796126400000,
+        "entry_time_utc": "2026-12-01T12:00:00+00:00",
+        "entry_fill": 61181.66122,
+        "quantity": 0.0001634476704390473,
+        "stop": 61947.049611312694,
+        "target": 59650.88443737462,
+        "entry_fee": 0.005,
+        "funding_usdt": 0.0,
+        "last_funding_time": 1796126400000
+      },
       "trades": [
         {
           "strategy_id": "RSI70_BTC_SHORT_1H",
@@ -29,13 +39,13 @@
           "balance_after_usdt": 1000.20730715
         }
       ],
-      "latest_closed_candle_utc": "2026-12-01T09:00:00+00:00"
+      "latest_closed_candle_utc": "2026-12-01T12:00:00+00:00"
     },
     "RSI70_BNB_SHORT_1H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1000.1836424972493,
       "realized_pnl_usdt": 0.18364249724929396,
-      "last_processed_candle": 1796115600000,
+      "last_processed_candle": 1796126400000,
       "pending_signal": null,
       "position": null,
       "trades": [
@@ -58,13 +68,13 @@
           "balance_after_usdt": 1000.1836425
         }
       ],
-      "latest_closed_candle_utc": "2026-12-01T09:00:00+00:00"
+      "latest_closed_candle_utc": "2026-12-01T12:00:00+00:00"
     },
     "RSI70_XRP_SHORT_1H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1000.2414570154338,
       "realized_pnl_usdt": 0.24145701543375833,
-      "last_processed_candle": 1796115600000,
+      "last_processed_candle": 1796126400000,
       "pending_signal": null,
       "position": null,
       "trades": [
@@ -87,7 +97,7 @@
           "balance_after_usdt": 1000.24145702
         }
       ],
-      "latest_closed_candle_utc": "2026-12-01T09:00:00+00:00"
+      "latest_closed_candle_utc": "2026-12-01T12:00:00+00:00"
     }
   }
 }

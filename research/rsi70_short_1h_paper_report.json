@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-01T10:46:53.322625+00:00",
+  "updated_utc": "2026-12-01T13:19:13.791112+00:00",
   "mode": "PAPER_ONLY_NO_ORDERS",
   "strategy": "RSI(14) crosses down through 70; SHORT next 1H candle",
   "stop_anchor": "SIGNAL_CANDLE_CLOSE_PROVISIONAL",
@@ -28,9 +28,19 @@
         "losses": 0,
         "win_rate_pct": 100.0,
         "profit_factor": "INF",
-        "open_position": null,
+        "open_position": {
+          "entry_ts": 1796126400000,
+          "entry_time_utc": "2026-12-01T12:00:00+00:00",
+          "entry_fill": 61181.66122,
+          "quantity": 0.0001634476704390473,
+          "stop": 61947.049611312694,
+          "target": 59650.88443737462,
+          "entry_fee": 0.005,
+          "funding_usdt": 0.0,
+          "last_funding_time": 1796126400000
+        },
         "pending_signal": null,
-        "latest_closed_candle_utc": "2026-12-01T09:00:00+00:00",
+        "latest_closed_candle_utc": "2026-12-01T12:00:00+00:00",
         "trades": [
           {
             "strategy_id": "RSI70_BTC_SHORT_1H",
@@ -79,7 +89,7 @@
         "profit_factor": "INF",
         "open_position": null,
         "pending_signal": null,
-        "latest_closed_candle_utc": "2026-12-01T09:00:00+00:00",
+        "latest_closed_candle_utc": "2026-12-01T12:00:00+00:00",
         "trades": [
           {
             "strategy_id": "RSI70_BNB_SHORT_1H",
@@ -128,7 +138,7 @@
         "profit_factor": "INF",
         "open_position": null,
         "pending_signal": null,
-        "latest_closed_candle_utc": "2026-12-01T09:00:00+00:00",
+        "latest_closed_candle_utc": "2026-12-01T12:00:00+00:00",
         "trades": [
           {
             "strategy_id": "RSI70_XRP_SHORT_1H",
