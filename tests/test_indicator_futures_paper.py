@@ -147,7 +147,7 @@ class ReportingTests(unittest.TestCase):
         self.assertIn("⏳ OPEN: 1", report)
         self.assertIn("🚫 MISSED (вход упущен): 1", report)
         self.assertIn("Успешность: 50.0%", report)
-        self.assertIn("Только бумажная торговля.", report)
+        self.assertIn("Только сигналы; реальные ордера не открываются.", report)
 
 
 if __name__ == "__main__":

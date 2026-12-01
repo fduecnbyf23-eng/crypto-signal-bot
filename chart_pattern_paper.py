@@ -1,6 +1,6 @@
-"""Paper-only OKX monitor for selected bearish chart patterns.
+"""Active Telegram signal engine with virtual outcome tracking for selected bearish chart patterns.
 
-V2 collects every symbol/timeframe candidate before opening any paper position.
+V2 collects every symbol/timeframe candidate before opening any virtual position.
 It never submits exchange orders.
 """
 from __future__ import annotations
@@ -316,7 +316,7 @@ def daily_report(history, state, send_message):
         f"⏳ OPEN: {opened}\n"
         f"🚫 MISSED (вход упущен): {missed}\n\n"
         f"Успешность: {win_rate:.1f}%\n"
-        "Только бумажная торговля."
+        "Только сигналы; реальные ордера не открываются."
     )
     result = send_message(message)
     if isinstance(result, dict) and result.get("ok"):
@@ -341,7 +341,7 @@ def run(send_message):
     closed_by_key = {}
     all_candidates = []
 
-    # Phase 1: fetch all five markets and both timeframes; settle existing paper trades.
+    # Phase 1: fetch all five markets and both timeframes; settle existing virtual trades.
     for symbol in SYMBOLS:
         for tf, bar in TIMEFRAMES.items():
             try:
@@ -351,7 +351,7 @@ def run(send_message):
                 closed_by_key[(symbol, tf)] = closed
                 settle(history, symbol, tf, closed)
             except Exception as exc:
-                print(f"Paper chart-pattern fetch/settle error {symbol} {tf}: {exc}")
+                print(f"Chart Pattern V2 fetch/settle error {symbol} {tf}: {exc}")
 
     # Phase 2: build every eligible candidate only after all 4H context is available.
     for symbol in SYMBOLS:
@@ -421,7 +421,7 @@ def run(send_message):
             f"{SELECTED.get(name, name)} ({name})" for name in candidate["patterns"]
         )
         message = (
-            "🧪 PAPER V2 — ГРАФИЧЕСКАЯ МОДЕЛЬ\n"
+            "📡 НОВЫЙ СИГНАЛ — CHART PATTERN V2\n"
             f"Модели: {pattern_labels}\n"
             f"Пара: {symbol}\nТаймфрейм сделки: {candidate['timeframe']}\n"
             f"Совпавшие таймфреймы: {', '.join(candidate['source_timeframes'])}\n"
@@ -433,7 +433,7 @@ def run(send_message):
             f"EMA200 4H: {candidate['ema200_4h']:.8g}\n"
             f"Буфер пробоя: {BREAKOUT_ATR:.2f} ATR | буфер SL: {STOP_ATR:.2f} ATR\n"
             f"Риск до SL: {abs(candidate['stop']-candidate['entry'])/candidate['entry']*100:.2f}%\n"
-            "Статус: PAPER / без реальных ордеров"
+            "Режим: только сигнал и виртуальная статистика; реальные ордера не открываются"
         )
         try:
             result = send_message(message)
