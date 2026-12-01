@@ -200,8 +200,6 @@ def collect_candidates(symbol, tf, raw, closed_4h, state, now_ms=None):
         if key in seen:
             continue
 
-        if now_ms is None:
-            now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
         check_now_ms = (
             int(datetime.now(timezone.utc).timestamp() * 1000)
             if now_ms is None else now_ms
