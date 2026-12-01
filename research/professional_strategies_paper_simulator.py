@@ -287,7 +287,8 @@ def main():
     save(STATE,state)
     account_reports={}
     for sid,acc in state["accounts"].items():
-        kind,symbol,tf=sid.split("_",2)
+        parts=sid.split("_")
+        symbol,tf=parts[-2],parts[-1]
         symbol_full=next(x for x in SYMBOLS if x.startswith(symbol+"-"))
         mark_price=float(data[(symbol_full,tf)][0][-1][4])
         account_reports[sid]=metrics(acc,mark_price)
