@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-01T11:56:07.143835+00:00",
+  "updated_utc": "2026-12-01T14:02:51.627837+00:00",
   "mode": "PAPER_ONLY_NO_ORDERS",
   "real_orders_enabled": false,
   "market_data": "OKX public endpoints only",
@@ -27,18 +27,93 @@
   "decisions_this_run": [
     {
       "symbol": "BTC-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
+      "direction": "LONG",
+      "decision": "REJECT",
+      "price": 60618.1,
+      "candle_ts": 1796130000000,
+      "plan": {
+        "entry_reference": 60618.1,
+        "stop": 59960.767857142855,
+        "target": 61932.764285714286,
+        "quantity": 0.0016467439576899744,
+        "notional_usdt": 99.82248990164663,
+        "risk_budget_usdt": 9.982248990164662,
+        "planned_loss_stress_usdt": 1.381925204150344,
+        "risk_pct_balance": 0.1384382623106207,
+        "reward_risk": 2.0
+      },
       "agents": {
         "Разведчик": {
-          "symbol": "BTC-USDT",
-          "direction": "NONE",
+          "verdict": "FOUND",
+          "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "neutral",
           "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 61301.4,
-          "atr": 499.10714285714283,
-          "rsi": 90.82345874515376,
-          "candle_ts": 1796119200000
+          "headlines": [
+            {
+              "title": "Ethereum researcher says Anthropic's AI finding vindicates Bitcoin's bet on hashes",
+              "published": "Tue, 01 Dec 2026 12:55:42 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Live updates: Bitcoin bounces after disastrous November",
+              "published": "Tue, 01 Dec 2026 12:51:11 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Bitcoin investor’s Caribbean enclave would allow only crypto-focused banks",
+              "published": "Tue, 01 Dec 2026 12:29:12 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Bitcoin rebound on thin ice as corporate accumulation stalls, ETFs bleed",
+              "published": "Tue, 01 Dec 2026 12:22:36 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Bitcoin bounces to $61,000 after worst month since 2022; ETF outflows hit ninth straight day",
+              "published": "Tue, 01 Dec 2026 11:43:15 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Экстремальный страх: 12/100"
+        },
+        "Графики": {
+          "direction": "LONG",
+          "price": 60618.1,
+          "rsi": 67.3048110537706,
+          "atr": 438.221428571429
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 59.06,
+          "median_return_pct": 0.452,
+          "p10_return_pct": -1.966,
+          "p90_return_pct": 2.966,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Экстремальный страх: 12/100"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "neutral",
+            "Настроение": "CAUTION",
+            "Графики": "LONG",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Экстремальный страх: 12/100"
         }
       }
     },
@@ -52,10 +127,10 @@
           "direction": "NONE",
           "score": 0,
           "reason": "Условия тренда и импульса не совпали",
-          "price": 1711.33,
-          "atr": 16.73214285714284,
-          "rsi": 85.35583143906275,
-          "candle_ts": 1796119200000
+          "price": 1704.07,
+          "atr": 15.874285714285715,
+          "rsi": 68.97096583053518,
+          "candle_ts": 1796130000000
         }
       }
     },
@@ -66,97 +141,192 @@
     },
     {
       "symbol": "BNB-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
+      "direction": "LONG",
+      "decision": "REJECT",
+      "price": 562.02,
+      "candle_ts": 1796130000000,
+      "plan": {
+        "entry_reference": 562.02,
+        "stop": 556.6392857142857,
+        "target": 572.7814285714285,
+        "quantity": 0.17761376801830298,
+        "notional_usdt": 99.82248990164663,
+        "risk_budget_usdt": 9.982248990164662,
+        "planned_loss_stress_usdt": 1.255156408620562,
+        "risk_pct_balance": 0.12573884000060967,
+        "reward_risk": 2.0
+      },
       "agents": {
         "Разведчик": {
-          "symbol": "BNB-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 566.11,
-          "atr": 3.8178571428571297,
-          "rsi": 81.92812715964087,
-          "candle_ts": 1796119200000
+          "verdict": "FOUND",
+          "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "negative",
+          "score": -1,
+          "headlines": [
+            {
+              "title": "Bitcoin investor’s Caribbean enclave would allow only crypto-focused banks",
+              "published": "Tue, 01 Dec 2026 12:29:12 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Russia blocks crypto purchases by investors from 'unfriendly' countries for six months",
+              "published": "Tue, 01 Dec 2026 10:46:47 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "WisdomTree wins UK regulatory approval to operate as a registered crypto provider",
+              "published": "Tue, 01 Dec 2026 09:56:03 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe",
+              "published": "Mon, 30 Nov 2026 20:38:01 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash",
+              "published": "Mon, 30 Nov 2026 16:50:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Экстремальный страх: 12/100"
+        },
+        "Графики": {
+          "direction": "LONG",
+          "price": 562.02,
+          "rsi": 63.893188854489175,
+          "atr": 3.587142857142843
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 57.2,
+          "median_return_pct": 0.285,
+          "p10_return_pct": -1.716,
+          "p90_return_pct": 2.572,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Негативный новостной фон против LONG",
+            "Экстремальный страх: 12/100"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "negative",
+            "Настроение": "CAUTION",
+            "Графики": "LONG",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Негативный новостной фон против LONG; Экстремальный страх: 12/100"
         }
       }
     },
     {
       "symbol": "XRP-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
+      "direction": "LONG",
+      "decision": "REJECT",
+      "price": 0.9508,
+      "candle_ts": 1796130000000,
+      "plan": {
+        "entry_reference": 0.9508,
+        "stop": 0.9398178571428571,
+        "target": 0.9727642857142856,
+        "quantity": 104.98789430126908,
+        "notional_usdt": 99.82248990164663,
+        "risk_budget_usdt": 9.982248990164662,
+        "planned_loss_stress_usdt": 1.4524595231920907,
+        "risk_pct_balance": 0.1455042370334755,
+        "reward_risk": 2.0
+      },
       "agents": {
         "Разведчик": {
-          "symbol": "XRP-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 0.9614,
-          "atr": 0.007978571428571437,
-          "rsi": 80.03472222222217,
-          "candle_ts": 1796119200000
+          "verdict": "FOUND",
+          "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "negative",
+          "score": -1,
+          "headlines": [
+            {
+              "title": "Bitcoin investor’s Caribbean enclave would allow only crypto-focused banks",
+              "published": "Tue, 01 Dec 2026 12:29:12 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Russia blocks crypto purchases by investors from 'unfriendly' countries for six months",
+              "published": "Tue, 01 Dec 2026 10:46:47 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "WisdomTree wins UK regulatory approval to operate as a registered crypto provider",
+              "published": "Tue, 01 Dec 2026 09:56:03 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe",
+              "published": "Mon, 30 Nov 2026 20:38:01 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash",
+              "published": "Mon, 30 Nov 2026 16:50:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Экстремальный страх: 12/100"
+        },
+        "Графики": {
+          "direction": "LONG",
+          "price": 0.9508,
+          "rsi": 58.546168958742534,
+          "atr": 0.007321428571428566
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 54.68,
+          "median_return_pct": 0.238,
+          "p10_return_pct": -2.223,
+          "p90_return_pct": 2.956,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Негативный новостной фон против LONG",
+            "Экстремальный страх: 12/100"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "negative",
+            "Настроение": "CAUTION",
+            "Графики": "LONG",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Негативный новостной фон против LONG; Экстремальный страх: 12/100"
         }
       }
     }
   ],
   "recent_decisions": [
-    {
-      "symbol": "BNB-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 3569070
-    },
-    {
-      "symbol": "XRP-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "XRP-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 0.9519,
-          "atr": 0.008378571428571433,
-          "rsi": 72.13114754098362,
-          "candle_ts": 1796101200000
-        }
-      }
-    },
-    {
-      "symbol": "BTC-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "BTC-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 60896.4,
-          "atr": 494.75714285714224,
-          "rsi": 85.7944744119821,
-          "candle_ts": 1796112000000
-        }
-      }
-    },
-    {
-      "symbol": "ETH-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "ETH-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 1702.93,
-          "atr": 16.548571428571417,
-          "rsi": 81.04285236022761,
-          "candle_ts": 1796112000000
-        }
-      }
-    },
     {
       "symbol": "BNB-USDT",
       "decision": "NO_TRADE",
@@ -256,6 +426,301 @@
           "atr": 0.007978571428571437,
           "rsi": 80.03472222222217,
           "candle_ts": 1796119200000
+        }
+      }
+    },
+    {
+      "symbol": "BTC-USDT",
+      "direction": "LONG",
+      "decision": "REJECT",
+      "price": 60618.1,
+      "candle_ts": 1796130000000,
+      "plan": {
+        "entry_reference": 60618.1,
+        "stop": 59960.767857142855,
+        "target": 61932.764285714286,
+        "quantity": 0.0016467439576899744,
+        "notional_usdt": 99.82248990164663,
+        "risk_budget_usdt": 9.982248990164662,
+        "planned_loss_stress_usdt": 1.381925204150344,
+        "risk_pct_balance": 0.1384382623106207,
+        "reward_risk": 2.0
+      },
+      "agents": {
+        "Разведчик": {
+          "verdict": "FOUND",
+          "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "neutral",
+          "score": 0,
+          "headlines": [
+            {
+              "title": "Ethereum researcher says Anthropic's AI finding vindicates Bitcoin's bet on hashes",
+              "published": "Tue, 01 Dec 2026 12:55:42 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Live updates: Bitcoin bounces after disastrous November",
+              "published": "Tue, 01 Dec 2026 12:51:11 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Bitcoin investor’s Caribbean enclave would allow only crypto-focused banks",
+              "published": "Tue, 01 Dec 2026 12:29:12 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Bitcoin rebound on thin ice as corporate accumulation stalls, ETFs bleed",
+              "published": "Tue, 01 Dec 2026 12:22:36 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Bitcoin bounces to $61,000 after worst month since 2022; ETF outflows hit ninth straight day",
+              "published": "Tue, 01 Dec 2026 11:43:15 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Экстремальный страх: 12/100"
+        },
+        "Графики": {
+          "direction": "LONG",
+          "price": 60618.1,
+          "rsi": 67.3048110537706,
+          "atr": 438.221428571429
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 59.06,
+          "median_return_pct": 0.452,
+          "p10_return_pct": -1.966,
+          "p90_return_pct": 2.966,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Экстремальный страх: 12/100"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "neutral",
+            "Настроение": "CAUTION",
+            "Графики": "LONG",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Экстремальный страх: 12/100"
+        }
+      }
+    },
+    {
+      "symbol": "ETH-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "ETH-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 1704.07,
+          "atr": 15.874285714285715,
+          "rsi": 68.97096583053518,
+          "candle_ts": 1796130000000
+        }
+      }
+    },
+    {
+      "symbol": "BNB-USDT",
+      "direction": "LONG",
+      "decision": "REJECT",
+      "price": 562.02,
+      "candle_ts": 1796130000000,
+      "plan": {
+        "entry_reference": 562.02,
+        "stop": 556.6392857142857,
+        "target": 572.7814285714285,
+        "quantity": 0.17761376801830298,
+        "notional_usdt": 99.82248990164663,
+        "risk_budget_usdt": 9.982248990164662,
+        "planned_loss_stress_usdt": 1.255156408620562,
+        "risk_pct_balance": 0.12573884000060967,
+        "reward_risk": 2.0
+      },
+      "agents": {
+        "Разведчик": {
+          "verdict": "FOUND",
+          "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "negative",
+          "score": -1,
+          "headlines": [
+            {
+              "title": "Bitcoin investor’s Caribbean enclave would allow only crypto-focused banks",
+              "published": "Tue, 01 Dec 2026 12:29:12 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Russia blocks crypto purchases by investors from 'unfriendly' countries for six months",
+              "published": "Tue, 01 Dec 2026 10:46:47 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "WisdomTree wins UK regulatory approval to operate as a registered crypto provider",
+              "published": "Tue, 01 Dec 2026 09:56:03 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe",
+              "published": "Mon, 30 Nov 2026 20:38:01 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash",
+              "published": "Mon, 30 Nov 2026 16:50:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Экстремальный страх: 12/100"
+        },
+        "Графики": {
+          "direction": "LONG",
+          "price": 562.02,
+          "rsi": 63.893188854489175,
+          "atr": 3.587142857142843
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 57.2,
+          "median_return_pct": 0.285,
+          "p10_return_pct": -1.716,
+          "p90_return_pct": 2.572,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Негативный новостной фон против LONG",
+            "Экстремальный страх: 12/100"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "negative",
+            "Настроение": "CAUTION",
+            "Графики": "LONG",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Негативный новостной фон против LONG; Экстремальный страх: 12/100"
+        }
+      }
+    },
+    {
+      "symbol": "XRP-USDT",
+      "direction": "LONG",
+      "decision": "REJECT",
+      "price": 0.9508,
+      "candle_ts": 1796130000000,
+      "plan": {
+        "entry_reference": 0.9508,
+        "stop": 0.9398178571428571,
+        "target": 0.9727642857142856,
+        "quantity": 104.98789430126908,
+        "notional_usdt": 99.82248990164663,
+        "risk_budget_usdt": 9.982248990164662,
+        "planned_loss_stress_usdt": 1.4524595231920907,
+        "risk_pct_balance": 0.1455042370334755,
+        "reward_risk": 2.0
+      },
+      "agents": {
+        "Разведчик": {
+          "verdict": "FOUND",
+          "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "negative",
+          "score": -1,
+          "headlines": [
+            {
+              "title": "Bitcoin investor’s Caribbean enclave would allow only crypto-focused banks",
+              "published": "Tue, 01 Dec 2026 12:29:12 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Russia blocks crypto purchases by investors from 'unfriendly' countries for six months",
+              "published": "Tue, 01 Dec 2026 10:46:47 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "WisdomTree wins UK regulatory approval to operate as a registered crypto provider",
+              "published": "Tue, 01 Dec 2026 09:56:03 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe",
+              "published": "Mon, 30 Nov 2026 20:38:01 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash",
+              "published": "Mon, 30 Nov 2026 16:50:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Экстремальный страх: 12/100"
+        },
+        "Графики": {
+          "direction": "LONG",
+          "price": 0.9508,
+          "rsi": 58.546168958742534,
+          "atr": 0.007321428571428566
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 54.68,
+          "median_return_pct": 0.238,
+          "p10_return_pct": -2.223,
+          "p90_return_pct": 2.956,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Негативный новостной фон против LONG",
+            "Экстремальный страх: 12/100"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "negative",
+            "Настроение": "CAUTION",
+            "Графики": "LONG",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Негативный новостной фон против LONG; Экстремальный страх: 12/100"
         }
       }
     }
