@@ -8,6 +8,7 @@ import os
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone, timedelta
+from research.paper_entry_window import classify_entry_window
 
 SYMBOLS = [
     "BTC-USDT-SWAP", "ETH-USDT-SWAP", "BNB-USDT-SWAP",
@@ -213,7 +214,6 @@ def _candidate(symbol, candles_15m, raw_15m, candles_1h, now_ms=None):
         return None
 
     current = candles_15m[i]
-    previous = candles_15m[p]
     direction = None
     if macd[p] <= macd_signal[p] and macd[i] > macd_signal[i]:
         if (current["close"] > ema50[i]
@@ -233,12 +233,28 @@ def _candidate(symbol, candles_15m, raw_15m, candles_1h, now_ms=None):
 
     risk_distance = 1.5 * atr14[i]
     entry_ts = current["ts"] + BAR_MS
-    # Never enter late: GitHub Actions cron can start several minutes after schedule.
-    # Only the first 60 seconds after the next candle opens are eligible.
     if now_ms is None:
         now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
-    if not _is_within_entry_window(entry_ts, now_ms):
-        return None
+    window_status, delay_sec = classify_entry_window(entry_ts, now_ms)
+
+    common = {
+        "symbol": symbol, "direction": direction,
+        "signal_bar_ts": current["ts"], "entry_ts": entry_ts,
+        "risk_distance": risk_distance, "rsi": rsi14[i],
+        "adx": adx14[i], "atr": atr14[i],
+        "macd": macd[i], "macd_signal": macd_signal[i],
+        "ema50_15m": ema50[i], "ema200_1h": ema200_1h[h],
+        "timeframe": TIMEFRAME, "higher_timeframe": HIGHER_TIMEFRAME,
+        "paper_only": True, "position_notional": POSITION_NOTIONAL,
+        "delay_sec": delay_sec,
+    }
+    if window_status == "WAITING":
+        return {**common, "status": "WAITING"}
+    if window_status == "MISSED":
+        return {
+            **common, "status": "MISSED",
+            "missed_reason": "ENTRY_WINDOW_EXPIRED",
+        }
 
     # The next candle must actually exist and still be the live candle.
     next_candle = next((c for c in raw_15m if c["ts"] == entry_ts), None)
@@ -256,16 +272,9 @@ def _candidate(symbol, candles_15m, raw_15m, candles_1h, now_ms=None):
         target = entry - REWARD_RISK * risk_distance
 
     return {
-        "symbol": symbol, "direction": direction,
-        "signal_bar_ts": current["ts"], "entry_ts": entry_ts,
+        **common,
         "entry_price": entry, "stop": stop, "target": target,
-        "risk_distance": risk_distance, "rsi": rsi14[i],
-        "adx": adx14[i], "atr": atr14[i],
-        "macd": macd[i], "macd_signal": macd_signal[i],
-        "ema50_15m": ema50[i], "ema200_1h": ema200_1h[h],
-        "timeframe": TIMEFRAME, "higher_timeframe": HIGHER_TIMEFRAME,
-        "status": "PENDING", "paper_only": True,
-        "position_notional": POSITION_NOTIONAL,
+        "status": "PENDING",
         "opened_at_utc": datetime.fromtimestamp(entry_ts / 1000, timezone.utc).isoformat(),
     }
 
@@ -440,7 +449,8 @@ def run(send_message):
         try:
             candles_15m, raw_15m = _fetch_candles(symbol, TIMEFRAME)
             candles_1h, _ = _fetch_candles(symbol, HIGHER_TIMEFRAME)
-            candidate = _candidate(symbol, candles_15m, raw_15m, candles_1h)
+            now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
+            candidate = _candidate(symbol, candles_15m, raw_15m, candles_1h, now_ms=now_ms)
             if candidate:
                 candidates.append(candidate)
         except Exception as error:
@@ -449,12 +459,30 @@ def run(send_message):
     candidates.sort(key=lambda t: SYMBOL_PRIORITY[t["symbol"]])
     seen_keys = set(state.get("last_opened_signal_keys", []))
     for trade in candidates:
+        key = f'{trade["symbol"]}:{trade["signal_bar_ts"]}:{trade["direction"]}'
+        if key in seen_keys:
+            continue
+        if trade.get("status") == "WAITING":
+            continue
+        if trade.get("status") == "MISSED":
+            history.append({
+                "symbol": trade["symbol"],
+                "direction": trade["direction"],
+                "signal_bar_ts": trade["signal_bar_ts"],
+                "entry_ts": trade["entry_ts"],
+                "status": "MISSED",
+                "delay_sec": trade["delay_sec"],
+                "missed_reason": trade["missed_reason"],
+                "paper_only": True,
+                "timeframe": TIMEFRAME,
+            })
+            seen_keys.add(key)
+            continue
+        if trade.get("status") != "PENDING":
+            continue
         if open_count >= MAX_OPEN_TRADES or state["daily_count"] >= MAX_SIGNALS_PER_DAY:
             break
         if trade["symbol"] in open_symbols:
-            continue
-        key = f'{trade["symbol"]}:{trade["signal_bar_ts"]}:{trade["direction"]}'
-        if key in seen_keys:
             continue
         history.append(trade)
         seen_keys.add(key)

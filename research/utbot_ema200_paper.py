@@ -7,6 +7,7 @@ import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone, timedelta
+from research.paper_entry_window import classify_entry_window
 
 SYMBOLS = ["BTC-USDT", "ETH-USDT", "SOL-USDT", "BNB-USDT", "XRP-USDT"]
 PRIORITY = {"BTC-USDT": 0, "ETH-USDT": 1, "BNB-USDT": 2, "SOL-USDT": 3, "XRP-USDT": 4}
@@ -239,8 +240,14 @@ def expiry_is_due(now_ms, expiry_ts):
 
 
 def notify_pending_signal(state):
+    now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     for candidate in state.get("pending_entries", []):
         if candidate.get("signal_notified", False):
+            continue
+        window_status, _ = classify_entry_window(
+            int(candidate["expected_entry_bar"]), now_ms
+        )
+        if window_status == "MISSED":
             continue
         message = (
             "📡 НОВЫЙ PAPER SIGNAL — EMA 200 + UT Bot\\n"
@@ -390,14 +397,36 @@ def materialize_pending_entry(state, history, candles_by_symbol, now_ms):
         return
     candidate = state["pending_entries"][0]
     entry_ts = int(candidate["expected_entry_bar"])
-    if now_ms < entry_ts:
+    window_status, delay_sec = classify_entry_window(entry_ts, now_ms)
+
+    if window_status == "WAITING":
         return
+
+    if window_status == "MISSED":
+        history.append({
+            "symbol": candidate["symbol"],
+            "direction": candidate["direction"],
+            "signal_bar": candidate["signal_bar"],
+            "entry_bar": entry_ts,
+            "entry_time_utc": utc_text(entry_ts),
+            "status": "MISSED",
+            "delay_sec": delay_sec,
+            "missed_reason": "ENTRY_WINDOW_EXPIRED",
+            "paper_only": True,
+        })
+        state["pending_entries"] = []
+        print(
+            candidate["symbol"], "paper entry missed:",
+            "delay_sec=", delay_sec, "pending entry cleared",
+        )
+        return
+
     entry_candle = next(
         (item for item in candles_by_symbol.get(candidate["symbol"], [])
          if item["ts"] == entry_ts),
         None,
     )
-    if entry_candle is None:
+    if entry_candle is None or entry_candle.get("confirmed", False):
         return
     trade = {
         "symbol": candidate["symbol"],
@@ -406,6 +435,7 @@ def materialize_pending_entry(state, history, candles_by_symbol, now_ms):
         "entry_bar": entry_ts,
         "entry_time_utc": utc_text(entry_ts),
         "entry_price": entry_candle["open"],
+        "entry_delay_sec": delay_sec,
         "ema200": candidate["ema200"],
         "signal_close": candidate["signal_close"],
         "atr14": candidate["atr14"],
@@ -491,7 +521,10 @@ def main():
     now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     resolve_expired_trades(history, candles_by_symbol, now_ms)
     notify_pending_signal(state)
-    materialize_pending_entry(state, history, candles_by_symbol, now_ms)
+    materialize_pending_entry(
+        state, history, candles_by_symbol,
+        int(datetime.now(timezone.utc).timestamp() * 1000),
+    )
     notify_entries(history)
 
     latest_closed = {
@@ -518,7 +551,10 @@ def main():
     # All symbols are scanned before selecting one best candidate.
     if not has_active_trade(state, history):
         accept_best_candidate(candidates, state, history, candles_by_symbol, now_ms)
-        materialize_pending_entry(state, history, candles_by_symbol, now_ms)
+        materialize_pending_entry(
+            state, history, candles_by_symbol,
+            int(datetime.now(timezone.utc).timestamp() * 1000),
+        )
         notify_entries(history)
 
     send_daily_report(state, history)
