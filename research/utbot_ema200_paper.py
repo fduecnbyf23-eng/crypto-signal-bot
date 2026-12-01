@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent EMA200 + UT Bot paper strategy. No real orders are placed."""
+"""EMA200 + UT Bot active Telegram signal engine with virtual outcome tracking."""
 
 import json
 import os
@@ -250,7 +250,7 @@ def notify_pending_signal(state):
         if window_status == "MISSED":
             continue
         message = (
-            "📡 НОВЫЙ PAPER SIGNAL — EMA 200 + UT Bot\\n"
+            "📡 НОВЫЙ СИГНАЛ — EMA 200 + UT Bot\\n"
             + candidate["symbol"] + "\\n"
             + "Направление: " + candidate["direction"] + "\\n"
             + "EMA 200: " + format(candidate["ema200"], ".8f") + "\\n"
@@ -259,7 +259,7 @@ def notify_pending_signal(state):
             + "Закрытие сигнальной свечи: " + format(candidate["signal_close"], ".8f") + "\\n"
             + "Время сигнала: " + utc_text(candidate["signal_bar"]) + "\\n"
             + "Плановый виртуальный вход: " + utc_text(candidate["expected_entry_bar"]) + "\\n"
-            + "Экспирация: 10 минут. Только бумажная торговля."
+            + "Экспирация: 10 минут. Только сигналы; реальные ордера не открываются."
         )
         try:
             if send_telegram(message):
@@ -289,7 +289,7 @@ def resolve_expired_trades(history, candles_by_symbol, now_ms):
         trade["status"] = outcome
         trade["resolved_time_utc"] = utc_text(expiry_ts)
         result_message = (
-            "⏱ PAPER RESULT — EMA 200 + UT Bot\n"
+            "⏱ РЕЗУЛЬТАТ СИГНАЛА — EMA 200 + UT Bot\n"
             + trade["symbol"] + " " + trade["direction"] + "\n"
             + "Результат: " + outcome + "\n"
             + "Вход: " + format(trade["entry_price"], ".8f") + "\n"
@@ -416,7 +416,7 @@ def materialize_pending_entry(state, history, candles_by_symbol, now_ms):
         })
         state["pending_entries"] = []
         print(
-            candidate["symbol"], "paper entry missed:",
+            candidate["symbol"], "signal entry missed:",
             "delay_sec=", delay_sec, "pending entry cleared",
         )
         return
@@ -449,7 +449,7 @@ def materialize_pending_entry(state, history, candles_by_symbol, now_ms):
     }
     history.append(trade)
     state["pending_entries"] = []
-    print(candidate["symbol"], "paper entry recorded at", utc_text(entry_ts))
+    print(candidate["symbol"], "virtual entry recorded at", utc_text(entry_ts))
 
 
 def notify_entries(history):
@@ -462,7 +462,7 @@ def notify_entries(history):
             + "Виртуальная цена входа: " + format(trade["entry_price"], ".8f") + "\n"
             + "Время входа: " + trade["entry_time_utc"] + "\n"
             + "Экспирация 10 минут: " + trade["expiry_time_utc"] + "\n"
-            + "Только виртуальная сделка."
+            + "Виртуальный учёт результата; реальная сделка не открывается."
         )
         try:
             if send_telegram(entry_message):
@@ -566,7 +566,7 @@ def main():
     draws = sum(1 for item in history if item["status"] == "DRAW")
     pending = sum(1 for item in history if item["status"] == "PENDING")
     missed = sum(1 for item in history if item["status"] == "MISSED")
-    print("UT Bot paper summary:", {
+    print("UT Bot signal strategy summary:", {
         "WIN": wins, "LOSS": losses, "DRAW": draws,
         "PENDING": pending, "MISSED": missed,
         "active_trades": pending + len(state["pending_entries"]),
