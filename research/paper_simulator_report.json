@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-01T10:39:45.199563+00:00",
+  "updated_utc": "2026-12-01T14:06:29.858028+00:00",
   "mode": "PAPER_ONLY_NO_ORDERS",
   "starting_balance_usdt": 1000.0,
   "balance_usdt": 1000.0,
@@ -211,11 +211,11 @@
         "stop": 61647.4816489083,
         "target": 56665.13748218339,
         "entry_fee": 0.005,
-        "funding_usdt": 0.003180227935229,
-        "last_funding_time": 1796083200000
+        "funding_usdt": 0.00384473827354,
+        "last_funding_time": 1796112000000
       },
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-01T04:00:00+00:00"
+      "latest_closed_candle_utc": "2026-12-01T08:00:00+00:00"
     },
     "ETH-USDT-SWAP": {
       "closed_trades": 0,
@@ -234,11 +234,11 @@
         "stop": 1720.2557726814998,
         "target": 1543.7114106370007,
         "entry_fee": 0.005,
-        "funding_usdt": 0.0026299319446430004,
-        "last_funding_time": 1796083200000
+        "funding_usdt": 0.0028652170708470003,
+        "last_funding_time": 1796112000000
       },
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-01T04:00:00+00:00"
+      "latest_closed_candle_utc": "2026-12-01T08:00:00+00:00"
     }
   }
 }
