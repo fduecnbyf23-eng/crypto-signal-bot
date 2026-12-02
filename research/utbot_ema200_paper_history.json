@@ -390,5 +390,24 @@
     "entry_notified": true,
     "status": "DRAW",
     "resolved_time_utc": "2026-12-02 06:15:00 UTC"
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "SELL",
+    "signal_bar": 1796193900000,
+    "entry_bar": 1796194200000,
+    "entry_time_utc": "2026-12-02 06:50:00 UTC",
+    "entry_price": 1667.17,
+    "entry_delay_sec": 25.597,
+    "ema200": 1676.7441443179846,
+    "signal_close": 1667.29,
+    "atr14": 3.1415964631235846,
+    "rsi14": 43.50387611201434,
+    "body_atr": 0.8403370805221865,
+    "expiry_bar": 1796194800000,
+    "expiry_time_utc": "2026-12-02 07:00:00 UTC",
+    "expiry_price": null,
+    "entry_notified": true,
+    "status": "PENDING"
   }
 ]
