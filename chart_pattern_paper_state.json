@@ -4,5 +4,8 @@
     "ETH-USDT-SWAP|1H|double_top|SHORT|85|87|93"
   ],
   "last_reported_day": "2026-12-01",
-  "seen_structures_v2": []
+  "seen_structures_v2": [
+    "SOL-USDT-SWAP|1H|double_top|SHORT|285|287|291",
+    "SOL-USDT-SWAP|1H|triple_top|SHORT|275|279|285|287|291"
+  ]
 }

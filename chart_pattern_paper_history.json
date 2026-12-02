@@ -46,5 +46,39 @@
     "patterns": [
       "ascending_wedge"
     ]
+  },
+  {
+    "strategy": "double_top",
+    "patterns": [
+      "double_top",
+      "triple_top"
+    ],
+    "pattern_timeframes": {
+      "double_top": [
+        "1H"
+      ],
+      "triple_top": [
+        "1H"
+      ]
+    },
+    "symbol": "SOL-USDT-SWAP",
+    "timeframe": "1H",
+    "source_timeframes": [
+      "1H"
+    ],
+    "direction": "SHORT",
+    "signal_ts": 1796173200000,
+    "entry_ts": 1796176800000,
+    "entry": 72.18,
+    "stop": 74.35614285714286,
+    "target": 67.82771428571431,
+    "target_r": 2.0,
+    "risk": 2.1761428571428496,
+    "rsi": 41.69067027549472,
+    "ema200_4h": 80.57333740428244,
+    "status": "OPEN",
+    "realized_r": null,
+    "paper_only": true,
+    "sample": "short_v2_ema200_4h"
   }
 ]
