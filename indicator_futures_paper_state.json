@@ -1,7 +1,7 @@
 {
-  "current_day": "2026-12-01",
-  "daily_count": 1,
-  "last_reported_day": "2026-11-30",
+  "current_day": "2026-12-02",
+  "daily_count": 0,
+  "last_reported_day": "2026-12-01",
   "last_opened_signal_keys": [
     "XRP-USDT-SWAP:1796139900000:BUY"
   ]
