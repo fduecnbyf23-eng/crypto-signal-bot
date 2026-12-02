@@ -310,5 +310,24 @@
     "entry_notified": true,
     "status": "WIN",
     "resolved_time_utc": "2026-12-01 21:15:00 UTC"
+  },
+  {
+    "symbol": "BNB-USDT",
+    "direction": "BUY",
+    "signal_bar": 1796169600000,
+    "entry_bar": 1796169900000,
+    "entry_time_utc": "2026-12-02 00:05:00 UTC",
+    "entry_price": 567.27,
+    "entry_delay_sec": 22.246,
+    "ema200": 564.2073858211767,
+    "signal_close": 567.29,
+    "atr14": 1.1942573253315036,
+    "rsi14": 53.55161274086163,
+    "body_atr": 1.0131819787364915,
+    "expiry_bar": 1796170500000,
+    "expiry_time_utc": "2026-12-02 00:15:00 UTC",
+    "expiry_price": null,
+    "entry_notified": true,
+    "status": "PENDING"
   }
 ]
