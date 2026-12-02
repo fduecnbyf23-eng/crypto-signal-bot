@@ -350,5 +350,24 @@
     "entry_notified": true,
     "status": "WIN",
     "resolved_time_utc": "2026-12-02 04:50:00 UTC"
+  },
+  {
+    "symbol": "SOL-USDT",
+    "direction": "SELL",
+    "signal_bar": 1796189700000,
+    "entry_bar": 1796190000000,
+    "entry_time_utc": "2026-12-02 05:40:00 UTC",
+    "entry_price": 72.52,
+    "entry_delay_sec": 24.803,
+    "ema200": 72.90049444486331,
+    "signal_close": 72.52,
+    "atr14": 0.144632567878524,
+    "rsi14": 44.693743525970135,
+    "body_atr": 0.4148443250374695,
+    "expiry_bar": 1796190600000,
+    "expiry_time_utc": "2026-12-02 05:50:00 UTC",
+    "expiry_price": null,
+    "entry_notified": true,
+    "status": "PENDING"
   }
 ]
