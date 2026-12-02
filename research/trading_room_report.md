@@ -1,6 +1,6 @@
 # Crypto Trading Room AI — виртуальный отчёт
 
-Обновлено UTC: 2026-12-01T23:59:32.486247+00:00
+Обновлено UTC: 2026-12-02T02:02:49.725981+00:00
 
 **Режим:** только виртуальная торговля. Реальные ордера отключены.
 **Источники:** публичные рыночные данные OKX; новостные RSS; Alternative.me Fear & Greed.
@@ -12,12 +12,13 @@
 
 ### BTC-USDT — NO_TRADE
 - Направление: —
-- Причина: Сигнал устарел или время котировки некорректно
+- Причина: Условия тренда и импульса не совпали
+- **Разведчик:** {"symbol": "BTC-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 59709.5, "atr": 495.6214285714278, "rsi": 26.765158510310926, "candle_ts": 1796173200000}
 
 ### ETH-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "ETH-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 1663.26, "atr": 17.04642857142856, "rsi": 29.6834989245109, "candle_ts": 1796162400000}
+- **Разведчик:** {"symbol": "ETH-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 1661.27, "atr": 15.997857142857145, "rsi": 24.435208866155193, "candle_ts": 1796173200000}
 
 ### SOL-USDT — NO_TRADE_ALREADY_OPEN
 - Направление: —
@@ -25,12 +26,18 @@
 
 ### BNB-USDT — NO_TRADE
 - Направление: —
-- Причина: Сигнал устарел или время котировки некорректно
-
-### XRP-USDT — NO_TRADE
-- Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "XRP-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 0.9478, "atr": 0.008499999999999992, "rsi": 43.72469635627533, "candle_ts": 1796162400000}
+- **Разведчик:** {"symbol": "BNB-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 565.27, "atr": 4.700714285714265, "rsi": 50.65359477124179, "candle_ts": 1796173200000}
+
+### XRP-USDT — REJECT
+- Направление: SHORT
+- Причина: Очень высокий страх: 12/100; Машина времени не показывает достаточного преимущества
+- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "negative", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Очень высокий страх: 12/100; Машина времени не показывает достаточного преимущества"}
+- **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 3}
+- **Новости:** {"mood": "negative", "score": -1, "headlines": [{"title": "Las Vegas fraudster gets 12 years in prison for $24 million fake AI crypto mining scheme", "published": "Tue, 01 Dec 2026 14:05:47 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Bitcoin investor’s Caribbean enclave would allow only crypto-focused banks", "published": "Tue, 01 Dec 2026 12:29:12 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Russia blocks crypto purchases by investors from 'unfriendly' countries for six months", "published": "Tue, 01 Dec 2026 10:46:47 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "WisdomTree wins UK re
+- **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 12/100"}
+- **Графики:** {"direction": "SHORT", "price": 0.944, "rsi": 35.28089887640445, "atr": 0.007821428571428566}
+- **Скептик:** {"verdict": "BLOCK", "objections": ["Очень высокий страх: 12/100", "Машина времени не показывает достаточного преимущества"]}
 
 ## Виртуальные счета
 

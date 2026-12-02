@@ -4,11 +4,11 @@
   "created_utc": "2026-11-29T14:41:45.481893+00:00",
   "starting_balance_usdt": 1000.0,
   "last_processed": {
-    "BTC-USDT": 1796162400000,
-    "ETH-USDT": 1796162400000,
-    "SOL-USDT": 1796162400000,
-    "BNB-USDT": 1796162400000,
-    "XRP-USDT": 1796162400000
+    "BTC-USDT": 1796173200000,
+    "ETH-USDT": 1796173200000,
+    "SOL-USDT": 1796173200000,
+    "BNB-USDT": 1796173200000,
+    "XRP-USDT": 1796173200000
   },
   "accounts": {
     "baseline": {
@@ -8709,6 +8709,150 @@
           "atr": 0.008499999999999992,
           "rsi": 43.72469635627533,
           "candle_ts": 1796162400000
+        }
+      }
+    },
+    {
+      "symbol": "BTC-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "BTC-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 59709.5,
+          "atr": 495.6214285714278,
+          "rsi": 26.765158510310926,
+          "candle_ts": 1796173200000
+        }
+      }
+    },
+    {
+      "symbol": "ETH-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "ETH-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 1661.27,
+          "atr": 15.997857142857145,
+          "rsi": 24.435208866155193,
+          "candle_ts": 1796173200000
+        }
+      }
+    },
+    {
+      "symbol": "BNB-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "BNB-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 565.27,
+          "atr": 4.700714285714265,
+          "rsi": 50.65359477124179,
+          "candle_ts": 1796173200000
+        }
+      }
+    },
+    {
+      "symbol": "XRP-USDT",
+      "direction": "SHORT",
+      "decision": "REJECT",
+      "price": 0.944,
+      "candle_ts": 1796173200000,
+      "plan": {
+        "entry_reference": 0.944,
+        "stop": 0.9557321428571428,
+        "target": 0.9205357142857142,
+        "quantity": 105.74416303140534,
+        "notional_usdt": 99.82248990164663,
+        "risk_budget_usdt": 9.982248990164662,
+        "planned_loss_stress_usdt": 1.540073096698391,
+        "risk_pct_balance": 0.1542811743341404,
+        "reward_risk": 2.0
+      },
+      "agents": {
+        "Разведчик": {
+          "verdict": "FOUND",
+          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
+          "score": 3
+        },
+        "Новости": {
+          "mood": "negative",
+          "score": -1,
+          "headlines": [
+            {
+              "title": "Las Vegas fraudster gets 12 years in prison for $24 million fake AI crypto mining scheme",
+              "published": "Tue, 01 Dec 2026 14:05:47 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Bitcoin investor’s Caribbean enclave would allow only crypto-focused banks",
+              "published": "Tue, 01 Dec 2026 12:29:12 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Russia blocks crypto purchases by investors from 'unfriendly' countries for six months",
+              "published": "Tue, 01 Dec 2026 10:46:47 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "WisdomTree wins UK regulatory approval to operate as a registered crypto provider",
+              "published": "Tue, 01 Dec 2026 09:56:03 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe",
+              "published": "Mon, 30 Nov 2026 20:38:01 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Очень высокий страх: 12/100"
+        },
+        "Графики": {
+          "direction": "SHORT",
+          "price": 0.944,
+          "rsi": 35.28089887640445,
+          "atr": 0.007821428571428566
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 49.64,
+          "median_return_pct": -0.018,
+          "p10_return_pct": -2.414,
+          "p90_return_pct": 2.311,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Очень высокий страх: 12/100",
+            "Машина времени не показывает достаточного преимущества"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "negative",
+            "Настроение": "CAUTION",
+            "Графики": "SHORT",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Очень высокий страх: 12/100; Машина времени не показывает достаточного преимущества"
         }
       }
     }
