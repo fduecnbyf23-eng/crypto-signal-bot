@@ -23,9 +23,9 @@ REWARD_RISK = 2.0
 ATR_STOP_MULTIPLE = 1.5
 FEE_PER_SIDE = 0.0005
 SLIPPAGE = {"baseline": 0.0002, "stress": 0.001}
-STATE_PATH = "research/trading_room_state.json"
-REPORT_JSON = "research/trading_room_report.json"
-REPORT_MD = "research/trading_room_report.md"
+STATE_PATH = "runtime_state/trading_room_state.json"
+REPORT_JSON = "reports/trading_room_report.json"
+REPORT_MD = "reports/trading_room_report.md"
 USER_AGENT = "CryptoTradingRoomAI/1.0 (public-data paper research)"
 NEWS_FEEDS = [
     "https://www.coindesk.com/arc/outboundfeeds/rss/",
@@ -535,7 +535,9 @@ def save(path, data):
     os.replace(tmp, path)
 
 
-def main():
+def run_live_cycle(state_path=STATE_PATH, report_json=REPORT_JSON, report_md=REPORT_MD):
+    global STATE_PATH, REPORT_JSON, REPORT_MD
+    STATE_PATH, REPORT_JSON, REPORT_MD = state_path, report_json, report_md
     state = load_state()
     news_items, news_errors = fetch_news()
     fng = fetch_fear_greed()
@@ -567,11 +569,19 @@ def main():
     report = build_report(state, decisions, errors, news_errors, fng)
     save(STATE_PATH, state)
     save(REPORT_JSON, report)
+    os.makedirs(os.path.dirname(REPORT_MD) or ".", exist_ok=True)
     with open(REPORT_MD, "w", encoding="utf-8") as f:
         f.write(render_markdown(report))
+    return report
+
+
+def main():
+    report = run_live_cycle()
     print(json.dumps({"updated_utc": report["updated_utc"],
-                      "decisions": decisions, "accounts": report["accounts"],
-                      "data_errors": errors, "news_errors": news_errors},
+                      "decisions": report["decisions_this_run"],
+                      "accounts": report["accounts"],
+                      "data_errors": report["data_errors"],
+                      "news_errors": report["news_errors"]},
                      ensure_ascii=False, indent=2))
 
 
