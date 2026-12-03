@@ -3,7 +3,7 @@
   "updated_utc": "2026-12-03",
   "target_branch": "unified-paper-simulator",
   "mode": "PAPER_ONLY_NO_ORDERS",
-  "migration_status": "AUDIT_IN_PROGRESS_ENGINE_NOT_YET_BUILT",
+  "migration_status": "ENGINE_CORE_AND_PARTIAL_ADAPTERS_IMPLEMENTED_INTEGRATION_PENDING",
   "safety": {
     "real_orders": false,
     "exchange_private_credentials": false,
@@ -110,7 +110,9 @@
         "round_trip_cost_rate": 0.0014,
         "entry_window_seconds": 60
       },
-      "execution_status": "SOURCE_AUDITED_PENDING_ADAPTER"
+      "execution_status": "ADAPTER_IMPLEMENTED_AND_UNIT_TESTED",
+      "adapter_path": "research/unified_paper_simulator/indicator_futures.py",
+      "adapter_tests": "tests/test_unified_paper_indicator_futures.py"
     },
     {
       "id": "UTBOT_EMA200",
