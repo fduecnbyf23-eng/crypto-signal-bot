@@ -42,13 +42,20 @@ def _request_json(path: str, params: dict[str, Any], opener: Callable = urllib.r
 
 
 def _normalize_candle(row: list, instrument: str, bar: str, price_type: str) -> dict:
-    if len(row) < 9:
+    # Trade candles include OHLCV + confirm (9 fields). OKX mark-price
+    # candles are OHLC + confirm (6 fields) and have no volume series.
+    minimum = 9 if price_type == "trade" else 6
+    if len(row) < minimum:
         raise OKXPublicDataError("Malformed OKX candle row")
     try:
         ts = int(row[0])
         op, hi, lo, cl = map(float, row[1:5])
-        volume, volume_currency, volume_quote = map(float, row[5:8])
-        confirmed = str(row[8]) == "1"
+        if price_type == "trade":
+            volume, volume_currency, volume_quote = map(float, row[5:8])
+            confirmed = str(row[8]) == "1"
+        else:
+            volume = volume_currency = volume_quote = 0.0
+            confirmed = str(row[5]) == "1"
     except (TypeError, ValueError, IndexError) as exc:
         raise OKXPublicDataError("Non-numeric OKX candle data") from exc
     values = (op, hi, lo, cl, volume, volume_currency, volume_quote)
