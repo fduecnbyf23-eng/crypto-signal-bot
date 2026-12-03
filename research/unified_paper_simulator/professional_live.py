@@ -168,3 +168,31 @@ def run_live_cycle(state_path: str, *,
     }
     save_live_state(state_path, state)
     return report
+
+
+def main() -> None:
+    import argparse
+    parser = argparse.ArgumentParser(description="Incremental Professional PAPER monitor")
+    parser.add_argument("--state", default="runtime_state/professional_live_state.json")
+    parser.add_argument("--output", default="reports/professional_live_report.json")
+    args = parser.parse_args()
+    report = run_live_cycle(args.state)
+    folder = os.path.dirname(args.output)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+    temporary = args.output + ".tmp"
+    with open(temporary, "w", encoding="utf-8") as handle:
+        json.dump(report, handle, ensure_ascii=False, indent=2, allow_nan=False)
+        handle.write("\\n")
+    os.replace(temporary, args.output)
+    print(json.dumps({
+        "status": report["status"],
+        "accounts": report["account_count"],
+        "new_closed_candles_processed": report["new_closed_candles_processed"],
+        "closed_trades": report["closed_trades"],
+        "mode": report["mode"],
+    }, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
