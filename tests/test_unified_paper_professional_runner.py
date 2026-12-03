@@ -5,8 +5,8 @@ from research.unified_paper_simulator.professional_runner import run_professiona
 class ProfessionalRunnerTests(unittest.TestCase):
     def test_strategy_totals_aggregates_balance_and_equity(self):
         rows={
-            'DONCHIAN_ENSEMBLE_BTC_1H': {'starting_balance_usdt':1000,'balance_usdt':999,'unrealized_pnl_usdt':2,'closed_trades':2,'wins':1,'losses':1,'open_position':{'x':1}},
-            'TURTLE_STYLE_BTC_1H': {'starting_balance_usdt':1000,'balance_usdt':1001,'unrealized_pnl_usdt':-1,'closed_trades':1,'wins':1,'losses':0,'open_position':None},
+            'DONCHIAN_ENSEMBLE_BTC_1H': {'starting_balance_usdt':1000,'balance_usdt':999,'realized_pnl_usdt':-1,'unrealized_pnl_usdt':2,'closed_trades':2,'wins':1,'losses':1,'open_position':{'x':1}},
+            'TURTLE_STYLE_BTC_1H': {'starting_balance_usdt':1000,'balance_usdt':1001,'realized_pnl_usdt':1,'unrealized_pnl_usdt':-1,'closed_trades':1,'wins':1,'losses':0,'open_position':None},
         }
         totals=strategy_totals(rows)
         self.assertEqual(totals['DONCHIAN_ENSEMBLE']['equity_usdt'],1001)
