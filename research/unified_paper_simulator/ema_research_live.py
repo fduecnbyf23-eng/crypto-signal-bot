@@ -206,7 +206,7 @@ def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_c
                 if exited_this_candle: continue
                 pending=account["pending"].get(symbol)
                 if pending and int(pending["signal_ts"])+INTERVAL==ts and symbol not in account["open"]:
-                    if sum(account["daily_entries"].values())<15:
+                    if int(account["daily_entries"].get(day,0))<15:
                         direction=pending["direction"]; entry=candle["o"]; risk=float(pending["atr"])*1.5
                         if entry>0 and risk>0:
                             d=1 if direction=="LONG" else -1
