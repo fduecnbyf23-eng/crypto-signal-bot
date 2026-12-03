@@ -1,6 +1,6 @@
 """Public-data historical runner for the frozen MFI/OBV confirmation study."""
 from __future__ import annotations
-import json, os
+import json, os, bisect
 from datetime import datetime, timezone
 from typing import Callable
 from . import mfi_obv_source as source
@@ -69,9 +69,12 @@ def run_mfi_obv_batch(start_utc,end_utc,*,symbols=tuple(source.SYMBOLS),markets=
                 rows=candle_fetcher(instrument,tf,warm,end_ms,price_type="trade")
                 bars=_to_bars(rows,market)
                 ind=source.indicators(bars); signals=source.signals_for(bars,ind,"SPOT" if market=="SPOT" else "FUTURES")
-                split=int(len(bars)*source.TRAIN_FRACTION)
-                for segment,lo,hi in (("train",0,split),("validation",split,len(bars))):
-                    segment_bars=bars[lo:hi]; segment_signals=signals[lo:hi]
+                first=bisect.bisect_left([x["ts"] for x in bars],start_ms)
+                last=bisect.bisect_left([x["ts"] for x in bars],end_ms)
+                period_bars=bars[first:last]; period_signals=signals[first:last]
+                split=int(len(period_bars)*source.TRAIN_FRACTION)
+                for segment,lo,hi in (("train",0,split),("validation",split,len(period_bars))):
+                    segment_bars=period_bars[lo:hi]; segment_signals=period_signals[lo:hi]
                     if not segment_bars: continue
                     for variant in ("BASELINE","MFI","OBV"):
                         trades=source.replay(segment_bars,segment_signals,[x[0] for x in funding],funding,
