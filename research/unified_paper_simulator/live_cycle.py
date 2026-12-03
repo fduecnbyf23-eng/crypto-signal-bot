@@ -62,6 +62,7 @@ def run_unified_live_cycle(state_dir: str = "runtime_state",
         "active_families": list(families),
         "families": families,
         "not_yet_live": [
+            "ai_indicator_candidates",
             "derivatives_filters",
             "trading_room_ai",
         ],
