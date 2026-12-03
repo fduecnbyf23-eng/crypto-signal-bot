@@ -6,8 +6,6 @@ on:
       - unified-paper-simulator
     paths:
       - "research/unified_paper_simulator/**"
-      - "research/unified_strategy_manifest.json"
-      - ".github/workflows/unified-master-paper-run.yml"
   workflow_dispatch:
     inputs:
       start_utc:
@@ -24,7 +22,7 @@ on:
         description: "Completed families: frozen_indicators,six_strategy,professional,mfi_obv,ema_research,ema_macd"
         required: true
         type: string
-        default: "frozen_indicators,six_strategy,professional,mfi_obv,ema_research"
+        default: "frozen_indicators,six_strategy,professional,mfi_obv,ema_research,ema_macd"
 
 concurrency:
   group: unified-master-paper-${{ github.ref }}
