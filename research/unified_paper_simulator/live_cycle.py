@@ -10,6 +10,7 @@ Currently enabled forward monitors:
 - Frozen Indicators: 320 independent forward accounts across SPOT/SWAP, five symbols and four timeframes.
 - AI indicator candidates: 34 separate forward PAPER accounts, retaining their own frozen candidate rules.
 - Derivatives Filters: eight shared SWAP portfolios using delayed public 4H OKX Rubik statistics.
+- Trading Room AI: six-agent virtual decision system with public OKX, RSS news and Fear & Greed feeds.
 - Trading Room AI: six deterministic research roles, spot 1H signals, RSS/Fear & Greed filters, and separate baseline/stress PAPER accounts.
 
 Only families listed in `not_yet_live` below remain outside the forward cycle.
@@ -29,6 +30,7 @@ from .mfi_obv_live import run_live_cycle as run_mfi_obv
 from .ema_research_live import run_live_cycle as run_ema_research
 from .frozen_indicator_live import run_live_cycle as run_frozen_indicators
 from .derivatives_filters_live import run_live_cycle as run_derivatives_filters
+from .trading_room_ai_source import run_live_cycle as run_trading_room_ai
 from .trading_room_ai_live import run_live_cycle as run_trading_room_ai
 
 
