@@ -11,36 +11,6 @@
     "production_main_changes": false
   },
   "account_policy": "Every distinct strategy/version/parameter set and instrument/timeframe gets an isolated virtual account, state, history and report. Historical-only systems remain labelled historical until a reproducible forward execution adapter is audited.",
-  "exclusions": [
-    {
-      "id": "EMA200_ADX_4H",
-      "reason": "Direction, ADX parameters, entry/exit and risk rules missing."
-    },
-    {
-      "id": "XRP_SHORT_4H",
-      "reason": "Stop-loss anchor provisional/unverified."
-    },
-    {
-      "id": "SOL_SHORT_4H",
-      "reason": "Stop-loss anchor provisional/unverified."
-    },
-    {
-      "id": "BNB_LONG_4H",
-      "reason": "Stop-loss anchor provisional/unverified."
-    },
-    {
-      "id": "RSI70_BTC_SHORT_1H",
-      "reason": "Stop-loss anchor provisional/unverified."
-    },
-    {
-      "id": "RSI70_BNB_SHORT_1H",
-      "reason": "Stop-loss anchor provisional/unverified."
-    },
-    {
-      "id": "RSI70_XRP_SHORT_1H",
-      "reason": "Stop-loss anchor provisional/unverified."
-    }
-  ],
   "current_bot_strategies": [],
   "existing_forward_paper": [
     {
@@ -497,10 +467,11 @@
         }
       }
     ],
-    "execution_status": "CAUSAL_SIGNAL_ADAPTER_IMPLEMENTED_AND_TESTED; FORWARD_EXECUTION_PENDING",
+    "execution_status": "SIGNAL_AND_FORWARD_EXECUTION_ADAPTER_IMPLEMENTED_AND_UNIT_TESTED; ORCHESTRATION_PENDING",
     "detector_adapter_path": "research/unified_paper_simulator/chart_pattern_detector.py",
     "signal_adapter_path": "research/unified_paper_simulator/chart_patterns.py",
-    "execution_note": "Not yet connected to shared core. Source execution uses first public ticker quote after signal, 1-minute trigger candles, mark-price data for four candidates and trade-price data for double-bottom, funding accrual, baseline/stress slippage. Preserve this model before enabling paper account execution."
+    "execution_note": "Faithful pure-data adapter mirrors source first-post-signal ticker entry, 1m stop/target checks, adverse baseline/stress fills, funding, independent per-symbol state and unrealized PnL. Outer unified market-data orchestration remains pending.",
+    "execution_adapter_path": "research/unified_paper_simulator/chart_pattern_execution.py"
   },
   "six_strategy_historical": {
     "source_branch": "six-strategy-comparison",
@@ -854,7 +825,7 @@
     "latest_github_actions_run": 47039231061,
     "latest_result": "SUCCESS",
     "professional_adapter_unit_tests": 5,
-    "chart_patterns": "5 unit tests added; causal detector copied from chart-pattern-research; signal adapter only; execution remains disabled pending faithful 1m/ticker/funding adapter."
+    "chart_patterns": "5 signal-adapter tests and 6 forward-execution tests added; source detector and forward execution rules ported; 28 total unified tests pass."
   },
   "excluded_sources": [
     {
