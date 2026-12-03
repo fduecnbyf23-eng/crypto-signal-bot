@@ -34,10 +34,11 @@ class MfiObvLiveTests(unittest.TestCase):
                 live.load_state(path)
 
     def test_spot_uses_base_volume_and_swap_uses_underlying_volume(self):
-        row = {"ts": 1, "open": 100, "high": 101, "low": 99,
-               "close": 100, "volume": 2, "volume_currency": 3}
-        self.assertEqual(live._bars([row] * 120, "SPOT")[0]["v"], 2)
-        self.assertEqual(live._bars([row] * 120, "SWAP")[0]["v"], 3)
+        rows = [{"ts": i * 900000, "open": 100, "high": 101, "low": 99,
+                 "close": 100, "volume": 2, "volume_currency": 3}
+                for i in range(120)]
+        self.assertEqual(live._bars(rows, "SPOT")[0]["v"], 2)
+        self.assertEqual(live._bars(rows, "SWAP")[0]["v"], 3)
 
     def test_next_candle_entry_and_stop_first_ambiguous_exit(self):
         account = {
