@@ -97,7 +97,7 @@ def _close(account,account_id,symbol,pos,raw_exit,exit_ts,reason,funding):
         "exit_reason":reason,"gross_return_pct":gross*100,
         "fees_and_slippage_pct":costs*100,"funding_cost_pct":funding_pnl*100,
         "net_return_pct":net*100,"net_R":net/risk if risk else 0,
-        "bars_held":max(1,(exit_ts-pos["entry_ts"])//INTERVAL),
+        "bars_held":max(1,(exit_ts-pos["entry_ts"])//INTERVAL+1),
         "estimated_net_pnl_usdt":pnl,"balance_after_usdt":account["balance"],
         "funding_settlements":nfund,"status":"CLOSED"})
     del account["open"][symbol]
@@ -164,7 +164,7 @@ def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_c
     marks={}
     for symbol in bt.SYMBOLS:
         bars=market[symbol]["bars"]
-        marks[symbol]=bars[-1]["c"]; marks[symbol+"|ts"]=bars[-1]["ts"]+INTERVAL
+        marks[symbol]=bars[-1]["c"]; marks[symbol+"|ts"]=bars[-1]["ts"]
 
     initialized=processed=0
     timeline=sorted({b["ts"] for x in market.values() for b in x["bars"]})
@@ -198,13 +198,14 @@ def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_c
                     tp=candle["h"]>=pos["target"] if d==1 else candle["l"]<=pos["target"]
                     if sl or tp:
                         raw=(min(candle["o"],pos["stop"]) if d==1 else max(candle["o"],pos["stop"])) if sl else pos["target"]
-                        _close(account,account_id,symbol,pos,raw,ts+INTERVAL,
+                        _close(account,account_id,symbol,pos,raw,ts,
                             "STOP_AND_TARGET_SAME_CANDLE_STOP_ASSUMED" if sl and tp else ("STOP" if sl else "TARGET"),fund)
                         exited_this_candle=True
                     else: continue
                 # The frozen batch engine never re-enters a symbol on the same candle it exits.
                 if exited_this_candle: continue
                 pending=account["pending"].get(symbol)
+                filled_now=False
                 if pending and int(pending["signal_ts"])+INTERVAL==ts and symbol not in account["open"]:
                     if int(account["daily_entries"].get(day,0))<15:
                         direction=pending["direction"]; entry=candle["o"]; risk=float(pending["atr"])*1.5
@@ -214,9 +215,21 @@ def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_c
                                 "signal_ts":pending["signal_ts"],"risk":risk,
                                 "stop":entry-d*risk,"target":entry+d*2*risk}
                             account["daily_entries"][day]=account["daily_entries"].get(day,0)+1
+                            filled_now=True
                     account["pending"].pop(symbol,None)
-                # Signal for next candle; family-specific filters are source rules.
-                if symbol not in account["open"] and symbol not in account["pending"]:
+                if filled_now:
+                    pos=account["open"][symbol]; d=1 if pos["direction"]=="LONG" else -1
+                    sl=candle["l"]<=pos["stop"] if d==1 else candle["h"]>=pos["stop"]
+                    tp=candle["h"]>=pos["target"] if d==1 else candle["l"]<=pos["target"]
+                    if sl or tp:
+                        raw=(min(candle["o"],pos["stop"]) if d==1 else max(candle["o"],pos["stop"])) if sl else pos["target"]
+                        _close(account,account_id,symbol,pos,raw,ts,
+                            "STOP_AND_TARGET_SAME_CANDLE_STOP_ASSUMED" if sl and tp else ("STOP" if sl else "TARGET"),
+                            funding_by_symbol[symbol])
+                        exited_this_candle=True
+                if exited_this_candle: continue
+                # Signal for next candle; the portfolio-wide source cap is applied before queuing.
+                if int(account["daily_entries"].get(day,0))<15 and symbol not in account["open"] and symbol not in account["pending"]:
                     sig=None
                     if account_id.startswith("LEGACY:"): sig=market[symbol]["legacy"].get(ts)
                     elif account_id.startswith("FILTER:"): sig=market[symbol]["filters"].get(ts)
