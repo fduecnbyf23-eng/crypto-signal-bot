@@ -221,6 +221,7 @@ def send_telegram(message):
         result = json.loads(response.read().decode("utf-8"))
     if not result.get("ok"):
         raise RuntimeError("Telegram did not accept the message")
+    print("UT Bot Telegram sendMessage OK:", result.get("result", {}).get("message_id"))
     return True
 
 
@@ -240,15 +241,26 @@ def expiry_is_due(now_ms, expiry_ts):
 
 
 def notify_pending_signal(state):
-    now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
-    for candidate in state.get("pending_entries", []):
-        if candidate.get("signal_notified", False):
-            continue
-        window_status, _ = classify_entry_window(
-            int(candidate["expected_entry_bar"]), now_ms
+    """Send queued signal alerts even when the PAPER entry window has expired."""
+    queue = state.setdefault("pending_signal_notifications", [])
+    pending = state.setdefault("pending_entries", [])
+    known = {
+        signal_key(item["symbol"], item["signal_bar"], item["direction"])
+        for item in queue
+    }
+    for candidate in pending:
+        key = signal_key(candidate["symbol"], candidate["signal_bar"], candidate["direction"])
+        if key not in known and not candidate.get("signal_notified", False):
+            queue.append(dict(candidate))
+            known.add(key)
+
+    remaining = []
+    for candidate in queue:
+        key = signal_key(candidate["symbol"], candidate["signal_bar"], candidate["direction"])
+        entry_ts = int(candidate["expected_entry_bar"])
+        window_status, delay_sec = classify_entry_window(
+            entry_ts, int(datetime.now(timezone.utc).timestamp() * 1000)
         )
-        if window_status == "MISSED":
-            continue
         message = (
             "📡 НОВЫЙ СИГНАЛ — EMA 200 + UT Bot\\n"
             + candidate["symbol"] + "\\n"
@@ -257,15 +269,21 @@ def notify_pending_signal(state):
             + "RSI(14): " + format(candidate["rsi14"], ".2f") + "\\n"
             + "Тело/ATR: " + format(candidate["body_atr"], ".3f") + "\\n"
             + "Закрытие сигнальной свечи: " + format(candidate["signal_close"], ".8f") + "\\n"
-            + "Время сигнала: " + utc_text(candidate["signal_bar"]) + "\\n"
-            + "Плановый виртуальный вход: " + utc_text(candidate["expected_entry_bar"]) + "\\n"
+            + "Плановый виртуальный вход: " + utc_text(entry_ts) + "\\n"
+            + "Статус входа: " + window_status + "\\n"
             + "Экспирация: 10 минут. Только сигналы; реальные ордера не открываются."
         )
         try:
             if send_telegram(message):
-                candidate["signal_notified"] = True
+                for item in pending:
+                    if signal_key(item["symbol"], item["signal_bar"], item["direction"]) == key:
+                        item["signal_notified"] = True
+            else:
+                remaining.append(candidate)
         except Exception as error:
             print(candidate["symbol"], "Telegram signal notification failed:", error)
+            remaining.append(candidate)
+    state["pending_signal_notifications"] = remaining
 
 
 def resolve_expired_trades(history, candles_by_symbol, now_ms):
@@ -371,25 +389,8 @@ def accept_best_candidate(candidates, state, history, candles_by_symbol, now_ms)
     if has_active_trade(state, history) or not candidates:
         return
     candidates.sort(key=candidate_sort_key)
-    chosen = candidates[0]
+    chosen = dict(candidates[0])
     state["pending_entries"] = [chosen]
-    message = (
-        "📡 НОВЫЙ СИГНАЛ — EMA 200 + UT Bot\n"
-        + chosen["symbol"] + "\n"
-        + "Направление: " + chosen["direction"] + "\n"
-        + "EMA 200: " + format(chosen["ema200"], ".8f") + "\n"
-        + "RSI(14): " + format(chosen["rsi14"], ".2f") + "\n"
-        + "Тело/ATR: " + format(chosen["body_atr"], ".3f") + "\n"
-        + "Закрытие сигнальной свечи: " + format(chosen["signal_close"], ".8f") + "\n"
-        + "Время сигнала: " + utc_text(chosen["signal_bar"]) + "\n"
-        + "Плановый виртуальный вход: " + utc_text(chosen["expected_entry_bar"]) + "\n"
-        + "Экспирация: 10 минут. Только сигналы; реальные ордера не открываются."
-    )
-    try:
-        if send_telegram(message):
-            chosen["signal_notified"] = True
-    except Exception as error:
-        print(chosen["symbol"], "Telegram signal notification failed:", error)
 
 
 def materialize_pending_entry(state, history, candles_by_symbol, now_ms):
@@ -549,6 +550,18 @@ def main():
             candidates.append(candidate)
 
     # All symbols are scanned before selecting one best candidate.
+    # Queue and send every newly detected signal, regardless of open PAPER positions.
+    notification_keys = {
+        signal_key(item["symbol"], item["signal_bar"], item["direction"])
+        for item in state.setdefault("pending_signal_notifications", [])
+    }
+    for candidate in candidates:
+        key = signal_key(candidate["symbol"], candidate["signal_bar"], candidate["direction"])
+        if key not in notification_keys:
+            state["pending_signal_notifications"].append(dict(candidate))
+            notification_keys.add(key)
+    notify_pending_signal(state)
+
     if not has_active_trade(state, history):
         accept_best_candidate(candidates, state, history, candles_by_symbol, now_ms)
         materialize_pending_entry(
