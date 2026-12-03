@@ -53,10 +53,10 @@ def _account(family,variant,segment,trades):
         "profit_factor":round(gp/gl,6) if gl else ("INF" if gp else None),
         "max_drawdown_usdt":round(dd,10),"trades":out}
 
-def _legacy_data(symbol,bars,h1,h4,funding):
+def _legacy_data(symbol,bars,h1,h4,funding,include_last=False):
     c1,e1=bt.higher_lookup(h1,3600000); c4,e4=bt.higher_lookup(h4,14400000)
     adx=bt.adx_series(bars); hist=[]; signals={}
-    for i in range(99,len(bars)-1):
+    for i in range(99,len(bars) if include_last else len(bars)-1):
         ind=bt.indicators(bars,i)
         if ind:
             sig=bt.make_signal(bars,i,ind,adx,h1,h4,e1,e4,c1,c4,hist)
