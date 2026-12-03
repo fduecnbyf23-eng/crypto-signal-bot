@@ -12,6 +12,8 @@ on:
       - 'research/unified_paper_simulator/professional_live.py'
       - 'research/unified_paper_simulator/chart_pattern_runner.py'
       - 'research/unified_paper_simulator/chart_pattern_execution.py'
+      - 'research/unified_paper_simulator/six_strategy_live.py'
+      - 'research/unified_paper_simulator/six_strategy_source.py'
       - 'research/unified_paper_simulator/okx_public_data.py'
 
 permissions:
