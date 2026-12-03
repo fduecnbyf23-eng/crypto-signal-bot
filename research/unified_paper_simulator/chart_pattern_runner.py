@@ -90,7 +90,7 @@ def save_json(path,obj):
     folder=os.path.dirname(path)
     if folder: os.makedirs(folder,exist_ok=True)
     tmp=path+".tmp"
-    with open(tmp,"w",encoding="utf-8") as h: json.dump(obj,h,ensure_ascii=False,indent=2,allow_nan=False); h.write("\\n")
+    with open(tmp,"w",encoding="utf-8") as h: json.dump(obj,h,ensure_ascii=False,indent=2,allow_nan=False); h.write("\n")
     os.replace(tmp,path)
 
 def main():
