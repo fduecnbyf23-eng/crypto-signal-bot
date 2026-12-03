@@ -1,0 +1,89 @@
+"""Single entry point for the unified real-time PAPER simulator.
+
+Currently enabled forward monitors:
+- Chart Pattern: five recovered candidates, two cost scenarios.
+- EMA/MACD SHORT 4H: BTC and ETH.
+- Professional: 30 accounts (Donchian Ensemble, Turtle Style, Holy Grail).
+
+Historical batch families are intentionally not replayed here. Their incremental
+adapters must be audited and added before they are enabled in the live cycle.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from datetime import datetime, timezone
+
+from .chart_pattern_runner import run_chart_pattern_forward, save_json
+from .ema_macd_live import run_live_cycle as run_ema_macd
+from .professional_live import run_live_cycle as run_professional
+
+
+def run_unified_live_cycle(state_dir: str = "runtime_state",
+                           report_path: str = "reports/unified_live_report.json") -> dict:
+    os.makedirs(state_dir, exist_ok=True)
+    os.makedirs(os.path.dirname(report_path) or ".", exist_ok=True)
+
+    # Each family owns its own source-faithful state file and account boundaries.
+    chart = run_chart_pattern_forward(
+        state_path=os.path.join(state_dir, "chart_pattern_state.json")
+    )
+    chart_state = chart.pop("state")
+    save_json(os.path.join(state_dir, "chart_pattern_state.json"), chart_state)
+
+    ema = run_ema_macd(os.path.join(state_dir, "ema_macd_state.json"))
+    professional = run_professional(os.path.join(state_dir, "professional_state.json"))
+
+    families = {
+        "chart_patterns": chart,
+        "ema_macd_short_4h": ema,
+        "professional": professional,
+    }
+    report = {
+        "schema_version": 1,
+        "mode": "PAPER_ONLY_NO_ORDERS",
+        "generated_utc": datetime.now(timezone.utc).isoformat(),
+        "execution": "LIVE_PUBLIC_OKX_DATA_INCREMENTAL",
+        "active_families": list(families),
+        "families": families,
+        "not_yet_live": [
+            "six_strategy",
+            "mfi_obv",
+            "ema_research",
+            "frozen_indicators",
+            "legacy_ema_volume_bollinger",
+            "derivatives_filters",
+            "trading_room_ai",
+        ],
+        "safety": {
+            "real_orders": False,
+            "private_exchange_credentials": False,
+            "telegram": False,
+            "source_branch": "unified-paper-simulator",
+        },
+    }
+    temporary = report_path + ".tmp"
+    with open(temporary, "w", encoding="utf-8") as handle:
+        json.dump(report, handle, ensure_ascii=False, indent=2, allow_nan=False)
+        handle.write("\\n")
+    os.replace(temporary, report_path)
+    return report
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run one unified live PAPER cycle")
+    parser.add_argument("--state-dir", default="runtime_state")
+    parser.add_argument("--report", default="reports/unified_live_report.json")
+    args = parser.parse_args()
+    report = run_unified_live_cycle(args.state_dir, args.report)
+    print(json.dumps({
+        "status": "SUCCESS",
+        "mode": report["mode"],
+        "active_families": report["active_families"],
+        "report": args.report,
+    }, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
