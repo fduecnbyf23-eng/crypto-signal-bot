@@ -16,14 +16,14 @@ class EmaMacdRunnerTests(unittest.TestCase):
 
     def test_short_funding_is_received_on_positive_rate(self):
         pos = {"entry_ts": 0, "last_funding_time": 0, "funding_usdt": 0.0}
-        runner._apply_funding(pos, [{"ts": 8 * 60 * 60 * 1000, "rate": 0.001}],
+        runner._apply_funding(pos, [{"ts": 0, "rate": 0.0}, {"ts": 8 * 60 * 60 * 1000, "rate": 0.001}],
                               8 * 60 * 60 * 1000, "BTC-USDT-SWAP")
         self.assertAlmostEqual(pos["funding_usdt"], 0.01)
 
     def test_missing_expected_funding_fails_closed(self):
         pos = {"entry_ts": 0, "last_funding_time": 0, "funding_usdt": 0.0}
         with self.assertRaisesRegex(RuntimeError, "Missing expected"):
-            runner._apply_funding(pos, [], 8 * 60 * 60 * 1000, "BTC-USDT-SWAP")
+            runner._apply_funding(pos, [{"ts": 0, "rate": 0.0}], 8 * 60 * 60 * 1000, "BTC-USDT-SWAP")
 
     def test_exit_uses_source_fixed_notional_fee(self):
         state = {"balance_usdt": 1000.0, "realized_pnl_usdt": 0.0}
