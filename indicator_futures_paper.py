@@ -437,8 +437,11 @@ def run(send_message):
 
     yesterday = (now.date() - timedelta(days=1)).isoformat()
     if state.get("last_reported_day") != yesterday:
-        send_message(_daily_report(history, yesterday))
-        state["last_reported_day"] = yesterday
+        report_result = send_message(_daily_report(history, yesterday))
+        if isinstance(report_result, dict) and report_result.get("ok"):
+            state["last_reported_day"] = yesterday
+        else:
+            print("Indicator Futures daily report was not confirmed by Telegram; will retry next run.")
 
     open_count = sum(1 for t in history if t.get("status") == "PENDING")
     open_symbols = {
