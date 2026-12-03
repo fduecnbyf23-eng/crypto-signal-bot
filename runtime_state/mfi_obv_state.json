@@ -111,7 +111,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796281200000
+      "cursor": 1796282100000
     },
     "SPOT|ETH-USDT|15m|MFI": {
       "market": "SPOT",
@@ -122,7 +122,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796281200000
+      "cursor": 1796282100000
     },
     "SPOT|ETH-USDT|15m|OBV": {
       "market": "SPOT",
@@ -133,7 +133,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796281200000
+      "cursor": 1796282100000
     },
     "SPOT|ETH-USDT|1H|BASELINE": {
       "market": "SPOT",
@@ -309,7 +309,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796281200000
+      "cursor": 1796282100000
     },
     "SPOT|BNB-USDT|15m|MFI": {
       "market": "SPOT",
@@ -320,7 +320,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796281200000
+      "cursor": 1796282100000
     },
     "SPOT|BNB-USDT|15m|OBV": {
       "market": "SPOT",
@@ -331,7 +331,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796281200000
+      "cursor": 1796282100000
     },
     "SPOT|BNB-USDT|1H|BASELINE": {
       "market": "SPOT",
