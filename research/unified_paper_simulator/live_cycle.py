@@ -20,6 +20,7 @@ from .ema_macd_live import run_live_cycle as run_ema_macd
 from .professional_live import run_live_cycle as run_professional
 from .six_strategy_live import run_live_cycle as run_six_strategy
 from .mfi_obv_live import run_live_cycle as run_mfi_obv
+from .ema_research_live import run_live_cycle as run_ema_research
 
 
 def run_unified_live_cycle(state_dir: str = "runtime_state",
@@ -38,6 +39,7 @@ def run_unified_live_cycle(state_dir: str = "runtime_state",
     professional = run_professional(os.path.join(state_dir, "professional_state.json"))
     six_strategy = run_six_strategy(os.path.join(state_dir, "six_strategy_state.json"))
     mfi_obv = run_mfi_obv(os.path.join(state_dir, "mfi_obv_state.json"))
+    ema_research = run_ema_research(os.path.join(state_dir, "ema_research_state.json"))
 
     families = {
         "chart_patterns": chart,
@@ -45,6 +47,7 @@ def run_unified_live_cycle(state_dir: str = "runtime_state",
         "professional": professional,
         "six_strategy": six_strategy,
         "mfi_obv": mfi_obv,
+        "ema_research": ema_research,
     }
     report = {
         "schema_version": 1,
@@ -54,7 +57,6 @@ def run_unified_live_cycle(state_dir: str = "runtime_state",
         "active_families": list(families),
         "families": families,
         "not_yet_live": [
-            "ema_research",
             "frozen_indicators",
             "legacy_ema_volume_bollinger",
             "derivatives_filters",
