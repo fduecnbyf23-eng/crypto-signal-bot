@@ -196,3 +196,5 @@ These three production strategies remain in the Telegram bot only. Their source 
 - JSON reports include full trade history, open trades, WIN/LOSS/DRAW, win rate, profit factor, balance, unrealized PnL estimate, equity estimate, and funding validity.
 - Added 5 runner tests. GitHub Actions run 47045367733 passed all 58 tests.
 - This is the first connected end-to-end batch for frozen-indicator families only. It has not yet been run against live public OKX data. Six-strategy, professional, chart-pattern, derivatives, EMA filter, MFI/OBV and Trading Room AI source engines still need their own faithful runner integrations; no single all-family run is ready yet.
+
+- Added manual workflow `.github/workflows/unified-paper-historical-run.yml`: choose UTC date range, symbols, markets, timeframes and frozen indicator IDs; the report is uploaded as a 30-day GitHub Actions artifact. It runs only on `unified-paper-simulator`, uses public market data and no secrets.
