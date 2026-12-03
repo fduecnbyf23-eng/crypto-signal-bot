@@ -534,7 +534,8 @@
     ],
     "execution_status": "EXACT_SOURCE_AND_HISTORICAL_EXECUTION_ENGINE_COPIED; FORWARD_DATA_ORCHESTRATION_PENDING",
     "execution_source_path": "research/unified_paper_simulator/six_strategy_source.py",
-    "note": "Verbatim source preserves all six signal definitions, indicator calculations, entry-next-open behavior, ATR stop/target logic, channel/momentum/rank exits, stop-first candle handling, fee/slippage, funding, 15/day cap, and isolated per-strategy historical replay."
+    "note": "Verbatim source preserves all six signal definitions, indicator calculations, entry-next-open behavior, ATR stop/target logic, channel/momentum/rank exits, stop-first candle handling, fee/slippage, funding, 15/day cap, and isolated per-strategy historical replay.",
+    "tests": "7 source-rule and exit tests; full unified suite 36 tests passing."
   },
   "ai_candidate_registry": {
     "source_branch": "ai-adaptive-strategy-research",
@@ -823,8 +824,8 @@
   "adapter_test_summary": {
     "ema_macd_short_4h": 3,
     "professional_strategy_families": 3,
-    "total_adapter_and_core_tests": 28,
-    "latest_github_actions_run": 47041388443,
+    "total_adapter_and_core_tests": 36,
+    "latest_github_actions_run": 47041944560,
     "latest_result": "SUCCESS",
     "professional_adapter_unit_tests": 5,
     "chart_patterns": "5 signal-adapter tests and 6 forward-execution tests added; source detector and forward execution rules ported; 28 total unified tests pass."
