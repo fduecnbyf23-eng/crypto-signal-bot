@@ -263,15 +263,15 @@ def notify_pending_signal(state):
             entry_ts, int(datetime.now(timezone.utc).timestamp() * 1000)
         )
         message = (
-            "📡 НОВЫЙ СИГНАЛ — EMA 200 + UT Bot\\n"
-            + candidate["symbol"] + "\\n"
-            + "Направление: " + candidate["direction"] + "\\n"
-            + "EMA 200: " + format(candidate["ema200"], ".8f") + "\\n"
-            + "RSI(14): " + format(candidate["rsi14"], ".2f") + "\\n"
-            + "Тело/ATR: " + format(candidate["body_atr"], ".3f") + "\\n"
-            + "Закрытие сигнальной свечи: " + format(candidate["signal_close"], ".8f") + "\\n"
-            + "Плановый виртуальный вход: " + utc_text(entry_ts) + "\\n"
-            + "Статус входа: " + window_status + "\\n"
+            "📡 НОВЫЙ СИГНАЛ — EMA 200 + UT Bot\n"
+            + candidate["symbol"] + "\n"
+            + "Направление: " + candidate["direction"] + "\n"
+            + "EMA 200: " + format(candidate["ema200"], ".8f") + "\n"
+            + "RSI(14): " + format(candidate["rsi14"], ".2f") + "\n"
+            + "Тело/ATR: " + format(candidate["body_atr"], ".3f") + "\n"
+            + "Закрытие сигнальной свечи: " + format(candidate["signal_close"], ".8f") + "\n"
+            + "Плановый виртуальный вход: " + utc_text(entry_ts) + "\n"
+            + "Статус входа: " + window_status + "\n"
             + "Экспирация: 10 минут. Только сигналы; реальные ордера не открываются."
         )
         try:
