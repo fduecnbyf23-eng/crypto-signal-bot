@@ -36,6 +36,21 @@ class MasterRunnerTests(unittest.TestCase):
         self.assertEqual(report["mode"], "PAPER_ONLY_NO_ORDERS")
         self.assertFalse(report["safety"]["real_orders"])
 
+    def test_single_account_report_is_included_in_master_totals(self):
+        def single_account(start, end):
+            return {
+                "mode": "PAPER_ONLY_NO_ORDERS",
+                "account_count": 1,
+                "account": {"closed_trades": 3, "wins": 2, "losses": 1, "draws": 0},
+            }
+        report = run_master_batch(
+            "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z",
+            families=("ema_macd",),
+            runner_overrides={"ema_macd": single_account},
+        )
+        self.assertEqual(report["combined_closed_trade_count"], 3)
+        self.assertEqual(report["combined_wins"], 2)
+
     def test_unknown_family_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "Unknown"):
             run_master_batch(
