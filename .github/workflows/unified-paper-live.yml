@@ -21,6 +21,9 @@ on:
       - 'research/unified_paper_simulator/legacy_15m_strategy_source.py'
       - 'research/unified_paper_simulator/ema_filter_study_source.py'
       - 'research/unified_paper_simulator/ema_volume_bollinger_source.py'
+      - 'research/unified_paper_simulator/frozen_indicator_live.py'
+      - 'research/unified_paper_simulator/frozen_indicator_engine.py'
+      - 'research/unified_paper_simulator/indicator_features.py'
       - 'research/unified_paper_simulator/okx_public_data.py'
 
 permissions:
