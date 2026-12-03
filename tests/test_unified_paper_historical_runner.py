@@ -49,9 +49,10 @@ class HistoricalRunnerTests(unittest.TestCase):
             strategies=("rsi_extreme",), candle_fetcher=fake_fetcher,
         )
         self.assertEqual(report["mode"], "PAPER_ONLY_NO_ORDERS")
-        self.assertEqual(report["account_count"], 1)
-        self.assertEqual(report["accounts"][0]["strategy_id"], "rsi_extreme")
-        self.assertEqual(report["accounts"][0]["starting_balance_usdt"], 1000)
+        self.assertEqual(report["account_count"], 2)  # base and source-defined RSI exit variants
+        self.assertEqual({x["exit_mode"] for x in report["accounts"]}, {"base", "rsi_extreme"})
+        self.assertTrue(all(x["strategy_id"] == "rsi_extreme" for x in report["accounts"]))
+        self.assertTrue(all(x["starting_balance_usdt"] == 1000 for x in report["accounts"]))
         self.assertEqual(calls[0][0], "BTC-USDT")
 
     def test_report_save_is_atomic_json(self):
