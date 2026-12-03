@@ -472,13 +472,13 @@ def run(send_message):
         if key in notified_keys:
             continue
         message = (
-            f"📡 СИГНАЛ — INDICATOR FUTURES V2.0: {trade['symbol']}\\n"
-            f"Направление: {trade['direction']}\\n"
-            f"Цена сигнальной свечи: {trade['signal_close']:.8f}\\n"
-            f"Вход: open следующей 15m свечи\\n"
-            f"RSI: {trade['rsi']:.2f} | ADX: {trade['adx']:.2f}\\n"
-            f"Статус входа: {trade.get('status')}\\n"
-            f"Позиция: {POSITION_NOTIONAL:.2f} USDT (виртуально)\\n"
+            f"📡 СИГНАЛ — INDICATOR FUTURES V2.0: {trade['symbol']}\n"
+            f"Направление: {trade['direction']}\n"
+            f"Цена сигнальной свечи: {trade['signal_close']:.8f}\n"
+            f"Вход: open следующей 15m свечи\n"
+            f"RSI: {trade['rsi']:.2f} | ADX: {trade['adx']:.2f}\n"
+            f"Статус входа: {trade.get('status')}\n"
+            f"Позиция: {POSITION_NOTIONAL:.2f} USDT (виртуально)\n"
             f"Только сигнал и виртуальный учёт. Реальные ордера не открываются."
         )
         try:
