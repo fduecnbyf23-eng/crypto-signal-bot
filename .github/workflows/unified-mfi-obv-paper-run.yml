@@ -1,0 +1,63 @@
+name: Unified PAPER MFI OBV Historical Run
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_utc:
+        description: 'Start date/time (ISO 8601 UTC), inclusive'
+        required: true
+        type: string
+        default: '2026-11-01T00:00:00Z'
+      end_utc:
+        description: 'End date/time (ISO 8601 UTC), exclusive'
+        required: true
+        type: string
+        default: '2026-12-03T00:00:00Z'
+      symbols:
+        description: 'Comma-separated spot symbol names, e.g. BTC-USDT,ETH-USDT'
+        required: true
+        type: string
+        default: 'BTC-USDT,ETH-USDT,SOL-USDT,BNB-USDT,XRP-USDT'
+      markets:
+        description: 'SPOT,SWAP or both'
+        required: true
+        type: string
+        default: 'SPOT,SWAP'
+      timeframes:
+        description: 'Comma-separated 15m,1H,4H'
+        required: true
+        type: string
+        default: '15m,1H,4H'
+
+permissions:
+  contents: read
+
+jobs:
+  mfi-obv-paper-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout unified simulator branch
+        uses: actions/checkout@v4
+        with:
+          ref: unified-paper-simulator
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run MFI and OBV PAPER study
+        run: |
+          python -m research.unified_paper_simulator.mfi_obv_runner \
+            --start-utc "${{ inputs.start_utc }}" \
+            --end-utc "${{ inputs.end_utc }}" \
+            --symbols "${{ inputs.symbols }}" \
+            --markets "${{ inputs.markets }}" \
+            --timeframes "${{ inputs.timeframes }}" \
+            --output reports/unified_mfi_obv_report.json
+      - name: Upload MFI OBV report
+        uses: actions/upload-artifact@v4
+        with:
+          name: unified-mfi-obv-paper-report
+          path: reports/unified_mfi_obv_report.json
+          if-no-files-found: error
+          retention-days: 30
