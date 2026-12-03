@@ -110,9 +110,13 @@
     "risk": 43.332857142857165,
     "rsi": 36.451821268954866,
     "ema200_4h": 1904.448382295247,
-    "status": "OPEN",
-    "realized_r": null,
+    "status": "WIN",
+    "realized_r": 1.9482125539841098,
     "paper_only": true,
-    "sample": "short_v2_ema200_4h"
+    "sample": "short_v2_ema200_4h",
+    "exit_ts": 1796288400000,
+    "exit_price": 1559.5942857142857,
+    "gross_r": 2.0,
+    "cost_r": 0.05178744601589026
   }
 ]
