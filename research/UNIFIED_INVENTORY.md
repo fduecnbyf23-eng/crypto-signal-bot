@@ -145,3 +145,9 @@ These three production strategies remain in the Telegram bot only. Their source 
 - Added `research/unified_paper_simulator/chart_pattern_execution.py`, reproducing first post-signal ticker entry, adverse fills, 1-minute stop/target handling, gap behavior, stop-first both-touched handling, funding accrual, isolated baseline/stress accounts, and floating PnL/equity.
 - Added six execution tests; full suite now reports 28 passing tests.
 - The five candidates' signal and execution logic are now recoverable. The unified outer data-fetch/orchestration layer is still pending and must supply correctly aligned public market data.
+
+
+## Six-family comparison source recovery (2026-12-03)
+- Copied `research/six_strategy_comparison.py` verbatim to `research/unified_paper_simulator/six_strategy_source.py`.
+- This preserves all six strategy families and their exact historical execution semantics, including indicator formulas, entry at next candle open, ATR stops/targets, channel/momentum/cross-sectional exits, gap-aware stop handling, stop-first ambiguous candles, fees, slippage, funding, and source daily entry cap.
+- Added six signal tests plus an exit-family test. These are not yet wired to live public-data orchestration or the unified account/report runner.
