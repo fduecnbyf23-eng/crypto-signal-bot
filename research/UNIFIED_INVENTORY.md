@@ -260,3 +260,7 @@ These three production strategies remain in the Telegram bot only. Their source 
 - Validation result: GitHub Actions test run `47048265352` succeeded; all 81 unit tests passed, including five new master-orchestrator tests. The master workflow itself has not yet been manually run against live OKX public data.
 
 - Added `research/unified_paper_simulator/ema_macd_runner.py`: the recovered EMA/MACD SHORT 4H BTC/ETH candidate now has a source-faithful public-data batch runner. It preserves the original shared 1,000 USDT portfolio across BTC and ETH, fixed 10 USDT positions, next-4H-open entry, signal-close-anchored 1.5 ATR stop, 2R target, stop-first ambiguity, fixed-notional fees and actual funding requirements. It is now included in the master runner as family `ema_macd`; regression tests are being validated.
+
+- Added `research/unified_paper_simulator/ema_macd_runner.py` and integrated it into the master family list as `ema_macd`. It preserves the original shared 1,000 USDT BTC/ETH portfolio, 10 USDT fixed notional per position, next-4H-open entry, signal-close-anchored 1.5 ATR stop, 2R target, stop-first ambiguity, fixed-notional fees and funding checks.
+- Updated master-runner regression suite: GitHub Actions run `47048584769` passed all 87 tests, including six EMA-MACD runner tests and five master-orchestrator tests.
+- Master workflow now defaults to all six completed historical families. Public-data master runs have started, but their results are still pending; unit tests alone do not establish that the full OKX replay succeeded.
