@@ -35,7 +35,7 @@ def rsi14(closes, i):
         return 100.0 if avg_gain else 50.0
     return 100.0 - 100.0 / (1.0 + avg_gain / avg_loss)
 
-def build_signals(bars, h1, h4):
+def build_signals(bars, h1, h4, include_last=False):
     closes = [b["c"] for b in bars]
     volumes = [b["v"] for b in bars]
     ema50 = bt.ema(closes, 50)
@@ -47,7 +47,7 @@ def build_signals(bars, h1, h4):
     atr_pct_history = []
     signals = {}
 
-    for i in range(99, len(bars)-1):
+    for i in range(99, len(bars) if include_last else len(bars)-1):
         ind = bt.indicators(bars, i)
         if not ind:
             continue
