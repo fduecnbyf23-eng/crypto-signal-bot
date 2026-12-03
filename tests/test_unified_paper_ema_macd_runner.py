@@ -53,7 +53,7 @@ class EmaMacdRunnerTests(unittest.TestCase):
                  "symbols": {"BTC-USDT-SWAP": {"position": None,
                  "pending_signal": None, "trades": []}}}
         with patch.object(runner, "ema_macd_short_4h_signal",
-                          side_effect=[None, signal, None]):
+                          side_effect=[signal, None]):
             runner._process_symbol(state, "BTC-USDT-SWAP", candles, [],
                                    interval, 3 * interval)
         trades = state["symbols"]["BTC-USDT-SWAP"]["trades"]
