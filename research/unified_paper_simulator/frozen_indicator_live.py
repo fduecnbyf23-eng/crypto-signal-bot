@@ -10,7 +10,7 @@ from .ai_indicator_adapters import AI_CANDIDATES, build_ai_features, candidate_s
 from .okx_public_data import fetch_latest_confirmed_candles, fetch_funding
 from .live_state import MODE
 
-VERSION=1
+VERSION=2
 WARMUP=300
 SYMBOLS=("BTC","ETH","SOL","BNB","XRP")
 MARKETS=("SPOT","SWAP")
@@ -62,20 +62,36 @@ AI_ACCOUNT_IDS=tuple(CANDIDATE_SCOPES)
 ALL_ACCOUNT_IDS=ACCOUNT_IDS+AI_ACCOUNT_IDS
 
 
+def _blank_account(key):
+    if key.startswith("AI|"):
+        scope=CANDIDATE_SCOPES[key]
+        market="SWAP"; symbol=scope["symbol"]; tf=scope["timeframe"]
+        strategy=scope["candidate"]; mode=scope["exit_mode"]
+    else:
+        market,symbol,tf,strategy,mode=key.split("|")
+    return {"market":market,"symbol":symbol,"timeframe":tf,"strategy":strategy,
+        "exit_mode":mode,"cursor":None,"position":None,"pending_entry":None,"trades":[]}
+
+
 def _fresh_state():
     return {"schema_version":VERSION,"mode":MODE,"strategy_id":"FROZEN_INDICATORS_FORWARD",
-        "accounts":{key:{"market":("SWAP" if key.startswith("AI|") else key.split("|")[0]),"symbol":(CANDIDATE_SCOPES[key]["symbol"] if key.startswith("AI|") else key.split("|")[1]),
-            "timeframe":(CANDIDATE_SCOPES[key]["timeframe"] if key.startswith("AI|") else key.split("|")[2]),"strategy":(CANDIDATE_SCOPES[key]["candidate"] if key.startswith("AI|") else key.split("|")[3]),"exit_mode":(CANDIDATE_SCOPES[key]["exit_mode"] if key.startswith("AI|") else key.split("|")[4]),
-            "cursor":None,"position":None,"pending_entry":None,"trades":[]} for key in ALL_ACCOUNT_IDS}}
+        "accounts":{key:_blank_account(key) for key in ALL_ACCOUNT_IDS}}
 
 
 def load_state(path):
     if not os.path.exists(path): return _fresh_state()
     with open(path,encoding="utf-8") as f: state=json.load(f)
-    if (state.get("schema_version")!=VERSION or state.get("mode")!=MODE
-        or state.get("strategy_id")!="FROZEN_INDICATORS_FORWARD"
-        or set(state.get("accounts",{}))!=set(ACCOUNT_IDS)):
-        raise ValueError("Frozen-indicator state mismatch; refusing reset")
+    if state.get("mode")!=MODE or state.get("strategy_id")!="FROZEN_INDICATORS_FORWARD":
+        raise ValueError("Frozen-indicator state identity mismatch; refusing reset")
+    keys=set(state.get("accounts",{}))
+    if state.get("schema_version")==1 and keys==set(ACCOUNT_IDS):
+        # Add the newly recovered AI candidate portfolios without resetting any
+        # of the 320 existing indicator-family accounts or their cursors/trades.
+        for key in AI_ACCOUNT_IDS:
+            state["accounts"][key]=_blank_account(key)
+        state["schema_version"]=VERSION
+    elif state.get("schema_version")!=VERSION or keys!=set(ALL_ACCOUNT_IDS):
+        raise ValueError("Frozen-indicator state schema mismatch; refusing reset")
     for key,a in state["accounts"].items():
         if not isinstance(a.get("trades"),list): raise ValueError("Invalid frozen-indicator account "+key)
     return state
@@ -255,6 +271,8 @@ def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_c
         funding[symbol]=_funding_context(funding_fetcher(symbol+"-USDT-SWAP",start,now))
     initialized=processed=0; reports={}
     for key,account in state["accounts"].items():
+        if key.startswith("AI|"):
+            continue
         market,symbol,tf,strategy,mode=key.split("|")
         bundle=data[(market,symbol,tf)]; rows=bundle["rows"]; features=bundle["features"]
         cursor=account.get("cursor")
