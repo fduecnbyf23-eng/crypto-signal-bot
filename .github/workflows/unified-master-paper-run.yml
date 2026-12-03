@@ -21,7 +21,7 @@ on:
         type: string
         default: "2026-12-03T00:00:00Z"
       families:
-        description: "Completed families: frozen_indicators,six_strategy,professional,mfi_obv,ema_research"
+        description: "Completed families: frozen_indicators,six_strategy,professional,mfi_obv,ema_research,ema_macd"
         required: true
         type: string
         default: "frozen_indicators,six_strategy,professional,mfi_obv,ema_research"
