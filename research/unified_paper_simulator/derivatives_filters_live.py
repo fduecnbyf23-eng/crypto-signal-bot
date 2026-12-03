@@ -146,7 +146,7 @@ def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_c
         rows4=candle_fetcher(instrument,"4H",price_type="trade",limit=WARMUP)
         bars=_bars(rows15); h1=_bars_higher(rows1,3600000); h4=_bars_higher(rows4,14400000)
         metrics=metrics_fetcher(instrument)
-        base=_legacy_data(symbol,bars,h1,h4,[])
+        base=_legacy_data(symbol,bars,h1,h4,[],include_last=True)
         signals={}
         for ts,sig in base["signals"].items():
             joined=source.get_features(metrics,int(ts)+INTERVAL,sig["direction"])
