@@ -1,0 +1,45 @@
+name: Unified PAPER Professional Strategies Run
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_utc:
+        description: 'Start date/time (ISO 8601 UTC), inclusive'
+        required: true
+        type: string
+        default: '2026-11-01T00:00:00Z'
+      end_utc:
+        description: 'End date/time (ISO 8601 UTC), exclusive'
+        required: true
+        type: string
+        default: '2026-12-03T00:00:00Z'
+
+permissions:
+  contents: read
+
+jobs:
+  professional-paper-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout unified simulator branch
+        uses: actions/checkout@v4
+        with:
+          ref: unified-paper-simulator
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run professional PAPER strategies
+        run: |
+          python -m research.unified_paper_simulator.professional_runner \
+            --start-utc "${{ inputs.start_utc }}" \
+            --end-utc "${{ inputs.end_utc }}" \
+            --output reports/unified_professional_report.json
+      - name: Upload professional report
+        uses: actions/upload-artifact@v4
+        with:
+          name: unified-professional-paper-report
+          path: reports/unified_professional_report.json
+          if-no-files-found: error
+          retention-days: 30
