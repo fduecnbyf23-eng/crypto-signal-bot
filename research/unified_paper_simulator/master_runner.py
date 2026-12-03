@@ -41,11 +41,12 @@ def _validate_dates(start_utc: str, end_utc: str) -> None:
 
 
 def _accounts(report: dict) -> list[dict]:
-    rows = report.get("accounts", [])
-    if isinstance(rows, dict):
-        return list(rows.values())
-    if isinstance(rows, list):
-        return rows
+    if "accounts" in report:
+        rows = report["accounts"]
+        if isinstance(rows, dict):
+            return list(rows.values())
+        if isinstance(rows, list):
+            return rows
     account = report.get("account")
     if isinstance(account, dict):
         return [account]
