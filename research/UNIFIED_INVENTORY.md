@@ -44,9 +44,7 @@ Safety: paper-only. No exchange order endpoints, API keys, or live execution are
 - EMA/MACD short paper simulator: `research/ema_macd_paper_simulator.py`
 - Recovered 4H paper simulator: `research/recovered_4h_paper_simulator.py`
 - RSI70 short 1H paper simulator: `research/rsi70_short_1h_paper_simulator.py`
-- Indicator Futures V2: `indicator_futures_paper.py`
-- UT Bot + EMA200: `research/utbot_ema200_paper.py`
-- Chart-pattern paper monitor / V2: `chart_pattern_paper.py` and chart-pattern research simulator(s)
+- Frozen chart-pattern research candidates: `chart-pattern-research/research/chart_pattern_paper_simulator.py` (distinct research project; not the active Telegram bot strategy)
 - Trading Room AI: `research/trading_room_ai.py`
 - Professional strategy paper simulator: `research/professional_strategies_paper_simulator.py`
 
@@ -129,3 +127,17 @@ Scope: remove these configurations from the new unified simulator's inclusion/re
 - Latest GitHub Actions run `47039231061`: all 17 core/adapter tests passed.
 - No old simulator or workflow has been deleted. Remaining strategy adapters and the live-data orchestration runner are still pending.
 - The seven user-excluded configurations remain excluded from the new manifest.
+
+
+## Active Telegram bot strategies — explicitly outside this simulator (2026-12-03)
+- `CHART_PATTERN_V2` — active strategy in `main`; do not migrate.
+- `INDICATOR_FUTURES_V2` — active strategy in `main`; do not migrate.
+- `UTBOT_EMA200` — active strategy in `main`; do not migrate.
+These three production strategies remain in the Telegram bot only. Their source files, workflows, settings, histories, and `main` branch must not be changed as part of unified research simulator work.
+
+## Current migration boundary
+- Forward adapter implemented: `EMA_MACD_SHORT_4H_BTC_ETH`.
+- Signal adapters implemented and unit-tested: `DONCHIAN_ENSEMBLE`, `TURTLE_STYLE`, `HOLY_GRAIL`; 30 isolated account configurations still need unified orchestration and state/report parity.
+- Frozen chart-pattern research candidates: source recovered, adapter pending because the original forward monitor uses a separate mark/trade-price plus 1-minute trigger execution model.
+- Six-strategy comparison and AI adaptive candidate registry: rules/statuses inventoried; still historical/research-only pending source-complete replay or forward adapters.
+- No legacy simulator runner or workflow has been removed. No old state/history has been overwritten.
