@@ -28,6 +28,8 @@ on:
       - 'research/unified_paper_simulator/derivatives_filters_live.py'
       - 'research/unified_paper_simulator/derivatives_filters_source.py'
       - 'research/unified_paper_simulator/okx_derivatives_public.py'
+      - 'research/unified_paper_simulator/trading_room_ai_live.py'
+      - 'research/unified_paper_simulator/trading_room_ai_source.py'
       - 'research/unified_paper_simulator/okx_public_data.py'
 
 permissions:
