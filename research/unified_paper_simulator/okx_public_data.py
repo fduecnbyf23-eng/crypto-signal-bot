@@ -190,3 +190,46 @@ def fetch_ticker(instrument: str, *, price_type: str = "trade",
     if price <= 0 or ts <= 0 or not __import__("math").isfinite(price):
         raise OKXPublicDataError("Invalid public ticker quote")
     return {"instrument": instrument, "price": price, "ts": ts, "price_type": price_type}
+
+
+def fetch_latest_confirmed_candles(instrument: str, bar: str, *,
+                                   price_type: str = "trade", limit: int = 100,
+                                   opener: Callable = urllib.request.urlopen) -> list[dict]:
+    """Fetch the latest confirmed candles from OKX's current-candles endpoint.
+
+    The current, still-forming candle is discarded. Returned candles are oldest
+    first so callers can process them incrementally using a persisted cursor.
+    """
+    if not instrument:
+        raise ValueError("instrument is required")
+    if price_type not in ("trade", "mark"):
+        raise ValueError("price_type must be 'trade' or 'mark'")
+    if not 1 <= limit <= MAX_PAGE:
+        raise ValueError("limit must be between 1 and 100")
+    if price_type == "mark":
+        # OKX exposes mark-price candle history separately; do not silently
+        # substitute trade-price candles for a mark-price strategy.
+        raise ValueError("latest mark-price candles are not supported by this endpoint")
+    payload = _request_json("/api/v5/market/candles", {
+        "instId": instrument, "bar": bar, "limit": limit
+    }, opener=opener)
+    raw_rows = payload.get("data") or []
+    rows = []
+    for raw in raw_rows:
+        item = _normalize_candle(raw, instrument, bar, "trade")
+        if item["confirm"]:
+            rows.append(item)
+    rows.sort(key=lambda x: x["ts"])
+    # Duplicate timestamps are a provider/data-integrity failure, not a reason
+    # to silently choose one row.
+    timestamps = [x["ts"] for x in rows]
+    if len(timestamps) != len(set(timestamps)):
+        raise OKXPublicDataError("Duplicate timestamps in latest candle response")
+    interval = _bar_ms(bar)
+    for left, right in zip(rows, rows[1:]):
+        if right["ts"] - left["ts"] != interval:
+            raise OKXPublicDataError(
+                f"Candle gap in latest response for {instrument} {bar}: "
+                f"{left['ts']} -> {right['ts']}"
+            )
+    return rows
