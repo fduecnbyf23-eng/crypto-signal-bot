@@ -810,9 +810,21 @@
         "paper_eligible": false
       }
     ],
-    "execution_status": "10_FROZEN_SIGNAL_FAMILIES_AND_HISTORICAL_EXECUTION_RULES_RECOVERED; RESEARCH_ONLY; PAPER_PROMOTION_REQUIRES_VALIDATION_AND_EXPLICIT_APPROVAL",
+    "execution_status": "SOURCE_AND_SIGNAL_ADAPTERS_RECOVERED; ALL_COMPLETE_FROZEN_FAMILIES_INCLUDED_FOR_NEW_SIMULATOR_TESTING; ACCOUNT_ORCHESTRATION_PENDING",
     "paper_eligible_candidates": [],
-    "note": "Frozen families: EMA20 bounce, RSI extreme reversal, RSI divergence, VPVR value-area bounce, Bollinger squeeze breakout, MACD cross, UTC VWAP bounce, EMA+MACD, RSI+volume, VWAP+EMA. Exact feature definitions, allowed timeframes, next-candle entry, 1.5 ATR stop/2R base exit, RSI-extreme alternate exit, fees/slippage/funding, isolated market/symbol/timeframe runs, and holdout rules are specified in the source research plan and implemented by its feature builder/backtest engine. This is historical research source, not a forward paper account configuration. Rejected/inconclusive candidates remain research-only."
+    "note": "Historical rejection/inconclusive labels are evidence only and do not block new-simulator testing. All complete frozen rules are included. No live or production approval is implied.",
+    "simulator_test_scope": [
+      "EMA20_BOUNCE",
+      "RSI_EXTREME_REVERSAL",
+      "RSI_DIVERGENCE",
+      "VPVR_VALUE_AREA_BOUNCE",
+      "BOLLINGER_SQUEEZE_BREAKOUT",
+      "MACD_CROSS",
+      "UTC_VWAP_BOUNCE",
+      "EMA_MACD",
+      "RSI_VOLUME",
+      "VWAP_EMA"
+    ]
   },
   "composite_systems": [
     {
@@ -821,7 +833,9 @@
       "source_path": "research/trading_room_ai.py",
       "status": "COMPOSITE_SYSTEM_REQUIRES_EXTERNAL_NEWS_AND_FEAR_GREED_DATA",
       "technical_rules": "EMA50, MACD12/26/9, RSI14, ATR14; bullish price>EMA50/MACD>signal/RSI48-68; bearish inverse RSI32-52; scoring, skeptic/chief gate, risk plan and time-machine bootstrap",
-      "execution_status": "SOURCE_AUDITED_PENDING_DEPENDENCY_REPLAY"
+      "execution_status": "SOURCE_AND_EXISTING_TESTS_RECOVERED; INCLUDE_AS_ONE_COMPOSITE_CANDIDATE; UNIFIED_ACCOUNT_ADAPTER_PENDING",
+      "included_for_unified_simulator_testing": true,
+      "missing_data_policy": "Preserve source behavior when news/Fear&Greed feeds are unavailable; do not silently remove sentiment agents or invent values. External inputs must be supplied or reported missing."
     }
   ],
   "shared_engine": {
