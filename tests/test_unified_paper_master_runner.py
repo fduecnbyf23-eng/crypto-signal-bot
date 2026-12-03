@@ -30,9 +30,9 @@ class MasterRunnerTests(unittest.TestCase):
         )
         self.assertEqual([x[0] for x in calls], list(DEFAULT_FAMILIES))
         self.assertTrue(all(x[1:] == calls[0][1:] for x in calls))
-        self.assertEqual(report["combined_closed_trade_count"], 10)
-        self.assertEqual(report["combined_wins"], 5)
-        self.assertEqual(report["combined_losses"], 5)
+        self.assertEqual(report["combined_closed_trade_count"], 12)
+        self.assertEqual(report["combined_wins"], 6)
+        self.assertEqual(report["combined_losses"], 6)
         self.assertEqual(report["mode"], "PAPER_ONLY_NO_ORDERS")
         self.assertFalse(report["safety"]["real_orders"])
 
