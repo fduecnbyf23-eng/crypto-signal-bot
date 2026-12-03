@@ -71,20 +71,12 @@ def _to_source_rows(rows: list[dict]) -> list[list[str]]:
 
 def _funding_for_symbol(symbol: str, state: dict, now_ms: int,
                         funding_fetcher: Callable) -> list[dict]:
-    open_positions = []
-    for account_id, account in state["accounts"].items():
-        if account_id.split("_")[-2] == symbol.split("-")[0] and account.get("position"):
-            pos = account["position"]
-            open_positions.append(int(pos.get("last_funding_time", pos["entry_ts"])))
-    # If there is no open position, funding is not needed to initialize or
-    # calculate a signal. For open positions, request the full missing interval.
-    if not open_positions:
-        return []
-    start = max(0, min(open_positions) - 1)
+    # Funding is fetched even before an entry exists: a newly opened position
+    # in this cycle may span a settlement before the next invocation.
+    start = max(0, now_ms - max(source.TFS.values()) * WARMUP_CANDLES)
     records = funding_fetcher(symbol, start, now_ms)
     return [{"fundingTime": int(x["ts"]), "fundingRate": str(x["rate"])}
             for x in records]
-
 
 def run_live_cycle(state_path: str, *,
                    candle_fetcher: Callable = fetch_latest_confirmed_candles,
