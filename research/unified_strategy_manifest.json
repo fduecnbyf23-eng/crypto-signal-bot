@@ -1,0 +1,938 @@
+{
+  "manifest_version": 1,
+  "updated_utc": "2026-12-03",
+  "target_branch": "unified-paper-simulator",
+  "mode": "PAPER_ONLY_NO_ORDERS",
+  "migration_status": "AUDIT_IN_PROGRESS_ENGINE_NOT_YET_BUILT",
+  "safety": {
+    "real_orders": false,
+    "exchange_private_credentials": false,
+    "telegram_notifications": false,
+    "production_main_changes": false
+  },
+  "account_policy": "Every distinct strategy/version/parameter set and instrument/timeframe gets an isolated virtual account, state, history and report. Historical-only systems remain labelled historical until a reproducible forward execution adapter is audited.",
+  "exclusions": [
+    {
+      "id": "EMA200_ADX_4H",
+      "reason": "Direction, ADX parameters, entry/exit and risk rules missing."
+    },
+    {
+      "id": "XRP_SHORT_4H",
+      "reason": "Stop-loss anchor provisional/unverified."
+    },
+    {
+      "id": "SOL_SHORT_4H",
+      "reason": "Stop-loss anchor provisional/unverified."
+    },
+    {
+      "id": "BNB_LONG_4H",
+      "reason": "Stop-loss anchor provisional/unverified."
+    },
+    {
+      "id": "RSI70_BTC_SHORT_1H",
+      "reason": "Stop-loss anchor provisional/unverified."
+    },
+    {
+      "id": "RSI70_BNB_SHORT_1H",
+      "reason": "Stop-loss anchor provisional/unverified."
+    },
+    {
+      "id": "RSI70_XRP_SHORT_1H",
+      "reason": "Stop-loss anchor provisional/unverified."
+    }
+  ],
+  "current_bot_strategies": [
+    {
+      "id": "CHART_PATTERN_V2",
+      "source_branch": "main",
+      "source_path": "chart_pattern_paper.py",
+      "source_sha": "9c0ad80e34b651eeead94151fcc78fea295e15b6",
+      "market": "OKX USDT-SWAP",
+      "symbols": [
+        "BTC",
+        "ETH",
+        "BNB",
+        "SOL",
+        "XRP"
+      ],
+      "timeframes": [
+        "1H",
+        "4H"
+      ],
+      "patterns": [
+        "ascending_wedge",
+        "rounding_top",
+        "double_top",
+        "triple_top"
+      ],
+      "direction": "SHORT",
+      "parameters": {
+        "max_open_trades": 2,
+        "candle_limit": 300,
+        "breakout_atr": 0.2,
+        "stop_atr": 0.4,
+        "min_rsi": 35,
+        "min_stop_pct": 0.007,
+        "ema_period": 200,
+        "rsi_period": 14,
+        "target_r": 2,
+        "entry_window_seconds": 60
+      },
+      "execution_status": "SOURCE_AUDITED_PENDING_ADAPTER"
+    },
+    {
+      "id": "INDICATOR_FUTURES_V2",
+      "source_branch": "main",
+      "source_path": "indicator_futures_paper.py",
+      "source_sha": "c9acbb9b6fa0912a27669aff07471b209daadc81",
+      "market": "OKX USDT-SWAP",
+      "symbols": [
+        "BTC",
+        "ETH",
+        "BNB",
+        "SOL",
+        "XRP"
+      ],
+      "timeframe": "15m",
+      "confirmation_timeframe": "1H",
+      "direction": [
+        "LONG",
+        "SHORT"
+      ],
+      "parameters": {
+        "initial_balance_usdt": 1000,
+        "position_notional_usdt": 10,
+        "max_open_trades": 2,
+        "max_signals_per_day": 15,
+        "stop_atr": 1.5,
+        "target_r": 2,
+        "min_risk_fraction": 0.005,
+        "round_trip_cost_rate": 0.0014,
+        "entry_window_seconds": 60
+      },
+      "execution_status": "SOURCE_AUDITED_PENDING_ADAPTER"
+    },
+    {
+      "id": "UTBOT_EMA200",
+      "source_branch": "main",
+      "source_path": "research/utbot_ema200_paper.py",
+      "source_sha": "e0219695159fce3f7166d44ffa0871b89d20bdec",
+      "market": "OKX spot/futures data source to be confirmed by exact source audit",
+      "symbols": [
+        "BTC",
+        "ETH",
+        "SOL",
+        "BNB",
+        "XRP"
+      ],
+      "timeframe": "5m",
+      "direction": [
+        "BUY",
+        "SELL"
+      ],
+      "parameters": {
+        "expiry_minutes": 10,
+        "ut_key_value": 2.5,
+        "ut_atr_period": 14,
+        "ema_period": 200,
+        "rsi_period": 14,
+        "max_active_trades": 1,
+        "body_atr_max": 1.2,
+        "ema_distance_limits": {
+          "BTC": 0.006,
+          "ETH": 0.006,
+          "BNB": 0.006,
+          "SOL": 0.009,
+          "XRP": 0.009
+        },
+        "entry_window_seconds": 60
+      },
+      "execution_status": "SOURCE_AUDITED_PENDING_ADAPTER"
+    }
+  ],
+  "existing_forward_paper": [
+    {
+      "id": "EMA_MACD_SHORT_4H_BTC_ETH",
+      "source_branch": "paper-trading-simulation",
+      "source_path": "research/ema_macd_paper_simulator.py",
+      "config_path": "research/ema_macd_paper_preparation.json",
+      "market": "OKX USDT-SWAP",
+      "symbols": [
+        "BTC",
+        "ETH"
+      ],
+      "timeframe": "4H",
+      "direction": "SHORT",
+      "parameters": {
+        "ema_stack": "close < EMA20 < EMA50 < EMA200",
+        "macd": {
+          "fast": 12,
+          "slow": 26,
+          "signal": 9,
+          "event": "bearish line/signal cross"
+        },
+        "atr_period": 14,
+        "stop_atr": 1.5,
+        "target_r": 2,
+        "starting_balance_usdt": 1000,
+        "order_size_usdt": 10,
+        "fee_per_side": 0.0005,
+        "slippage_per_side": 0.0002
+      },
+      "execution_status": "SOURCE_AUDITED_PENDING_ADAPTER"
+    },
+    {
+      "id": "PROFESSIONAL_STRATEGY_ACCOUNTS",
+      "source_branch": "professional-strategies-paper",
+      "source_path": "research/professional_strategies_paper_simulator.py",
+      "registry_path": "research/professional_paper_registry.json",
+      "rule_families": [
+        "DONCHIAN_ENSEMBLE",
+        "TURTLE_STYLE",
+        "HOLY_GRAIL"
+      ],
+      "account_count": 30,
+      "symbols": [
+        "BTC",
+        "ETH",
+        "SOL",
+        "BNB",
+        "XRP"
+      ],
+      "timeframes": [
+        "1H",
+        "4H"
+      ],
+      "starting_balance_usdt": 1000,
+      "order_size_usdt": 10,
+      "fee_per_side": 0.0005,
+      "slippage_per_side": 0.0002,
+      "accounts": [
+        {
+          "strategy_id": "DONCHIAN_ENSEMBLE_BTC_1H",
+          "symbol": "BTC-USDT-SWAP",
+          "timeframe": "1H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "DONCHIAN_ENSEMBLE"
+        },
+        {
+          "strategy_id": "DONCHIAN_ENSEMBLE_BTC_4H",
+          "symbol": "BTC-USDT-SWAP",
+          "timeframe": "4H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "DONCHIAN_ENSEMBLE"
+        },
+        {
+          "strategy_id": "DONCHIAN_ENSEMBLE_ETH_1H",
+          "symbol": "ETH-USDT-SWAP",
+          "timeframe": "1H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "DONCHIAN_ENSEMBLE"
+        },
+        {
+          "strategy_id": "DONCHIAN_ENSEMBLE_ETH_4H",
+          "symbol": "ETH-USDT-SWAP",
+          "timeframe": "4H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "DONCHIAN_ENSEMBLE"
+        },
+        {
+          "strategy_id": "DONCHIAN_ENSEMBLE_SOL_1H",
+          "symbol": "SOL-USDT-SWAP",
+          "timeframe": "1H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "DONCHIAN_ENSEMBLE"
+        },
+        {
+          "strategy_id": "DONCHIAN_ENSEMBLE_SOL_4H",
+          "symbol": "SOL-USDT-SWAP",
+          "timeframe": "4H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "DONCHIAN_ENSEMBLE"
+        },
+        {
+          "strategy_id": "DONCHIAN_ENSEMBLE_BNB_1H",
+          "symbol": "BNB-USDT-SWAP",
+          "timeframe": "1H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "DONCHIAN_ENSEMBLE"
+        },
+        {
+          "strategy_id": "DONCHIAN_ENSEMBLE_BNB_4H",
+          "symbol": "BNB-USDT-SWAP",
+          "timeframe": "4H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "DONCHIAN_ENSEMBLE"
+        },
+        {
+          "strategy_id": "DONCHIAN_ENSEMBLE_XRP_1H",
+          "symbol": "XRP-USDT-SWAP",
+          "timeframe": "1H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "DONCHIAN_ENSEMBLE"
+        },
+        {
+          "strategy_id": "DONCHIAN_ENSEMBLE_XRP_4H",
+          "symbol": "XRP-USDT-SWAP",
+          "timeframe": "4H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "DONCHIAN_ENSEMBLE"
+        },
+        {
+          "strategy_id": "TURTLE_STYLE_BTC_1H",
+          "symbol": "BTC-USDT-SWAP",
+          "timeframe": "1H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "TURTLE_STYLE"
+        },
+        {
+          "strategy_id": "TURTLE_STYLE_BTC_4H",
+          "symbol": "BTC-USDT-SWAP",
+          "timeframe": "4H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "TURTLE_STYLE"
+        },
+        {
+          "strategy_id": "TURTLE_STYLE_ETH_1H",
+          "symbol": "ETH-USDT-SWAP",
+          "timeframe": "1H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "TURTLE_STYLE"
+        },
+        {
+          "strategy_id": "TURTLE_STYLE_ETH_4H",
+          "symbol": "ETH-USDT-SWAP",
+          "timeframe": "4H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "TURTLE_STYLE"
+        },
+        {
+          "strategy_id": "TURTLE_STYLE_SOL_1H",
+          "symbol": "SOL-USDT-SWAP",
+          "timeframe": "1H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "TURTLE_STYLE"
+        },
+        {
+          "strategy_id": "TURTLE_STYLE_SOL_4H",
+          "symbol": "SOL-USDT-SWAP",
+          "timeframe": "4H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "TURTLE_STYLE"
+        },
+        {
+          "strategy_id": "TURTLE_STYLE_BNB_1H",
+          "symbol": "BNB-USDT-SWAP",
+          "timeframe": "1H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "TURTLE_STYLE"
+        },
+        {
+          "strategy_id": "TURTLE_STYLE_BNB_4H",
+          "symbol": "BNB-USDT-SWAP",
+          "timeframe": "4H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "TURTLE_STYLE"
+        },
+        {
+          "strategy_id": "TURTLE_STYLE_XRP_1H",
+          "symbol": "XRP-USDT-SWAP",
+          "timeframe": "1H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "TURTLE_STYLE"
+        },
+        {
+          "strategy_id": "TURTLE_STYLE_XRP_4H",
+          "symbol": "XRP-USDT-SWAP",
+          "timeframe": "4H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "TURTLE_STYLE"
+        },
+        {
+          "strategy_id": "HOLY_GRAIL_BTC_1H",
+          "symbol": "BTC-USDT-SWAP",
+          "timeframe": "1H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "HOLY_GRAIL"
+        },
+        {
+          "strategy_id": "HOLY_GRAIL_BTC_4H",
+          "symbol": "BTC-USDT-SWAP",
+          "timeframe": "4H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "HOLY_GRAIL"
+        },
+        {
+          "strategy_id": "HOLY_GRAIL_ETH_1H",
+          "symbol": "ETH-USDT-SWAP",
+          "timeframe": "1H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "HOLY_GRAIL"
+        },
+        {
+          "strategy_id": "HOLY_GRAIL_ETH_4H",
+          "symbol": "ETH-USDT-SWAP",
+          "timeframe": "4H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "HOLY_GRAIL"
+        },
+        {
+          "strategy_id": "HOLY_GRAIL_SOL_1H",
+          "symbol": "SOL-USDT-SWAP",
+          "timeframe": "1H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "HOLY_GRAIL"
+        },
+        {
+          "strategy_id": "HOLY_GRAIL_SOL_4H",
+          "symbol": "SOL-USDT-SWAP",
+          "timeframe": "4H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "HOLY_GRAIL"
+        },
+        {
+          "strategy_id": "HOLY_GRAIL_BNB_1H",
+          "symbol": "BNB-USDT-SWAP",
+          "timeframe": "1H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "HOLY_GRAIL"
+        },
+        {
+          "strategy_id": "HOLY_GRAIL_BNB_4H",
+          "symbol": "BNB-USDT-SWAP",
+          "timeframe": "4H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "HOLY_GRAIL"
+        },
+        {
+          "strategy_id": "HOLY_GRAIL_XRP_1H",
+          "symbol": "XRP-USDT-SWAP",
+          "timeframe": "1H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "HOLY_GRAIL"
+        },
+        {
+          "strategy_id": "HOLY_GRAIL_XRP_4H",
+          "symbol": "XRP-USDT-SWAP",
+          "timeframe": "4H",
+          "starting_balance_usdt": 1000,
+          "order_size_usdt": 10,
+          "enabled": true,
+          "status": "EXPERIMENTAL_PAPER_ONLY",
+          "rule_family": "HOLY_GRAIL"
+        }
+      ],
+      "execution_status": "SOURCE_AUDITED_PENDING_ADAPTER"
+    }
+  ],
+  "chart_pattern_frozen_candidates": {
+    "source_branch": "chart-pattern-research",
+    "source_path": "research/chart_pattern_paper_simulator.py",
+    "account_count": 5,
+    "configs": [
+      {
+        "id": "rounding_top_mark_1h",
+        "name": "Rounding top — Mark Price 1H",
+        "pattern": "rounding_top",
+        "direction": "SHORT",
+        "timeframe": "1H",
+        "basis": "mark",
+        "historical_reference": {
+          "holdout_trades": 61,
+          "holdout_net_r_baseline": 15.7655,
+          "holdout_net_r_stress": 12.7884,
+          "train_net_r_baseline": -18.3634,
+          "train_net_r_stress": -24.2599,
+          "validation_net_r_baseline": 17.4891,
+          "validation_net_r_stress": 14.919
+        }
+      },
+      {
+        "id": "ascending_wedge_mark_1h",
+        "name": "Ascending wedge — Mark Price 1H",
+        "pattern": "ascending_wedge",
+        "direction": "SHORT",
+        "timeframe": "1H",
+        "basis": "mark",
+        "historical_reference": {
+          "holdout_trades": 71,
+          "holdout_net_r_baseline": 13.5971,
+          "holdout_net_r_stress": 7.4147,
+          "train_net_r_baseline": 2.812,
+          "train_net_r_stress": -15.1019,
+          "validation_net_r_baseline": 23.0961,
+          "validation_net_r_stress": 17.4025
+        }
+      },
+      {
+        "id": "inverted_cup_mark_1h",
+        "name": "Inverted cup-and-handle — Mark Price 1H",
+        "pattern": "inverted_cup_and_handle",
+        "direction": "SHORT",
+        "timeframe": "1H",
+        "basis": "mark",
+        "historical_reference": {
+          "holdout_trades": 51,
+          "holdout_net_r_baseline": 12.5084,
+          "holdout_net_r_stress": 10.0187,
+          "train_net_r_baseline": -16.9456,
+          "train_net_r_stress": -22.0263,
+          "validation_net_r_baseline": 3.925,
+          "validation_net_r_stress": 1.0609
+        }
+      },
+      {
+        "id": "double_top_mark_1h",
+        "name": "Double top — Mark Price 1H",
+        "pattern": "double_top",
+        "direction": "SHORT",
+        "timeframe": "1H",
+        "basis": "mark",
+        "historical_reference": {
+          "holdout_trades": 109,
+          "holdout_net_r_baseline": 11.4884,
+          "holdout_net_r_stress": 2.434,
+          "train_net_r_baseline": -30.3703,
+          "train_net_r_stress": -59.5596,
+          "validation_net_r_baseline": 14.5666,
+          "validation_net_r_stress": 6.2169
+        }
+      },
+      {
+        "id": "double_bottom_trade_4h",
+        "name": "Double bottom — Trade Price 4H",
+        "pattern": "double_bottom",
+        "direction": "LONG",
+        "timeframe": "4H",
+        "basis": "trade",
+        "historical_reference": {
+          "holdout_trades": 25,
+          "holdout_net_r_baseline": 3.5595,
+          "holdout_net_r_stress": 2.5136,
+          "train_net_r_baseline": 19.8161,
+          "train_net_r_stress": 16.5684,
+          "validation_net_r_baseline": -16.0457,
+          "validation_net_r_stress": -16.9669
+        }
+      }
+    ],
+    "execution_status": "SOURCE_AUDITED_PENDING_ADAPTER"
+  },
+  "six_strategy_historical": {
+    "source_branch": "six-strategy-comparison",
+    "source_path": "research/six_strategy_comparison.py",
+    "market": "OKX USDT-SWAP",
+    "symbols": [
+      "BTC",
+      "ETH",
+      "SOL",
+      "BNB",
+      "XRP"
+    ],
+    "timeframes": [
+      "1H",
+      "4H"
+    ],
+    "starting_balance_usdt": 1000,
+    "notional_usdt": 10,
+    "fee_per_side": 0.0005,
+    "slippage_per_side": 0.0002,
+    "daily_entry_cap": 15,
+    "strategies": [
+      {
+        "id": "TURTLE_DONCHIAN",
+        "signal": "20-bar high/low breakout",
+        "stop_atr": 2,
+        "exit": "10-bar channel"
+      },
+      {
+        "id": "VCP_BREAKOUT",
+        "signal": "close > EMA50 > EMA200; VCP; close > prior 20-bar high; quote volume >= 1.5x SMA20",
+        "stop_atr": 1.5,
+        "target_r": 2
+      },
+      {
+        "id": "QUANT_CROSS_MOMENTUM",
+        "signal": "ret20 and ret60 same sign; cross-sectional top 2 or bottom 2",
+        "stop_atr": 2.5,
+        "exit": "exit when rank/return condition fails"
+      },
+      {
+        "id": "REGIME_ADAPTIVE",
+        "signal": "ADX>=25 trend breakout or ADX<=18 RSI2 extreme reversal",
+        "stop_atr": 1.5,
+        "target_r": 2,
+        "trend_exit": "10-bar channel"
+      },
+      {
+        "id": "TIME_SERIES_MOMENTUM",
+        "signal": "ret50 sign and EMA100 filter",
+        "stop_atr": 2.5,
+        "exit": "20-bar return sign flips or close crosses EMA20"
+      },
+      {
+        "id": "TREND_PULLBACK",
+        "signal": "ADX>=20; EMA20/50/200 stack; EMA20 pullback and prior high/low break",
+        "stop_atr": 1.5,
+        "target_r": 2
+      }
+    ],
+    "execution_status": "HISTORICAL_ENGINE_ONLY_REQUIRES_DATA_ARCHIVE_FOR_REPLAY"
+  },
+  "ai_candidate_registry": {
+    "source_branch": "ai-adaptive-strategy-research",
+    "source_path": "research/candidate_registry.json",
+    "candidates": [
+      {
+        "candidate_id": "OKX_SWAP_RSI14_CROSSDOWN70_SHORT_1H",
+        "historical_status": "REJECTED",
+        "market": "SWAP",
+        "symbols": [
+          "BTC-USDT-SWAP",
+          "BNB-USDT-SWAP",
+          "XRP-USDT-SWAP",
+          "ETH-USDT-SWAP",
+          "SOL-USDT-SWAP"
+        ],
+        "timeframe": "1H",
+        "direction": "SHORT",
+        "signal": "Closed 1H candle RSI(14) crosses from >=70 to <70; enter at next 1H candle open.",
+        "execution": {
+          "stop": "1.5 * ATR(14) from actual entry",
+          "target": "2R",
+          "same_candle_stop_target_priority": "STOP_FIRST",
+          "one_open_position_per_symbol": true,
+          "fee_per_side_pct": 0.05,
+          "slippage_per_side_pct": 0.02,
+          "funding": "Actual historical OKX funding timestamps; positive funding is received by SHORT; missing expected records invalidate the affected result.",
+          "no_orders_generated": true
+        }
+      },
+      {
+        "candidate_id": "OKX_SWAP_RSI_VOLUME_SHORT_1H_EXIT_RSI30_ETH_SOL_BNB_XRP",
+        "historical_status": "REJECTED",
+        "market": "SWAP",
+        "symbols": [
+          "ETH-USDT-SWAP",
+          "SOL-USDT-SWAP",
+          "BNB-USDT-SWAP",
+          "XRP-USDT-SWAP"
+        ],
+        "timeframe": "1H",
+        "direction": "SHORT",
+        "signal": "(RSI14 crosses down through 70 OR confirmed bearish RSI divergence) AND quote_volume >= 1.5 * SMA20 quote_volume; enter next 1H candle open.",
+        "execution": {
+          "stop": "1.5 * ATR(14) protective stop",
+          "target": "No fixed profit target",
+          "exit": "After a closed candle RSI14 <= 30, exit at next candle open",
+          "one_open_position_per_symbol": true,
+          "fee_per_side_pct": 0.05,
+          "slippage_per_side_pct": 0.02,
+          "funding": "Actual historical OKX funding timestamps; positive funding is received by SHORT; missing expected records invalidate the result.",
+          "no_orders_generated": true
+        }
+      },
+      {
+        "candidate_id": "OKX_SWAP_RSI_VOLUME_SHORT_1H_BASE_2R_ALL5",
+        "historical_status": "REJECTED",
+        "market": "SWAP",
+        "symbols": [
+          "BTC-USDT-SWAP",
+          "ETH-USDT-SWAP",
+          "SOL-USDT-SWAP",
+          "BNB-USDT-SWAP",
+          "XRP-USDT-SWAP"
+        ],
+        "timeframe": "1H",
+        "direction": "SHORT",
+        "signal": "(RSI14 cross down through 70 OR confirmed bearish RSI divergence) AND quote_volume >= 1.5 * SMA20 quote_volume; enter next 1H candle open.",
+        "execution": {
+          "stop": "1.5 * ATR(14) protective stop",
+          "target": "Fixed 2R",
+          "same_candle_stop_target_priority": "STOP_FIRST",
+          "one_open_position_per_symbol": true,
+          "fee_per_side_pct": 0.05,
+          "slippage_per_side_pct": 0.02,
+          "funding": "Historical OKX funding; positive funding received by SHORT. Source timestamps aligned to nominal 8h schedule only within 30 seconds; original timestamps retained in archive.",
+          "no_orders_generated": true
+        }
+      },
+      {
+        "candidate_id": "OKX_SWAP_VWAP_EMA_SHORT_1H_BTC",
+        "historical_status": "REJECTED",
+        "market": "SWAP",
+        "symbols": [
+          "BTC-USDT-SWAP"
+        ],
+        "timeframe": "1H",
+        "direction": "SHORT",
+        "signal": "On the same closed 1H candle: UTC VWAP short bounce (current high touches or exceeds current UTC VWAP, current close is below VWAP, previous close was above VWAP; no signal across UTC day reset) AND bearish EMA stack (close < EMA20 < EMA50 < EMA200). Enter at next 1H candle open.",
+        "execution": {
+          "stop": "1.5 * ATR(14) from signal candle close; stop level fixed from actual next-open entry using signal-candle ATR",
+          "target": "Fixed 2R",
+          "same_candle_stop_target_priority": "STOP_FIRST",
+          "one_open_position_per_symbol": true,
+          "fee_per_side_pct": 0.05,
+          "slippage_per_side_pct": 0.02,
+          "funding": "Actual historical OKX funding timestamps strictly after entry and at or before exit; positive funding is received by SHORT; missing expected records invalidate the result.",
+          "no_orders_generated": true
+        }
+      },
+      {
+        "candidate_id": "OKX_SWAP_VWAP_EMA_SHORT_1H_ETH",
+        "historical_status": "REJECTED",
+        "market": "SWAP",
+        "symbols": [
+          "ETH-USDT-SWAP"
+        ],
+        "timeframe": "1H",
+        "direction": "SHORT",
+        "signal": "On the same closed 1H candle: UTC VWAP short bounce (current high touches or exceeds current UTC VWAP, current close is below VWAP, previous close was above VWAP; no signal across UTC day reset) AND bearish EMA stack (close < EMA20 < EMA50 < EMA200). Enter at next 1H candle open.",
+        "execution": {
+          "stop": "1.5 * ATR(14) from signal candle close; stop level fixed from actual next-open entry using signal-candle ATR",
+          "target": "Fixed 2R",
+          "same_candle_stop_target_priority": "STOP_FIRST",
+          "one_open_position_per_symbol": true,
+          "fee_per_side_pct": 0.05,
+          "slippage_per_side_pct": 0.02,
+          "funding": "Actual historical OKX funding timestamps strictly after entry and at or before exit; positive funding is received by SHORT; missing expected records invalidate the result.",
+          "no_orders_generated": true
+        }
+      },
+      {
+        "candidate_id": "OKX_SWAP_VWAP_EMA_SHORT_1H_SOL",
+        "historical_status": "REJECTED",
+        "market": "SWAP",
+        "symbols": [
+          "SOL-USDT-SWAP"
+        ],
+        "timeframe": "1H",
+        "direction": "SHORT",
+        "signal": "On the same closed 1H candle: UTC VWAP short bounce (current high touches or exceeds current UTC VWAP, current close is below VWAP, previous close was above VWAP; no signal across UTC day reset) AND bearish EMA stack (close < EMA20 < EMA50 < EMA200). Enter at next 1H candle open.",
+        "execution": {
+          "stop": "1.5 * ATR(14) from signal candle close; stop level fixed from actual next-open entry using signal-candle ATR",
+          "target": "Fixed 2R",
+          "same_candle_stop_target_priority": "STOP_FIRST",
+          "one_open_position_per_symbol": true,
+          "fee_per_side_pct": 0.05,
+          "slippage_per_side_pct": 0.02,
+          "funding": "Actual historical OKX funding timestamps strictly after entry and at or before exit; positive funding is received by SHORT; missing expected records invalidate the result.",
+          "no_orders_generated": true
+        }
+      },
+      {
+        "candidate_id": "OKX_SWAP_VWAP_EMA_SHORT_1H_BNB",
+        "historical_status": "REJECTED",
+        "market": "SWAP",
+        "symbols": [
+          "BNB-USDT-SWAP"
+        ],
+        "timeframe": "1H",
+        "direction": "SHORT",
+        "signal": "On the same closed 1H candle: UTC VWAP short bounce (current high touches or exceeds current UTC VWAP, current close is below VWAP, previous close was above VWAP; no signal across UTC day reset) AND bearish EMA stack (close < EMA20 < EMA50 < EMA200). Enter at next 1H candle open.",
+        "execution": {
+          "stop": "1.5 * ATR(14) from signal candle close; stop level fixed from actual next-open entry using signal-candle ATR",
+          "target": "Fixed 2R",
+          "same_candle_stop_target_priority": "STOP_FIRST",
+          "one_open_position_per_symbol": true,
+          "fee_per_side_pct": 0.05,
+          "slippage_per_side_pct": 0.02,
+          "funding": "Actual historical OKX funding timestamps strictly after entry and at or before exit; positive funding is received by SHORT; missing expected records invalidate the result.",
+          "no_orders_generated": true
+        }
+      },
+      {
+        "candidate_id": "OKX_SWAP_VWAP_EMA_SHORT_1H_XRP",
+        "historical_status": "REJECTED",
+        "market": "SWAP",
+        "symbols": [
+          "XRP-USDT-SWAP"
+        ],
+        "timeframe": "1H",
+        "direction": "SHORT",
+        "signal": "On the same closed 1H candle: UTC VWAP short bounce (current high touches or exceeds current UTC VWAP, current close is below VWAP, previous close was above VWAP; no signal across UTC day reset) AND bearish EMA stack (close < EMA20 < EMA50 < EMA200). Enter at next 1H candle open.",
+        "execution": {
+          "stop": "1.5 * ATR(14) from signal candle close; stop level fixed from actual next-open entry using signal-candle ATR",
+          "target": "Fixed 2R",
+          "same_candle_stop_target_priority": "STOP_FIRST",
+          "one_open_position_per_symbol": true,
+          "fee_per_side_pct": 0.05,
+          "slippage_per_side_pct": 0.02,
+          "funding": "Actual historical OKX funding timestamps strictly after entry and at or before exit; positive funding is received by SHORT; missing expected records invalidate the result.",
+          "no_orders_generated": true
+        }
+      },
+      {
+        "candidate_id": "OKX_SWAP_EMA_MACD_SHORT_4H_ALL5",
+        "historical_status": "INCONCLUSIVE_LOW_SAMPLE",
+        "market": "SWAP",
+        "symbols": [
+          "BTC-USDT-SWAP",
+          "ETH-USDT-SWAP",
+          "SOL-USDT-SWAP",
+          "BNB-USDT-SWAP",
+          "XRP-USDT-SWAP"
+        ],
+        "timeframe": "4H",
+        "direction": "SHORT",
+        "signal": "On the same closed 4H candle: bearish EMA stack (close < EMA20 < EMA50 < EMA200) AND MACD(12,26,9) bearish line/signal cross; enter at next 4H candle open.",
+        "execution": {
+          "stop": "1.5 * ATR(14) from signal candle close; fixed from actual next-open entry",
+          "target": "Fixed 2R",
+          "same_candle_stop_target_priority": "STOP_FIRST",
+          "one_open_position_per_symbol": true,
+          "fee_per_side_pct": 0.05,
+          "slippage_per_side_pct": 0.02,
+          "funding": "Actual historical OKX funding timestamps; positive funding is received by SHORT; missing expected records invalidate the result.",
+          "no_orders_generated": true
+        }
+      }
+    ],
+    "execution_status": "RULES_RECOVERED_STATUS_PRESERVED_PAPER_ADAPTER_PENDING"
+  },
+  "research_families": {
+    "source_branch": "ai-adaptive-strategy-research",
+    "source_path": "research/INDICATOR_RESEARCH_SPEC.md",
+    "standalone": [
+      "EMA20_BOUNCE",
+      "RSI_EXTREME_REVERSAL",
+      "RSI_DIVERGENCE",
+      "VPVR_VALUE_AREA_BOUNCE",
+      "BOLLINGER_SQUEEZE_BREAKOUT",
+      "MACD_CROSS",
+      "UTC_VWAP_BOUNCE"
+    ],
+    "combinations": [
+      "EMA_MACD",
+      "RSI_VOLUME",
+      "VWAP_EMA"
+    ],
+    "other_sources": [
+      "backtest_ema_volume_vs_bollinger_macd.py",
+      "backtest_derivatives_filters.py",
+      "backtest_mfi_obv.py",
+      "short_strategy_experiments.py"
+    ],
+    "additional_frozen_specs": [
+      {
+        "id": "AI_EMA20_PULLBACK_ADX25_4H",
+        "source_path": "research/AI_EMA20_PULLBACK_ADX25_4H_SPEC.md",
+        "historical_status": "FROZEN_FOR_INDEPENDENT_HISTORICAL_TEST_NOT_PAPER_APPROVED",
+        "direction": "SHORT",
+        "timeframe": "4H",
+        "signal": "close < EMA20 < EMA50 < EMA200; high >= EMA20; close < EMA20; Wilder ADX14 >=25",
+        "entry": "next 4H open",
+        "stop_atr": 1.5,
+        "target_r": 2
+      },
+      {
+        "id": "AI_MFI50_EMA200_4H_ALL5",
+        "source_path": "research/AI_MFI50_EMA200_4H_SPEC.md",
+        "historical_status": "FROZEN_INDEPENDENT_CANDIDATE",
+        "timeframe": "4H",
+        "signal": "MFI14 crosses above 50 with close > EMA200 LONG; crosses below 50 with close < EMA200 SHORT",
+        "entry": "next 4H open",
+        "stop_atr": 1.5,
+        "target_r": 2
+      }
+    ],
+    "execution_status": "RESEARCH_SPEC_NOT_ALL_FAMILIES_HAVE_A_FROZEN_FORWARD_ACCOUNT_CONFIG"
+  },
+  "composite_systems": [
+    {
+      "id": "TRADING_ROOM_AI",
+      "source_branch": "paper-trading-simulation",
+      "source_path": "research/trading_room_ai.py",
+      "status": "COMPOSITE_SYSTEM_REQUIRES_EXTERNAL_NEWS_AND_FEAR_GREED_DATA",
+      "technical_rules": "EMA50, MACD12/26/9, RSI14, ATR14; bullish price>EMA50/MACD>signal/RSI48-68; bearish inverse RSI32-52; scoring, skeptic/chief gate, risk plan and time-machine bootstrap",
+      "execution_status": "SOURCE_AUDITED_PENDING_DEPENDENCY_REPLAY"
+    }
+  ]
+}
