@@ -155,10 +155,19 @@ These three production strategies remain in the Telegram bot only. Their source 
 
 ## AI indicator research audit (2026-12-03)
 - Audited `INDICATOR_RESEARCH_SPEC.md`, `indicator_features.py`, and `backtest_frozen_indicators.py`.
-- Ten frozen signal families have complete signal and historical execution definitions: EMA20 bounce, RSI extreme reversal, RSI divergence, VPVR value-area bounce, Bollinger squeeze breakout, MACD cross, UTC VWAP bounce, EMA+MACD, RSI+volume, VWAP+EMA.
+- Ten frozen indicator families have complete signal and historical execution definitions: EMA20 bounce, RSI extreme reversal, RSI divergence, VPVR value-area bounce, Bollinger squeeze breakout, MACD cross, UTC VWAP bounce, EMA+MACD, RSI+volume, VWAP+EMA.
 - The source execution model is next-candle-open entry, 1.5 ATR initial stop, base 2R target with stop-first ambiguity, plus a separately reported RSI-extreme exit variant for RSI entry families. It also specifies fees, slippage, funding validation, isolated symbol/timeframe/market results and untouched holdout gates.
-- These are frozen historical research families, not yet forward PAPER account configurations. Do not automatically promote them to PAPER.
-- The nine candidate-registry records contain eight REJECTED RSI/RSI-volume/VWAP-EMA variants and one INCONCLUSIVE_LOW_SAMPLE EMA-MACD candidate. Their source rules are recoverable, but their own validation statuses bar automatic promotion; preserve the research evidence and do not retune or relabel.
-- Two additional frozen 4H candidates were audited: `AI_EMA20_PULLBACK_ADX25_4H` and `AI_MFI50_EMA200_4H_ALL5`. Their signal, risk, entry, fees and funding rules are documented in source specs and independent replay scripts, but neither spec grants PAPER approval. Keep them research-only until their full results and separate approval are reviewed.
-- No unrecoverable AI candidates are left as provisional PAPER strategies; research records are retained to preserve negative/inconclusive evidence.
+- The exact feature builder and historical execution engine are now copied into research/unified_paper_simulator/indicator_features.py and frozen_indicator_engine.py; signal adapters are in ai_indicator_adapters.py. Unified public-data orchestration and isolated account/report integration remain pending.
+- All nine candidate-registry records are included in the new simulator test scope because their rules are recoverable: eight historically REJECTED RSI/RSI-volume/VWAP-EMA variants and one INCONCLUSIVE_LOW_SAMPLE EMA-MACD candidate. Keep historical labels as metadata only; they do not block new-simulator testing.
+- Two additional frozen 4H candidates are also included in the new simulator test scope: `AI_EMA20_PULLBACK_ADX25_SHORT_4H_ALL5` and `AI_MFI50_EMA200_4H_ALL5`. Their complete signal, risk, entry, fee and funding rules are represented in the new adapters.
+- All 11 recovered AI candidates and all 10 frozen indicator families are registered for testing. No production or live trading approval is implied.
 
+
+
+## Corrected user decision and AI indicator migration (2026-12-03)
+- User clarified the admission rule: every strategy whose complete original rules can be recovered is admitted to the unified simulator; evaluate results there. Old REJECTED/INCONCLUSIVE labels are retained as historical evidence only and must not block testing.
+- Only genuinely unrecoverable strategies are removed from the unified simulator list. Never invent missing parameters.
+- Recovered and copied indicator_features.py and backtest_frozen_indicators.py into the unified package; only the package import was adjusted in the latter.
+- Added ai_indicator_adapters.py for all 10 frozen indicator families and 11 registry/spec candidates (9 registry entries plus EMA20 Pullback + ADX25 and MFI50 + EMA200).
+- Added tests/test_unified_paper_ai_indicator_adapters.py (5 tests). The complete unified suite is expected to contain 41 tests; GitHub Actions verification is pending.
+- These adapters recover features and signals. Full unified market-data orchestration, independent account state, settlement, and report integration for these families are still pending. No real orders, Telegram, or production bot files are involved.
