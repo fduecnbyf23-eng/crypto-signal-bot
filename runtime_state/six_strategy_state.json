@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "mode": "PAPER_ONLY_NO_ORDERS",
+  "strategy_id": "SIX_STRATEGY_FAMILY",
+  "accounts": {
+    "TURTLE_DONCHIAN": {
+      "balance": 1000.0,
+      "trades": [],
+      "open": {},
+      "pending_entry": {},
+      "pending_exit": [],
+      "daily_entries": {},
+      "cursors": {
+        "BTC-USDT-SWAP|1H": 1796274000000,
+        "BTC-USDT-SWAP|4H": 1796256000000,
+        "ETH-USDT-SWAP|1H": 1796274000000,
+        "ETH-USDT-SWAP|4H": 1796256000000,
+        "SOL-USDT-SWAP|1H": 1796274000000,
+        "SOL-USDT-SWAP|4H": 1796256000000,
+        "BNB-USDT-SWAP|1H": 1796274000000,
+        "BNB-USDT-SWAP|4H": 1796256000000,
+        "XRP-USDT-SWAP|1H": 1796274000000,
+        "XRP-USDT-SWAP|4H": 1796256000000
+      }
+    },
+    "VCP_BREAKOUT": {
+      "balance": 1000.0,
+      "trades": [],
+      "open": {},
+      "pending_entry": {},
+      "pending_exit": [],
+      "daily_entries": {},
+      "cursors": {
+        "BTC-USDT-SWAP|1H": 1796274000000,
+        "BTC-USDT-SWAP|4H": 1796256000000,
+        "ETH-USDT-SWAP|1H": 1796274000000,
+        "ETH-USDT-SWAP|4H": 1796256000000,
+        "SOL-USDT-SWAP|1H": 1796274000000,
+        "SOL-USDT-SWAP|4H": 1796256000000,
+        "BNB-USDT-SWAP|1H": 1796274000000,
+        "BNB-USDT-SWAP|4H": 1796256000000,
+        "XRP-USDT-SWAP|1H": 1796274000000,
+        "XRP-USDT-SWAP|4H": 1796256000000
+      }
+    },
+    "QUANT_CROSS_MOMENTUM": {
+      "balance": 1000.0,
+      "trades": [],
+      "open": {},
+      "pending_entry": {},
+      "pending_exit": [],
+      "daily_entries": {},
+      "cursors": {
+        "BTC-USDT-SWAP|1H": 1796274000000,
+        "BTC-USDT-SWAP|4H": 1796256000000,
+        "ETH-USDT-SWAP|1H": 1796274000000,
+        "ETH-USDT-SWAP|4H": 1796256000000,
+        "SOL-USDT-SWAP|1H": 1796274000000,
+        "SOL-USDT-SWAP|4H": 1796256000000,
+        "BNB-USDT-SWAP|1H": 1796274000000,
+        "BNB-USDT-SWAP|4H": 1796256000000,
+        "XRP-USDT-SWAP|1H": 1796274000000,
+        "XRP-USDT-SWAP|4H": 1796256000000
+      }
+    },
+    "REGIME_ADAPTIVE": {
+      "balance": 1000.0,
+      "trades": [],
+      "open": {},
+      "pending_entry": {},
+      "pending_exit": [],
+      "daily_entries": {},
+      "cursors": {
+        "BTC-USDT-SWAP|1H": 1796274000000,
+        "BTC-USDT-SWAP|4H": 1796256000000,
+        "ETH-USDT-SWAP|1H": 1796274000000,
+        "ETH-USDT-SWAP|4H": 1796256000000,
+        "SOL-USDT-SWAP|1H": 1796274000000,
+        "SOL-USDT-SWAP|4H": 1796256000000,
+        "BNB-USDT-SWAP|1H": 1796274000000,
+        "BNB-USDT-SWAP|4H": 1796256000000,
+        "XRP-USDT-SWAP|1H": 1796274000000,
+        "XRP-USDT-SWAP|4H": 1796256000000
+      }
+    },
+    "TIME_SERIES_MOMENTUM": {
+      "balance": 1000.0,
+      "trades": [],
+      "open": {},
+      "pending_entry": {},
+      "pending_exit": [],
+      "daily_entries": {},
+      "cursors": {
+        "BTC-USDT-SWAP|1H": 1796274000000,
+        "BTC-USDT-SWAP|4H": 1796256000000,
+        "ETH-USDT-SWAP|1H": 1796274000000,
+        "ETH-USDT-SWAP|4H": 1796256000000,
+        "SOL-USDT-SWAP|1H": 1796274000000,
+        "SOL-USDT-SWAP|4H": 1796256000000,
+        "BNB-USDT-SWAP|1H": 1796274000000,
+        "BNB-USDT-SWAP|4H": 1796256000000,
+        "XRP-USDT-SWAP|1H": 1796274000000,
+        "XRP-USDT-SWAP|4H": 1796256000000
+      }
+    },
+    "TREND_PULLBACK": {
+      "balance": 1000.0,
+      "trades": [],
+      "open": {},
+      "pending_entry": {},
+      "pending_exit": [],
+      "daily_entries": {},
+      "cursors": {
+        "BTC-USDT-SWAP|1H": 1796274000000,
+        "BTC-USDT-SWAP|4H": 1796256000000,
+        "ETH-USDT-SWAP|1H": 1796274000000,
+        "ETH-USDT-SWAP|4H": 1796256000000,
+        "SOL-USDT-SWAP|1H": 1796274000000,
+        "SOL-USDT-SWAP|4H": 1796256000000,
+        "BNB-USDT-SWAP|1H": 1796274000000,
+        "BNB-USDT-SWAP|4H": 1796256000000,
+        "XRP-USDT-SWAP|1H": 1796274000000,
+        "XRP-USDT-SWAP|4H": 1796256000000
+      }
+    }
+  }
+}
