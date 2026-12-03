@@ -129,8 +129,16 @@
     "entry_price": 509.03,
     "stop": 516.232444145928,
     "target": 494.62511170814395,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-03T18:15:00+00:00"
+    "status": "LOSS",
+    "opened_at_utc": "2026-12-03T18:15:00+00:00",
+    "result": "LOSS",
+    "exit_reason": "STOP_LOSS",
+    "exit_price": 516.232444145928,
+    "exit_ts": 1796328000000,
+    "net_r": -1.0989444674003996,
+    "gross_pnl_usdt": -0.14149351012568973,
+    "net_pnl_usdt": -0.15549351012568974,
+    "closed_at_utc": "2026-12-03T20:00:00+00:00"
   },
   {
     "symbol": "BTC-USDT-SWAP",
@@ -165,7 +173,15 @@
     "entry_price": 66.76,
     "stop": 67.95880573062381,
     "target": 64.36238853875238,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-03T18:30:00+00:00"
+    "status": "LOSS",
+    "opened_at_utc": "2026-12-03T18:30:00+00:00",
+    "result": "LOSS",
+    "exit_reason": "STOP_LOSS",
+    "exit_price": 67.95880573062381,
+    "exit_ts": 1796328000000,
+    "net_r": -1.0779642586054055,
+    "gross_pnl_usdt": -0.17956946234628568,
+    "net_pnl_usdt": -0.19356946234628566,
+    "closed_at_utc": "2026-12-03T20:00:00+00:00"
   }
 ]
