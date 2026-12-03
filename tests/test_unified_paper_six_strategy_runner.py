@@ -1,4 +1,5 @@
 import unittest
+from datetime import datetime, timezone
 
 from research.unified_paper_simulator.six_strategy_runner import (
     _portfolio_report, run_six_strategy_batch,
@@ -24,6 +25,40 @@ class SixStrategyRunnerTests(unittest.TestCase):
                 "2026-01-01T00:00:00Z", "2026-01-02T00:00:00Z",
                 symbols=("BTC-USDT-SWAP",),
             )
+
+    def test_batch_runner_fetches_aligned_universe_and_creates_portfolio_account(self):
+        start = int(datetime(2026, 1, 1, tzinfo=timezone.utc).timestamp() * 1000)
+        end = int(datetime(2026, 1, 3, tzinfo=timezone.utc).timestamp() * 1000)
+        base = start - 45 * 86_400_000
+
+        def fake_candles(instrument, tf, from_ms, to_ms, price_type="trade"):
+            step = 3_600_000 if tf == "1H" else 14_400_000
+            rows = []
+            ts = base
+            while ts < end:
+                if from_ms <= ts < to_ms:
+                    rows.append({
+                        "ts": ts, "open": 100.0, "high": 101.0, "low": 99.0,
+                        "close": 100.0, "volume": 1.0, "volume_currency": 1.0,
+                        "volume_quote": 100.0, "confirm": True,
+                    })
+                ts += step
+            return rows
+
+        def fake_funding(instrument, from_ms, to_ms):
+            return [{"ts": ts, "rate": 0.0, "instrument": instrument}
+                    for ts in range(max(0, base - 8 * 3_600_000), to_ms, 8 * 3_600_000)
+                    if from_ms < ts <= to_ms]
+
+        report = run_six_strategy_batch(
+            "2026-01-01T00:00:00Z", "2026-01-03T00:00:00Z",
+            strategies=("TURTLE_DONCHIAN",),
+            candle_fetcher=fake_candles, funding_fetcher=fake_funding,
+        )
+        self.assertEqual(len(report["accounts"]), 1)
+        self.assertEqual(report["accounts"][0]["strategy_id"], "TURTLE_DONCHIAN")
+        self.assertEqual(report["accounts"][0]["starting_balance_usdt"], 1000.0)
+        self.assertEqual(report["accounts"][0]["account_scope"], "SOURCE_PORTFOLIO_5_SYMBOLS_X_1H_4H")
 
 
 if __name__ == "__main__":
