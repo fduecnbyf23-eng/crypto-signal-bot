@@ -91,7 +91,8 @@ class OKXPublicDataTests(unittest.TestCase):
     def test_latest_mark_candles_fail_closed(self):
         with self.assertRaises(ValueError):
             fetch_latest_confirmed_candles("BTC-USDT-SWAP", "1m", price_type="mark")
-\n    def test_fetch_trade_ticker(self):
+
+    def test_fetch_trade_ticker(self):
         opener = FakeOpener([{"code": "0", "data": [{"last": "65000.5", "ts": "1700000000000"}]}])
         quote = fetch_ticker("BTC-USDT-SWAP", opener=opener)
         self.assertEqual(quote["price"], 65000.5)
