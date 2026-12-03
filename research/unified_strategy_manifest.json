@@ -1246,5 +1246,25 @@
     ],
     "workflow": ".github/workflows/unified-paper-historical-run.yml",
     "workflow_status": "MANUAL_DISPATCH_WORKFLOW_ADDED; REPORT_UPLOADED_AS_30_DAY_ARTIFACT"
+  },
+  "master_runner": {
+    "path": "research/unified_paper_simulator/master_runner.py",
+    "workflow": ".github/workflows/unified-master-paper-run.yml",
+    "status": "IMPLEMENTED; UNIT_TESTS_ADDED; GITHUB_ACTIONS_VALIDATION_PENDING",
+    "integrated_families": [
+      "frozen_indicators",
+      "six_strategy",
+      "professional",
+      "mfi_obv",
+      "ema_research"
+    ],
+    "report": "One consolidated PAPER JSON report with family-level reports and summary; family-specific ledgers and execution semantics remain isolated.",
+    "excluded_from_historical_batch": {
+      "chart_pattern_candidates": "Separate current-ticker forward monitor; historical quote replay is unavailable.",
+      "trading_room_ai": "Separate public-data forward monitor; current RSS/Fear & Greed inputs are not historical archives.",
+      "derivatives_metric_filters": "Blocked pending verified complete 4H public metric history.",
+      "ema_macd_short_4h_btc_eth": "Signal adapter exists; source-faithful public-data account runner pending."
+    },
+    "safety": "PAPER_ONLY_NO_ORDERS; public GET data only; no private credentials, Telegram, or production bot modifications."
   }
 }
