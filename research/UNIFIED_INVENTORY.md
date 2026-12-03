@@ -215,3 +215,12 @@ These three production strategies remain in the Telegram bot only. Their source 
 - Added `.github/workflows/unified-professional-paper-run.yml` for manual historical runs and 30-day report artifacts.
 - Added 3 runner tests. GitHub Actions run 47046514725 passed all 64 tests.
 - Live public-data replay has not yet been executed; unit tests use injected deterministic data.
+
+
+## Chart-pattern forward PAPER orchestration (2026-12-03)
+- Added public current trade ticker and SWAP mark-price retrieval to `okx_public_data.py`.
+- Added `research/unified_paper_simulator/chart_pattern_runner.py` to connect the five frozen candidates and their exact source first-post-signal ticker entry rule to 1m trade/mark trigger candles, actual public funding, baseline/stress costs, and resumable per-symbol account state.
+- Ten accounts are maintained (5 candidates x baseline/stress), with balance, realized/unrealized PnL, equity, win/loss/draw, win rate, PF, drawdown and trade history.
+- Added `.github/workflows/unified-chart-pattern-forward-run.yml`. The prior state can be restored by supplying the previous Actions run ID; the workflow stores the new report and state as a 30-day artifact.
+- Important: this is a live-quote forward monitor, not a historical backtest. OHLC archives cannot reconstruct the first public ticker quote after a signal. It has not yet been executed against live OKX data.
+- Added 3 runner tests and 3 ticker tests. GitHub Actions run 47046966533 passed all 70 tests.
