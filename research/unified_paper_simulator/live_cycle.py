@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 from .chart_pattern_runner import run_chart_pattern_forward, save_json
 from .ema_macd_live import run_live_cycle as run_ema_macd
 from .professional_live import run_live_cycle as run_professional
+from .six_strategy_live import run_live_cycle as run_six_strategy
 
 
 def run_unified_live_cycle(state_dir: str = "runtime_state",
@@ -34,11 +35,13 @@ def run_unified_live_cycle(state_dir: str = "runtime_state",
 
     ema = run_ema_macd(os.path.join(state_dir, "ema_macd_state.json"))
     professional = run_professional(os.path.join(state_dir, "professional_state.json"))
+    six_strategy = run_six_strategy(os.path.join(state_dir, "six_strategy_state.json"))
 
     families = {
         "chart_patterns": chart,
         "ema_macd_short_4h": ema,
         "professional": professional,
+        "six_strategy": six_strategy,
     }
     report = {
         "schema_version": 1,
@@ -48,7 +51,6 @@ def run_unified_live_cycle(state_dir: str = "runtime_state",
         "active_families": list(families),
         "families": families,
         "not_yet_live": [
-            "six_strategy",
             "mfi_obv",
             "ema_research",
             "frozen_indicators",
