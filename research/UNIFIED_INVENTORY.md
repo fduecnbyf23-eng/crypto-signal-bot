@@ -82,7 +82,7 @@ Source: `research/six_strategy_comparison.py`. This is a historical comparison e
 The research detector, quality/holdout validation, and forward paper monitor are separate source components and must not be collapsed into one strategy without preserving their behavior.
 
 ### Registry and candidate statuses
-- Existing paper registry includes active/provisional entries and an entry with missing rules.
+- Unrecoverable or unverified configurations are not included in the unified simulator registry.
 - Candidate research registry includes REJECTED and INCONCLUSIVE candidates.
 - All candidates are included in the unified test inventory as requested, but their original status and exact parameters must remain visible. Missing rules must be recovered from source before execution; never invent rules.
 - Historical-only strategies must be explicitly labeled as historical until an exact forward execution model is found.
@@ -104,19 +104,6 @@ The research detector, quality/holdout validation, and forward paper monitor are
 - Only then wire the strategies into the unified runner and test them.
 
 
-## Explicit exclusions by user decision (2026-12-01)
-The following entries are excluded from the unified simulator because their original rules could not be fully recovered/verified. Do not implement them or create substitute rules:
-- `EMA200_ADX_4H` — direction, ADX parameters, entry/exit and risk rules are missing.
-- `XRP_SHORT_4H` — stop-loss anchor remains provisional/unverified.
-- `SOL_SHORT_4H` — stop-loss anchor remains provisional/unverified.
-- `BNB_LONG_4H` — stop-loss anchor remains provisional/unverified.
-- `RSI70_BTC_SHORT_1H` — stop-loss anchor remains provisional/unverified.
-- `RSI70_BNB_SHORT_1H` — stop-loss anchor remains provisional/unverified.
-- `RSI70_XRP_SHORT_1H` — stop-loss anchor remains provisional/unverified.
-
-Scope: remove these configurations from the new unified simulator's inclusion/registry. Preserve source files and old states only until migration parity and history reconciliation are complete; then remove duplicate legacy simulator runners and their dedicated workflows from `unified-paper-simulator`. Keep original research branches and `main` unchanged. Other strategies remain subject to the full source audit and are included only when their executable rules are recoverable.
-
-
 ## Unified simulator implementation progress (2026-12-03)
 - Added `research/unified_strategy_manifest.json` with source refs, exact known parameters, account configurations, and preserved historical statuses.
 - Added `research/unified_paper_simulator/core.py`: isolated account ledger, adverse entry/exit fills, fees, funding cashflows, stop-first candle settlement, gap-stop handling, mark-to-market Equity, and per-account metrics.
@@ -126,7 +113,6 @@ Scope: remove these configurations from the new unified simulator's inclusion/re
 - Signal adapters implemented for `DONCHIAN_ENSEMBLE`, `TURTLE_STYLE`, and `HOLY_GRAIL`, including their distinct filters, ATR stop distances, channel exits and 2R target behavior.
 - Latest GitHub Actions run `47039231061`: all 17 core/adapter tests passed.
 - No old simulator or workflow has been deleted. Remaining strategy adapters and the live-data orchestration runner are still pending.
-- The seven user-excluded configurations remain excluded from the new manifest.
 
 
 ## Active Telegram bot strategies — explicitly outside this simulator (2026-12-03)
@@ -138,7 +124,7 @@ These three production strategies remain in the Telegram bot only. Their source 
 ## Current migration boundary
 - Forward adapter implemented: `EMA_MACD_SHORT_4H_BTC_ETH`.
 - Signal adapters implemented and unit-tested: `DONCHIAN_ENSEMBLE`, `TURTLE_STYLE`, `HOLY_GRAIL`; 30 isolated account configurations still need unified orchestration and state/report parity.
-- Frozen chart-pattern research candidates: source recovered, adapter pending because the original forward monitor uses a separate mark/trade-price plus 1-minute trigger execution model.
+- Five frozen chart-pattern research candidates: causal signal detector and forward execution adapter implemented and unit-tested; outer market-data orchestration remains pending.
 - Six-strategy comparison and AI adaptive candidate registry: rules/statuses inventoried; still historical/research-only pending source-complete replay or forward adapters.
 - No legacy simulator runner or workflow has been removed. No old state/history has been overwritten.
 
@@ -148,3 +134,14 @@ These three production strategies remain in the Telegram bot only. Their source 
 - Added the five frozen research candidate configurations and causal signal mapping in `research/unified_paper_simulator/chart_patterns.py`.
 - Added five unit tests covering frozen configurations, empty-history behavior, signal mapping, timeframe separation, and chronological input validation.
 - Signal generation only: execution is intentionally disabled. The source monitor uses first public ticker quote after signal, 1-minute stop/target triggers, mark-price feeds for four candidates, trade-price feed for double-bottom, funding accrual, and separate baseline/stress slippage. The generic shared candle settlement would alter those rules, so a faithful execution adapter is still required before these candidates can run paper accounts.
+
+
+## User rule for unrecoverable strategies (confirmed 2026-12-03)
+- A strategy whose original entry, exit, stop/target, timeframe, or execution rules cannot be recovered is removed entirely from the unified simulator registry and test scope.
+- Do not retain unrecoverable candidates as disabled, provisional, placeholder, or pending strategies.
+- The three active Telegram bot strategies remain outside the unified research simulator and are not changed.
+
+## Chart-pattern forward execution adapter (2026-12-03)
+- Added `research/unified_paper_simulator/chart_pattern_execution.py`, reproducing first post-signal ticker entry, adverse fills, 1-minute stop/target handling, gap behavior, stop-first both-touched handling, funding accrual, isolated baseline/stress accounts, and floating PnL/equity.
+- Added six execution tests; full suite now reports 28 passing tests.
+- The five candidates' signal and execution logic are now recoverable. The unified outer data-fetch/orchestration layer is still pending and must supply correctly aligned public market data.
