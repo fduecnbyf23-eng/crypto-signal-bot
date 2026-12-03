@@ -19,6 +19,12 @@ class ProfessionalAdapterTests(unittest.TestCase):
                     "low": 125.8, "close": 129.0})
         return out
 
+    def test_professional_wilder_atr_uses_source_seed_index(self):
+        bars = self.bars()
+        features = professional_features(bars)
+        self.assertIsNone(features["atr20"][19])
+        self.assertIsNotNone(features["atr20"][20])
+
     def test_turtle_style_detects_55_bar_breakout_without_extra_filters(self):
         bars = self.bars()
         signal = professional_signal("TURTLE_STYLE", bars, len(bars) - 1)
