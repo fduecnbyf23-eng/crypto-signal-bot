@@ -24,6 +24,7 @@ on:
       - 'research/unified_paper_simulator/frozen_indicator_live.py'
       - 'research/unified_paper_simulator/frozen_indicator_engine.py'
       - 'research/unified_paper_simulator/indicator_features.py'
+      - 'research/unified_paper_simulator/ai_indicator_adapters.py'
       - 'research/unified_paper_simulator/okx_public_data.py'
 
 permissions:
