@@ -18,6 +18,7 @@ from .six_strategy_runner import run_six_strategy_batch
 from .professional_runner import run_professional_batch
 from .mfi_obv_runner import run_mfi_obv_batch
 from .ema_research_runner import run_ema_research_batch
+from .ema_macd_runner import run_ema_macd_batch
 
 RUNNERS: dict[str, Callable] = {
     "frozen_indicators": run_frozen_indicator_batch,
@@ -25,6 +26,7 @@ RUNNERS: dict[str, Callable] = {
     "professional": run_professional_batch,
     "mfi_obv": run_mfi_obv_batch,
     "ema_research": run_ema_research_batch,
+    "ema_macd": run_ema_macd_batch,
 }
 DEFAULT_FAMILIES = tuple(RUNNERS)
 
@@ -123,10 +125,6 @@ def run_master_batch(start_utc: str, end_utc: str, *,
                 "status": "BLOCKED_PENDING_VERIFIED_PUBLIC_METRIC_HISTORY",
                 "reason": "All five source-required 4H metric series must be present, correctly timestamped, delayed by 4h and no older than 8h."
             },
-            "ema_macd_short_4h_btc_eth": {
-                "status": "SIGNAL_ADAPTER_ONLY",
-                "reason": "The recovered signal adapter does not yet have its own source-faithful public-data account runner."
-            }
         },
         "safety": {
             "real_orders": False,
