@@ -61,7 +61,7 @@ def fetch_ticker(symbol):
     return {"price": float(row["last"]), "ts": int(row["ts"])}
 
 
-def fetch_candles(symbol, limit=100):
+def fetch_candles(symbol, limit=300):
     url = BASE + "/api/v5/market/candles?" + urllib.parse.urlencode(
         {"instId": symbol, "bar": TIMEFRAME, "limit": str(limit)})
     payload = get_json(url)
