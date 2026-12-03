@@ -10,10 +10,13 @@ from research.unified_paper_simulator import frozen_indicator_engine as engine
 class FrozenIndicatorLiveTests(unittest.TestCase):
     def test_expected_forward_accounts_and_timeframes(self):
         state = live._fresh_state()
-        self.assertEqual(len(state["accounts"]), 320)
-        self.assertEqual(set(state["accounts"]), set(live.ACCOUNT_IDS))
+        self.assertEqual(len(live.ACCOUNT_IDS), 320)
+        self.assertEqual(len(live.AI_ACCOUNT_IDS), 34)
+        self.assertEqual(len(state["accounts"]), 354)
+        self.assertEqual(set(state["accounts"]), set(live.ALL_ACCOUNT_IDS))
         self.assertIn("SWAP|BTC|1Dutc|ema20_bounce|base", state["accounts"])
         self.assertIn("SPOT|XRP|15m|rsi_extreme|rsi_extreme", state["accounts"])
+        self.assertIn("AI|AI_MFI50_EMA200_4H_ALL5|BTC", state["accounts"])
 
     def test_state_round_trip_and_schema_mismatch_fails_closed(self):
         state = live._fresh_state()
@@ -29,6 +32,23 @@ class FrozenIndicatorLiveTests(unittest.TestCase):
                 json.dump(loaded, handle)
             with self.assertRaises(ValueError):
                 live.load_state(path)
+
+
+    def test_v1_state_migrates_without_resetting_existing_indicator_accounts(self):
+        old = live._fresh_state()
+        old["schema_version"] = 1
+        for key in live.AI_ACCOUNT_IDS:
+            old["accounts"].pop(key)
+        marker = "SWAP|BTC|1H|ema20_bounce|base"
+        old["accounts"][marker]["cursor"] = 987654
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "legacy.json")
+            with open(path, "w", encoding="utf-8") as handle:
+                json.dump(old, handle)
+            migrated = live.load_state(path)
+        self.assertEqual(migrated["schema_version"], live.VERSION)
+        self.assertEqual(migrated["accounts"][marker]["cursor"], 987654)
+        self.assertIn(live.AI_ACCOUNT_IDS[0], migrated["accounts"])
 
     def _account(self, market="SWAP", exit_mode="base"):
         return {"market": market, "symbol": "BTC", "timeframe": "15m",
