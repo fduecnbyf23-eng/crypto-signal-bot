@@ -171,3 +171,12 @@ These three production strategies remain in the Telegram bot only. Their source 
 - Added ai_indicator_adapters.py for all 10 frozen indicator families and 11 registry/spec candidates (9 registry entries plus EMA20 Pullback + ADX25 and MFI50 + EMA200).
 - Added tests/test_unified_paper_ai_indicator_adapters.py (5 tests). GitHub Actions run 47043059250 passed all 41 unified tests.
 - These adapters recover features and signals. Full unified market-data orchestration, independent account state, settlement, and report integration for these families are still pending. No real orders, Telegram, or production bot files are involved.
+
+
+## Additional recovered research families (2026-12-03)
+- Copied the exact baseline 15m strategy source and four dependent research modules into the unified package: legacy_15m_strategy_source.py, ema_volume_bollinger_source.py, derivatives_filters_source.py, mfi_obv_source.py, and ema_filter_study_source.py. The dependent modules use package-local imports; strategy formulas and thresholds are retained.
+- Included fixed EMA/RSI/volume and Bollinger/MACD candidates; 10 predeclared EMA filter variants; 8 derivatives-metric filter variants; and BASELINE/MFI/OBV variants across their source spot/SWAP and 15m/1H/4H scopes.
+- Derivatives metrics retain the source's delayed 4H timestamp alignment and 8-hour staleness rejection. Missing required metrics must fail closed.
+- The 36-setting SHORT exploratory parameter grid was not turned into 36 strategies: it does not define one frozen candidate and is not a distinct reproducible strategy set.
+- Added tests/test_unified_paper_recovered_research_families.py. GitHub Actions run 47043505396 passed all 46 unified tests.
+- These exact source modules are recovered and importable; their account-by-account execution still needs to be integrated with the unified market-data/account/report orchestrator.
