@@ -530,5 +530,24 @@
     "entry_notified": true,
     "status": "LOSS",
     "resolved_time_utc": "2026-12-03 02:45:00 UTC"
+  },
+  {
+    "symbol": "BTC-USDT",
+    "direction": "SELL",
+    "signal_bar": 1796266500000,
+    "entry_bar": 1796266800000,
+    "entry_time_utc": "2026-12-03 03:00:00 UTC",
+    "entry_price": 59316.8,
+    "entry_delay_sec": 41.041,
+    "ema200": 59499.64541305859,
+    "signal_close": 59316.7,
+    "atr14": 97.2766274924379,
+    "rsi14": 45.616710954441906,
+    "body_atr": 0.23849511026487724,
+    "expiry_bar": 1796267400000,
+    "expiry_time_utc": "2026-12-03 03:10:00 UTC",
+    "expiry_price": null,
+    "entry_notified": true,
+    "status": "PENDING"
   }
 ]
