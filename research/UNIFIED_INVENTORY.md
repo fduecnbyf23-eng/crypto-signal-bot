@@ -231,3 +231,11 @@ These three production strategies remain in the Telegram bot only. Their source 
 - Supports SPOT and USDT-SWAP, BTC/ETH/SOL/BNB/XRP, 15m/1H/4H, BASELINE/MFI/OBV variants, source 2/3 chronological train-validation split, 15/day entry cap, 1.5 ATR stop and 2R target.
 - Uses `volume` for SPOT and `volume_currency` for SWAP; funding is mandatory for SWAP. Separate 1,000 USDT accounts use 10 USDT notional; open-at-end mark results are shown separately from balance.
 - Added `.github/workflows/unified-mfi-obv-paper-run.yml`. GitHub Actions run 47047315610 passed all 73 tests. Live OKX batch has not yet been run.
+
+
+## EMA/RSI/volume, Bollinger/MACD and filter-study orchestration (2026-12-03)
+- Added `research/unified_paper_simulator/ema_research_runner.py` to connect original source indicators/signals and the legacy source portfolio simulator to public OKX 15m/1H/4H SWAP candles and funding.
+- Integrated legacy EMA/RSI variants (baseline, MTF, ADX, volume, support/resistance room, volatility regime, all filters), all 10 predeclared EMA filter-study combinations, and EMA/RSI/volume plus Bollinger/MACD strategies.
+- Preserves causal 15m signal, next 15m open entry, one position per symbol, shared 15/day cap, ATR 1.5 stop, 2R target, stop-first same-candle handling, source costs and historical funding inputs.
+- Separate 1,000 USDT report ledgers per variant; 10 USDT fixed notional; open-at-end PnL shown separately from balance/equity.
+- Added `.github/workflows/unified-ema-research-paper-run.yml`. GitHub Actions run 47047676257 passed all 76 tests. Live public-data replay has not yet been executed.
