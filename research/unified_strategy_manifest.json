@@ -746,9 +746,22 @@
         }
       }
     ],
-    "execution_status": "SOURCE_RULES_RECOVERED; HISTORICALLY_REJECTED_OR_INCONCLUSIVE_CANDIDATES_RETAINED_AS_RESEARCH_RECORDS_ONLY; NO_AUTOMATIC_PAPER_PROMOTION",
+    "execution_status": "SOURCE_RULES_AND_SIGNAL_ADAPTER_RECOVERED; ALL_COMPLETE_CANDIDATES_INCLUDED_FOR_NEW_SIMULATOR_TESTING; FORWARD_ORCHESTRATION_PENDING",
     "paper_eligible_candidates": [],
-    "note": "The source branch contains 9 frozen registry entries: 8 rejected RSI/RSI-volume/VWAP-EMA candidates and 1 EMA-MACD candidate marked INCONCLUSIVE_LOW_SAMPLE. Their exact signal and historical execution rules are recoverable, but source validation status prohibits promotion into the unified forward PAPER list. Preserve rejection/inconclusive evidence; do not retune or relabel."
+    "note": "All 9 registry entries plus the two separately frozen AI candidates are included in the unified simulator's test scope because their rules are recoverable. Historical REJECTED/INCONCLUSIVE labels remain evidence only; they do not block new-simulator testing. No candidate is approved for production or live orders.",
+    "simulator_test_candidates": [
+      "OKX_SWAP_RSI14_CROSSDOWN70_SHORT_1H",
+      "OKX_SWAP_RSI_VOLUME_SHORT_1H_EXIT_RSI30_ETH_SOL_BNB_XRP",
+      "OKX_SWAP_RSI_VOLUME_SHORT_1H_BASE_2R_ALL5",
+      "OKX_SWAP_VWAP_EMA_SHORT_1H_BTC",
+      "OKX_SWAP_VWAP_EMA_SHORT_1H_ETH",
+      "OKX_SWAP_VWAP_EMA_SHORT_1H_SOL",
+      "OKX_SWAP_VWAP_EMA_SHORT_1H_BNB",
+      "OKX_SWAP_VWAP_EMA_SHORT_1H_XRP",
+      "OKX_SWAP_EMA_MACD_SHORT_4H_ALL5",
+      "AI_EMA20_PULLBACK_ADX25_SHORT_4H_ALL5",
+      "AI_MFI50_EMA200_4H_ALL5"
+    ]
   },
   "research_families": {
     "source_branch": "ai-adaptive-strategy-research",
@@ -829,11 +842,12 @@
   "adapter_test_summary": {
     "ema_macd_short_4h": 3,
     "professional_strategy_families": 3,
-    "total_adapter_and_core_tests": 36,
-    "latest_github_actions_run": 47041944560,
-    "latest_result": "SUCCESS",
+    "total_adapter_and_core_tests": 41,
+    "latest_github_actions_run": null,
+    "latest_result": "PENDING_AFTER_AI_INDICATOR_MIGRATION",
     "professional_adapter_unit_tests": 5,
-    "chart_patterns": "5 signal-adapter tests and 6 forward-execution tests added; source detector and forward execution rules ported; 28 total unified tests pass."
+    "chart_patterns": "5 signal-adapter tests and 6 forward-execution tests added; source detector and forward execution rules ported; 28 total unified tests pass.",
+    "ai_indicator_adapter_tests": 5
   },
   "excluded_sources": [
     {
@@ -854,5 +868,80 @@
       "source_path": "research/utbot_ema200_paper.py",
       "reason": "Active Telegram-bot strategy; explicitly excluded from unified research simulator. Production bot remains unchanged."
     }
-  ]
+  ],
+  "ai_indicator_recovery": {
+    "source_branch": "ai-adaptive-strategy-research",
+    "source_files": [
+      {
+        "source": "research/indicator_features.py",
+        "unified": "research/unified_paper_simulator/indicator_features.py",
+        "recovery": "VERBATIM"
+      },
+      {
+        "source": "research/backtest_frozen_indicators.py",
+        "unified": "research/unified_paper_simulator/frozen_indicator_engine.py",
+        "recovery": "SOURCE_COPIED; PACKAGE_IMPORT_ADJUSTED"
+      }
+    ],
+    "adapter_path": "research/unified_paper_simulator/ai_indicator_adapters.py",
+    "test_path": "tests/test_unified_paper_ai_indicator_adapters.py",
+    "standalone_families": [
+      "ema20_bounce",
+      "rsi_extreme",
+      "rsi_divergence",
+      "vpvr_value_area",
+      "bb_squeeze_breakout",
+      "macd_cross",
+      "vwap_bounce"
+    ],
+    "frozen_combinations": [
+      "ema_macd",
+      "rsi_volume",
+      "vwap_ema"
+    ],
+    "additional_frozen_candidates": [
+      {
+        "id": "AI_EMA20_PULLBACK_ADX25_SHORT_4H_ALL5",
+        "source": "research/AI_EMA20_PULLBACK_ADX25_4H_SPEC.md",
+        "market": "OKX USDT-SWAP",
+        "symbols": [
+          "BTC",
+          "ETH",
+          "SOL",
+          "BNB",
+          "XRP"
+        ],
+        "timeframe": "4H",
+        "direction": "SHORT",
+        "signal": "close < EMA20 < EMA50 < EMA200; high >= EMA20; close < EMA20; Wilder ADX(14) >= 25",
+        "entry": "next 4H open",
+        "stop": "1.5 * Wilder ATR(14)",
+        "target": "2R",
+        "costs": "0.05% fee + 0.02% slippage per side",
+        "funding": "historical OKX funding; fail closed on gaps"
+      },
+      {
+        "id": "AI_MFI50_EMA200_4H_ALL5",
+        "source": "research/AI_MFI50_EMA200_4H_SPEC.md",
+        "market": "OKX USDT-SWAP",
+        "symbols": [
+          "BTC",
+          "ETH",
+          "SOL",
+          "BNB",
+          "XRP"
+        ],
+        "timeframe": "4H",
+        "direction": "LONG and SHORT",
+        "signal": "MFI(14) crosses up through 50 with close > EMA200 for LONG; crosses down through 50 with close < EMA200 for SHORT",
+        "entry": "next 4H open",
+        "stop": "1.5 * ATR(14)",
+        "target": "2R",
+        "costs": "0.05% fee + 0.02% slippage per side",
+        "funding": "historical OKX funding; fail closed on gaps"
+      }
+    ],
+    "execution_status": "FEATURE_AND_SIGNAL_ADAPTERS_IMPLEMENTED; UNIFIED_MARKET_DATA_AND_ACCOUNT_ORCHESTRATION_PENDING",
+    "note": "Historical candidate status does not restrict inclusion in the new simulator. Keep each candidate, symbol, timeframe, direction and exit variant in a separate account/report. Production Telegram strategies remain excluded."
+  }
 }
