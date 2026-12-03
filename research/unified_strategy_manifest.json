@@ -889,8 +889,8 @@
   "adapter_test_summary": {
     "ema_macd_short_4h": 3,
     "professional_strategy_families": 3,
-    "total_adapter_and_core_tests": 73,
-    "latest_github_actions_run": 47047315610,
+    "total_adapter_and_core_tests": 76,
+    "latest_github_actions_run": 47047676257,
     "latest_result": "SUCCESS",
     "professional_adapter_unit_tests": 5,
     "chart_patterns": "5 signal-adapter tests and 6 forward-execution tests added; source detector and forward execution rules ported; 28 total unified tests pass.",
@@ -901,7 +901,8 @@
     "six_strategy_runner_tests": 3,
     "professional_runner_tests": 3,
     "chart_pattern_runner_tests": 3,
-    "mfi_obv_runner_tests": 3
+    "mfi_obv_runner_tests": 3,
+    "ema_research_runner_tests": 3
   },
   "excluded_sources": [
     {
@@ -1106,7 +1107,7 @@
         "source_rules": "EMA50/MACD/RSI baseline; MFI or OBV confirmation as separately defined in migrated source; 1.5 ATR stop, 2R target, source 15/day cap."
       }
     ],
-    "execution_status": "SOURCE_MODULES_COPIED; MFI_OBV_PUBLIC_DATA_HISTORICAL_RUNNER_IMPLEMENTED_AND_UNIT_TESTED; OTHER_FAMILIES_AWAIT_SOURCE_FAITHFUL_RUNNERS",
+    "execution_status": "MFI_OBV_AND_EMA_RSI_VOLUME_BOLLINGER_MACD_EMA_FILTER_PUBLIC_DATA_RUNNERS_IMPLEMENTED_AND_UNIT_TESTED; DERIVATIVES_METRICS_FAMILY_PENDING",
     "excluded_exploration": [
       {
         "source": "research/short_strategy_experiments.py",
@@ -1134,6 +1135,46 @@
       ],
       "account_scope": "Separate 1000 USDT ledger per market/symbol/timeframe/segment/variant; 10 USDT fixed notional",
       "source_behavior": "Source 2/3 train-validation split, volume_currency for SWAP, funding on SWAP, 15-entry daily cap, 1.5 ATR stop and 2R target"
+    },
+    "ema_research_runner": {
+      "path": "research/unified_paper_simulator/ema_research_runner.py",
+      "workflow": ".github/workflows/unified-ema-research-paper-run.yml",
+      "status": "UNIT_TESTED; LIVE_PUBLIC_DATA_RUN_NOT_YET_EXECUTED",
+      "families": [
+        "EMA_RSI_VOLUME_LEGACY",
+        "EMA_FILTER_STUDY",
+        "EMA_RSI_VOLUME",
+        "BOLLINGER_MACD"
+      ],
+      "variants": {
+        "legacy": [
+          "baseline",
+          "mtf",
+          "adx",
+          "volume",
+          "sr",
+          "volatility",
+          "all_filters"
+        ],
+        "ema_filter_study": [
+          "baseline",
+          "mtf",
+          "adx",
+          "sr_room",
+          "atr_regime",
+          "mtf_adx",
+          "mtf_sr_room",
+          "adx_sr_room",
+          "mtf_adx_sr_room",
+          "all_filters"
+        ],
+        "ema_volume_bollinger": [
+          "ema_rsi_volume",
+          "bollinger_macd"
+        ]
+      },
+      "account_scope": "Separate 1000 USDT accounts per fixed variant and run period; 10 USDT notional per trade",
+      "source_behavior": "Source next-15m-open entry, one position per symbol, 15/day portfolio cap, ATR stop/2R target, stop-first and historical funding semantics preserved"
     }
   },
   "public_data_provider": {
