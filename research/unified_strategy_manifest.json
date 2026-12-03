@@ -1139,6 +1139,8 @@
       "Only frozen indicator engine is currently connected end-to-end; other recovered families still require their own source-faithful runner adapters.",
       "This is a historical batch run, not yet a persistent live forward-paper scheduler.",
       "Trading Room AI requires external sentiment/news data and remains blocked until those feeds are supplied or correctly marked unavailable."
-    ]
+    ],
+    "workflow": ".github/workflows/unified-paper-historical-run.yml",
+    "workflow_status": "MANUAL_DISPATCH_WORKFLOW_ADDED; REPORT_UPLOADED_AS_30_DAY_ARTIFACT"
   }
 }
