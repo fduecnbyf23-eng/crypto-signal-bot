@@ -122,7 +122,7 @@ Scope: remove these configurations from the new unified simulator's inclusion/re
 ## Unified simulator implementation progress (2026-12-03)
 - Added `research/unified_strategy_manifest.json` with source refs, exact known parameters, account configurations, and preserved historical statuses.
 - Added `research/unified_paper_simulator/core.py`: isolated account ledger, adverse entry/exit fills, fees, funding cashflows, stop-first candle settlement, gap-stop handling, mark-to-market Equity, and per-account metrics.
-- Added 9 unit tests; GitHub Actions run `47038613631` completed successfully (`Ran 9 tests ... OK`).
+- Added 9 shared-core unit tests and 3 EMA/MACD adapter tests; latest adapter run `47038891930` completed successfully (`Ran 12 tests ... OK`).
 - Added `.github/workflows/unified-paper-simulator-tests.yml` scoped to the target branch and core/test paths.
-- No old simulator or workflow has been deleted. No strategy adapter or live data runner has been declared complete yet.
+- First exact strategy adapter implemented: `EMA_MACD_SHORT_4H_BTC_ETH` signal calculation and signal-close-anchored 1.5 ATR stop/2R target, matching the recovered source.\n- No old simulator or workflow has been deleted. Remaining strategy adapters and the live-data orchestration runner are still pending.
 - The seven user-excluded configurations remain excluded from the new manifest.
