@@ -8,6 +8,7 @@ Currently enabled forward monitors:
 - MFI/OBV: 90 isolated SPOT/SWAP portfolios.
 - EMA Research: 19 shared portfolios (legacy, filter study, EMA/RSI/volume, Bollinger/MACD).
 - Frozen Indicators: 320 independent forward accounts across SPOT/SWAP, five symbols and four timeframes.
+- AI indicator candidates: 34 separate forward PAPER accounts, retaining their own frozen candidate rules.
 
 Only families listed in `not_yet_live` below remain outside the forward cycle.
 """
