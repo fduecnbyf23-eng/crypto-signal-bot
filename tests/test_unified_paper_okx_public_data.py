@@ -81,7 +81,17 @@ class OKXPublicDataTests(unittest.TestCase):
         ]}])
         rows = fetch_latest_confirmed_candles("BTC-USDT-SWAP", "1m", opener=opener)
         self.assertEqual([x["ts"] for x in rows], [0, 60000, 120000, 180000])
-\n    def test_latest_endpoint_discards_forming_candle(self):\n        opener = FakeOpener([{"code": "0", "data": [candle(120000, "0"), candle(60000)]}])\n        rows = fetch_latest_confirmed_candles("BTC-USDT-SWAP", "1m", opener=opener)\n        self.assertEqual([x["ts"] for x in rows], [60000])\n        self.assertIn("/market/candles", opener.requests[0])\n\n    def test_latest_mark_candles_fail_closed(self):\n        with self.assertRaises(ValueError):\n            fetch_latest_confirmed_candles("BTC-USDT-SWAP", "1m", price_type="mark")\n\n    def test_fetch_trade_ticker(self):
+
+    def test_latest_endpoint_discards_forming_candle(self):
+        opener = FakeOpener([{"code": "0", "data": [candle(120000, "0"), candle(60000)]}])
+        rows = fetch_latest_confirmed_candles("BTC-USDT-SWAP", "1m", opener=opener)
+        self.assertEqual([x["ts"] for x in rows], [60000])
+        self.assertIn("/market/candles", opener.requests[0])
+
+    def test_latest_mark_candles_fail_closed(self):
+        with self.assertRaises(ValueError):
+            fetch_latest_confirmed_candles("BTC-USDT-SWAP", "1m", price_type="mark")
+\n    def test_fetch_trade_ticker(self):
         opener = FakeOpener([{"code": "0", "data": [{"last": "65000.5", "ts": "1700000000000"}]}])
         quote = fetch_ticker("BTC-USDT-SWAP", opener=opener)
         self.assertEqual(quote["price"], 65000.5)
