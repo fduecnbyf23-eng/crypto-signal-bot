@@ -842,12 +842,13 @@
   "adapter_test_summary": {
     "ema_macd_short_4h": 3,
     "professional_strategy_families": 3,
-    "total_adapter_and_core_tests": 41,
-    "latest_github_actions_run": 47043059250,
+    "total_adapter_and_core_tests": 46,
+    "latest_github_actions_run": 47043505396,
     "latest_result": "SUCCESS",
     "professional_adapter_unit_tests": 5,
     "chart_patterns": "5 signal-adapter tests and 6 forward-execution tests added; source detector and forward execution rules ported; 28 total unified tests pass.",
-    "ai_indicator_adapter_tests": 5
+    "ai_indicator_adapter_tests": 5,
+    "recovered_research_family_tests": 5
   },
   "excluded_sources": [
     {
@@ -943,5 +944,122 @@
     ],
     "execution_status": "FEATURE_AND_SIGNAL_ADAPTERS_IMPLEMENTED; UNIFIED_MARKET_DATA_AND_ACCOUNT_ORCHESTRATION_PENDING",
     "note": "Historical candidate status does not restrict inclusion in the new simulator. Keep each candidate, symbol, timeframe, direction and exit variant in a separate account/report. Production Telegram strategies remain excluded."
+  },
+  "other_recovered_research": {
+    "source_branch": "ai-adaptive-strategy-research",
+    "source_files": [
+      {
+        "source": "research/backtest_strategy.py",
+        "unified": "research/unified_paper_simulator/legacy_15m_strategy_source.py",
+        "status": "SOURCE_COPIED"
+      },
+      {
+        "source": "research/backtest_ema_volume_vs_bollinger_macd.py",
+        "unified": "research/unified_paper_simulator/ema_volume_bollinger_source.py",
+        "status": "SOURCE_COPIED"
+      },
+      {
+        "source": "research/backtest_derivatives_filters.py",
+        "unified": "research/unified_paper_simulator/derivatives_filters_source.py",
+        "status": "SOURCE_COPIED"
+      },
+      {
+        "source": "research/backtest_mfi_obv.py",
+        "unified": "research/unified_paper_simulator/mfi_obv_source.py",
+        "status": "SOURCE_COPIED"
+      },
+      {
+        "source": "research/research_ema_filters.py",
+        "unified": "research/unified_paper_simulator/ema_filter_study_source.py",
+        "status": "SOURCE_COPIED"
+      }
+    ],
+    "test_path": "tests/test_unified_paper_recovered_research_families.py",
+    "recovered_test_groups": [
+      {
+        "family": "EMA_RSI_VOLUME_BASELINE",
+        "variants": [
+          "baseline"
+        ],
+        "timeframe": "15m",
+        "market": "OKX USDT-SWAP",
+        "signal": "close > EMA50 with RSI 52-68 LONG; close < EMA50 with RSI 32-48 SHORT; volume > 1.2x prior 20-candle mean",
+        "entry": "next 15m open",
+        "stop_atr": 1.5,
+        "target_r": 2
+      },
+      {
+        "family": "BOLLINGER_MACD",
+        "variants": [
+          "baseline"
+        ],
+        "timeframe": "15m",
+        "market": "OKX USDT-SWAP",
+        "signal": "close outside 20-candle Bollinger band at 2 population standard deviations with MACD(12,26) direction confirmed by signal EMA9",
+        "entry": "next 15m open",
+        "stop_atr": 1.5,
+        "target_r": 2
+      },
+      {
+        "family": "EMA_FILTER_STUDY",
+        "variants": [
+          "baseline",
+          "mtf",
+          "adx",
+          "sr_room",
+          "atr_regime",
+          "mtf_adx",
+          "mtf_sr_room",
+          "adx_sr_room",
+          "mtf_adx_sr_room",
+          "all_filters"
+        ],
+        "timeframe": "15m",
+        "market": "OKX USDT-SWAP",
+        "source_rules": "Predeclared filter definitions and exact combinations in migrated source; no parameter grid."
+      },
+      {
+        "family": "DERIVATIVES_METRICS_FILTERS",
+        "variants": [
+          "baseline",
+          "oi_taker",
+          "taker_only",
+          "oi_only",
+          "top_position",
+          "top_account",
+          "all_account",
+          "combined"
+        ],
+        "timeframe": "15m signals with delayed 4H metrics",
+        "market": "OKX USDT-SWAP",
+        "source_rules": "Open-interest change, taker buy/sell ratio, top-trader position/account ratios, all-trader account ratio; 4H metric delay 4h; reject metrics older than 8h."
+      },
+      {
+        "family": "MFI_OBV_CONFIRMATION",
+        "variants": [
+          "BASELINE",
+          "MFI",
+          "OBV"
+        ],
+        "timeframes": [
+          "15m",
+          "1H",
+          "4H"
+        ],
+        "markets": [
+          "OKX SPOT",
+          "OKX USDT-SWAP"
+        ],
+        "source_rules": "EMA50/MACD/RSI baseline; MFI or OBV confirmation as separately defined in migrated source; 1.5 ATR stop, 2R target, source 15/day cap."
+      }
+    ],
+    "execution_status": "EXACT_SOURCE_MODULES_COPIED_AND_IMPORTABLE; INTEGRATION_WITH_UNIFIED_ACCOUNT_ORCHESTRATOR_PENDING",
+    "excluded_exploration": [
+      {
+        "source": "research/short_strategy_experiments.py",
+        "reason": "Exploratory 36-configuration parameter grid; no single independently frozen candidate is defined for migration. Do not create dozens of arbitrary strategies from grid permutations."
+      }
+    ],
+    "note": "These are recovered research candidates, not proof of profitability. Test all fixed/predeclared variants in the unified simulator; retain exact source settings and isolate accounts. Missing derivative-metric files must fail closed rather than silently disable filters."
   }
 }
