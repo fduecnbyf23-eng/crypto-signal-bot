@@ -14,6 +14,7 @@ from typing import Callable, Any
 BASE_URL = "https://www.okx.com"
 USER_AGENT = "UnifiedPaperSimulator/1.0 (public market data only)"
 MAX_PAGE = 100
+MAX_LATEST_CANDLES = 300
 
 
 class OKXPublicDataError(RuntimeError):
@@ -204,8 +205,8 @@ def fetch_latest_confirmed_candles(instrument: str, bar: str, *,
         raise ValueError("instrument is required")
     if price_type not in ("trade", "mark"):
         raise ValueError("price_type must be 'trade' or 'mark'")
-    if not 1 <= limit <= MAX_PAGE:
-        raise ValueError("limit must be between 1 and 100")
+    if not 1 <= limit <= MAX_LATEST_CANDLES:
+        raise ValueError("limit must be between 1 and 300")
     if price_type == "mark":
         # OKX exposes mark-price candle history separately; do not silently
         # substitute trade-price candles for a mark-price strategy.
