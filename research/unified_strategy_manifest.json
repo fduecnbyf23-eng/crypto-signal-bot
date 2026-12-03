@@ -746,7 +746,9 @@
         }
       }
     ],
-    "execution_status": "RULES_RECOVERED_STATUS_PRESERVED_PAPER_ADAPTER_PENDING"
+    "execution_status": "SOURCE_RULES_RECOVERED; HISTORICALLY_REJECTED_OR_INCONCLUSIVE_CANDIDATES_RETAINED_AS_RESEARCH_RECORDS_ONLY; NO_AUTOMATIC_PAPER_PROMOTION",
+    "paper_eligible_candidates": [],
+    "note": "The source branch contains 9 frozen registry entries: 8 rejected RSI/RSI-volume/VWAP-EMA candidates and 1 EMA-MACD candidate marked INCONCLUSIVE_LOW_SAMPLE. Their exact signal and historical execution rules are recoverable, but source validation status prohibits promotion into the unified forward PAPER list. Preserve rejection/inconclusive evidence; do not retune or relabel."
   },
   "research_families": {
     "source_branch": "ai-adaptive-strategy-research",
@@ -774,27 +776,30 @@
     "additional_frozen_specs": [
       {
         "id": "AI_EMA20_PULLBACK_ADX25_4H",
-        "source_path": "research/AI_EMA20_PULLBACK_ADX25_4H_SPEC.md",
-        "historical_status": "FROZEN_FOR_INDEPENDENT_HISTORICAL_TEST_NOT_PAPER_APPROVED",
-        "direction": "SHORT",
-        "timeframe": "4H",
-        "signal": "close < EMA20 < EMA50 < EMA200; high >= EMA20; close < EMA20; Wilder ADX14 >=25",
+        "source": "research/AI_EMA20_PULLBACK_ADX25_4H_SPEC.md",
+        "source_status": "FROZEN_FOR_INDEPENDENT_HISTORICAL_TEST_NOT_PAPER_APPROVED",
+        "signal": "SHORT 4H: close<EMA20<EMA50<EMA200, high>=EMA20, close<EMA20, Wilder ADX14>=25",
         "entry": "next 4H open",
-        "stop_atr": 1.5,
-        "target_r": 2
+        "risk": "1.5 Wilder ATR stop; 2R target; stop-first",
+        "costs": "0.05% taker fee and 0.02% slippage per side",
+        "funding": "historical OKX funding; missing records fail closed",
+        "paper_eligible": false
       },
       {
         "id": "AI_MFI50_EMA200_4H_ALL5",
-        "source_path": "research/AI_MFI50_EMA200_4H_SPEC.md",
-        "historical_status": "FROZEN_INDEPENDENT_CANDIDATE",
-        "timeframe": "4H",
-        "signal": "MFI14 crosses above 50 with close > EMA200 LONG; crosses below 50 with close < EMA200 SHORT",
+        "source": "research/AI_MFI50_EMA200_4H_SPEC.md",
+        "source_status": "FROZEN_INDEPENDENT_CANDIDATE; PAPER NOT YET APPROVED",
+        "signal": "4H LONG when MFI14 crosses above 50 and close>EMA200; SHORT when MFI14 crosses below 50 and close<EMA200",
         "entry": "next 4H open",
-        "stop_atr": 1.5,
-        "target_r": 2
+        "risk": "1.5 ATR stop; 2R target; stop-first and gap-through stop at open",
+        "costs": "0.05% taker fee and 0.02% slippage per side",
+        "funding": "historical OKX funding; missing or misaligned records invalidate",
+        "paper_eligible": false
       }
     ],
-    "execution_status": "RESEARCH_SPEC_NOT_ALL_FAMILIES_HAVE_A_FROZEN_FORWARD_ACCOUNT_CONFIG"
+    "execution_status": "10_FROZEN_SIGNAL_FAMILIES_AND_HISTORICAL_EXECUTION_RULES_RECOVERED; RESEARCH_ONLY; PAPER_PROMOTION_REQUIRES_VALIDATION_AND_EXPLICIT_APPROVAL",
+    "paper_eligible_candidates": [],
+    "note": "Frozen families: EMA20 bounce, RSI extreme reversal, RSI divergence, VPVR value-area bounce, Bollinger squeeze breakout, MACD cross, UTC VWAP bounce, EMA+MACD, RSI+volume, VWAP+EMA. Exact feature definitions, allowed timeframes, next-candle entry, 1.5 ATR stop/2R base exit, RSI-extreme alternate exit, fees/slippage/funding, isolated market/symbol/timeframe runs, and holdout rules are specified in the source research plan and implemented by its feature builder/backtest engine. This is historical research source, not a forward paper account configuration. Rejected/inconclusive candidates remain research-only."
   },
   "composite_systems": [
     {
