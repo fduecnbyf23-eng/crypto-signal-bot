@@ -85,7 +85,8 @@ def run_six_strategy_batch(start_utc: str, end_utc: str, *,
     data = {}
     for symbol in symbols:
         instrument = symbol
-        funding_rows = funding_fetcher(instrument, start_ms - MAX_FUNDING_GAP_MS, end_ms + MAX_FUNDING_GAP_MS)
+        earliest_warmup = max(0, start_ms - WARMUP_BARS * max(source.TIMEFRAMES.values()))
+        funding_rows = funding_fetcher(instrument, earliest_warmup - MAX_FUNDING_GAP_MS, end_ms + MAX_FUNDING_GAP_MS)
         funding = sorted((int(x["ts"]), float(x["rate"])) for x in funding_rows)
         if not funding:
             raise ValueError(f"Missing funding archive for {instrument}; refusing to fabricate")
