@@ -248,3 +248,11 @@ These three production strategies remain in the Telegram bot only. Their source 
 - Trading Room AI source and its original workflow are present in this branch. It is a standalone public-data forward monitor, not a historical replay: it reads current RSS and Fear & Greed inputs. Preserve the source behavior when feeds are missing; do not fabricate historical sentiment values. A unified report adapter remains pending.
 - Derivatives-metric family remains registered but blocked from execution until all five 4H series (OI USD, taker buy/sell USD, top-trader position ratio, top-trader account ratio, all-trader account ratio) have verified response fields and timestamp coverage. Preserve the 4h delay and 8h maximum age; missing/stale inputs fail closed.
 - The next integration milestone is a master PAPER orchestrator that calls the completed family runners over a common period, labels separate forward-only monitors and blocked families, and emits one consolidated Russian report. No production Telegram bot strategy or `main` branch changes are permitted.
+
+
+## Master orchestrator added (2026-12-03)
+- Added `research/unified_paper_simulator/master_runner.py` to call five completed family runners over one common UTC date range: frozen indicators, six-strategy comparison, professional strategies, MFI/OBV, and EMA research.
+- The master report nests each original family report and summarizes totals. It does not merge strategy balances or alter source-specific account scope, fees, funding, execution, or strategy logic.
+- If any selected family errors or returns a non-PAPER mode, the master run aborts rather than presenting a misleading partial success.
+- Chart-pattern and Trading Room AI forward monitors remain separately labelled because they use current post-signal ticker quotes/current external feeds. Derivatives metrics remain blocked until complete verified 4H metric history is available. EMA-MACD short remains signal-adapter-only until its dedicated account runner is added.
+- Added five master-runner tests and manual workflow `.github/workflows/unified-master-paper-run.yml`. GitHub Actions validation is pending; a passing unit test run is required before calling this integration complete.
