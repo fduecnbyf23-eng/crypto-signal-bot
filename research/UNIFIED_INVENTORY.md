@@ -151,3 +151,14 @@ These three production strategies remain in the Telegram bot only. Their source 
 - Copied `research/six_strategy_comparison.py` verbatim to `research/unified_paper_simulator/six_strategy_source.py`.
 - This preserves all six strategy families and their exact historical execution semantics, including indicator formulas, entry at next candle open, ATR stops/targets, channel/momentum/cross-sectional exits, gap-aware stop handling, stop-first ambiguous candles, fees, slippage, funding, and source daily entry cap.
 - Added six signal tests plus an exit-family test. These are not yet wired to live public-data orchestration or the unified account/report runner.
+
+
+## AI indicator research audit (2026-12-03)
+- Audited `INDICATOR_RESEARCH_SPEC.md`, `indicator_features.py`, and `backtest_frozen_indicators.py`.
+- Ten frozen signal families have complete signal and historical execution definitions: EMA20 bounce, RSI extreme reversal, RSI divergence, VPVR value-area bounce, Bollinger squeeze breakout, MACD cross, UTC VWAP bounce, EMA+MACD, RSI+volume, VWAP+EMA.
+- The source execution model is next-candle-open entry, 1.5 ATR initial stop, base 2R target with stop-first ambiguity, plus a separately reported RSI-extreme exit variant for RSI entry families. It also specifies fees, slippage, funding validation, isolated symbol/timeframe/market results and untouched holdout gates.
+- These are frozen historical research families, not yet forward PAPER account configurations. Do not automatically promote them to PAPER.
+- The nine candidate-registry records contain eight REJECTED RSI/RSI-volume/VWAP-EMA variants and one INCONCLUSIVE_LOW_SAMPLE EMA-MACD candidate. Their source rules are recoverable, but their own validation statuses bar automatic promotion; preserve the research evidence and do not retune or relabel.
+- Two additional frozen 4H candidates were audited: `AI_EMA20_PULLBACK_ADX25_4H` and `AI_MFI50_EMA200_4H_ALL5`. Their signal, risk, entry, fees and funding rules are documented in source specs and independent replay scripts, but neither spec grants PAPER approval. Keep them research-only until their full results and separate approval are reviewed.
+- No unrecoverable AI candidates are left as provisional PAPER strategies; research records are retained to preserve negative/inconclusive evidence.
+
