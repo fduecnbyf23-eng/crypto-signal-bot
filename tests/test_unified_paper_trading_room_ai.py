@@ -91,5 +91,53 @@ class TradingRoomTests(unittest.TestCase):
         self.assertEqual(state["accounts"]["stress"]["balance"], 1000.0)
 
 
+    def test_missing_news_blocks_paper_entry(self):
+        snapshot = {
+            "price": 110.0, "candle_ts": 1_800_000_000_000,
+            "ema50": 100.0, "ema12": 108.0, "ema26": 105.0,
+            "rsi14": 60.0, "atr14": 2.0, "macd": 3.0,
+            "macd_signal": 2.0, "returns_60": [0.001, -0.0005] * 30,
+        }
+        ticker = {"price": 110.0, "ts": snapshot["candle_ts"] + 3600000 + 60000}
+        approved, record = room.evaluate_candidate(
+            "BTC-USDT", snapshot, [], {"value": 50, "classification": "Neutral"},
+            1000.0, ticker
+        )
+        self.assertIsNone(approved)
+        self.assertEqual(record["decision"], "REJECT")
+        self.assertIn("Нет подтверждённых новостных данных", record["agents"]["Скептик"]["objections"][0])
+
+    def test_live_cycle_persists_state_and_reports_without_orders(self):
+        from unittest.mock import patch
+        import tempfile
+        import os
+        candles = []
+        price = 100.0
+        for i in range(100):
+            price += 0.02 if i % 2 else -0.01
+            candles.append({"ts": i * 3600000, "open": price,
+                            "high": price + 1, "low": price - 1,
+                            "close": price, "volume": 1000.0})
+        with tempfile.TemporaryDirectory() as folder:
+            state_path = os.path.join(folder, "runtime", "state.json")
+            report_path = os.path.join(folder, "reports", "report.json")
+            md_path = os.path.join(folder, "reports", "report.md")
+            with patch.object(room, "fetch_news", return_value=([], ["RSS unavailable"])), \
+                 patch.object(room, "fetch_fear_greed", return_value={"value": None, "classification": "unavailable"}), \
+                 patch.object(room, "fetch_candles", return_value=candles), \
+                 patch.object(room, "fetch_ticker", return_value={"price": price, "ts": candles[-1]["ts"] + 3600000 + 60000}):
+                report = room.run_live_cycle(state_path, report_path, md_path)
+            self.assertEqual(report["mode"], "PAPER_ONLY_NO_ORDERS")
+            self.assertFalse(report["real_orders_enabled"])
+            self.assertEqual(report["news_errors"], ["RSS unavailable"])
+            self.assertTrue(os.path.isfile(state_path))
+            self.assertTrue(os.path.isfile(report_path))
+            self.assertTrue(os.path.isfile(md_path))
+            with open(state_path, encoding="utf-8") as handle:
+                saved = json.load(handle)
+            self.assertEqual(saved["mode"], "PAPER_ONLY_NO_ORDERS")
+            self.assertEqual(len(saved["last_processed"]), len(room.SYMBOLS))
+
+
 if __name__ == "__main__":
     unittest.main()
