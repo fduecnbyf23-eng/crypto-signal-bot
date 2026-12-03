@@ -172,7 +172,7 @@ def _summary(account,funding_context,last_row,interval):
         trades.append(_finish(account,opened,end_ts,mark,"OPEN_AT_DATA_END",funding_context,closed=False))
     closed=[x for x in trades if x["closed"]]
     valid=[x for x in closed if x["funding_valid"]]
-    invalid=sum(1 for x in closed if not x["funding_valid"])
+    invalid=sum(1 for x in trades if not x["funding_valid"])
     wins=[float(x["net_R"]) for x in valid if float(x["net_R"])>0]
     losses=[float(x["net_R"]) for x in valid if float(x["net_R"])<0]
     gp=sum(wins); gl=abs(sum(losses)); total=sum(float(x["net_R"]) for x in valid)
@@ -180,6 +180,8 @@ def _summary(account,funding_context,last_row,interval):
     for t in sorted(valid,key=lambda x:x["exit_time_ms"] or 0):
         equity+=float(t["net_R"]); peak=max(peak,equity); dd=max(dd,peak-equity)
     all_funding_ok=invalid==0
+    pf=(gp/gl if gl else ("INF" if gp else None)) if all_funding_ok else None
+    open_net_r=(float(trades[-1]["net_R"]) if opened is not None else None)
     return {"market":account["market"],"symbol":account["symbol"],
         "timeframe":account["timeframe"],"strategy":account["strategy"],
         "exit_mode":account["exit_mode"],"mode":MODE,
@@ -189,11 +191,11 @@ def _summary(account,funding_context,last_row,interval):
         "draws":len(valid)-len(wins)-len(losses) if all_funding_ok else None,
         "win_rate_pct":100*len(wins)/len(valid) if valid and all_funding_ok else None,
         "net_R":total if all_funding_ok else None,
-        "profit_factor":gp/gl if gl else ("INF" if gp else None) if all_funding_ok else None,
+        "profit_factor":pf,
         "max_drawdown_R":dd if all_funding_ok else None,
         "invalid_funding_trades":invalid,"funding_valid":all_funding_ok,
         "pending_entry":account.get("pending_entry") is not None,
-        "open_position":trades[-1] if opened is not None else None,
+        "open_position":trades[-1] if opened is not None else None,"open_net_R":open_net_r,
         "trades":trades}
 
 
