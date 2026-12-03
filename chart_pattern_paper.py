@@ -205,9 +205,6 @@ def collect_candidates(symbol, tf, raw, closed_4h, state, now_ms=None):
             if now_ms is None else now_ms
         )
         window_status, delay_sec = classify_entry_window(entry_bar.ts, check_now_ms)
-        if window_status == "WAITING":
-            continue
-
         entry, stop = entry_bar.open, sig.invalidation
         risk = abs(stop - entry)
         if entry <= 0 or risk <= 0 or risk / entry < MIN_STOP_PCT:
@@ -328,6 +325,7 @@ def run(send_message):
     state = load_json(STATE_FILE, {"seen_structures": [], "seen_structures_v2": [], "last_reported_day": ""})
     state.setdefault("seen_structures", [])  # legacy deduplication remains untouched
     state.setdefault("seen_structures_v2", [])
+    state.setdefault("notified_structures_v2", [])
     state.setdefault("last_reported_day", "")
     history = load_json(HISTORY_FILE, [])
 
@@ -377,72 +375,49 @@ def run(send_message):
     ))
 
     seen = set(state["seen_structures_v2"])
+    notified = set(state["notified_structures_v2"])
     open_coins = active_symbols(history)
     for candidate in candidates:
         symbol = candidate["symbol"]
         source_keys = candidate["source_keys"]
-
-        if candidate.get("entry_window_status") == "MISSED":
-            if not set(source_keys).issubset(seen):
-                history.append({
-                    "strategy": candidate["strategy"],
-                    "patterns": candidate["patterns"],
-                    "pattern_timeframes": candidate["pattern_timeframes"],
-                    "symbol": symbol,
-                    "timeframe": candidate["timeframe"],
-                    "source_timeframes": candidate["source_timeframes"],
-                    "direction": "SHORT",
-                    "signal_ts": candidate["signal_ts"],
-                    "entry_ts": candidate["entry_ts"],
-                    "status": "MISSED",
-                    "delay_sec": candidate["delay_sec"],
-                    "missed_reason": candidate["missed_reason"],
-                    "paper_only": True,
-                    "sample": SAMPLE_VERSION,
-                })
-                seen.update(source_keys)
-                print(
-                    f"Paper chart-pattern entry missed: {symbol}, "
-                    f"delay_sec={candidate['delay_sec']}"
-                )
+        if set(source_keys).issubset(seen):
             continue
 
-        # A blocked one-candle opportunity is consumed; never enter it late on a later tick.
-        if symbol in open_coins:
-            seen.update(source_keys)
-            print(f"Paper candidate skipped: {symbol} already has an open paper position")
-            continue
-        if len(open_coins) >= MAX_OPEN_TRADES:
-            seen.update(source_keys)
-            print(f"Paper candidate skipped: global open-position cap reached ({MAX_OPEN_TRADES})")
-            continue
-
+        # Signal notification is independent of whether a PAPER entry is still possible.
         pattern_labels = ", ".join(
             f"{SELECTED.get(name, name)} ({name})" for name in candidate["patterns"]
         )
         message = (
-            "📡 НОВЫЙ СИГНАЛ — CHART PATTERN V2\n"
-            f"Модели: {pattern_labels}\n"
-            f"Пара: {symbol}\nТаймфрейм сделки: {candidate['timeframe']}\n"
-            f"Совпавшие таймфреймы: {', '.join(candidate['source_timeframes'])}\n"
-            f"Направление: SHORT\n"
-            f"Вход (open следующей свечи): {candidate['entry']:.8g}\n"
-            f"Stop-Loss: {candidate['stop']:.8g}\n"
-            f"Take-Profit: {candidate['target']:.8g} (2R)\n"
-            f"RSI(14): {candidate['rsi']:.1f}\n"
-            f"EMA200 4H: {candidate['ema200_4h']:.8g}\n"
-            f"Буфер пробоя: {BREAKOUT_ATR:.2f} ATR | буфер SL: {STOP_ATR:.2f} ATR\n"
-            f"Риск до SL: {abs(candidate['stop']-candidate['entry'])/candidate['entry']*100:.2f}%\n"
-            "Режим: только сигнал и виртуальная статистика; реальные ордера не открываются"
+            "📡 НОВЫЙ СИГНАЛ — CHART PATTERN V2\\n"
+            f"Модели: {pattern_labels}\\n"
+            f"Пара: {symbol}\\nТаймфрейм сделки: {candidate['timeframe']}\\n"
+            f"Совпавшие таймфреймы: {', '.join(candidate['source_timeframes'])}\\n"
+            "Направление: SHORT\\n"
+            f"Вход (open следующей свечи): {candidate['entry']:.8g}\\n"
+            f"Stop-Loss: {candidate['stop']:.8g}\\n"
+            f"Take-Profit: {candidate['target']:.8g} (2R)\\n"
+            f"RSI(14): {candidate['rsi']:.1f}\\n"
+            f"EMA200 4H: {candidate['ema200_4h']:.8g}\\n"
+            f"Статус входа: {candidate.get('entry_window_status')}\\n"
+            f"Буфер пробоя: {BREAKOUT_ATR:.2f} ATR | буфер SL: {STOP_ATR:.2f} ATR\\n"
+            "Только сигнал и виртуальная статистика; реальные ордера не открываются"
         )
-        try:
-            result = send_message(message)
-        except Exception as exc:
-            print(f"Paper chart-pattern Telegram error {symbol}: {exc}")
+        if not set(source_keys).issubset(notified):
+            try:
+                result = send_message(message)
+            except Exception as exc:
+                print(f"Paper chart-pattern Telegram error {symbol}: {exc}")
+                continue
+            if not isinstance(result, dict) or not result.get("ok"):
+                print(f"Paper chart-pattern Telegram delivery not confirmed: {symbol}")
+                continue
+            notified.update(source_keys)
+
+        if candidate.get("entry_window_status") == "WAITING":
             continue
 
-        if isinstance(result, dict) and result.get("ok"):
-            item = {
+        if candidate.get("entry_window_status") == "MISSED":
+            history.append({
                 "strategy": candidate["strategy"],
                 "patterns": candidate["patterns"],
                 "pattern_timeframes": candidate["pattern_timeframes"],
@@ -452,22 +427,56 @@ def run(send_message):
                 "direction": "SHORT",
                 "signal_ts": candidate["signal_ts"],
                 "entry_ts": candidate["entry_ts"],
-                "entry": candidate["entry"],
-                "stop": candidate["stop"],
-                "target": candidate["target"],
-                "target_r": 2.0,
-                "risk": candidate["risk"],
-                "rsi": candidate["rsi"],
-                "ema200_4h": candidate["ema200_4h"],
-                "status": "OPEN",
-                "realized_r": None,
+                "status": "MISSED",
+                "delay_sec": candidate["delay_sec"],
+                "missed_reason": candidate["missed_reason"],
                 "paper_only": True,
                 "sample": SAMPLE_VERSION,
-            }
-            history.append(item)
-            open_coins.add(symbol)
+            })
             seen.update(source_keys)
+            print(
+                f"Paper chart-pattern entry missed: {symbol}, "
+                f"delay_sec={candidate['delay_sec']}"
+            )
+            continue
+
+        # Paper-position restrictions never suppress the already-sent signal.
+        if symbol in open_coins:
+            seen.update(source_keys)
+            print(f"Paper candidate skipped: {symbol} already has an open paper position")
+            continue
+        if len(open_coins) >= MAX_OPEN_TRADES:
+            seen.update(source_keys)
+            print(f"Paper candidate skipped: global open-position cap reached ({MAX_OPEN_TRADES})")
+            continue
+
+        item = {
+            "strategy": candidate["strategy"],
+            "patterns": candidate["patterns"],
+            "pattern_timeframes": candidate["pattern_timeframes"],
+            "symbol": symbol,
+            "timeframe": candidate["timeframe"],
+            "source_timeframes": candidate["source_timeframes"],
+            "direction": "SHORT",
+            "signal_ts": candidate["signal_ts"],
+            "entry_ts": candidate["entry_ts"],
+            "entry": candidate["entry"],
+            "stop": candidate["stop"],
+            "target": candidate["target"],
+            "target_r": 2.0,
+            "risk": candidate["risk"],
+            "rsi": candidate["rsi"],
+            "ema200_4h": candidate["ema200_4h"],
+            "status": "OPEN",
+            "realized_r": None,
+            "paper_only": True,
+            "sample": SAMPLE_VERSION,
+        }
+        history.append(item)
+        open_coins.add(symbol)
+        seen.update(source_keys)
 
     state["seen_structures_v2"] = sorted(seen)
+    state["notified_structures_v2"] = sorted(notified)[-5000:]
     daily_report(history, state, send_message)
     save(state, history)
