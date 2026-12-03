@@ -1,11 +1,6 @@
-name: Unified PAPER Master Run
+name: Legacy Historical PAPER Replay (manual only)
 
 on:
-  push:
-    branches:
-      - unified-paper-simulator
-    paths:
-      - "research/unified_paper_simulator/**"
   workflow_dispatch:
     inputs:
       start_utc:
