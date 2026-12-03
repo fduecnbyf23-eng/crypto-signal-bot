@@ -169,5 +169,5 @@ These three production strategies remain in the Telegram bot only. Their source 
 - Only genuinely unrecoverable strategies are removed from the unified simulator list. Never invent missing parameters.
 - Recovered and copied indicator_features.py and backtest_frozen_indicators.py into the unified package; only the package import was adjusted in the latter.
 - Added ai_indicator_adapters.py for all 10 frozen indicator families and 11 registry/spec candidates (9 registry entries plus EMA20 Pullback + ADX25 and MFI50 + EMA200).
-- Added tests/test_unified_paper_ai_indicator_adapters.py (5 tests). The complete unified suite is expected to contain 41 tests; GitHub Actions verification is pending.
+- Added tests/test_unified_paper_ai_indicator_adapters.py (5 tests). GitHub Actions run 47043059250 passed all 41 unified tests.
 - These adapters recover features and signals. Full unified market-data orchestration, independent account state, settlement, and report integration for these families are still pending. No real orders, Telegram, or production bot files are involved.
