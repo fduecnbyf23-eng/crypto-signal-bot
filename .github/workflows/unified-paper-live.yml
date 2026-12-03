@@ -2,6 +2,17 @@ name: Unified Live PAPER Simulator
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - unified-paper-simulator
+    paths:
+      - '.github/workflows/unified-paper-live.yml'
+      - 'research/unified_paper_simulator/live_cycle.py'
+      - 'research/unified_paper_simulator/ema_macd_live.py'
+      - 'research/unified_paper_simulator/professional_live.py'
+      - 'research/unified_paper_simulator/chart_pattern_runner.py'
+      - 'research/unified_paper_simulator/chart_pattern_execution.py'
+      - 'research/unified_paper_simulator/okx_public_data.py'
 
 permissions:
   contents: write
