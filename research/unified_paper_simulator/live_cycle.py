@@ -4,9 +4,11 @@ Currently enabled forward monitors:
 - Chart Pattern: five recovered candidates, two cost scenarios.
 - EMA/MACD SHORT 4H: BTC and ETH.
 - Professional: 30 accounts (Donchian Ensemble, Turtle Style, Holy Grail).
+- Six Strategy: six frozen shared portfolios.
+- MFI/OBV: 90 isolated SPOT/SWAP portfolios.
+- EMA Research: 19 shared portfolios (legacy, filter study, EMA/RSI/volume, Bollinger/MACD).
 
-Historical batch families are intentionally not replayed here. Their incremental
-adapters must be audited and added before they are enabled in the live cycle.
+Only families listed in `not_yet_live` below remain outside the forward cycle.
 """
 from __future__ import annotations
 
@@ -58,7 +60,6 @@ def run_unified_live_cycle(state_dir: str = "runtime_state",
         "families": families,
         "not_yet_live": [
             "frozen_indicators",
-            "legacy_ema_volume_bollinger",
             "derivatives_filters",
             "trading_room_ai",
         ],
