@@ -10,6 +10,7 @@ Currently enabled forward monitors:
 - Frozen Indicators: 320 independent forward accounts across SPOT/SWAP, five symbols and four timeframes.
 - AI indicator candidates: 34 separate forward PAPER accounts, retaining their own frozen candidate rules.
 - Derivatives Filters: eight shared SWAP portfolios using delayed public 4H OKX Rubik statistics.
+- Trading Room AI: six deterministic research roles, spot 1H signals, RSS/Fear & Greed filters, and separate baseline/stress PAPER accounts.
 
 Only families listed in `not_yet_live` below remain outside the forward cycle.
 """
@@ -28,6 +29,7 @@ from .mfi_obv_live import run_live_cycle as run_mfi_obv
 from .ema_research_live import run_live_cycle as run_ema_research
 from .frozen_indicator_live import run_live_cycle as run_frozen_indicators
 from .derivatives_filters_live import run_live_cycle as run_derivatives_filters
+from .trading_room_ai_live import run_live_cycle as run_trading_room_ai
 
 
 def run_unified_live_cycle(state_dir: str = "runtime_state",
@@ -49,6 +51,11 @@ def run_unified_live_cycle(state_dir: str = "runtime_state",
     ema_research = run_ema_research(os.path.join(state_dir, "ema_research_state.json"))
     frozen_indicators = run_frozen_indicators(os.path.join(state_dir, "frozen_indicator_state.json"))
     derivatives_filters = run_derivatives_filters(os.path.join(state_dir, "derivatives_filters_state.json"))
+    trading_room_ai = run_trading_room_ai(
+        state_path=os.path.join(state_dir, "trading_room_ai_state.json"),
+        report_json_path="reports/trading_room_ai_report.json",
+        report_md_path="reports/trading_room_ai_report.md",
+    )
 
     families = {
         "chart_patterns": chart,
@@ -59,6 +66,7 @@ def run_unified_live_cycle(state_dir: str = "runtime_state",
         "ema_research": ema_research,
         "frozen_indicators": frozen_indicators,
         "derivatives_filters": derivatives_filters,
+        "trading_room_ai": trading_room_ai,
     }
     report = {
         "schema_version": 1,
@@ -68,7 +76,6 @@ def run_unified_live_cycle(state_dir: str = "runtime_state",
         "active_families": list(families),
         "families": families,
         "not_yet_live": [
-            "trading_room_ai",
         ],
         "safety": {
             "real_orders": False,
