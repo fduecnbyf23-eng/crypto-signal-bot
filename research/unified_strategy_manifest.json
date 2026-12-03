@@ -3,7 +3,7 @@
   "updated_utc": "2026-12-03",
   "target_branch": "unified-paper-simulator",
   "mode": "PAPER_ONLY_NO_ORDERS",
-  "migration_status": "ENGINE_CORE_AND_PARTIAL_ADAPTERS_IMPLEMENTED_INTEGRATION_PENDING",
+  "migration_status": "ENGINE_CORE_AND_RESEARCH_ADAPTERS_ONLY; ACTIVE_TELEGRAM_BOT_STRATEGIES_EXCLUDED",
   "safety": {
     "real_orders": false,
     "exchange_private_credentials": false,
@@ -41,117 +41,7 @@
       "reason": "Stop-loss anchor provisional/unverified."
     }
   ],
-  "current_bot_strategies": [
-    {
-      "id": "CHART_PATTERN_V2",
-      "source_branch": "main",
-      "source_path": "chart_pattern_paper.py",
-      "source_sha": "9c0ad80e34b651eeead94151fcc78fea295e15b6",
-      "market": "OKX USDT-SWAP",
-      "symbols": [
-        "BTC",
-        "ETH",
-        "BNB",
-        "SOL",
-        "XRP"
-      ],
-      "timeframes": [
-        "1H",
-        "4H"
-      ],
-      "patterns": [
-        "ascending_wedge",
-        "rounding_top",
-        "double_top",
-        "triple_top"
-      ],
-      "direction": "SHORT",
-      "parameters": {
-        "max_open_trades": 2,
-        "candle_limit": 300,
-        "breakout_atr": 0.2,
-        "stop_atr": 0.4,
-        "min_rsi": 35,
-        "min_stop_pct": 0.007,
-        "ema_period": 200,
-        "rsi_period": 14,
-        "target_r": 2,
-        "entry_window_seconds": 60
-      },
-      "execution_status": "SOURCE_AUDITED_PENDING_ADAPTER"
-    },
-    {
-      "id": "INDICATOR_FUTURES_V2",
-      "source_branch": "main",
-      "source_path": "indicator_futures_paper.py",
-      "source_sha": "c9acbb9b6fa0912a27669aff07471b209daadc81",
-      "market": "OKX USDT-SWAP",
-      "symbols": [
-        "BTC",
-        "ETH",
-        "BNB",
-        "SOL",
-        "XRP"
-      ],
-      "timeframe": "15m",
-      "confirmation_timeframe": "1H",
-      "direction": [
-        "LONG",
-        "SHORT"
-      ],
-      "parameters": {
-        "initial_balance_usdt": 1000,
-        "position_notional_usdt": 10,
-        "max_open_trades": 2,
-        "max_signals_per_day": 15,
-        "stop_atr": 1.5,
-        "target_r": 2,
-        "min_risk_fraction": 0.005,
-        "round_trip_cost_rate": 0.0014,
-        "entry_window_seconds": 60
-      },
-      "execution_status": "ADAPTER_IMPLEMENTED_AND_UNIT_TESTED",
-      "adapter_path": "research/unified_paper_simulator/indicator_futures.py",
-      "adapter_tests": "tests/test_unified_paper_indicator_futures.py"
-    },
-    {
-      "id": "UTBOT_EMA200",
-      "source_branch": "main",
-      "source_path": "research/utbot_ema200_paper.py",
-      "source_sha": "e0219695159fce3f7166d44ffa0871b89d20bdec",
-      "market": "OKX spot/futures data source to be confirmed by exact source audit",
-      "symbols": [
-        "BTC",
-        "ETH",
-        "SOL",
-        "BNB",
-        "XRP"
-      ],
-      "timeframe": "5m",
-      "direction": [
-        "BUY",
-        "SELL"
-      ],
-      "parameters": {
-        "expiry_minutes": 10,
-        "ut_key_value": 2.5,
-        "ut_atr_period": 14,
-        "ema_period": 200,
-        "rsi_period": 14,
-        "max_active_trades": 1,
-        "body_atr_max": 1.2,
-        "ema_distance_limits": {
-          "BTC": 0.006,
-          "ETH": 0.006,
-          "BNB": 0.006,
-          "SOL": 0.009,
-          "XRP": 0.009
-        },
-        "entry_window_seconds": 60
-      },
-      "execution_status": "SOURCE_AUDITED_PENDING_ADAPTER"
-    }
-  ],
+  "current_bot_strategies": [],
   "existing_forward_paper": [
     {
       "id": "EMA_MACD_SHORT_4H_BTC_ETH",
@@ -961,5 +851,25 @@
     "latest_github_actions_run": 47039231061,
     "latest_result": "SUCCESS",
     "professional_adapter_unit_tests": 5
-  }
+  },
+  "excluded_sources": [
+    {
+      "id": "CHART_PATTERN_V2",
+      "source_branch": "main",
+      "source_path": "chart_pattern_paper.py",
+      "reason": "Active Telegram-bot strategy; explicitly excluded from unified research simulator. Production bot remains unchanged."
+    },
+    {
+      "id": "INDICATOR_FUTURES_V2",
+      "source_branch": "main",
+      "source_path": "indicator_futures_paper.py",
+      "reason": "Active Telegram-bot strategy; explicitly excluded from unified research simulator. Production bot remains unchanged."
+    },
+    {
+      "id": "UTBOT_EMA200",
+      "source_branch": "main",
+      "source_path": "research/utbot_ema200_paper.py",
+      "reason": "Active Telegram-bot strategy; explicitly excluded from unified research simulator. Production bot remains unchanged."
+    }
+  ]
 }
