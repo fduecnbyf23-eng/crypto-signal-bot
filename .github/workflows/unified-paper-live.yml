@@ -49,6 +49,8 @@ jobs:
             echo "No PAPER state/report changes"
           else
             git commit -m "Update unified live PAPER simulator state"
+            git fetch origin unified-paper-simulator
+            git rebase origin/unified-paper-simulator
             git push origin HEAD:unified-paper-simulator
           fi
       - name: Upload unified PAPER report
