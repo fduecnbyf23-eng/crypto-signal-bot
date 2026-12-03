@@ -467,7 +467,7 @@
         }
       }
     ],
-    "execution_status": "SIGNAL_AND_FORWARD_EXECUTION_ADAPTER_IMPLEMENTED_AND_UNIT_TESTED; ORCHESTRATION_PENDING",
+    "execution_status": "SIGNAL_AND_FORWARD_EXECUTION_ADAPTER_IMPLEMENTED_AND_UNIT_TESTED; UNIFIED_MARKET_DATA_ORCHESTRATION_PENDING",
     "detector_adapter_path": "research/unified_paper_simulator/chart_pattern_detector.py",
     "signal_adapter_path": "research/unified_paper_simulator/chart_patterns.py",
     "execution_note": "Faithful pure-data adapter mirrors source first-post-signal ticker entry, 1m stop/target checks, adverse baseline/stress fills, funding, independent per-symbol state and unrealized PnL. Outer unified market-data orchestration remains pending.",
@@ -821,8 +821,8 @@
   "adapter_test_summary": {
     "ema_macd_short_4h": 3,
     "professional_strategy_families": 3,
-    "total_adapter_and_core_tests": 17,
-    "latest_github_actions_run": 47039231061,
+    "total_adapter_and_core_tests": 28,
+    "latest_github_actions_run": 47041388443,
     "latest_result": "SUCCESS",
     "professional_adapter_unit_tests": 5,
     "chart_patterns": "5 signal-adapter tests and 6 forward-execution tests added; source detector and forward execution rules ported; 28 total unified tests pass."
