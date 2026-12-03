@@ -7,6 +7,7 @@ Currently enabled forward monitors:
 - Six Strategy: six frozen shared portfolios.
 - MFI/OBV: 90 isolated SPOT/SWAP portfolios.
 - EMA Research: 19 shared portfolios (legacy, filter study, EMA/RSI/volume, Bollinger/MACD).
+- Frozen Indicators: 320 independent forward accounts across SPOT/SWAP, five symbols and four timeframes.
 
 Only families listed in `not_yet_live` below remain outside the forward cycle.
 """
