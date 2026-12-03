@@ -843,8 +843,8 @@
     "ema_macd_short_4h": 3,
     "professional_strategy_families": 3,
     "total_adapter_and_core_tests": 41,
-    "latest_github_actions_run": null,
-    "latest_result": "PENDING_AFTER_AI_INDICATOR_MIGRATION",
+    "latest_github_actions_run": 47043059250,
+    "latest_result": "SUCCESS",
     "professional_adapter_unit_tests": 5,
     "chart_patterns": "5 signal-adapter tests and 6 forward-execution tests added; source detector and forward execution rules ported; 28 total unified tests pass.",
     "ai_indicator_adapter_tests": 5
