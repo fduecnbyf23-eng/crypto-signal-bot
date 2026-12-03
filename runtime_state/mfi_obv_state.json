@@ -12,7 +12,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SPOT|BTC-USDT|15m|MFI": {
       "market": "SPOT",
@@ -23,7 +23,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SPOT|BTC-USDT|15m|OBV": {
       "market": "SPOT",
@@ -34,7 +34,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SPOT|BTC-USDT|1H|BASELINE": {
       "market": "SPOT",
@@ -111,7 +111,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SPOT|ETH-USDT|15m|MFI": {
       "market": "SPOT",
@@ -122,7 +122,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SPOT|ETH-USDT|15m|OBV": {
       "market": "SPOT",
@@ -133,7 +133,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SPOT|ETH-USDT|1H|BASELINE": {
       "market": "SPOT",
@@ -210,7 +210,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SPOT|SOL-USDT|15m|MFI": {
       "market": "SPOT",
@@ -221,7 +221,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SPOT|SOL-USDT|15m|OBV": {
       "market": "SPOT",
@@ -232,7 +232,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SPOT|SOL-USDT|1H|BASELINE": {
       "market": "SPOT",
@@ -309,7 +309,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SPOT|BNB-USDT|15m|MFI": {
       "market": "SPOT",
@@ -320,7 +320,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SPOT|BNB-USDT|15m|OBV": {
       "market": "SPOT",
@@ -331,7 +331,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SPOT|BNB-USDT|1H|BASELINE": {
       "market": "SPOT",
@@ -408,7 +408,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SPOT|XRP-USDT|15m|MFI": {
       "market": "SPOT",
@@ -419,7 +419,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SPOT|XRP-USDT|15m|OBV": {
       "market": "SPOT",
@@ -430,7 +430,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SPOT|XRP-USDT|1H|BASELINE": {
       "market": "SPOT",
@@ -507,7 +507,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SWAP|BTC-USDT|15m|MFI": {
       "market": "SWAP",
@@ -518,7 +518,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SWAP|BTC-USDT|15m|OBV": {
       "market": "SWAP",
@@ -529,7 +529,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SWAP|BTC-USDT|1H|BASELINE": {
       "market": "SWAP",
@@ -606,7 +606,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SWAP|ETH-USDT|15m|MFI": {
       "market": "SWAP",
@@ -617,7 +617,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SWAP|ETH-USDT|15m|OBV": {
       "market": "SWAP",
@@ -628,7 +628,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SWAP|ETH-USDT|1H|BASELINE": {
       "market": "SWAP",
@@ -705,7 +705,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SWAP|SOL-USDT|15m|MFI": {
       "market": "SWAP",
@@ -716,7 +716,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SWAP|SOL-USDT|15m|OBV": {
       "market": "SWAP",
@@ -727,7 +727,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SWAP|SOL-USDT|1H|BASELINE": {
       "market": "SWAP",
@@ -804,7 +804,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SWAP|BNB-USDT|15m|MFI": {
       "market": "SWAP",
@@ -815,7 +815,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SWAP|BNB-USDT|15m|OBV": {
       "market": "SWAP",
@@ -826,7 +826,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SWAP|BNB-USDT|1H|BASELINE": {
       "market": "SWAP",
@@ -903,7 +903,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SWAP|XRP-USDT|15m|MFI": {
       "market": "SWAP",
@@ -914,7 +914,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SWAP|XRP-USDT|15m|OBV": {
       "market": "SWAP",
@@ -925,7 +925,7 @@
       "trades": [],
       "position": null,
       "daily_entries": {},
-      "cursor": 1796285700000
+      "cursor": 1796286600000
     },
     "SWAP|XRP-USDT|1H|BASELINE": {
       "market": "SWAP",
