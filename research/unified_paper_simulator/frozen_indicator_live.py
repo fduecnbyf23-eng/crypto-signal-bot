@@ -119,6 +119,9 @@ def _process_candle(account,row,feature,funding_context,interval):
                 raise RuntimeError("Frozen indicator pending entry missed its next candle; refusing late fill")
             return
         direction=int(pending["direction"])
+        if account["market"]=="SPOT" and direction<0:
+            account["pending_entry"]=None
+            return
         entry=op; atr=float(pending["atr14"])
         risk=1.5*atr
         if risk<=0 or entry<=0:
