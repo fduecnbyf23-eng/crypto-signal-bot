@@ -66,7 +66,7 @@ def run_unified_live_cycle(state_dir: str = "runtime_state",
     temporary = report_path + ".tmp"
     with open(temporary, "w", encoding="utf-8") as handle:
         json.dump(report, handle, ensure_ascii=False, indent=2, allow_nan=False)
-        handle.write("\\n")
+        handle.write("\n")
     os.replace(temporary, report_path)
     return report
 
