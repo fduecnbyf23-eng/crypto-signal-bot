@@ -33,11 +33,11 @@ def _account_summary(account, mark_prices):
     losses=[t for t in trades if float(t["net_pnl_usdt"])<-1e-12]
     gp=sum(float(t["net_pnl_usdt"]) for t in wins)
     gl=abs(sum(float(t["net_pnl_usdt"]) for t in losses))
-    balance=float(metrics["balance_usdt"]); peak=float(account["starting_balance_usdt"]); dd=0.0
-    for t in trades:
-        peak=max(peak,peak if not t else peak)
-        running=float(account["starting_balance_usdt"])+sum(float(x["net_pnl_usdt"]) for x in trades[:trades.index(t)+1])
-        peak=max(peak,running); dd=max(dd,peak-running)
+    running=float(account["starting_balance_usdt"]); peak=running; dd=0.0
+    for trade in trades:
+        running+=float(trade["net_pnl_usdt"])
+        peak=max(peak,running)
+        dd=max(dd,peak-running)
     metrics.update({"profit_factor":round(gp/gl,6) if gl else ("INF" if gp else None),
         "max_drawdown_usdt":round(dd,10),"draws":len(trades)-len(wins)-len(losses),
         "win_rate_pct":round(100*len(wins)/len(trades),4) if trades else None,
