@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "mode": "PAPER_ONLY_NO_ORDERS",
   "strategy_id": "FROZEN_INDICATORS_FORWARD",
   "accounts": {
@@ -9,7 +9,7 @@
       "timeframe": "15m",
       "strategy": "rsi_extreme",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -20,7 +20,7 @@
       "timeframe": "15m",
       "strategy": "rsi_extreme",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -31,7 +31,7 @@
       "timeframe": "15m",
       "strategy": "rsi_divergence",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -42,7 +42,7 @@
       "timeframe": "15m",
       "strategy": "rsi_divergence",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -53,7 +53,7 @@
       "timeframe": "15m",
       "strategy": "vwap_bounce",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -64,7 +64,7 @@
       "timeframe": "15m",
       "strategy": "rsi_volume",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -75,7 +75,7 @@
       "timeframe": "15m",
       "strategy": "rsi_volume",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -361,7 +361,7 @@
       "timeframe": "15m",
       "strategy": "rsi_extreme",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -372,7 +372,7 @@
       "timeframe": "15m",
       "strategy": "rsi_extreme",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -383,7 +383,7 @@
       "timeframe": "15m",
       "strategy": "rsi_divergence",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -394,7 +394,7 @@
       "timeframe": "15m",
       "strategy": "rsi_divergence",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -405,7 +405,7 @@
       "timeframe": "15m",
       "strategy": "vwap_bounce",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -416,7 +416,7 @@
       "timeframe": "15m",
       "strategy": "rsi_volume",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -427,7 +427,7 @@
       "timeframe": "15m",
       "strategy": "rsi_volume",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -713,7 +713,7 @@
       "timeframe": "15m",
       "strategy": "rsi_extreme",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -724,7 +724,7 @@
       "timeframe": "15m",
       "strategy": "rsi_extreme",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -735,7 +735,7 @@
       "timeframe": "15m",
       "strategy": "rsi_divergence",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -746,7 +746,7 @@
       "timeframe": "15m",
       "strategy": "rsi_divergence",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -757,7 +757,7 @@
       "timeframe": "15m",
       "strategy": "vwap_bounce",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -768,7 +768,7 @@
       "timeframe": "15m",
       "strategy": "rsi_volume",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -779,7 +779,7 @@
       "timeframe": "15m",
       "strategy": "rsi_volume",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -1065,7 +1065,7 @@
       "timeframe": "15m",
       "strategy": "rsi_extreme",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -1076,7 +1076,7 @@
       "timeframe": "15m",
       "strategy": "rsi_extreme",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -1087,7 +1087,7 @@
       "timeframe": "15m",
       "strategy": "rsi_divergence",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -1098,7 +1098,7 @@
       "timeframe": "15m",
       "strategy": "rsi_divergence",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -1109,7 +1109,7 @@
       "timeframe": "15m",
       "strategy": "vwap_bounce",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -1120,7 +1120,7 @@
       "timeframe": "15m",
       "strategy": "rsi_volume",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -1131,7 +1131,7 @@
       "timeframe": "15m",
       "strategy": "rsi_volume",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -1417,7 +1417,7 @@
       "timeframe": "15m",
       "strategy": "rsi_extreme",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -1428,7 +1428,7 @@
       "timeframe": "15m",
       "strategy": "rsi_extreme",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -1439,7 +1439,7 @@
       "timeframe": "15m",
       "strategy": "rsi_divergence",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -1450,7 +1450,7 @@
       "timeframe": "15m",
       "strategy": "rsi_divergence",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -1461,7 +1461,7 @@
       "timeframe": "15m",
       "strategy": "vwap_bounce",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -1472,7 +1472,7 @@
       "timeframe": "15m",
       "strategy": "rsi_volume",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -1483,7 +1483,7 @@
       "timeframe": "15m",
       "strategy": "rsi_volume",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -1769,7 +1769,7 @@
       "timeframe": "15m",
       "strategy": "rsi_extreme",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -1780,7 +1780,7 @@
       "timeframe": "15m",
       "strategy": "rsi_extreme",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -1791,7 +1791,7 @@
       "timeframe": "15m",
       "strategy": "rsi_divergence",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -1802,7 +1802,7 @@
       "timeframe": "15m",
       "strategy": "rsi_divergence",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -1813,7 +1813,7 @@
       "timeframe": "15m",
       "strategy": "vwap_bounce",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -1824,7 +1824,7 @@
       "timeframe": "15m",
       "strategy": "rsi_volume",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -1835,7 +1835,7 @@
       "timeframe": "15m",
       "strategy": "rsi_volume",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -2121,7 +2121,7 @@
       "timeframe": "15m",
       "strategy": "rsi_extreme",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -2132,7 +2132,7 @@
       "timeframe": "15m",
       "strategy": "rsi_extreme",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -2143,7 +2143,7 @@
       "timeframe": "15m",
       "strategy": "rsi_divergence",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -2154,7 +2154,7 @@
       "timeframe": "15m",
       "strategy": "rsi_divergence",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -2165,7 +2165,7 @@
       "timeframe": "15m",
       "strategy": "vwap_bounce",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -2176,7 +2176,7 @@
       "timeframe": "15m",
       "strategy": "rsi_volume",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -2187,7 +2187,7 @@
       "timeframe": "15m",
       "strategy": "rsi_volume",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -2473,7 +2473,7 @@
       "timeframe": "15m",
       "strategy": "rsi_extreme",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -2484,7 +2484,7 @@
       "timeframe": "15m",
       "strategy": "rsi_extreme",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -2495,7 +2495,7 @@
       "timeframe": "15m",
       "strategy": "rsi_divergence",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -2506,7 +2506,7 @@
       "timeframe": "15m",
       "strategy": "rsi_divergence",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -2517,7 +2517,7 @@
       "timeframe": "15m",
       "strategy": "vwap_bounce",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -2528,7 +2528,7 @@
       "timeframe": "15m",
       "strategy": "rsi_volume",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -2539,7 +2539,7 @@
       "timeframe": "15m",
       "strategy": "rsi_volume",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -2825,7 +2825,7 @@
       "timeframe": "15m",
       "strategy": "rsi_extreme",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -2836,7 +2836,7 @@
       "timeframe": "15m",
       "strategy": "rsi_extreme",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -2847,7 +2847,7 @@
       "timeframe": "15m",
       "strategy": "rsi_divergence",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -2858,7 +2858,7 @@
       "timeframe": "15m",
       "strategy": "rsi_divergence",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -2869,7 +2869,7 @@
       "timeframe": "15m",
       "strategy": "vwap_bounce",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -2880,7 +2880,7 @@
       "timeframe": "15m",
       "strategy": "rsi_volume",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -2891,7 +2891,7 @@
       "timeframe": "15m",
       "strategy": "rsi_volume",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -3177,7 +3177,7 @@
       "timeframe": "15m",
       "strategy": "rsi_extreme",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -3188,7 +3188,7 @@
       "timeframe": "15m",
       "strategy": "rsi_extreme",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -3199,7 +3199,7 @@
       "timeframe": "15m",
       "strategy": "rsi_divergence",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -3210,7 +3210,7 @@
       "timeframe": "15m",
       "strategy": "rsi_divergence",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -3221,7 +3221,7 @@
       "timeframe": "15m",
       "strategy": "vwap_bounce",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -3232,7 +3232,7 @@
       "timeframe": "15m",
       "strategy": "rsi_volume",
       "exit_mode": "base",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -3243,7 +3243,7 @@
       "timeframe": "15m",
       "strategy": "rsi_volume",
       "exit_mode": "rsi_extreme",
-      "cursor": 1796280300000,
+      "cursor": 1796281200000,
       "position": null,
       "pending_entry": null,
       "trades": []
@@ -3519,6 +3519,380 @@
       "strategy": "ema_macd",
       "exit_mode": "base",
       "cursor": 1796169600000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_RSI14_CROSSDOWN70_SHORT_1H|BTC": {
+      "market": "SWAP",
+      "symbol": "BTC",
+      "timeframe": "1H",
+      "strategy": "OKX_SWAP_RSI14_CROSSDOWN70_SHORT_1H",
+      "exit_mode": "base",
+      "cursor": 1796277600000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_RSI14_CROSSDOWN70_SHORT_1H|ETH": {
+      "market": "SWAP",
+      "symbol": "ETH",
+      "timeframe": "1H",
+      "strategy": "OKX_SWAP_RSI14_CROSSDOWN70_SHORT_1H",
+      "exit_mode": "base",
+      "cursor": 1796277600000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_RSI14_CROSSDOWN70_SHORT_1H|SOL": {
+      "market": "SWAP",
+      "symbol": "SOL",
+      "timeframe": "1H",
+      "strategy": "OKX_SWAP_RSI14_CROSSDOWN70_SHORT_1H",
+      "exit_mode": "base",
+      "cursor": 1796277600000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_RSI14_CROSSDOWN70_SHORT_1H|BNB": {
+      "market": "SWAP",
+      "symbol": "BNB",
+      "timeframe": "1H",
+      "strategy": "OKX_SWAP_RSI14_CROSSDOWN70_SHORT_1H",
+      "exit_mode": "base",
+      "cursor": 1796277600000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_RSI14_CROSSDOWN70_SHORT_1H|XRP": {
+      "market": "SWAP",
+      "symbol": "XRP",
+      "timeframe": "1H",
+      "strategy": "OKX_SWAP_RSI14_CROSSDOWN70_SHORT_1H",
+      "exit_mode": "base",
+      "cursor": 1796277600000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_RSI_VOLUME_SHORT_1H_EXIT_RSI30_ETH_SOL_BNB_XRP|ETH": {
+      "market": "SWAP",
+      "symbol": "ETH",
+      "timeframe": "1H",
+      "strategy": "OKX_SWAP_RSI_VOLUME_SHORT_1H_EXIT_RSI30_ETH_SOL_BNB_XRP",
+      "exit_mode": "rsi_extreme",
+      "cursor": 1796277600000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_RSI_VOLUME_SHORT_1H_EXIT_RSI30_ETH_SOL_BNB_XRP|SOL": {
+      "market": "SWAP",
+      "symbol": "SOL",
+      "timeframe": "1H",
+      "strategy": "OKX_SWAP_RSI_VOLUME_SHORT_1H_EXIT_RSI30_ETH_SOL_BNB_XRP",
+      "exit_mode": "rsi_extreme",
+      "cursor": 1796277600000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_RSI_VOLUME_SHORT_1H_EXIT_RSI30_ETH_SOL_BNB_XRP|BNB": {
+      "market": "SWAP",
+      "symbol": "BNB",
+      "timeframe": "1H",
+      "strategy": "OKX_SWAP_RSI_VOLUME_SHORT_1H_EXIT_RSI30_ETH_SOL_BNB_XRP",
+      "exit_mode": "rsi_extreme",
+      "cursor": 1796277600000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_RSI_VOLUME_SHORT_1H_EXIT_RSI30_ETH_SOL_BNB_XRP|XRP": {
+      "market": "SWAP",
+      "symbol": "XRP",
+      "timeframe": "1H",
+      "strategy": "OKX_SWAP_RSI_VOLUME_SHORT_1H_EXIT_RSI30_ETH_SOL_BNB_XRP",
+      "exit_mode": "rsi_extreme",
+      "cursor": 1796277600000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_RSI_VOLUME_SHORT_1H_BASE_2R_ALL5|BTC": {
+      "market": "SWAP",
+      "symbol": "BTC",
+      "timeframe": "1H",
+      "strategy": "OKX_SWAP_RSI_VOLUME_SHORT_1H_BASE_2R_ALL5",
+      "exit_mode": "base",
+      "cursor": 1796277600000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_RSI_VOLUME_SHORT_1H_BASE_2R_ALL5|ETH": {
+      "market": "SWAP",
+      "symbol": "ETH",
+      "timeframe": "1H",
+      "strategy": "OKX_SWAP_RSI_VOLUME_SHORT_1H_BASE_2R_ALL5",
+      "exit_mode": "base",
+      "cursor": 1796277600000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_RSI_VOLUME_SHORT_1H_BASE_2R_ALL5|SOL": {
+      "market": "SWAP",
+      "symbol": "SOL",
+      "timeframe": "1H",
+      "strategy": "OKX_SWAP_RSI_VOLUME_SHORT_1H_BASE_2R_ALL5",
+      "exit_mode": "base",
+      "cursor": 1796277600000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_RSI_VOLUME_SHORT_1H_BASE_2R_ALL5|BNB": {
+      "market": "SWAP",
+      "symbol": "BNB",
+      "timeframe": "1H",
+      "strategy": "OKX_SWAP_RSI_VOLUME_SHORT_1H_BASE_2R_ALL5",
+      "exit_mode": "base",
+      "cursor": 1796277600000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_RSI_VOLUME_SHORT_1H_BASE_2R_ALL5|XRP": {
+      "market": "SWAP",
+      "symbol": "XRP",
+      "timeframe": "1H",
+      "strategy": "OKX_SWAP_RSI_VOLUME_SHORT_1H_BASE_2R_ALL5",
+      "exit_mode": "base",
+      "cursor": 1796277600000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_VWAP_EMA_SHORT_1H_BTC|BTC": {
+      "market": "SWAP",
+      "symbol": "BTC",
+      "timeframe": "1H",
+      "strategy": "OKX_SWAP_VWAP_EMA_SHORT_1H_BTC",
+      "exit_mode": "base",
+      "cursor": 1796277600000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_VWAP_EMA_SHORT_1H_ETH|ETH": {
+      "market": "SWAP",
+      "symbol": "ETH",
+      "timeframe": "1H",
+      "strategy": "OKX_SWAP_VWAP_EMA_SHORT_1H_ETH",
+      "exit_mode": "base",
+      "cursor": 1796277600000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_VWAP_EMA_SHORT_1H_SOL|SOL": {
+      "market": "SWAP",
+      "symbol": "SOL",
+      "timeframe": "1H",
+      "strategy": "OKX_SWAP_VWAP_EMA_SHORT_1H_SOL",
+      "exit_mode": "base",
+      "cursor": 1796277600000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_VWAP_EMA_SHORT_1H_BNB|BNB": {
+      "market": "SWAP",
+      "symbol": "BNB",
+      "timeframe": "1H",
+      "strategy": "OKX_SWAP_VWAP_EMA_SHORT_1H_BNB",
+      "exit_mode": "base",
+      "cursor": 1796277600000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_VWAP_EMA_SHORT_1H_XRP|XRP": {
+      "market": "SWAP",
+      "symbol": "XRP",
+      "timeframe": "1H",
+      "strategy": "OKX_SWAP_VWAP_EMA_SHORT_1H_XRP",
+      "exit_mode": "base",
+      "cursor": 1796277600000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_EMA_MACD_SHORT_4H_ALL5|BTC": {
+      "market": "SWAP",
+      "symbol": "BTC",
+      "timeframe": "4H",
+      "strategy": "OKX_SWAP_EMA_MACD_SHORT_4H_ALL5",
+      "exit_mode": "base",
+      "cursor": 1796256000000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_EMA_MACD_SHORT_4H_ALL5|ETH": {
+      "market": "SWAP",
+      "symbol": "ETH",
+      "timeframe": "4H",
+      "strategy": "OKX_SWAP_EMA_MACD_SHORT_4H_ALL5",
+      "exit_mode": "base",
+      "cursor": 1796256000000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_EMA_MACD_SHORT_4H_ALL5|SOL": {
+      "market": "SWAP",
+      "symbol": "SOL",
+      "timeframe": "4H",
+      "strategy": "OKX_SWAP_EMA_MACD_SHORT_4H_ALL5",
+      "exit_mode": "base",
+      "cursor": 1796256000000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_EMA_MACD_SHORT_4H_ALL5|BNB": {
+      "market": "SWAP",
+      "symbol": "BNB",
+      "timeframe": "4H",
+      "strategy": "OKX_SWAP_EMA_MACD_SHORT_4H_ALL5",
+      "exit_mode": "base",
+      "cursor": 1796256000000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|OKX_SWAP_EMA_MACD_SHORT_4H_ALL5|XRP": {
+      "market": "SWAP",
+      "symbol": "XRP",
+      "timeframe": "4H",
+      "strategy": "OKX_SWAP_EMA_MACD_SHORT_4H_ALL5",
+      "exit_mode": "base",
+      "cursor": 1796256000000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|AI_EMA20_PULLBACK_ADX25_SHORT_4H_ALL5|BTC": {
+      "market": "SWAP",
+      "symbol": "BTC",
+      "timeframe": "4H",
+      "strategy": "AI_EMA20_PULLBACK_ADX25_SHORT_4H_ALL5",
+      "exit_mode": "base",
+      "cursor": 1796256000000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|AI_EMA20_PULLBACK_ADX25_SHORT_4H_ALL5|ETH": {
+      "market": "SWAP",
+      "symbol": "ETH",
+      "timeframe": "4H",
+      "strategy": "AI_EMA20_PULLBACK_ADX25_SHORT_4H_ALL5",
+      "exit_mode": "base",
+      "cursor": 1796256000000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|AI_EMA20_PULLBACK_ADX25_SHORT_4H_ALL5|SOL": {
+      "market": "SWAP",
+      "symbol": "SOL",
+      "timeframe": "4H",
+      "strategy": "AI_EMA20_PULLBACK_ADX25_SHORT_4H_ALL5",
+      "exit_mode": "base",
+      "cursor": 1796256000000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|AI_EMA20_PULLBACK_ADX25_SHORT_4H_ALL5|BNB": {
+      "market": "SWAP",
+      "symbol": "BNB",
+      "timeframe": "4H",
+      "strategy": "AI_EMA20_PULLBACK_ADX25_SHORT_4H_ALL5",
+      "exit_mode": "base",
+      "cursor": 1796256000000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|AI_EMA20_PULLBACK_ADX25_SHORT_4H_ALL5|XRP": {
+      "market": "SWAP",
+      "symbol": "XRP",
+      "timeframe": "4H",
+      "strategy": "AI_EMA20_PULLBACK_ADX25_SHORT_4H_ALL5",
+      "exit_mode": "base",
+      "cursor": 1796256000000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|AI_MFI50_EMA200_4H_ALL5|BTC": {
+      "market": "SWAP",
+      "symbol": "BTC",
+      "timeframe": "4H",
+      "strategy": "AI_MFI50_EMA200_4H_ALL5",
+      "exit_mode": "base",
+      "cursor": 1796256000000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|AI_MFI50_EMA200_4H_ALL5|ETH": {
+      "market": "SWAP",
+      "symbol": "ETH",
+      "timeframe": "4H",
+      "strategy": "AI_MFI50_EMA200_4H_ALL5",
+      "exit_mode": "base",
+      "cursor": 1796256000000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|AI_MFI50_EMA200_4H_ALL5|SOL": {
+      "market": "SWAP",
+      "symbol": "SOL",
+      "timeframe": "4H",
+      "strategy": "AI_MFI50_EMA200_4H_ALL5",
+      "exit_mode": "base",
+      "cursor": 1796256000000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|AI_MFI50_EMA200_4H_ALL5|BNB": {
+      "market": "SWAP",
+      "symbol": "BNB",
+      "timeframe": "4H",
+      "strategy": "AI_MFI50_EMA200_4H_ALL5",
+      "exit_mode": "base",
+      "cursor": 1796256000000,
+      "position": null,
+      "pending_entry": null,
+      "trades": []
+    },
+    "AI|AI_MFI50_EMA200_4H_ALL5|XRP": {
+      "market": "SWAP",
+      "symbol": "XRP",
+      "timeframe": "4H",
+      "strategy": "AI_MFI50_EMA200_4H_ALL5",
+      "exit_mode": "base",
+      "cursor": 1796256000000,
       "position": null,
       "pending_entry": null,
       "trades": []

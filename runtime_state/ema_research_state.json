@@ -10,11 +10,11 @@
       "pending": {},
       "daily_entries": {},
       "cursors": {
-        "BTC-USDT": 1796280300000,
-        "ETH-USDT": 1796280300000,
-        "SOL-USDT": 1796280300000,
-        "BNB-USDT": 1796280300000,
-        "XRP-USDT": 1796280300000
+        "BTC-USDT": 1796281200000,
+        "ETH-USDT": 1796281200000,
+        "SOL-USDT": 1796281200000,
+        "BNB-USDT": 1796281200000,
+        "XRP-USDT": 1796281200000
       }
     },
     "LEGACY:mtf": {
@@ -24,11 +24,11 @@
       "pending": {},
       "daily_entries": {},
       "cursors": {
-        "BTC-USDT": 1796280300000,
-        "ETH-USDT": 1796280300000,
-        "SOL-USDT": 1796280300000,
-        "BNB-USDT": 1796280300000,
-        "XRP-USDT": 1796280300000
+        "BTC-USDT": 1796281200000,
+        "ETH-USDT": 1796281200000,
+        "SOL-USDT": 1796281200000,
+        "BNB-USDT": 1796281200000,
+        "XRP-USDT": 1796281200000
       }
     },
     "LEGACY:adx": {
@@ -38,11 +38,11 @@
       "pending": {},
       "daily_entries": {},
       "cursors": {
-        "BTC-USDT": 1796280300000,
-        "ETH-USDT": 1796280300000,
-        "SOL-USDT": 1796280300000,
-        "BNB-USDT": 1796280300000,
-        "XRP-USDT": 1796280300000
+        "BTC-USDT": 1796281200000,
+        "ETH-USDT": 1796281200000,
+        "SOL-USDT": 1796281200000,
+        "BNB-USDT": 1796281200000,
+        "XRP-USDT": 1796281200000
       }
     },
     "LEGACY:volume": {
@@ -52,11 +52,11 @@
       "pending": {},
       "daily_entries": {},
       "cursors": {
-        "BTC-USDT": 1796280300000,
-        "ETH-USDT": 1796280300000,
-        "SOL-USDT": 1796280300000,
-        "BNB-USDT": 1796280300000,
-        "XRP-USDT": 1796280300000
+        "BTC-USDT": 1796281200000,
+        "ETH-USDT": 1796281200000,
+        "SOL-USDT": 1796281200000,
+        "BNB-USDT": 1796281200000,
+        "XRP-USDT": 1796281200000
       }
     },
     "LEGACY:sr": {
@@ -66,11 +66,11 @@
       "pending": {},
       "daily_entries": {},
       "cursors": {
-        "BTC-USDT": 1796280300000,
-        "ETH-USDT": 1796280300000,
-        "SOL-USDT": 1796280300000,
-        "BNB-USDT": 1796280300000,
-        "XRP-USDT": 1796280300000
+        "BTC-USDT": 1796281200000,
+        "ETH-USDT": 1796281200000,
+        "SOL-USDT": 1796281200000,
+        "BNB-USDT": 1796281200000,
+        "XRP-USDT": 1796281200000
       }
     },
     "LEGACY:volatility": {
@@ -80,11 +80,11 @@
       "pending": {},
       "daily_entries": {},
       "cursors": {
-        "BTC-USDT": 1796280300000,
-        "ETH-USDT": 1796280300000,
-        "SOL-USDT": 1796280300000,
-        "BNB-USDT": 1796280300000,
-        "XRP-USDT": 1796280300000
+        "BTC-USDT": 1796281200000,
+        "ETH-USDT": 1796281200000,
+        "SOL-USDT": 1796281200000,
+        "BNB-USDT": 1796281200000,
+        "XRP-USDT": 1796281200000
       }
     },
     "LEGACY:all_filters": {
@@ -94,11 +94,11 @@
       "pending": {},
       "daily_entries": {},
       "cursors": {
-        "BTC-USDT": 1796280300000,
-        "ETH-USDT": 1796280300000,
-        "SOL-USDT": 1796280300000,
-        "BNB-USDT": 1796280300000,
-        "XRP-USDT": 1796280300000
+        "BTC-USDT": 1796281200000,
+        "ETH-USDT": 1796281200000,
+        "SOL-USDT": 1796281200000,
+        "BNB-USDT": 1796281200000,
+        "XRP-USDT": 1796281200000
       }
     },
     "FILTER:baseline": {
@@ -108,11 +108,11 @@
       "pending": {},
       "daily_entries": {},
       "cursors": {
-        "BTC-USDT": 1796280300000,
-        "ETH-USDT": 1796280300000,
-        "SOL-USDT": 1796280300000,
-        "BNB-USDT": 1796280300000,
-        "XRP-USDT": 1796280300000
+        "BTC-USDT": 1796281200000,
+        "ETH-USDT": 1796281200000,
+        "SOL-USDT": 1796281200000,
+        "BNB-USDT": 1796281200000,
+        "XRP-USDT": 1796281200000
       }
     },
     "FILTER:mtf": {
@@ -122,11 +122,11 @@
       "pending": {},
       "daily_entries": {},
       "cursors": {
-        "BTC-USDT": 1796280300000,
-        "ETH-USDT": 1796280300000,
-        "SOL-USDT": 1796280300000,
-        "BNB-USDT": 1796280300000,
-        "XRP-USDT": 1796280300000
+        "BTC-USDT": 1796281200000,
+        "ETH-USDT": 1796281200000,
+        "SOL-USDT": 1796281200000,
+        "BNB-USDT": 1796281200000,
+        "XRP-USDT": 1796281200000
       }
     },
     "FILTER:adx": {
@@ -136,11 +136,11 @@
       "pending": {},
       "daily_entries": {},
       "cursors": {
-        "BTC-USDT": 1796280300000,
-        "ETH-USDT": 1796280300000,
-        "SOL-USDT": 1796280300000,
-        "BNB-USDT": 1796280300000,
-        "XRP-USDT": 1796280300000
+        "BTC-USDT": 1796281200000,
+        "ETH-USDT": 1796281200000,
+        "SOL-USDT": 1796281200000,
+        "BNB-USDT": 1796281200000,
+        "XRP-USDT": 1796281200000
       }
     },
     "FILTER:sr_room": {
@@ -150,11 +150,11 @@
       "pending": {},
       "daily_entries": {},
       "cursors": {
-        "BTC-USDT": 1796280300000,
-        "ETH-USDT": 1796280300000,
-        "SOL-USDT": 1796280300000,
-        "BNB-USDT": 1796280300000,
-        "XRP-USDT": 1796280300000
+        "BTC-USDT": 1796281200000,
+        "ETH-USDT": 1796281200000,
+        "SOL-USDT": 1796281200000,
+        "BNB-USDT": 1796281200000,
+        "XRP-USDT": 1796281200000
       }
     },
     "FILTER:atr_regime": {
@@ -164,11 +164,11 @@
       "pending": {},
       "daily_entries": {},
       "cursors": {
-        "BTC-USDT": 1796280300000,
-        "ETH-USDT": 1796280300000,
-        "SOL-USDT": 1796280300000,
-        "BNB-USDT": 1796280300000,
-        "XRP-USDT": 1796280300000
+        "BTC-USDT": 1796281200000,
+        "ETH-USDT": 1796281200000,
+        "SOL-USDT": 1796281200000,
+        "BNB-USDT": 1796281200000,
+        "XRP-USDT": 1796281200000
       }
     },
     "FILTER:mtf_adx": {
@@ -178,11 +178,11 @@
       "pending": {},
       "daily_entries": {},
       "cursors": {
-        "BTC-USDT": 1796280300000,
-        "ETH-USDT": 1796280300000,
-        "SOL-USDT": 1796280300000,
-        "BNB-USDT": 1796280300000,
-        "XRP-USDT": 1796280300000
+        "BTC-USDT": 1796281200000,
+        "ETH-USDT": 1796281200000,
+        "SOL-USDT": 1796281200000,
+        "BNB-USDT": 1796281200000,
+        "XRP-USDT": 1796281200000
       }
     },
     "FILTER:mtf_sr_room": {
@@ -192,11 +192,11 @@
       "pending": {},
       "daily_entries": {},
       "cursors": {
-        "BTC-USDT": 1796280300000,
-        "ETH-USDT": 1796280300000,
-        "SOL-USDT": 1796280300000,
-        "BNB-USDT": 1796280300000,
-        "XRP-USDT": 1796280300000
+        "BTC-USDT": 1796281200000,
+        "ETH-USDT": 1796281200000,
+        "SOL-USDT": 1796281200000,
+        "BNB-USDT": 1796281200000,
+        "XRP-USDT": 1796281200000
       }
     },
     "FILTER:adx_sr_room": {
@@ -206,11 +206,11 @@
       "pending": {},
       "daily_entries": {},
       "cursors": {
-        "BTC-USDT": 1796280300000,
-        "ETH-USDT": 1796280300000,
-        "SOL-USDT": 1796280300000,
-        "BNB-USDT": 1796280300000,
-        "XRP-USDT": 1796280300000
+        "BTC-USDT": 1796281200000,
+        "ETH-USDT": 1796281200000,
+        "SOL-USDT": 1796281200000,
+        "BNB-USDT": 1796281200000,
+        "XRP-USDT": 1796281200000
       }
     },
     "FILTER:mtf_adx_sr_room": {
@@ -220,11 +220,11 @@
       "pending": {},
       "daily_entries": {},
       "cursors": {
-        "BTC-USDT": 1796280300000,
-        "ETH-USDT": 1796280300000,
-        "SOL-USDT": 1796280300000,
-        "BNB-USDT": 1796280300000,
-        "XRP-USDT": 1796280300000
+        "BTC-USDT": 1796281200000,
+        "ETH-USDT": 1796281200000,
+        "SOL-USDT": 1796281200000,
+        "BNB-USDT": 1796281200000,
+        "XRP-USDT": 1796281200000
       }
     },
     "FILTER:all_filters": {
@@ -234,11 +234,11 @@
       "pending": {},
       "daily_entries": {},
       "cursors": {
-        "BTC-USDT": 1796280300000,
-        "ETH-USDT": 1796280300000,
-        "SOL-USDT": 1796280300000,
-        "BNB-USDT": 1796280300000,
-        "XRP-USDT": 1796280300000
+        "BTC-USDT": 1796281200000,
+        "ETH-USDT": 1796281200000,
+        "SOL-USDT": 1796281200000,
+        "BNB-USDT": 1796281200000,
+        "XRP-USDT": 1796281200000
       }
     },
     "EVB:ema_rsi_volume": {
@@ -248,11 +248,11 @@
       "pending": {},
       "daily_entries": {},
       "cursors": {
-        "BTC-USDT": 1796280300000,
-        "ETH-USDT": 1796280300000,
-        "SOL-USDT": 1796280300000,
-        "BNB-USDT": 1796280300000,
-        "XRP-USDT": 1796280300000
+        "BTC-USDT": 1796281200000,
+        "ETH-USDT": 1796281200000,
+        "SOL-USDT": 1796281200000,
+        "BNB-USDT": 1796281200000,
+        "XRP-USDT": 1796281200000
       }
     },
     "EVB:bollinger_macd": {
@@ -262,11 +262,11 @@
       "pending": {},
       "daily_entries": {},
       "cursors": {
-        "BTC-USDT": 1796280300000,
-        "ETH-USDT": 1796280300000,
-        "SOL-USDT": 1796280300000,
-        "BNB-USDT": 1796280300000,
-        "XRP-USDT": 1796280300000
+        "BTC-USDT": 1796281200000,
+        "ETH-USDT": 1796281200000,
+        "SOL-USDT": 1796281200000,
+        "BNB-USDT": 1796281200000,
+        "XRP-USDT": 1796281200000
       }
     }
   }
