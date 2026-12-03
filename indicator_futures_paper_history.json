@@ -52,8 +52,16 @@
     "entry_price": 0.9272,
     "stop": 0.9319631604699469,
     "target": 0.9176736790601063,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-03T03:30:00+00:00"
+    "status": "WIN",
+    "opened_at_utc": "2026-12-03T03:30:00+00:00",
+    "result": "WIN",
+    "exit_reason": "TAKE_PROFIT",
+    "exit_price": 0.9176736790601063,
+    "exit_ts": 1796274000000,
+    "net_r": 1.7274750644681849,
+    "gross_pnl_usdt": 0.10274289193155409,
+    "net_pnl_usdt": 0.08874289193155409,
+    "closed_at_utc": "2026-12-03T05:00:00+00:00"
   },
   {
     "symbol": "XRP-USDT-SWAP",
