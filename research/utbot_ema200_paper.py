@@ -244,13 +244,14 @@ def notify_pending_signal(state):
     """Send queued signal alerts even when the PAPER entry window has expired."""
     queue = state.setdefault("pending_signal_notifications", [])
     pending = state.setdefault("pending_entries", [])
+    notified_keys = set(state.setdefault("notified_signal_keys", []))
     known = {
         signal_key(item["symbol"], item["signal_bar"], item["direction"])
         for item in queue
     }
     for candidate in pending:
         key = signal_key(candidate["symbol"], candidate["signal_bar"], candidate["direction"])
-        if key not in known and not candidate.get("signal_notified", False):
+        if key not in known and key not in notified_keys and not candidate.get("signal_notified", False):
             queue.append(dict(candidate))
             known.add(key)
 
@@ -275,6 +276,7 @@ def notify_pending_signal(state):
         )
         try:
             if send_telegram(message):
+                notified_keys.add(key)
                 for item in pending:
                     if signal_key(item["symbol"], item["signal_bar"], item["direction"]) == key:
                         item["signal_notified"] = True
@@ -284,6 +286,7 @@ def notify_pending_signal(state):
             print(candidate["symbol"], "Telegram signal notification failed:", error)
             remaining.append(candidate)
     state["pending_signal_notifications"] = remaining
+    state["notified_signal_keys"] = sorted(notified_keys)[-5000:]
 
 
 def resolve_expired_trades(history, candles_by_symbol, now_ms):
@@ -390,6 +393,8 @@ def accept_best_candidate(candidates, state, history, candles_by_symbol, now_ms)
         return
     candidates.sort(key=candidate_sort_key)
     chosen = dict(candidates[0])
+    key = signal_key(chosen["symbol"], chosen["signal_bar"], chosen["direction"])
+    chosen["signal_notified"] = key in set(state.get("notified_signal_keys", []))
     state["pending_entries"] = [chosen]
 
 
