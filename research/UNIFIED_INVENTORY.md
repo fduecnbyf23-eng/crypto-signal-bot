@@ -1,6 +1,6 @@
 # Unified Paper Simulator — source inventory (phase 1)
 
-Status: source inventory and machine-readable manifest completed; shared PAPER accounting core implemented and its first regression suite passes. Strategy adapters and unified runner are not yet complete.
+Status: source inventory, shared PAPER accounting core, multiple source-faithful family runners and regression tests are implemented. A single master orchestrator, combined Russian report, and controlled live public-data runs remain pending.
 Target branch: `unified-paper-simulator`.
 Safety: paper-only. No exchange order endpoints, API keys, or live execution are to be added.
 
@@ -239,3 +239,12 @@ These three production strategies remain in the Telegram bot only. Their source 
 - Preserves causal 15m signal, next 15m open entry, one position per symbol, shared 15/day cap, ATR 1.5 stop, 2R target, stop-first same-candle handling, source costs and historical funding inputs.
 - Separate 1,000 USDT report ledgers per variant; 10 USDT fixed notional; open-at-end PnL shown separately from balance/equity.
 - Added `.github/workflows/unified-ema-research-paper-run.yml`. GitHub Actions run 47047676257 passed all 76 tests. Live public-data replay has not yet been executed.
+
+
+## Runner integration audit update (2026-12-03)
+- Verified the six-strategy family already has an end-to-end public-data batch runner: `research/unified_paper_simulator/six_strategy_runner.py`, with its manual workflow `.github/workflows/unified-six-strategy-paper-run.yml`. It preserves one source portfolio account per strategy across five symbols and 1H/4H, the shared 15-entry daily cap, and requires complete public funding coverage. It is unit-tested; no live OKX replay has yet been confirmed.
+- Verified the frozen-indicator family runner: `historical_runner.py`, plus the separate MFI/OBV and EMA research runners. These are family-specific runs, not yet one combined run.
+- Verified the professional source sets its own starting balance to 1,000 USDT per account. The unified professional runner retains 1,000 USDT; do not change it to 10,000.
+- Trading Room AI source and its original workflow are present in this branch. It is a standalone public-data forward monitor, not a historical replay: it reads current RSS and Fear & Greed inputs. Preserve the source behavior when feeds are missing; do not fabricate historical sentiment values. A unified report adapter remains pending.
+- Derivatives-metric family remains registered but blocked from execution until all five 4H series (OI USD, taker buy/sell USD, top-trader position ratio, top-trader account ratio, all-trader account ratio) have verified response fields and timestamp coverage. Preserve the 4h delay and 8h maximum age; missing/stale inputs fail closed.
+- The next integration milestone is a master PAPER orchestrator that calls the completed family runners over a common period, labels separate forward-only monitors and blocked families, and emits one consolidated Russian report. No production Telegram bot strategy or `main` branch changes are permitted.
