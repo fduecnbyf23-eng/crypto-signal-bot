@@ -142,5 +142,30 @@
     "missed_reason": "ENTRY_WINDOW_EXPIRED",
     "paper_only": true,
     "timeframe": "15m"
+  },
+  {
+    "symbol": "SOL-USDT-SWAP",
+    "direction": "SELL",
+    "signal_bar_ts": 1796321700000,
+    "entry_ts": 1796322600000,
+    "risk_distance": 1.198805730623807,
+    "rsi": 47.78426043925744,
+    "adx": 32.64398956854124,
+    "atr": 0.7992038204158713,
+    "macd": 0.4435081348943015,
+    "macd_signal": 0.5147873687567138,
+    "ema50_15m": 67.16140643664201,
+    "ema200_1h": 70.94046016130729,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "position_notional": 10.0,
+    "delay_sec": 35.975,
+    "signal_close": 66.76,
+    "entry_price": 66.76,
+    "stop": 67.95880573062381,
+    "target": 64.36238853875238,
+    "status": "PENDING",
+    "opened_at_utc": "2026-12-03T18:30:00+00:00"
   }
 ]
