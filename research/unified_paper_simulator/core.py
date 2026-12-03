@@ -330,5 +330,5 @@ def save_state(path: str, state: dict) -> None:
     temp = path + ".tmp"
     with open(temp, "w", encoding="utf-8") as handle:
         json.dump(state, handle, ensure_ascii=False, indent=2, sort_keys=True)
-        handle.write("\\n")
+        handle.write("\n")
     os.replace(temp, path)
