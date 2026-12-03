@@ -180,3 +180,10 @@ These three production strategies remain in the Telegram bot only. Their source 
 - The 36-setting SHORT exploratory parameter grid was not turned into 36 strategies: it does not define one frozen candidate and is not a distinct reproducible strategy set.
 - Added tests/test_unified_paper_recovered_research_families.py. GitHub Actions run 47043505396 passed all 46 unified tests.
 - These exact source modules are recovered and importable; their account-by-account execution still needs to be integrated with the unified market-data/account/report orchestrator.
+
+
+## Read-only public market-data layer (2026-12-03)
+- Added `research/unified_paper_simulator/okx_public_data.py` for bounded, paginated OKX public GET access to trade candles, mark-price candles and historical funding records.
+- It normalizes timestamps/OHLCV, ignores unconfirmed candles, rejects OHLC errors and candle gaps, and never fabricates missing funding. No credentials, private endpoints, orders, or Telegram.
+- Added `tests/test_unified_paper_okx_public_data.py` (7 tests). GitHub Actions run 47044682159 passed all 53 unified tests.
+- This is the data-access layer only. Strategy-specific data-bundle assembly, adapter dispatch, account execution, persistent state, and Russian reporting remain the next orchestration steps; the simulator is not yet an end-to-end runnable unified system.
