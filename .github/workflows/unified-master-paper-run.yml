@@ -1,6 +1,13 @@
 name: Unified PAPER Master Run
 
 on:
+  push:
+    branches:
+      - unified-paper-simulator
+    paths:
+      - "research/unified_paper_simulator/**"
+      - "research/unified_strategy_manifest.json"
+      - ".github/workflows/unified-master-paper-run.yml"
   workflow_dispatch:
     inputs:
       start_utc:
@@ -38,9 +45,9 @@ jobs:
       - name: Run all selected source-faithful PAPER families
         run: |
           python -m research.unified_paper_simulator.master_runner \
-            --start-utc "${{ inputs.start_utc }}" \
-            --end-utc "${{ inputs.end_utc }}" \
-            --families "${{ inputs.families }}" \
+            --start-utc "${{ inputs.start_utc || '2026-11-01T00:00:00Z' }}" \
+            --end-utc "${{ inputs.end_utc || '2026-12-03T00:00:00Z' }}" \
+            --families "${{ inputs.families || 'frozen_indicators,six_strategy,professional,mfi_obv,ema_research' }}" \
             --output "reports/unified_master_paper_report.json"
       - name: Upload consolidated PAPER report
         uses: actions/upload-artifact@v4
