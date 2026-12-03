@@ -1,0 +1,78 @@
+import json
+import unittest
+
+from research.unified_paper_simulator.okx_public_data import (
+    OKXPublicDataError, fetch_candles, fetch_funding, _bar_ms,
+)
+
+
+class FakeResponse:
+    def __init__(self, payload):
+        self.payload = payload
+    def __enter__(self):
+        return self
+    def __exit__(self, *args):
+        return False
+    def read(self):
+        return json.dumps(self.payload).encode()
+
+
+class FakeOpener:
+    def __init__(self, payloads):
+        self.payloads = list(payloads)
+        self.requests = []
+    def __call__(self, request, timeout=20):
+        self.requests.append(request.full_url)
+        if not self.payloads:
+            return FakeResponse({"code": "0", "data": []})
+        return FakeResponse(self.payloads.pop(0))
+
+
+def candle(ts, confirm="1"):
+    return [str(ts), "100", "102", "99", "101", "10", "1", "1000", confirm]
+
+
+class OKXPublicDataTests(unittest.TestCase):
+    def test_bar_intervals(self):
+        self.assertEqual(_bar_ms("15m"), 900000)
+        self.assertEqual(_bar_ms("1H"), 3600000)
+        self.assertEqual(_bar_ms("4H"), 14400000)
+
+    def test_fetch_confirmed_candles_normalizes_and_sorts(self):
+        opener = FakeOpener([{"code": "0", "data": [candle(120000), candle(60000), candle(0)]}])
+        rows = fetch_candles("BTC-USDT-SWAP", "1m", 0, 180000, opener=opener)
+        self.assertEqual([x["ts"] for x in rows], [0, 60000, 120000])
+        self.assertTrue(all(x["confirm"] for x in rows))
+        self.assertEqual(rows[0]["volume_currency"], 1.0)
+        self.assertIn("history-candles", opener.requests[0])
+
+    def test_unconfirmed_candle_is_not_used(self):
+        opener = FakeOpener([{"code": "0", "data": [candle(120000), candle(60000), candle(0, "0")]}])
+        rows = fetch_candles("BTC-USDT-SWAP", "1m", 60000, 180000, opener=opener)
+        self.assertEqual([x["ts"] for x in rows], [60000, 120000])
+
+    def test_candle_gap_fails_closed(self):
+        opener = FakeOpener([{"code": "0", "data": [candle(120000), candle(0)]}])
+        with self.assertRaises(OKXPublicDataError):
+            fetch_candles("BTC-USDT-SWAP", "1m", 0, 180000, opener=opener)
+
+    def test_funding_history_is_normalized(self):
+        opener = FakeOpener([{"code": "0", "data": [
+            {"fundingTime": "16000", "realizedRate": "0.0001"},
+            {"fundingTime": "8000", "realizedRate": "-0.0002"},
+        ]}])
+        rows = fetch_funding("BTC-USDT-SWAP", 0, 20000, opener=opener)
+        self.assertEqual([x["ts"] for x in rows], [8000, 16000])
+        self.assertAlmostEqual(rows[0]["rate"], -0.0002)
+
+    def test_missing_funding_is_explicit_empty_not_fabricated(self):
+        opener = FakeOpener([{"code": "0", "data": []}])
+        self.assertEqual(fetch_funding("BTC-USDT-SWAP", 0, 20000, opener=opener), [])
+
+    def test_invalid_timeframe_rejected(self):
+        with self.assertRaises(ValueError):
+            _bar_ms("3M")
+
+
+if __name__ == "__main__":
+    unittest.main()
