@@ -535,7 +535,23 @@
     "execution_status": "EXACT_SOURCE_AND_HISTORICAL_EXECUTION_ENGINE_COPIED; FORWARD_DATA_ORCHESTRATION_PENDING",
     "execution_source_path": "research/unified_paper_simulator/six_strategy_source.py",
     "note": "Verbatim source preserves all six signal definitions, indicator calculations, entry-next-open behavior, ATR stop/target logic, channel/momentum/rank exits, stop-first candle handling, fee/slippage, funding, 15/day cap, and isolated per-strategy historical replay.",
-    "tests": "7 source-rule and exit tests; full unified suite 36 tests passing."
+    "tests": "7 source-rule and exit tests; full unified suite 36 tests passing.",
+    "runner": {
+      "path": "research/unified_paper_simulator/six_strategy_runner.py",
+      "status": "END_TO_END_PUBLIC_DATA_BATCH_RUNNER_IMPLEMENTED_AND_UNIT_TESTED; LIVE_PUBLIC_DATA_RUN_NOT_YET_EXECUTED",
+      "workflow": ".github/workflows/unified-six-strategy-paper-run.yml",
+      "strategy_ids": [
+        "TURTLE_DONCHIAN",
+        "VCP_BREAKOUT",
+        "QUANT_CROSS_MOMENTUM",
+        "REGIME_ADAPTIVE",
+        "TIME_SERIES_MOMENTUM",
+        "TREND_PULLBACK"
+      ],
+      "universe": "BTC/ETH/SOL/BNB/XRP USDT-SWAP; 1H and 4H",
+      "account_scope": "Preserves source portfolio account per strategy across all symbols/timeframes and source shared 15/day cap",
+      "funding": "Actual public funding archive required; missing/irregular data fails closed"
+    }
   },
   "ai_candidate_registry": {
     "source_branch": "ai-adaptive-strategy-research",
@@ -856,15 +872,16 @@
   "adapter_test_summary": {
     "ema_macd_short_4h": 3,
     "professional_strategy_families": 3,
-    "total_adapter_and_core_tests": 58,
-    "latest_github_actions_run": 47045367733,
+    "total_adapter_and_core_tests": 61,
+    "latest_github_actions_run": 47045924294,
     "latest_result": "SUCCESS",
     "professional_adapter_unit_tests": 5,
     "chart_patterns": "5 signal-adapter tests and 6 forward-execution tests added; source detector and forward execution rules ported; 28 total unified tests pass.",
     "ai_indicator_adapter_tests": 5,
     "recovered_research_family_tests": 5,
     "okx_public_data_tests": 7,
-    "historical_runner_tests": 5
+    "historical_runner_tests": 5,
+    "six_strategy_runner_tests": 3
   },
   "excluded_sources": [
     {
