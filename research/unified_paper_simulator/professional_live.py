@@ -190,7 +190,7 @@ def main() -> None:
     temporary = args.output + ".tmp"
     with open(temporary, "w", encoding="utf-8") as handle:
         json.dump(report, handle, ensure_ascii=False, indent=2, allow_nan=False)
-        handle.write("\\n")
+        handle.write("\n")
     os.replace(temporary, args.output)
     print(json.dumps({
         "status": report["status"],
