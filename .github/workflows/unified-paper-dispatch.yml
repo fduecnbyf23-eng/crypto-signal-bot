@@ -1,0 +1,51 @@
+name: Unified Live PAPER Simulator Dispatcher
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: unified-live-paper-simulator
+  cancel-in-progress: false
+
+jobs:
+  live-paper-cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 41
+    steps:
+      - name: Checkout unified simulator branch (never main code)
+        uses: actions/checkout@v4
+        with:
+          ref: unified-paper-simulator
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run unified live PAPER cycle
+        run: |
+          python -m research.unified_paper_simulator.live_cycle \
+            --state-dir runtime_state \
+            --report reports/unified_live_report.json
+      - name: Persist PAPER state and report to unified branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add runtime_state reports/unified_live_report.json
+          if git diff --cached --quiet; then
+            echo "No PAPER state/report changes"
+          else
+            git commit -m "Update unified live PAPER simulator state"
+            git fetch origin unified-paper-simulator
+            git rebase origin/unified-paper-simulator
+            git push origin HEAD:unified-paper-simulator
+          fi
+      - name: Upload unified PAPER report
+        uses: actions/upload-artifact@v4
+        with:
+          name: unified-live-paper-report
+          path: reports/unified_live_report.json
+          if-no-files-found: error
+          retention-days: 30
