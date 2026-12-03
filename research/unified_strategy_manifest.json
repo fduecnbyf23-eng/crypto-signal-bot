@@ -532,7 +532,9 @@
         "target_r": 2
       }
     ],
-    "execution_status": "HISTORICAL_ENGINE_ONLY_REQUIRES_DATA_ARCHIVE_FOR_REPLAY"
+    "execution_status": "EXACT_SOURCE_AND_HISTORICAL_EXECUTION_ENGINE_COPIED; FORWARD_DATA_ORCHESTRATION_PENDING",
+    "execution_source_path": "research/unified_paper_simulator/six_strategy_source.py",
+    "note": "Verbatim source preserves all six signal definitions, indicator calculations, entry-next-open behavior, ATR stop/target logic, channel/momentum/rank exits, stop-first candle handling, fee/slippage, funding, 15/day cap, and isolated per-strategy historical replay."
   },
   "ai_candidate_registry": {
     "source_branch": "ai-adaptive-strategy-research",
