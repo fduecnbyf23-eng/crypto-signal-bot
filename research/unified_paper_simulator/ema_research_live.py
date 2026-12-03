@@ -186,8 +186,9 @@ def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_c
         if cursor not in timeline: raise RuntimeError("EMA cursor outside retained candles; refusing replay")
         start_i=timeline.index(cursor)+1
         for ts in timeline[start_i:]:
-            day=datetime.fromtimestamp((ts+INTERVAL)/1000,timezone.utc).date().isoformat()
+            day=datetime.fromtimestamp(ts/1000,timezone.utc).date().isoformat()
             for symbol in bt.SYMBOLS:
+                exited_this_candle=False
                 bars=market[symbol]["bars"]; i=next(j for j,b in enumerate(bars) if b["ts"]==ts)
                 candle=bars[i]; pos=account["open"].get(symbol)
                 if pos:
@@ -199,10 +200,10 @@ def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_c
                         raw=(min(candle["o"],pos["stop"]) if d==1 else max(candle["o"],pos["stop"])) if sl else pos["target"]
                         _close(account,account_id,symbol,pos,raw,ts+INTERVAL,
                             "STOP_AND_TARGET_SAME_CANDLE_STOP_ASSUMED" if sl and tp else ("STOP" if sl else "TARGET"),fund)
+                        exited_this_candle=True
                     else: continue
-                # A position exited on this candle cannot be re-entered on it,
-                # matching the source simulator's exited-symbol guard.
-                if symbol in account.get("_exited_this_candle",[]): continue
+                # The frozen batch engine never re-enters a symbol on the same candle it exits.
+                if exited_this_candle: continue
                 pending=account["pending"].get(symbol)
                 if pending and int(pending["signal_ts"])+INTERVAL==ts and symbol not in account["open"]:
                     if sum(account["daily_entries"].values())<15:
@@ -222,10 +223,8 @@ def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_c
                     else: sig=market[symbol]["evb"][account_id.split(":",1)[1]].get(ts)
                     if sig and _signal_pass(account_id,sig):
                         account["pending"][symbol]={"signal_ts":ts,"direction":sig["direction"],"atr":sig["atr"]}
-                account["_exited_this_candle"]=[]
             processed+=1
             for symbol in bt.SYMBOLS: account["cursors"][symbol]=ts
-            account.pop("_exited_this_candle",None)
         # Keep only current UTC day counters; the original limit resets at UTC day boundary.
         today=datetime.now(timezone.utc).date().isoformat()
         account["daily_entries"]={k:v for k,v in account["daily_entries"].items() if k>=today}
