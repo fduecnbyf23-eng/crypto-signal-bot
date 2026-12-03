@@ -23,6 +23,7 @@ from .professional_live import run_live_cycle as run_professional
 from .six_strategy_live import run_live_cycle as run_six_strategy
 from .mfi_obv_live import run_live_cycle as run_mfi_obv
 from .ema_research_live import run_live_cycle as run_ema_research
+from .frozen_indicator_live import run_live_cycle as run_frozen_indicators
 
 
 def run_unified_live_cycle(state_dir: str = "runtime_state",
@@ -42,6 +43,7 @@ def run_unified_live_cycle(state_dir: str = "runtime_state",
     six_strategy = run_six_strategy(os.path.join(state_dir, "six_strategy_state.json"))
     mfi_obv = run_mfi_obv(os.path.join(state_dir, "mfi_obv_state.json"))
     ema_research = run_ema_research(os.path.join(state_dir, "ema_research_state.json"))
+    frozen_indicators = run_frozen_indicators(os.path.join(state_dir, "frozen_indicator_state.json"))
 
     families = {
         "chart_patterns": chart,
@@ -50,6 +52,7 @@ def run_unified_live_cycle(state_dir: str = "runtime_state",
         "six_strategy": six_strategy,
         "mfi_obv": mfi_obv,
         "ema_research": ema_research,
+        "frozen_indicators": frozen_indicators,
     }
     report = {
         "schema_version": 1,
@@ -59,7 +62,6 @@ def run_unified_live_cycle(state_dir: str = "runtime_state",
         "active_families": list(families),
         "families": families,
         "not_yet_live": [
-            "frozen_indicators",
             "derivatives_filters",
             "trading_room_ai",
         ],
