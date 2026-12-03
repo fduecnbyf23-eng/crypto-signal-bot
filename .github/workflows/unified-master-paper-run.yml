@@ -51,7 +51,7 @@ jobs:
           python -m research.unified_paper_simulator.master_runner \
             --start-utc "${{ inputs.start_utc || '2026-11-01T00:00:00Z' }}" \
             --end-utc "${{ inputs.end_utc || '2026-12-03T00:00:00Z' }}" \
-            --families "${{ inputs.families || 'frozen_indicators,six_strategy,professional,mfi_obv,ema_research' }}" \
+            --families "${{ inputs.families || 'frozen_indicators,six_strategy,professional,mfi_obv,ema_research,ema_macd' }}" \
             --output "reports/unified_master_paper_report.json"
       - name: Upload consolidated PAPER report
         uses: actions/upload-artifact@v4
