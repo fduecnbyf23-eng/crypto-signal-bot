@@ -8,7 +8,20 @@ from __future__ import annotations
 
 from typing import Any
 
-from .adapters import _ema, _wilder
+from .adapters import _ema
+
+
+def _source_wilder(values: list[float], period: int) -> list[float | None]:
+    """Wilder seed exactly matching the original professional simulator."""
+    out: list[float | None] = [None] * len(values)
+    if len(values) <= period:
+        return out
+    current = sum(values[1:period + 1]) / period
+    out[period] = current
+    for i in range(period + 1, len(values)):
+        current = (current * (period - 1) + values[i]) / period
+        out[i] = current
+    return out
 
 
 def professional_features(candles: list[dict[str, Any]]) -> dict[str, list[float | None]]:
@@ -25,10 +38,10 @@ def professional_features(candles: list[dict[str, Any]]) -> dict[str, list[float
         down = lows[i - 1] - lows[i]
         plus.append(max(up, 0.0) if up > down else 0.0)
         minus.append(max(down, 0.0) if down > up else 0.0)
-    atr20 = _wilder(tr, 20)
-    sm_plus = _wilder(plus, 14)
-    sm_minus = _wilder(minus, 14)
-    sm_tr = _wilder(tr, 14)
+    atr20 = _source_wilder(tr, 20)
+    sm_plus = _source_wilder(plus, 14)
+    sm_minus = _source_wilder(minus, 14)
+    sm_tr = _source_wilder(tr, 14)
     dx: list[float | None] = [None] * len(closes)
     for i in range(len(closes)):
         if sm_plus[i] is None or sm_minus[i] is None or sm_tr[i] in (None, 0):
