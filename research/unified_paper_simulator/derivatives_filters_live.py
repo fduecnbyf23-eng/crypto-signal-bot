@@ -109,9 +109,9 @@ def _metrics(variant,account,data,funding_by_symbol):
         unreal+=net_r
         open_rows.append({"symbol":symbol,"direction":pos["direction"],"entry":pos["entry"],
             "mark_close":mark,"unrealized_net_R_estimate":net_r,"funding_settlements":nfund})
-    peak=dd=0.0
-    for trade in trades:
-        equity=sum(float(x["net_R"]) for x in trades[:trades.index(trade)+1])
+    peak=equity=dd=0.0
+    for trade in sorted(trades,key=lambda x:int(x["exit_time_ms"])):
+        equity+=float(trade["net_R"])
         peak=max(peak,equity); dd=max(dd,peak-equity)
     closed=len(trades)
     return {"strategy_id":variant,"mode":MODE,"account_scope":"ONE_SHARED_PORTFOLIO_FIVE_SWAP_SYMBOLS",
@@ -155,7 +155,7 @@ def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_c
     for symbol in bt.SYMBOLS:
         oldest=[int(pos["entry_ts"]) for account in state["accounts"].values()
             for sym,pos in account["open"].items() if sym==symbol]
-        start=min(oldest)-1 if oldest else max(0,now-WARMUP*INTERVAL)
+        start=max(0,min(oldest)-bt.FUNDING_INTERVAL_MS) if oldest else max(0,now-WARMUP*INTERVAL)
         rows=funding_fetcher(symbol+"-SWAP",start,now)
         funding=sorted((int(x["ts"]),float(x["rate"])) for x in rows)
         if not funding: raise RuntimeError("Missing OKX funding for derivatives filter "+symbol)
@@ -212,7 +212,7 @@ def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_c
                 if symbol in exited or symbol in account["open"] or symbol in account["pending"]:
                     continue
                 sig=data[symbol]["signals"].get(ts)
-                if sig and _signal_pass(variant,sig):
+                if int(account["daily_entries"].get(day,0))<15 and sig and _signal_pass(variant,sig):
                     account["pending"][symbol]={"signal_ts":ts,"direction":sig["direction"],"atr":sig["atr"]}
             account["cursors"]={s:ts for s in bt.SYMBOLS}
             processed+=1
