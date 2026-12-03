@@ -6,6 +6,7 @@ from typing import Callable
 
 from . import frozen_indicator_engine as engine
 from .indicator_features import build_features, apply_timeframe_scope
+from .ai_indicator_adapters import AI_CANDIDATES, build_ai_features, candidate_signal
 from .okx_public_data import fetch_latest_confirmed_candles, fetch_funding
 from .live_state import MODE
 
@@ -32,12 +33,40 @@ def _account_ids():
 
 ACCOUNT_IDS=_account_ids()
 
+def _candidate_scopes():
+    scopes={}
+    for candidate in AI_CANDIDATES:
+        if candidate=="OKX_SWAP_RSI14_CROSSDOWN70_SHORT_1H":
+            symbols=SYMBOLS; tf="1H"; mode="base"; direction="SHORT"
+        elif candidate=="OKX_SWAP_RSI_VOLUME_SHORT_1H_EXIT_RSI30_ETH_SOL_BNB_XRP":
+            symbols=("ETH","SOL","BNB","XRP"); tf="1H"; mode="rsi_extreme"; direction="SHORT"
+        elif candidate=="OKX_SWAP_RSI_VOLUME_SHORT_1H_BASE_2R_ALL5":
+            symbols=SYMBOLS; tf="1H"; mode="base"; direction="SHORT"
+        elif candidate.startswith("OKX_SWAP_VWAP_EMA_SHORT_1H_"):
+            symbols=(candidate.rsplit("_",1)[1],); tf="1H"; mode="base"; direction="SHORT"
+        elif candidate in ("OKX_SWAP_EMA_MACD_SHORT_4H_ALL5",
+                           "AI_EMA20_PULLBACK_ADX25_SHORT_4H_ALL5"):
+            symbols=SYMBOLS; tf="4H"; mode="base"; direction="SHORT"
+        elif candidate=="AI_MFI50_EMA200_4H_ALL5":
+            symbols=SYMBOLS; tf="4H"; mode="base"; direction="BOTH"
+        else:
+            raise ValueError("No frozen scope for AI candidate "+candidate)
+        for symbol in symbols:
+            scopes["AI|"+candidate+"|"+symbol]={"candidate":candidate,"symbol":symbol,
+                "timeframe":tf,"exit_mode":mode,"direction_scope":direction}
+    return scopes
+
+
+CANDIDATE_SCOPES=_candidate_scopes()
+AI_ACCOUNT_IDS=tuple(CANDIDATE_SCOPES)
+ALL_ACCOUNT_IDS=ACCOUNT_IDS+AI_ACCOUNT_IDS
+
 
 def _fresh_state():
     return {"schema_version":VERSION,"mode":MODE,"strategy_id":"FROZEN_INDICATORS_FORWARD",
-        "accounts":{key:{"market":key.split("|")[0],"symbol":key.split("|")[1],
-            "timeframe":key.split("|")[2],"strategy":key.split("|")[3],"exit_mode":key.split("|")[4],
-            "cursor":None,"position":None,"pending_entry":None,"trades":[]} for key in ACCOUNT_IDS}}
+        "accounts":{key:{"market":("SWAP" if key.startswith("AI|") else key.split("|")[0]),"symbol":(CANDIDATE_SCOPES[key]["symbol"] if key.startswith("AI|") else key.split("|")[1]),
+            "timeframe":(CANDIDATE_SCOPES[key]["timeframe"] if key.startswith("AI|") else key.split("|")[2]),"strategy":(CANDIDATE_SCOPES[key]["candidate"] if key.startswith("AI|") else key.split("|")[3]),"exit_mode":(CANDIDATE_SCOPES[key]["exit_mode"] if key.startswith("AI|") else key.split("|")[4]),
+            "cursor":None,"position":None,"pending_entry":None,"trades":[]} for key in ALL_ACCOUNT_IDS}}
 
 
 def load_state(path):
@@ -215,7 +244,8 @@ def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_c
                 interval=engine.TF_MS[tf]
                 if len(set(stamps))!=len(stamps) or any(b-a!=interval for a,b in zip(stamps,stamps[1:])):
                     raise RuntimeError("Frozen indicator candle gap/duplicate: "+inst+" "+tf)
-                data[(market,symbol,tf)]={"rows":rows,"features":apply_timeframe_scope(build_features(rows),tf)}
+                data[(market,symbol,tf)]={"rows":rows,"features":apply_timeframe_scope(build_features(rows),tf),
+                    "ai_features":(build_ai_features(rows,tf) if market=="SWAP" and tf in ("1H","4H") else None)}
     now=int(datetime.now(timezone.utc).timestamp()*1000)
     funding={}
     for symbol in SYMBOLS:
@@ -257,11 +287,44 @@ def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_c
         interval=engine.TF_MS[tf]
         context=funding[symbol] if market=="SWAP" else ({},None,True)
         reports[key]=_summary(account,context,rows[-1],interval)
+    # AI-designed candidates are distinct frozen portfolios. Their rejected or
+    # inconclusive historical status does not suppress forward PAPER observation.
+    for key,scope in CANDIDATE_SCOPES.items():
+        account=state["accounts"][key]
+        symbol=scope["symbol"]; tf=scope["timeframe"]
+        bundle=data[("SWAP",symbol,tf)]; rows=bundle["rows"]; features=bundle["ai_features"]
+        cursor=account.get("cursor")
+        if cursor is None:
+            account["cursor"]=int(rows[-1]["ts"]); initialized+=1
+        else:
+            indices={int(x["ts"]):i for i,x in enumerate(rows)}
+            if int(cursor) not in indices:
+                raise RuntimeError("AI candidate cursor outside retained window: "+key)
+            interval=engine.TF_MS[tf]
+            context=funding[symbol]
+            for i in range(indices[int(cursor)]+1,len(rows)):
+                row=rows[i]; feature=features[i]
+                had_position=account.get("position") is not None
+                had_pending=account.get("pending_entry") is not None
+                if had_position or had_pending:
+                    _process_candle(account,row,feature,context,interval)
+                if account.get("position") is None and account.get("pending_entry") is None and not had_position and not had_pending:
+                    sig=candidate_signal(features,i,scope["candidate"])
+                    if sig:
+                        direction=1 if sig["direction"]=="LONG" else -1
+                        if scope["direction_scope"] in ("BOTH",sig["direction"]) and float(sig["atr14"] or 0)>0:
+                            account["pending_entry"]={"signal_ts":int(sig["signal_ts"]),
+                                "direction":direction,"atr14":float(sig["atr14"])}
+                account["cursor"]=int(row["ts"]); processed+=1
+        reports[key]=_summary(account,funding[symbol],rows[-1],engine.TF_MS[tf])
+
     valid_funding=all(x["funding_valid"] for x in reports.values())
     report={"schema_version":1,"mode":MODE,"generated_utc":datetime.now(timezone.utc).isoformat(),
         "status":"WARMUP_ONLY" if initialized and processed==0 else "LIVE_INCREMENTAL_PAPER",
         "initialized_accounts":initialized,"new_closed_candles_processed":processed,
-        "account_count":len(reports),"closed_trades":sum(x["closed_trades"] for x in reports.values()),
+        "account_count":len(reports),"indicator_family_account_count":len(ACCOUNT_IDS),
+        "ai_candidate_account_count":len(AI_ACCOUNT_IDS),"ai_candidate_ids":list(AI_CANDIDATES),
+        "closed_trades":sum(x["closed_trades"] for x in reports.values()),
         "open_positions":sum(x["open_trades"] for x in reports.values()),
         "invalid_funding_accounts":sum(1 for x in reports.values() if not x["funding_valid"]),
         "funding_valid":valid_funding,"accounts":reports,
