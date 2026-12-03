@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "mode": "PAPER_ONLY_NO_ORDERS",
+  "strategy_id": "EMA_MACD_SHORT_4H_BTC_ETH",
+  "balance_usdt": 1000.0,
+  "realized_pnl_usdt": 0.0,
+  "symbols": {
+    "BTC-USDT-SWAP": {
+      "last_processed_candle_ts": 1796256000000,
+      "position": null,
+      "pending_signal": null,
+      "trades": []
+    },
+    "ETH-USDT-SWAP": {
+      "last_processed_candle_ts": 1796256000000,
+      "position": null,
+      "pending_signal": null,
+      "trades": []
+    }
+  }
+}
