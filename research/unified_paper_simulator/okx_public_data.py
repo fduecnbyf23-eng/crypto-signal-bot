@@ -111,6 +111,8 @@ def fetch_candles(instrument: str, bar: str, start_ms: int, end_ms: int, *,
 
 
 def _bar_ms(bar: str) -> int:
+    if bar == "1Dutc":
+        return 86_400_000
     units = {"m": 60_000, "H": 3_600_000, "D": 86_400_000, "W": 604_800_000}
     try:
         if bar.endswith("m"):
