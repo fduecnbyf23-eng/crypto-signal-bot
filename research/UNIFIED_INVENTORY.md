@@ -256,3 +256,5 @@ These three production strategies remain in the Telegram bot only. Their source 
 - If any selected family errors or returns a non-PAPER mode, the master run aborts rather than presenting a misleading partial success.
 - Chart-pattern and Trading Room AI forward monitors remain separately labelled because they use current post-signal ticker quotes/current external feeds. Derivatives metrics remain blocked until complete verified 4H metric history is available. EMA-MACD short remains signal-adapter-only until its dedicated account runner is added.
 - Added five master-runner tests and manual workflow `.github/workflows/unified-master-paper-run.yml`. GitHub Actions validation is pending; a passing unit test run is required before calling this integration complete.
+
+- Validation result: GitHub Actions test run `47048265352` succeeded; all 81 unit tests passed, including five new master-orchestrator tests. The master workflow itself has not yet been manually run against live OKX public data.
