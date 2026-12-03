@@ -187,3 +187,12 @@ These three production strategies remain in the Telegram bot only. Their source 
 - It normalizes timestamps/OHLCV, ignores unconfirmed candles, rejects OHLC errors and candle gaps, and never fabricates missing funding. No credentials, private endpoints, orders, or Telegram.
 - Added `tests/test_unified_paper_okx_public_data.py` (7 tests). GitHub Actions run 47044682159 passed all 53 unified tests.
 - This is the data-access layer only. Strategy-specific data-bundle assembly, adapter dispatch, account execution, persistent state, and Russian reporting remain the next orchestration steps; the simulator is not yet an end-to-end runnable unified system.
+
+
+## First end-to-end historical batch runner (2026-12-03)
+- Added `research/unified_paper_simulator/historical_runner.py`, connecting read-only OKX public candle/funding retrieval to the original frozen-indicator feature builder and historical execution engine.
+- Supported families: all 10 frozen indicator families; symbols BTC/ETH/SOL/BNB/XRP; SPOT and SWAP; 15m/1H/4H/1Dutc within each source-defined timeframe scope.
+- Each strategy/market/symbol/timeframe/exit-mode receives a separate virtual 1,000 USDT ledger with 10 USDT notional per trade. Source R results are converted using the source trade risk distance and fixed notional; closed balance is kept separate from open unrealized PnL/equity.
+- JSON reports include full trade history, open trades, WIN/LOSS/DRAW, win rate, profit factor, balance, unrealized PnL estimate, equity estimate, and funding validity.
+- Added 5 runner tests. GitHub Actions run 47045367733 passed all 58 tests.
+- This is the first connected end-to-end batch for frozen-indicator families only. It has not yet been run against live public OKX data. Six-strategy, professional, chart-pattern, derivatives, EMA filter, MFI/OBV and Trading Room AI source engines still need their own faithful runner integrations; no single all-family run is ready yet.
