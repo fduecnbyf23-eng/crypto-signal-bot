@@ -889,8 +889,8 @@
   "adapter_test_summary": {
     "ema_macd_short_4h": 3,
     "professional_strategy_families": 3,
-    "total_adapter_and_core_tests": 70,
-    "latest_github_actions_run": 47046966533,
+    "total_adapter_and_core_tests": 73,
+    "latest_github_actions_run": 47047315610,
     "latest_result": "SUCCESS",
     "professional_adapter_unit_tests": 5,
     "chart_patterns": "5 signal-adapter tests and 6 forward-execution tests added; source detector and forward execution rules ported; 28 total unified tests pass.",
@@ -900,7 +900,8 @@
     "historical_runner_tests": 5,
     "six_strategy_runner_tests": 3,
     "professional_runner_tests": 3,
-    "chart_pattern_runner_tests": 3
+    "chart_pattern_runner_tests": 3,
+    "mfi_obv_runner_tests": 3
   },
   "excluded_sources": [
     {
@@ -1105,14 +1106,35 @@
         "source_rules": "EMA50/MACD/RSI baseline; MFI or OBV confirmation as separately defined in migrated source; 1.5 ATR stop, 2R target, source 15/day cap."
       }
     ],
-    "execution_status": "EXACT_SOURCE_MODULES_COPIED_AND_IMPORTABLE; INTEGRATION_WITH_UNIFIED_ACCOUNT_ORCHESTRATOR_PENDING",
+    "execution_status": "SOURCE_MODULES_COPIED; MFI_OBV_PUBLIC_DATA_HISTORICAL_RUNNER_IMPLEMENTED_AND_UNIT_TESTED; OTHER_FAMILIES_AWAIT_SOURCE_FAITHFUL_RUNNERS",
     "excluded_exploration": [
       {
         "source": "research/short_strategy_experiments.py",
         "reason": "Exploratory 36-configuration parameter grid; no single independently frozen candidate is defined for migration. Do not create dozens of arbitrary strategies from grid permutations."
       }
     ],
-    "note": "These are recovered research candidates, not proof of profitability. Test all fixed/predeclared variants in the unified simulator; retain exact source settings and isolate accounts. Missing derivative-metric files must fail closed rather than silently disable filters."
+    "note": "These are recovered research candidates, not proof of profitability. Test all fixed/predeclared variants in the unified simulator; retain exact source settings and isolate accounts. Missing derivative-metric files must fail closed rather than silently disable filters.",
+    "mfi_obv_runner": {
+      "path": "research/unified_paper_simulator/mfi_obv_runner.py",
+      "workflow": ".github/workflows/unified-mfi-obv-paper-run.yml",
+      "status": "UNIT_TESTED; LIVE_PUBLIC_DATA_RUN_NOT_YET_EXECUTED",
+      "markets": [
+        "SPOT",
+        "SWAP"
+      ],
+      "timeframes": [
+        "15m",
+        "1H",
+        "4H"
+      ],
+      "variants": [
+        "BASELINE",
+        "MFI",
+        "OBV"
+      ],
+      "account_scope": "Separate 1000 USDT ledger per market/symbol/timeframe/segment/variant; 10 USDT fixed notional",
+      "source_behavior": "Source 2/3 train-validation split, volume_currency for SWAP, funding on SWAP, 15-entry daily cap, 1.5 ATR stop and 2R target"
+    }
   },
   "public_data_provider": {
     "path": "research/unified_paper_simulator/okx_public_data.py",
