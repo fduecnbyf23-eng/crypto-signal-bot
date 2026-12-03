@@ -1,0 +1,69 @@
+name: Unified PAPER Historical Run
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_utc:
+        description: "Start date/time (ISO 8601 UTC), inclusive"
+        required: true
+        type: string
+        default: "2026-11-01T00:00:00Z"
+      end_utc:
+        description: "End date/time (ISO 8601 UTC), exclusive"
+        required: true
+        type: string
+        default: "2026-12-03T00:00:00Z"
+      symbols:
+        description: "Comma-separated symbols"
+        required: true
+        type: string
+        default: "BTC,ETH,SOL,BNB,XRP"
+      markets:
+        description: "SPOT,SWAP or both"
+        required: true
+        type: string
+        default: "SPOT,SWAP"
+      timeframes:
+        description: "Comma-separated timeframes"
+        required: true
+        type: string
+        default: "15m,1H,4H,1Dutc"
+      strategies:
+        description: "Frozen indicator strategy IDs, comma-separated"
+        required: true
+        type: string
+        default: "ema20_bounce,rsi_extreme,rsi_divergence,vpvr_value_area,bb_squeeze_breakout,macd_cross,vwap_bounce,ema_macd,rsi_volume,vwap_ema"
+
+permissions:
+  contents: read
+
+jobs:
+  historical-paper-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+        with:
+          ref: unified-paper-simulator
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run frozen indicator PAPER batch
+        run: |
+          python -m research.unified_paper_simulator.historical_runner \
+            --start-utc "${{ inputs.start_utc }}" \
+            --end-utc "${{ inputs.end_utc }}" \
+            --symbols "${{ inputs.symbols }}" \
+            --markets "${{ inputs.markets }}" \
+            --timeframes "${{ inputs.timeframes }}" \
+            --strategies "${{ inputs.strategies }}" \
+            --output "reports/unified_frozen_indicator_report.json"
+      - name: Upload PAPER report
+        uses: actions/upload-artifact@v4
+        with:
+          name: unified-frozen-indicator-paper-report
+          path: reports/unified_frozen_indicator_report.json
+          if-no-files-found: error
+          retention-days: 30
