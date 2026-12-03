@@ -46,6 +46,9 @@ def _accounts(report: dict) -> list[dict]:
         return list(rows.values())
     if isinstance(rows, list):
         return rows
+    account = report.get("account")
+    if isinstance(account, dict):
+        return [account]
     return []
 
 
