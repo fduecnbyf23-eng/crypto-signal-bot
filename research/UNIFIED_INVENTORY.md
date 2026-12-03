@@ -198,3 +198,12 @@ These three production strategies remain in the Telegram bot only. Their source 
 - This is the first connected end-to-end batch for frozen-indicator families only. It has not yet been run against live public OKX data. Six-strategy, professional, chart-pattern, derivatives, EMA filter, MFI/OBV and Trading Room AI source engines still need their own faithful runner integrations; no single all-family run is ready yet.
 
 - Added manual workflow `.github/workflows/unified-paper-historical-run.yml`: choose UTC date range, symbols, markets, timeframes and frozen indicator IDs; the report is uploaded as a 30-day GitHub Actions artifact. It runs only on `unified-paper-simulator`, uses public market data and no secrets.
+
+
+## Six-strategy historical batch orchestration (2026-12-03)
+- Added `research/unified_paper_simulator/six_strategy_runner.py`, connecting the exact six-strategy source engine to public OKX 1H/4H candles and actual funding history for BTC/ETH/SOL/BNB/XRP USDT-SWAP.
+- Preserves all six original strategy definitions, cross-sectional rank alignment, source 15-entry daily cap, 10 USDT notional, 0.05% fee/side, 0.02% slippage/side and funding-gap fail-closed behavior.
+- Preserves the source's single portfolio ledger per strategy across five symbols and two timeframes; it does not split that source-defined account into independent per-symbol accounts.
+- Reports Balance, realized PnL, estimated unrealized PnL/Equity, closed trades, wins/losses/draws, win rate, PF, drawdown and trade history.
+- Added 3 runner tests. GitHub Actions run 47045924294 passed all 61 unified tests.
+- Added `.github/workflows/unified-six-strategy-paper-run.yml` for manual date-range runs and 30-day report artifact upload. This runner has not yet been executed against live public OKX data.
