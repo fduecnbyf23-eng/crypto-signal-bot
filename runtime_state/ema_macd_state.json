@@ -6,13 +6,13 @@
   "realized_pnl_usdt": 0.0,
   "symbols": {
     "BTC-USDT-SWAP": {
-      "last_processed_candle_ts": 1796256000000,
+      "last_processed_candle_ts": 1796270400000,
       "position": null,
       "pending_signal": null,
       "trades": []
     },
     "ETH-USDT-SWAP": {
-      "last_processed_candle_ts": 1796256000000,
+      "last_processed_candle_ts": 1796270400000,
       "position": null,
       "pending_signal": null,
       "trades": []
