@@ -141,3 +141,10 @@ These three production strategies remain in the Telegram bot only. Their source 
 - Frozen chart-pattern research candidates: source recovered, adapter pending because the original forward monitor uses a separate mark/trade-price plus 1-minute trigger execution model.
 - Six-strategy comparison and AI adaptive candidate registry: rules/statuses inventoried; still historical/research-only pending source-complete replay or forward adapters.
 - No legacy simulator runner or workflow has been removed. No old state/history has been overwritten.
+
+
+## Chart-pattern research adapter progress (2026-12-03)
+- Ported the causal detector verbatim from `chart-pattern-research/research/chart_pattern_detectors.py` to `research/unified_paper_simulator/chart_pattern_detector.py`.
+- Added the five frozen research candidate configurations and causal signal mapping in `research/unified_paper_simulator/chart_patterns.py`.
+- Added five unit tests covering frozen configurations, empty-history behavior, signal mapping, timeframe separation, and chronological input validation.
+- Signal generation only: execution is intentionally disabled. The source monitor uses first public ticker quote after signal, 1-minute stop/target triggers, mark-price feeds for four candidates, trade-price feed for double-bottom, funding accrual, and separate baseline/stress slippage. The generic shared candle settlement would alter those rules, so a faithful execution adapter is still required before these candidates can run paper accounts.
