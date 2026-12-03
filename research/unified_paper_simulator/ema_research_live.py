@@ -146,9 +146,9 @@ def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_c
         h4=_bars_higher(candle_fetcher(inst,"4H",price_type="trade",limit=WARMUP),14400000)
         # Rebuild signals from causally available confirmed candles. Last bar is
         # included only as a signal candidate; it cannot be entered until next bar.
-        legacy=_legacy_data(symbol,bars,h1,h4,[])
-        filter_signals=efs.build_signals(bars,h1,h4)
-        evb_signals={name:evb.make_signals(bars,name) for name in EVB_VARIANTS}
+        legacy=_legacy_data(symbol,bars,h1,h4,[],include_last=True)
+        filter_signals=efs.build_signals(bars,h1,h4,include_last=True)
+        evb_signals={name:evb.make_signals(bars,name,include_last=True) for name in EVB_VARIANTS}
         market[symbol]={"bars":bars,"legacy":legacy["signals"],
             "filters":filter_signals,"evb":evb_signals}
     for symbol in bt.SYMBOLS:
