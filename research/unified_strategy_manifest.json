@@ -372,8 +372,16 @@
           "rule_family": "HOLY_GRAIL"
         }
       ],
-      "execution_status": "SIGNAL_ADAPTER_IMPLEMENTED_AND_UNIT_TESTED_ACCOUNT_ORCHESTRATION_PENDING",
-      "adapter_path": "research/unified_paper_simulator/professional.py"
+      "execution_status": "SOURCE_FAITHFUL_HISTORICAL_BATCH_RUNNER_IMPLEMENTED_AND_UNIT_TESTED; LIVE_PUBLIC_DATA_RUN_NOT_YET_EXECUTED",
+      "adapter_path": "research/unified_paper_simulator/professional.py",
+      "runner": {
+        "path": "research/unified_paper_simulator/professional_runner.py",
+        "workflow": ".github/workflows/unified-professional-paper-run.yml",
+        "account_count": 30,
+        "status": "UNIT_TESTED; PUBLIC_OKX_REPLAY_PENDING",
+        "scope": "Separate account per strategy/symbol/timeframe; 5 USDT-SWAP instruments x 1H/4H",
+        "execution": "Original indicators, signals, next-open entry, stop/target/channel exits, gap stop, funding, fee/slippage and mark-to-market functions preserved"
+      }
     }
   ],
   "chart_pattern_frozen_candidates": {
@@ -872,8 +880,8 @@
   "adapter_test_summary": {
     "ema_macd_short_4h": 3,
     "professional_strategy_families": 3,
-    "total_adapter_and_core_tests": 61,
-    "latest_github_actions_run": 47045924294,
+    "total_adapter_and_core_tests": 64,
+    "latest_github_actions_run": 47046514725,
     "latest_result": "SUCCESS",
     "professional_adapter_unit_tests": 5,
     "chart_patterns": "5 signal-adapter tests and 6 forward-execution tests added; source detector and forward execution rules ported; 28 total unified tests pass.",
@@ -881,7 +889,8 @@
     "recovered_research_family_tests": 5,
     "okx_public_data_tests": 7,
     "historical_runner_tests": 5,
-    "six_strategy_runner_tests": 3
+    "six_strategy_runner_tests": 3,
+    "professional_runner_tests": 3
   },
   "excluded_sources": [
     {
