@@ -16,6 +16,11 @@ on:
       - 'research/unified_paper_simulator/six_strategy_source.py'
       - 'research/unified_paper_simulator/mfi_obv_live.py'
       - 'research/unified_paper_simulator/mfi_obv_source.py'
+      - 'research/unified_paper_simulator/ema_research_live.py'
+      - 'research/unified_paper_simulator/ema_research_runner.py'
+      - 'research/unified_paper_simulator/legacy_15m_strategy_source.py'
+      - 'research/unified_paper_simulator/ema_filter_study_source.py'
+      - 'research/unified_paper_simulator/ema_volume_bollinger_source.py'
       - 'research/unified_paper_simulator/okx_public_data.py'
 
 permissions:
