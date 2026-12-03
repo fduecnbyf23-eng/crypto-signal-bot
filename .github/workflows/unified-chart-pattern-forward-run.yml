@@ -1,0 +1,56 @@
+name: Unified PAPER Chart Pattern Forward Monitor
+
+on:
+  workflow_dispatch:
+    inputs:
+      previous_run_id:
+        description: 'Optional previous run ID to resume the paper state'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  chart-pattern-forward-paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout unified simulator branch
+        uses: actions/checkout@v4
+        with:
+          ref: unified-paper-simulator
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restore prior PAPER state artifact
+        if: inputs.previous_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: unified-chart-pattern-paper-state
+          path: reports/restore
+          run-id: ${{ inputs.previous_run_id }}
+          github-token: ${{ github.token }}
+      - name: Resume saved state when provided
+        if: inputs.previous_run_id != ''
+        run: |
+          mkdir -p reports
+          cp reports/restore/chart_pattern_state.json reports/chart_pattern_state.json
+      - name: Run current-quote forward PAPER monitor
+        run: |
+          python -m research.unified_paper_simulator.chart_pattern_runner \
+            --state-input reports/chart_pattern_state.json \
+            --state-output reports/chart_pattern_state.json \
+            --report reports/chart_pattern_forward_report.json
+      - name: Upload report and resumable state
+        uses: actions/upload-artifact@v4
+        with:
+          name: unified-chart-pattern-paper-state
+          path: |
+            reports/chart_pattern_state.json
+            reports/chart_pattern_forward_report.json
+          if-no-files-found: error
+          retention-days: 30
