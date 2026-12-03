@@ -41,8 +41,10 @@
         "fee_per_side": 0.0005,
         "slippage_per_side": 0.0002
       },
-      "execution_status": "ADAPTER_IMPLEMENTED_AND_UNIT_TESTED",
-      "adapter_path": "research/unified_paper_simulator/adapters.py"
+      "execution_status": "SOURCE_FAITHFUL_PUBLIC_DATA_HISTORICAL_RUNNER_IMPLEMENTED; UNIT_TESTS_PENDING",
+      "adapter_path": "research/unified_paper_simulator/adapters.py",
+      "runner_path": "research/unified_paper_simulator/ema_macd_runner.py",
+      "master_family_id": "ema_macd"
     },
     {
       "id": "PROFESSIONAL_STRATEGY_ACCOUNTS",
@@ -1250,20 +1252,20 @@
   "master_runner": {
     "path": "research/unified_paper_simulator/master_runner.py",
     "workflow": ".github/workflows/unified-master-paper-run.yml",
-    "status": "IMPLEMENTED; 5 FAMILY RUNNERS INTEGRATED; 81 UNIT TESTS PASS; MANUAL PUBLIC-DATA MASTER RUN NOT YET EXECUTED",
+    "status": "IMPLEMENTED; 6 FAMILY RUNNERS INTEGRATED; FINAL UNIT VALIDATION PENDING; LIVE PUBLIC-DATA MASTER RUN NOT YET EXECUTED",
     "integrated_families": [
       "frozen_indicators",
       "six_strategy",
       "professional",
       "mfi_obv",
-      "ema_research"
+      "ema_research",
+      "ema_macd"
     ],
-    "report": "One consolidated PAPER JSON report with family-level reports and summary; family-specific ledgers and execution semantics remain isolated.",
+    "report": "One consolidated PAPER JSON report with six family-level reports and summary; family-specific ledgers and execution semantics remain isolated.",
     "excluded_from_historical_batch": {
       "chart_pattern_candidates": "Separate current-ticker forward monitor; historical quote replay is unavailable.",
       "trading_room_ai": "Separate public-data forward monitor; current RSS/Fear & Greed inputs are not historical archives.",
-      "derivatives_metric_filters": "Blocked pending verified complete 4H public metric history.",
-      "ema_macd_short_4h_btc_eth": "Signal adapter exists; source-faithful public-data account runner pending."
+      "derivatives_metric_filters": "Blocked pending verified complete 4H public metric history."
     },
     "safety": "PAPER_ONLY_NO_ORDERS; public GET data only; no private credentials, Telegram, or production bot modifications.",
     "last_test_run": {
