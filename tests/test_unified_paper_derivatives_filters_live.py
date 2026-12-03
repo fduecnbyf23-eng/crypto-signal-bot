@@ -12,10 +12,7 @@ class DerivativesFiltersLiveTests(unittest.TestCase):
     def test_eight_frozen_variants_have_separate_shared_portfolios(self):
         state = live._fresh_state()
         self.assertEqual(len(state["accounts"]), 8)
-        self.assertEqual(set(state["accounts"]), set(source.SPECS) | {
-            "baseline", "oi_taker", "taker_only", "oi_only",
-            "top_position", "top_account", "all_account", "combined"
-        } - set(source.SPECS))
+        self.assertEqual(set(state["accounts"]), set(live.VARIANTS))
 
     def test_state_round_trip_and_mismatch_fails_closed(self):
         state = live._fresh_state()
