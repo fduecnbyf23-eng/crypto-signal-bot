@@ -856,13 +856,14 @@
   "adapter_test_summary": {
     "ema_macd_short_4h": 3,
     "professional_strategy_families": 3,
-    "total_adapter_and_core_tests": 46,
-    "latest_github_actions_run": 47043505396,
-    "latest_result": "SUCCESS",
+    "total_adapter_and_core_tests": 53,
+    "latest_github_actions_run": null,
+    "latest_result": "PENDING_AFTER_PUBLIC_DATA_PROVIDER",
     "professional_adapter_unit_tests": 5,
     "chart_patterns": "5 signal-adapter tests and 6 forward-execution tests added; source detector and forward execution rules ported; 28 total unified tests pass.",
     "ai_indicator_adapter_tests": 5,
-    "recovered_research_family_tests": 5
+    "recovered_research_family_tests": 5,
+    "okx_public_data_tests": 7
   },
   "excluded_sources": [
     {
@@ -1075,5 +1076,27 @@
       }
     ],
     "note": "These are recovered research candidates, not proof of profitability. Test all fixed/predeclared variants in the unified simulator; retain exact source settings and isolate accounts. Missing derivative-metric files must fail closed rather than silently disable filters."
+  },
+  "public_data_provider": {
+    "path": "research/unified_paper_simulator/okx_public_data.py",
+    "status": "IMPLEMENTED_READ_ONLY; PAGINATION_NORMALIZATION_AND_DATA_GAP_VALIDATION_UNIT_TESTED",
+    "endpoints": [
+      "/api/v5/market/history-candles",
+      "/api/v5/market/history-mark-price-candles",
+      "/api/v5/public/funding-rate-history"
+    ],
+    "supports": [
+      "confirmed OHLCV candles",
+      "mark-price candles",
+      "historical funding"
+    ],
+    "safety": "GET only; no credentials; no private endpoints; no order placement; no Telegram",
+    "rules": [
+      "UTC millisecond timestamps",
+      "only confirmed candles",
+      "strict candle-gap rejection",
+      "missing funding is explicit and never fabricated",
+      "bounded requested time range"
+    ]
   }
 }
