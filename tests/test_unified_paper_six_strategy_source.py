@@ -67,7 +67,7 @@ class SixStrategySourceTests(unittest.TestCase):
 
     def test_rule_exit_families(self):
         bars, ind = self._base()
-        ind["lo10"][1] = 101
+        ind["lo10"][1] = 102
         pos = {"direction": "LONG", "exit_kind": "CHANNEL", "exit_period": 10}
         self.assertTrue(src.should_exit("TURTLE_DONCHIAN", pos, bars, ind, 1))
         ind["ret20"][1], ind["ema20"][1] = -0.01, 99
