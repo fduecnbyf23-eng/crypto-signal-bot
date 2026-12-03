@@ -224,3 +224,10 @@ These three production strategies remain in the Telegram bot only. Their source 
 - Added `.github/workflows/unified-chart-pattern-forward-run.yml`. The prior state can be restored by supplying the previous Actions run ID; the workflow stores the new report and state as a 30-day artifact.
 - Important: this is a live-quote forward monitor, not a historical backtest. OHLC archives cannot reconstruct the first public ticker quote after a signal. It has not yet been executed against live OKX data.
 - Added 3 runner tests and 3 ticker tests. GitHub Actions run 47046966533 passed all 70 tests.
+
+
+## MFI/OBV historical PAPER orchestration (2026-12-03)
+- Added `research/unified_paper_simulator/mfi_obv_runner.py` to connect the exact recovered MFI/OBV source indicators, signals and replay logic to public OKX candles and funding.
+- Supports SPOT and USDT-SWAP, BTC/ETH/SOL/BNB/XRP, 15m/1H/4H, BASELINE/MFI/OBV variants, source 2/3 chronological train-validation split, 15/day entry cap, 1.5 ATR stop and 2R target.
+- Uses `volume` for SPOT and `volume_currency` for SWAP; funding is mandatory for SWAP. Separate 1,000 USDT accounts use 10 USDT notional; open-at-end mark results are shown separately from balance.
+- Added `.github/workflows/unified-mfi-obv-paper-run.yml`. GitHub Actions run 47047315610 passed all 73 tests. Live OKX batch has not yet been run.
