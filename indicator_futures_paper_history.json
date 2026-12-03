@@ -30,5 +30,29 @@
     "gross_pnl_usdt": -0.07204247716208842,
     "net_pnl_usdt": -0.08604247716208842,
     "closed_at_utc": "2026-12-01T18:15:00+00:00"
+  },
+  {
+    "symbol": "XRP-USDT-SWAP",
+    "direction": "SELL",
+    "signal_bar_ts": 1796267700000,
+    "entry_ts": 1796268600000,
+    "risk_distance": 0.004763160469946822,
+    "rsi": 39.170544861192646,
+    "adx": 28.35124010431652,
+    "atr": 0.003175440313297881,
+    "macd": -0.0016302143004102154,
+    "macd_signal": -0.0016261847066974765,
+    "ema50_15m": 0.9336593186865223,
+    "ema200_1h": 0.9389067874302626,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "position_notional": 10.0,
+    "delay_sec": 35.102,
+    "entry_price": 0.9272,
+    "stop": 0.9319631604699469,
+    "target": 0.9176736790601063,
+    "status": "PENDING",
+    "opened_at_utc": "2026-12-03T03:30:00+00:00"
   }
 ]
