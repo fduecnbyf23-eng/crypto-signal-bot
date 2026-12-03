@@ -2,7 +2,7 @@ import json
 import unittest
 
 from research.unified_paper_simulator.okx_public_data import (
-    OKXPublicDataError, fetch_candles, fetch_funding, _bar_ms,
+    OKXPublicDataError, fetch_candles, fetch_funding, fetch_ticker, _bar_ms,
 )
 
 
@@ -72,6 +72,24 @@ class OKXPublicDataTests(unittest.TestCase):
     def test_invalid_timeframe_rejected(self):
         with self.assertRaises(ValueError):
             _bar_ms("3M")
+
+
+    def test_fetch_trade_ticker(self):
+        opener = FakeOpener([{"code": "0", "data": [{"last": "65000.5", "ts": "1700000000000"}]}])
+        quote = fetch_ticker("BTC-USDT-SWAP", opener=opener)
+        self.assertEqual(quote["price"], 65000.5)
+        self.assertEqual(quote["price_type"], "trade")
+        self.assertIn("/market/ticker", opener.requests[0])
+
+    def test_fetch_mark_ticker(self):
+        opener = FakeOpener([{"code": "0", "data": [{"markPx": "64999.5", "ts": "1700000000000"}]}])
+        quote = fetch_ticker("BTC-USDT-SWAP", price_type="mark", opener=opener)
+        self.assertEqual(quote["price"], 64999.5)
+        self.assertIn("/public/mark-price", opener.requests[0])
+
+    def test_mark_ticker_rejects_spot(self):
+        with self.assertRaises(ValueError):
+            fetch_ticker("BTC-USDT", price_type="mark")
 
 
 if __name__ == "__main__":
