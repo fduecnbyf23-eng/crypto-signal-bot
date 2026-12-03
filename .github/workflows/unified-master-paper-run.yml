@@ -26,6 +26,10 @@ on:
         type: string
         default: "frozen_indicators,six_strategy,professional,mfi_obv,ema_research"
 
+concurrency:
+  group: unified-master-paper-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
