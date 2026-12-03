@@ -4,28 +4,17 @@
   "created_utc": "2026-11-29T14:41:45.481893+00:00",
   "starting_balance_usdt": 1000.0,
   "last_processed": {
-    "BTC-USDT": 1796180400000,
-    "ETH-USDT": 1796180400000,
-    "SOL-USDT": 1796180400000,
-    "BNB-USDT": 1796180400000,
-    "XRP-USDT": 1796180400000
+    "BTC-USDT": 1796266800000,
+    "ETH-USDT": 1796266800000,
+    "SOL-USDT": 1796266800000,
+    "BNB-USDT": 1796266800000,
+    "XRP-USDT": 1796266800000
   },
   "accounts": {
     "baseline": {
-      "balance": 998.3837177544174,
-      "realized_pnl": -1.6162822455826715,
-      "positions": {
-        "SOL-USDT": {
-          "direction": "LONG",
-          "entry_ts": 1796083200000,
-          "entry_fill": 72.454488,
-          "quantity": 1.3780023454120187,
-          "notional_usdt": 99.84245439962696,
-          "stop": 71.2925,
-          "target": 74.735,
-          "entry_fee": 0.049921227199813484
-        }
-      },
+      "balance": 996.663815299453,
+      "realized_pnl": -3.336184700547072,
+      "positions": {},
       "trades": [
         {
           "symbol": "BTC-USDT",
@@ -41,24 +30,28 @@
           "net_pnl_usdt": -1.6162822455826715,
           "balance_after_usdt": 998.3837177544174,
           "scenario": "baseline"
+        },
+        {
+          "symbol": "SOL-USDT",
+          "direction": "LONG",
+          "entry_ts": 1796083200000,
+          "exit_ts": 1796245200000,
+          "entry": 72.454488,
+          "exit": 71.27824150000001,
+          "quantity": 1.3780023454120187,
+          "notional_usdt": 99.84245439962696,
+          "reason": "STOP",
+          "fees_usdt": 0.09903201918173563,
+          "net_pnl_usdt": -1.7199024549644006,
+          "balance_after_usdt": 996.663815299453,
+          "scenario": "baseline"
         }
       ]
     },
     "stress": {
-      "balance": 998.2248990164662,
-      "realized_pnl": -1.775100983533785,
-      "positions": {
-        "SOL-USDT": {
-          "direction": "LONG",
-          "entry_ts": 1796083200000,
-          "entry_fill": 72.51243999999998,
-          "quantity": 1.3780023454120187,
-          "notional_usdt": 99.92231239154826,
-          "stop": 71.2925,
-          "target": 74.735,
-          "entry_fee": 0.04996115619577413
-        }
-      },
+      "balance": 996.3465449513092,
+      "realized_pnl": -3.6534550486907915,
+      "positions": {},
       "trades": [
         {
           "symbol": "BTC-USDT",
@@ -73,6 +66,21 @@
           "fees_usdt": 0.09926208054850735,
           "net_pnl_usdt": -1.775100983533785,
           "balance_after_usdt": 998.2248990164662,
+          "scenario": "stress"
+        },
+        {
+          "symbol": "SOL-USDT",
+          "direction": "LONG",
+          "entry_ts": 1796083200000,
+          "exit_ts": 1796245200000,
+          "entry": 72.51243999999998,
+          "exit": 71.2212075,
+          "quantity": 1.3780023454120187,
+          "notional_usdt": 99.92231239154826,
+          "reason": "STOP",
+          "fees_usdt": 0.09903265168481218,
+          "net_pnl_usdt": -1.8783540651570065,
+          "balance_after_usdt": 996.3465449513092,
           "scenario": "stress"
         }
       ]
@@ -9073,6 +9081,395 @@
             "Скептик": "BLOCK"
           },
           "reason": "Очень высокий страх: 12/100; Машина времени не показывает достаточного преимущества"
+        }
+      }
+    },
+    {
+      "symbol": "BTC-USDT",
+      "direction": "SHORT",
+      "decision": "REJECT",
+      "price": 59409.6,
+      "candle_ts": 1796266800000,
+      "plan": {
+        "entry_reference": 59409.6,
+        "stop": 60061.864285714284,
+        "target": 58105.07142857143,
+        "quantity": 0.001680241743786301,
+        "notional_usdt": 99.82248990164663,
+        "risk_budget_usdt": 9.982248990164662,
+        "planned_loss_stress_usdt": 1.3954291505430394,
+        "risk_pct_balance": 0.13979105829938038,
+        "reward_risk": 2.0
+      },
+      "agents": {
+        "Разведчик": {
+          "verdict": "FOUND",
+          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "neutral",
+          "score": 0,
+          "headlines": [
+            {
+              "title": "Crypto prime broker FalconX weighs capital raise ahead of potential U.S. listing",
+              "published": "Wed, 02 Dec 2026 19:48:01 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Crypto Long & Short: Stablecoin supply is flat, but payments are up 45%",
+              "published": "Wed, 02 Dec 2026 16:00:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "SBI-backed B2C2 wins New York crypto license as it expands on Wall Street",
+              "published": "Wed, 02 Dec 2026 15:36:49 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Why crypto companies are rushing to get national bank status",
+              "published": "Wed, 02 Dec 2026 14:00:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Live updates: Bitcoin holding near $60,000 with interest rates back on the rise",
+              "published": "Wed, 02 Dec 2026 13:09:40 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Очень высокий страх: 13/100"
+        },
+        "Графики": {
+          "direction": "SHORT",
+          "price": 59409.6,
+          "rsi": 42.195391150205765,
+          "atr": 434.8428571428579
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 46.75,
+          "median_return_pct": -0.121,
+          "p10_return_pct": -2.264,
+          "p90_return_pct": 1.902,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Очень высокий страх: 13/100",
+            "Машина времени не показывает достаточного преимущества"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "neutral",
+            "Настроение": "CAUTION",
+            "Графики": "SHORT",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества"
+        }
+      }
+    },
+    {
+      "symbol": "ETH-USDT",
+      "direction": "SHORT",
+      "decision": "REJECT",
+      "price": 1664.86,
+      "candle_ts": 1796266800000,
+      "plan": {
+        "entry_reference": 1664.86,
+        "stop": 1686.4985714285713,
+        "target": 1621.582857142857,
+        "quantity": 0.0599584889430022,
+        "notional_usdt": 99.82248990164663,
+        "risk_budget_usdt": 9.982248990164662,
+        "planned_loss_stress_usdt": 1.596883515447305,
+        "risk_pct_balance": 0.15997231856475297,
+        "reward_risk": 2.0
+      },
+      "agents": {
+        "Разведчик": {
+          "verdict": "FOUND",
+          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "negative",
+          "score": -1,
+          "headlines": [
+            {
+              "title": "Crypto prime broker FalconX weighs capital raise ahead of potential U.S. listing",
+              "published": "Wed, 02 Dec 2026 19:48:01 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Crypto Long & Short: Stablecoin supply is flat, but payments are up 45%",
+              "published": "Wed, 02 Dec 2026 16:00:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "SBI-backed B2C2 wins New York crypto license as it expands on Wall Street",
+              "published": "Wed, 02 Dec 2026 15:36:49 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Why crypto companies are rushing to get national bank status",
+              "published": "Wed, 02 Dec 2026 14:00:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Russia's top stock exchange logs only 50 crypto trades on first day",
+              "published": "Wed, 02 Dec 2026 12:09:21 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Очень высокий страх: 13/100"
+        },
+        "Графики": {
+          "direction": "SHORT",
+          "price": 1664.86,
+          "rsi": 42.1902874132804,
+          "atr": 14.425714285714305
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 42.83,
+          "median_return_pct": -0.323,
+          "p10_return_pct": -2.791,
+          "p90_return_pct": 2.017,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Очень высокий страх: 13/100",
+            "Машина времени не показывает достаточного преимущества"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "negative",
+            "Настроение": "CAUTION",
+            "Графики": "SHORT",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества"
+        }
+      }
+    },
+    {
+      "symbol": "SOL-USDT",
+      "direction": "SHORT",
+      "decision": "REJECT",
+      "price": 71.38,
+      "candle_ts": 1796266800000,
+      "plan": {
+        "entry_reference": 71.38,
+        "stop": 72.39357142857142,
+        "target": 69.35285714285715,
+        "quantity": 1.395834330276421,
+        "notional_usdt": 99.63465449513092,
+        "risk_budget_usdt": 9.963465449513093,
+        "planned_loss_stress_usdt": 1.713681759672707,
+        "risk_pct_balance": 0.17199655765920818,
+        "reward_risk": 2.0
+      },
+      "agents": {
+        "Разведчик": {
+          "verdict": "FOUND",
+          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "neutral",
+          "score": 0,
+          "headlines": [
+            {
+              "title": "Crypto prime broker FalconX weighs capital raise ahead of potential U.S. listing",
+              "published": "Wed, 02 Dec 2026 19:48:01 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Crypto Long & Short: Stablecoin supply is flat, but payments are up 45%",
+              "published": "Wed, 02 Dec 2026 16:00:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "SBI-backed B2C2 wins New York crypto license as it expands on Wall Street",
+              "published": "Wed, 02 Dec 2026 15:36:49 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Why crypto companies are rushing to get national bank status",
+              "published": "Wed, 02 Dec 2026 14:00:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Russia's top stock exchange logs only 50 crypto trades on first day",
+              "published": "Wed, 02 Dec 2026 12:09:21 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Очень высокий страх: 13/100"
+        },
+        "Графики": {
+          "direction": "SHORT",
+          "price": 71.38,
+          "rsi": 38.6233269598471,
+          "atr": 0.6757142857142853
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 46.86,
+          "median_return_pct": -0.158,
+          "p10_return_pct": -2.712,
+          "p90_return_pct": 2.293,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Очень высокий страх: 13/100",
+            "Машина времени не показывает достаточного преимущества"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "neutral",
+            "Настроение": "CAUTION",
+            "Графики": "SHORT",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества"
+        }
+      }
+    },
+    {
+      "symbol": "BNB-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "BNB-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 562.93,
+          "atr": 3.537142857142872,
+          "rsi": 47.460674157303366,
+          "candle_ts": 1796266800000
+        }
+      }
+    },
+    {
+      "symbol": "XRP-USDT",
+      "direction": "SHORT",
+      "decision": "REJECT",
+      "price": 0.9319,
+      "candle_ts": 1796266800000,
+      "plan": {
+        "entry_reference": 0.9319,
+        "stop": 0.9429357142857142,
+        "target": 0.9098285714285713,
+        "quantity": 106.91560735607997,
+        "notional_usdt": 99.63465449513092,
+        "risk_budget_usdt": 9.963465449513093,
+        "planned_loss_stress_usdt": 1.4787940589507063,
+        "risk_pct_balance": 0.1484216577499121,
+        "reward_risk": 2.0
+      },
+      "agents": {
+        "Разведчик": {
+          "verdict": "FOUND",
+          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "neutral",
+          "score": 0,
+          "headlines": [
+            {
+              "title": "Crypto prime broker FalconX weighs capital raise ahead of potential U.S. listing",
+              "published": "Wed, 02 Dec 2026 19:48:01 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Crypto Long & Short: Stablecoin supply is flat, but payments are up 45%",
+              "published": "Wed, 02 Dec 2026 16:00:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "SBI-backed B2C2 wins New York crypto license as it expands on Wall Street",
+              "published": "Wed, 02 Dec 2026 15:36:49 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Why crypto companies are rushing to get national bank status",
+              "published": "Wed, 02 Dec 2026 14:00:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Russia's top stock exchange logs only 50 crypto trades on first day",
+              "published": "Wed, 02 Dec 2026 12:09:21 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Очень высокий страх: 13/100"
+        },
+        "Графики": {
+          "direction": "SHORT",
+          "price": 0.9319,
+          "rsi": 39.59276018099537,
+          "atr": 0.007357142857142872
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 48.73,
+          "median_return_pct": -0.044,
+          "p10_return_pct": -2.029,
+          "p90_return_pct": 1.854,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Очень высокий страх: 13/100",
+            "Машина времени не показывает достаточного преимущества"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "neutral",
+            "Настроение": "CAUTION",
+            "Графики": "SHORT",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества"
         }
       }
     }
