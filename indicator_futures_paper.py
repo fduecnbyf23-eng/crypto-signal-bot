@@ -247,6 +247,7 @@ def _candidate(symbol, candles_15m, raw_15m, candles_1h, now_ms=None):
         "timeframe": TIMEFRAME, "higher_timeframe": HIGHER_TIMEFRAME,
         "paper_only": True, "position_notional": POSITION_NOTIONAL,
         "delay_sec": delay_sec,
+        "signal_close": current["close"],
     }
     if window_status == "WAITING":
         return {**common, "status": "WAITING"}
@@ -457,13 +458,39 @@ def run(send_message):
             if candidate:
                 candidates.append(candidate)
         except Exception as error:
-            print("Analysis failed", symbol, error)
-
-    candidates.sort(key=lambda t: SYMBOL_PRIORITY[t["symbol"]])
+               candidates.sort(key=lambda t: SYMBOL_PRIORITY[t["symbol"]])
     seen_keys = set(state.get("last_opened_signal_keys", []))
+    state.setdefault("notified_signal_keys", [])
+    notified_keys = set(state["notified_signal_keys"])
+
+    # Notify every newly detected setup before applying PAPER entry limits.
+    # WAITING and MISSED entries are still valid signal notifications.
     for trade in candidates:
         key = f'{trade["symbol"]}:{trade["signal_bar_ts"]}:{trade["direction"]}'
-        if key in seen_keys:
+        if key in notified_keys:
+            continue
+        message = (
+            f"📡 СИГНАЛ — INDICATOR FUTURES V2.0: {trade['symbol']}\\n"
+            f"Направление: {trade['direction']}\\n"
+            f"Цена сигнальной свечи: {trade['signal_close']:.8f}\\n"
+            f"Вход: open следующей 15m свечи\\n"
+            f"RSI: {trade['rsi']:.2f} | ADX: {trade['adx']:.2f}\\n"
+            f"Статус входа: {trade.get('status')}\\n"
+            f"Позиция: {POSITION_NOTIONAL:.2f} USDT (виртуально)\\n"
+            f"Только сигнал и виртуальный учёт. Реальные ордера не открываются."
+        )
+        try:
+            result = send_message(message)
+            if isinstance(result, dict) and result.get("ok"):
+                notified_keys.add(key)
+            else:
+                print("Indicator Futures signal notification not confirmed:", key)
+        except Exception as error:
+            print("Indicator Futures signal notification failed:", key, error)
+
+    for trade in candidates:
+        key = f'{trade["symbol"]}:{trade["signal_bar_ts"]}:{trade["direction"]}'
+        if key in seen_keys or key not in notified_keys:
             continue
         if trade.get("status") == "WAITING":
             continue
@@ -484,26 +511,22 @@ def run(send_message):
         if trade.get("status") != "PENDING":
             continue
         if open_count >= MAX_OPEN_TRADES or state["daily_count"] >= MAX_SIGNALS_PER_DAY:
-            break
+            print("Indicator Futures PAPER entry limit reached; signal was still notified:", key)
+            seen_keys.add(key)
+            continue
         if trade["symbol"] in open_symbols:
+            print("Indicator Futures PAPER symbol already open; signal was still notified:", key)
+            seen_keys.add(key)
             continue
         history.append(trade)
         seen_keys.add(key)
         open_symbols.add(trade["symbol"])
         open_count += 1
         state["daily_count"] += 1
-        message = (
-            f"📡 СИГНАЛ — INDICATOR FUTURES V2.0: {trade['symbol']}\n"
-            f"Направление: {trade['direction']}\n"
-            f"Вход (open следующей 15m свечи): {trade['entry_price']:.8f}\n"
-            f"SL: {trade['stop']:.8f} | TP: {trade['target']:.8f}\n"
-            f"RSI: {trade['rsi']:.2f} | ADX: {trade['adx']:.2f}\n"
-            f"Позиция: {POSITION_NOTIONAL:.2f} USDT (виртуально)\n"
-            f"Только сигнал и виртуальный учёт. Реальные ордера не открываются."
-        )
-        send_message(message)
 
+    state["notified_signal_keys"] = sorted(notified_keys)[-5000:]
     state["last_opened_signal_keys"] = sorted(seen_keys)[-5000:]
+signal_keys"] = sorted(seen_keys)[-5000:]
     _save_json(STATE_FILE, state)
     _save_json(HISTORY_FILE, history)
     print("Indicator Futures V2.0 PAPER balance:", _balance(history))
