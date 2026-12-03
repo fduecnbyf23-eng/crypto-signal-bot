@@ -207,3 +207,11 @@ These three production strategies remain in the Telegram bot only. Their source 
 - Reports Balance, realized PnL, estimated unrealized PnL/Equity, closed trades, wins/losses/draws, win rate, PF, drawdown and trade history.
 - Added 3 runner tests. GitHub Actions run 47045924294 passed all 61 unified tests.
 - Added `.github/workflows/unified-six-strategy-paper-run.yml` for manual date-range runs and 30-day report artifact upload. This runner has not yet been executed against live public OKX data.
+
+
+## Professional strategies historical batch orchestration (2026-12-03)
+- Added `research/unified_paper_simulator/professional_runner.py`, retaining the original professional simulator's EMA/Wilder/ADX/ATR calculations, Donchian/Turtle/Holy Grail signal rules, next-open entry, stop/target/channel exit logic, gap-through stop behavior, funding, fee/slippage and mark-to-market functions.
+- Uses public OKX candles and funding history. Builds 30 separate accounts (3 strategies x 5 USDT-SWAP instruments x 1H/4H), 1,000 USDT each and 10 USDT notional, preserving the source's account scope.
+- Added `.github/workflows/unified-professional-paper-run.yml` for manual historical runs and 30-day report artifacts.
+- Added 3 runner tests. GitHub Actions run 47046514725 passed all 64 tests.
+- Live public-data replay has not yet been executed; unit tests use injected deterministic data.
