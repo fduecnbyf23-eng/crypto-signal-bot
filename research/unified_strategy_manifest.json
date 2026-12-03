@@ -179,7 +179,8 @@
         "fee_per_side": 0.0005,
         "slippage_per_side": 0.0002
       },
-      "execution_status": "SOURCE_AUDITED_PENDING_ADAPTER"
+      "execution_status": "ADAPTER_IMPLEMENTED_AND_UNIT_TESTED",
+      "adapter_path": "research/unified_paper_simulator/adapters.py"
     },
     {
       "id": "PROFESSIONAL_STRATEGY_ACCOUNTS",
@@ -934,5 +935,20 @@
       "technical_rules": "EMA50, MACD12/26/9, RSI14, ATR14; bullish price>EMA50/MACD>signal/RSI48-68; bearish inverse RSI32-52; scoring, skeptic/chief gate, risk plan and time-machine bootstrap",
       "execution_status": "SOURCE_AUDITED_PENDING_DEPENDENCY_REPLAY"
     }
-  ]
+  ],
+  "shared_engine": {
+    "path": "research/unified_paper_simulator/core.py",
+    "status": "IMPLEMENTED_AND_UNIT_TESTED",
+    "features": [
+      "isolated virtual accounts",
+      "adverse entry/exit fills",
+      "taker fees",
+      "funding cashflows",
+      "stop-first same-candle settlement",
+      "gap-stop handling",
+      "mark-to-market unrealized PnL and Equity",
+      "closed-trade metrics and drawdown"
+    ],
+    "unit_tests": 9
+  }
 }
