@@ -112,3 +112,42 @@ def update_account_state(state: dict, account_id: str, account_state: dict) -> N
     if not isinstance(account_state, dict):
         raise ValueError("account_state must be a dictionary")
     state["accounts"][account_id]["account_state"] = account_state
+
+
+def process_new_candles_transactionally(state: dict, account_id: str,
+                                        instrument: str, timeframe: str,
+                                        candles: list[dict], processor) -> list[dict]:
+    """Process new confirmed bars and advance the cursor only on success.
+
+    processor receives (accepted_candles, a deep-copied account_state) and
+    must return the replacement account_state dictionary. If it raises or
+    returns an invalid value, neither cursor nor account state is changed.
+    """
+    import copy
+    if state.get("mode") != MODE or account_id not in state.get("accounts", {}):
+        raise ValueError("invalid PAPER account")
+    account = state["accounts"][account_id]
+    key = instrument + "|" + timeframe
+    cursor = account["last_processed"].get(key)
+    previous = int(cursor) if cursor is not None else -1
+    accepted = []
+    for candle in sorted(candles, key=lambda x: int(x["ts"])):
+        if not bool(candle.get("confirm")):
+            continue
+        ts = int(candle["ts"])
+        if ts > previous:
+            if accepted and ts <= int(accepted[-1]["ts"]):
+                continue
+            accepted.append(candle)
+            previous = ts
+    if not accepted:
+        return []
+    working_account = copy.deepcopy(account["account_state"])
+    replacement = processor(accepted, working_account)
+    if not isinstance(replacement, dict):
+        raise ValueError("processor must return an account-state dictionary")
+    account["account_state"] = replacement
+    account["last_processed"][key] = previous
+    account["processed_candles"] += len(accepted)
+    state["market_cursor"][key] = max(int(state["market_cursor"].get(key, -1)), previous)
+    return accepted
