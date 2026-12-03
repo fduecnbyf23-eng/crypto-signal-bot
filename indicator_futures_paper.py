@@ -424,7 +424,7 @@ def run(send_message):
     """One 15-minute signal-analysis cycle for the active Telegram bot."""
     state = _load_json(STATE_FILE, {
         "current_day": "", "daily_count": 0, "last_reported_day": "",
-        "last_opened_signal_keys": [],
+        "last_opened_signal_keys": [], "notified_signal_keys": [],
     })
     history = _load_json(HISTORY_FILE, [])
     _settle_open_trades(history)
@@ -458,7 +458,9 @@ def run(send_message):
             if candidate:
                 candidates.append(candidate)
         except Exception as error:
-               candidates.sort(key=lambda t: SYMBOL_PRIORITY[t["symbol"]])
+            print("Analysis failed", symbol, error)
+
+    candidates.sort(key=lambda t: SYMBOL_PRIORITY[t["symbol"]])
     seen_keys = set(state.get("last_opened_signal_keys", []))
     state.setdefault("notified_signal_keys", [])
     notified_keys = set(state["notified_signal_keys"])
@@ -526,7 +528,6 @@ def run(send_message):
 
     state["notified_signal_keys"] = sorted(notified_keys)[-5000:]
     state["last_opened_signal_keys"] = sorted(seen_keys)[-5000:]
-signal_keys"] = sorted(seen_keys)[-5000:]
     _save_json(STATE_FILE, state)
     _save_json(HISTORY_FILE, history)
     print("Indicator Futures V2.0 PAPER balance:", _balance(history))
