@@ -856,14 +856,15 @@
   "adapter_test_summary": {
     "ema_macd_short_4h": 3,
     "professional_strategy_families": 3,
-    "total_adapter_and_core_tests": 53,
-    "latest_github_actions_run": 47044682159,
+    "total_adapter_and_core_tests": 58,
+    "latest_github_actions_run": 47045367733,
     "latest_result": "SUCCESS",
     "professional_adapter_unit_tests": 5,
     "chart_patterns": "5 signal-adapter tests and 6 forward-execution tests added; source detector and forward execution rules ported; 28 total unified tests pass.",
     "ai_indicator_adapter_tests": 5,
     "recovered_research_family_tests": 5,
-    "okx_public_data_tests": 7
+    "okx_public_data_tests": 7,
+    "historical_runner_tests": 5
   },
   "excluded_sources": [
     {
@@ -1097,6 +1098,47 @@
       "strict candle-gap rejection",
       "missing funding is explicit and never fabricated",
       "bounded requested time range"
+    ]
+  },
+  "historical_runner": {
+    "path": "research/unified_paper_simulator/historical_runner.py",
+    "status": "END_TO_END_BATCH_RUNNER_IMPLEMENTED_FOR_FROZEN_INDICATOR_FAMILIES; UNIT_TESTED; LIVE_PUBLIC_DATA_RUN_NOT_YET_EXECUTED",
+    "supported_strategies": [
+      "ema20_bounce",
+      "rsi_extreme",
+      "rsi_divergence",
+      "vpvr_value_area",
+      "bb_squeeze_breakout",
+      "macd_cross",
+      "vwap_bounce",
+      "ema_macd",
+      "rsi_volume",
+      "vwap_ema"
+    ],
+    "symbols": [
+      "BTC",
+      "ETH",
+      "SOL",
+      "BNB",
+      "XRP"
+    ],
+    "markets": [
+      "SPOT",
+      "SWAP"
+    ],
+    "timeframes": [
+      "15m",
+      "1H",
+      "4H",
+      "1Dutc"
+    ],
+    "accounts": "Separate 1000 USDT accounts per strategy/market/symbol/timeframe/exit-mode; 10 USDT fixed notional per trade",
+    "report": "JSON with closed/open trade ledger, WIN/LOSS/DRAW, win rate, PF, balance, unrealized PnL and equity",
+    "safety": "PAPER_ONLY_NO_ORDERS; public OKX GET endpoints only",
+    "limitations": [
+      "Only frozen indicator engine is currently connected end-to-end; other recovered families still require their own source-faithful runner adapters.",
+      "This is a historical batch run, not yet a persistent live forward-paper scheduler.",
+      "Trading Room AI requires external sentiment/news data and remains blocked until those feeds are supplied or correctly marked unavailable."
     ]
   }
 }
