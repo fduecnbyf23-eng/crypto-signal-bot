@@ -160,3 +160,33 @@ def fetch_funding(instrument: str, start_ms: int, end_ms: int, *,
     else:
         raise OKXPublicDataError("Funding pagination exceeded safety limit")
     return [rows[k] for k in sorted(rows)]
+
+
+def fetch_ticker(instrument: str, *, price_type: str = "trade",
+                 opener: Callable = urllib.request.urlopen) -> dict:
+    """Fetch one current public trade ticker or SWAP mark-price quote."""
+    if not instrument:
+        raise ValueError("instrument is required")
+    if price_type == "trade":
+        payload = _request_json("/api/v5/market/ticker", {"instId": instrument}, opener=opener)
+        rows = payload.get("data") or []
+        if not rows:
+            raise OKXPublicDataError("Empty ticker response")
+        row = rows[0]
+        price, ts = float(row["last"]), int(row["ts"])
+    elif price_type == "mark":
+        if not instrument.endswith("-SWAP"):
+            raise ValueError("mark ticker is only available for SWAP instruments")
+        payload = _request_json("/api/v5/public/mark-price", {
+            "instType": "SWAP", "instId": instrument
+        }, opener=opener)
+        rows = payload.get("data") or []
+        if not rows:
+            raise OKXPublicDataError("Empty mark-price response")
+        row = rows[0]
+        price, ts = float(row["markPx"]), int(row["ts"])
+    else:
+        raise ValueError("price_type must be trade or mark")
+    if price <= 0 or ts <= 0 or not __import__("math").isfinite(price):
+        raise OKXPublicDataError("Invalid public ticker quote")
+    return {"instrument": instrument, "price": price, "ts": ts, "price_type": price_type}
