@@ -7,7 +7,7 @@ from typing import Callable
 
 from . import derivatives_filters_source as source
 from . import legacy_15m_strategy_source as bt
-from .ema_research_runner import _bars, _bars_higher, _legacy_data
+from .ema_research_runner import _bars, _legacy_data
 from .okx_public_data import fetch_latest_confirmed_candles, fetch_funding
 from .okx_derivatives_public import fetch_latest_derivatives_metrics
 from .live_state import MODE
@@ -17,6 +17,14 @@ WARMUP=300
 INTERVAL=900000
 VARIANTS=("baseline","oi_taker","taker_only","oi_only","top_position",
           "top_account","all_account","combined")
+
+
+def _bars_higher(rows,interval):
+    out=[{"ts":int(x["ts"]),"o":float(x["open"]),"h":float(x["high"]),
+        "l":float(x["low"]),"c":float(x["close"]),"v":float(x["volume"])} for x in rows]
+    if len(out)<100 or any(b["ts"]-a["ts"]!=interval for a,b in zip(out,out[1:])):
+        raise RuntimeError("Higher timeframe candle gap or insufficient warmup")
+    return out
 
 
 def _fresh_state():
