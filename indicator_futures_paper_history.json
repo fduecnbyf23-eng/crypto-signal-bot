@@ -131,5 +131,16 @@
     "target": 494.62511170814395,
     "status": "PENDING",
     "opened_at_utc": "2026-12-03T18:15:00+00:00"
+  },
+  {
+    "symbol": "BTC-USDT-SWAP",
+    "direction": "SELL",
+    "signal_bar_ts": 1796320800000,
+    "entry_ts": 1796321700000,
+    "status": "MISSED",
+    "delay_sec": 79.717,
+    "missed_reason": "ENTRY_WINDOW_EXPIRED",
+    "paper_only": true,
+    "timeframe": "15m"
   }
 ]
