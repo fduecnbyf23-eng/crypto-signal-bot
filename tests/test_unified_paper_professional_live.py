@@ -74,5 +74,22 @@ class ProfessionalLiveTests(unittest.TestCase):
                 live.load_live_state(path)
 
 
+    def test_funding_fetch_covers_entire_age_of_open_position(self):
+        state = live._fresh_state()
+        account_id = "DONCHIAN_ENSEMBLE_BTC_1H"
+        state["accounts"][account_id]["position"] = {
+            "entry_ts": 1000, "last_funding_time": 2000,
+        }
+        seen = {}
+        def funding(symbol, start_ms, end_ms):
+            seen["start"] = start_ms
+            seen["end"] = end_ms
+            return []
+        now_ms = 10_000_000_000
+        live._funding_for_symbol("BTC-USDT-SWAP", state, now_ms, funding)
+        self.assertEqual(seen["start"], 1999)
+        self.assertEqual(seen["end"], now_ms)
+
+
 if __name__ == "__main__":
     unittest.main()
