@@ -35,7 +35,7 @@ def normalize_metric_rows(metric, rows):
             ts=int(row[0]); value=extractor(row)
         except (TypeError,ValueError,IndexError,OverflowError) as exc:
             raise ValueError("Invalid OKX derivatives metric value: "+metric) from exc
-        if ts<0 or not math.isfinite(value) or value<=0:
+        if ts<0 or not math.isfinite(value) or value<0 or (metric!="taker" and value<=0):
             raise ValueError("Non-positive/non-finite OKX derivatives metric: "+metric)
         if ts in out:
             raise ValueError("Duplicate OKX derivatives metric timestamp: "+metric)
