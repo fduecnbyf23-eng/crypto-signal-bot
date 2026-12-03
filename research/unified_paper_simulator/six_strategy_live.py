@@ -89,6 +89,12 @@ def _bars(rows: list[dict]) -> list[dict]:
 def _cross_maps(data: dict) -> dict:
     result = {}
     for timeframe in source.TIMEFRAMES:
+        timestamp_sets = [
+            {int(bar["ts"]) for bar in data[(symbol, timeframe)]["bars"]}
+            for symbol in source.SYMBOLS
+        ]
+        if any(stamps != timestamp_sets[0] for stamps in timestamp_sets[1:]):
+            raise RuntimeError(f"Cross-sectional candle alignment mismatch for {timeframe}")
         per_symbol = {
             symbol: {int(bar["ts"]): i for i, bar in enumerate(data[(symbol, timeframe)]["bars"])}
             for symbol in source.SYMBOLS
@@ -236,15 +242,13 @@ def run_live_cycle(state_path: str, *,
         events.sort(key=lambda x: (x[0], x[1], x[2]))
         count = 0
         daily = account["daily_entries"]
-        account["pending_exit"] = set(account["pending_exit"])
+        pending_exits = set(account["pending_exit"])
         for ts, symbol, timeframe, i in events:
             key = symbol + "|" + timeframe
             bars = data[(symbol, timeframe)]["bars"]
             ind = data[(symbol, timeframe)]["ind"]
             candle = bars[i]
             step = source.TIMEFRAMES[timeframe]
-            pending_exits = account["pending_exit"]
-
             if key in account["open"] and key in pending_exits:
                 pos = account["open"].pop(key)
                 source.close_position(account, (symbol, timeframe), pos, candle["o"],
