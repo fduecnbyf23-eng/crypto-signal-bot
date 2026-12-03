@@ -73,5 +73,30 @@
     "missed_reason": "ENTRY_WINDOW_EXPIRED",
     "paper_only": true,
     "timeframe": "15m"
+  },
+  {
+    "symbol": "XRP-USDT-SWAP",
+    "direction": "SELL",
+    "signal_bar_ts": 1796318100000,
+    "entry_ts": 1796319000000,
+    "risk_distance": 0.012736258856433699,
+    "rsi": 39.29502487639254,
+    "adx": 26.880601776362067,
+    "atr": 0.008490839237622465,
+    "macd": -0.001467772374014631,
+    "macd_signal": -0.0014619711355988894,
+    "ema50_15m": 0.8876735621727011,
+    "ema200_1h": 0.9333656838855233,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "position_notional": 10.0,
+    "delay_sec": 48.018,
+    "signal_close": 0.8696,
+    "entry_price": 0.8696,
+    "stop": 0.8823362588564337,
+    "target": 0.8441274822871326,
+    "status": "PENDING",
+    "opened_at_utc": "2026-12-03T17:30:00+00:00"
   }
 ]
