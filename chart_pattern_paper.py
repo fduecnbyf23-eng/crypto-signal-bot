@@ -388,18 +388,18 @@ def run(send_message):
             f"{SELECTED.get(name, name)} ({name})" for name in candidate["patterns"]
         )
         message = (
-            "📡 НОВЫЙ СИГНАЛ — CHART PATTERN V2\\n"
-            f"Модели: {pattern_labels}\\n"
-            f"Пара: {symbol}\\nТаймфрейм сделки: {candidate['timeframe']}\\n"
-            f"Совпавшие таймфреймы: {', '.join(candidate['source_timeframes'])}\\n"
-            "Направление: SHORT\\n"
-            f"Вход (open следующей свечи): {candidate['entry']:.8g}\\n"
-            f"Stop-Loss: {candidate['stop']:.8g}\\n"
-            f"Take-Profit: {candidate['target']:.8g} (2R)\\n"
-            f"RSI(14): {candidate['rsi']:.1f}\\n"
-            f"EMA200 4H: {candidate['ema200_4h']:.8g}\\n"
-            f"Статус входа: {candidate.get('entry_window_status')}\\n"
-            f"Буфер пробоя: {BREAKOUT_ATR:.2f} ATR | буфер SL: {STOP_ATR:.2f} ATR\\n"
+            "📡 НОВЫЙ СИГНАЛ — CHART PATTERN V2\n"
+            f"Модели: {pattern_labels}\n"
+            f"Пара: {symbol}\nТаймфрейм сделки: {candidate['timeframe']}\n"
+            f"Совпавшие таймфреймы: {', '.join(candidate['source_timeframes'])}\n"
+            "Направление: SHORT\n"
+            f"Вход (open следующей свечи): {candidate['entry']:.8g}\n"
+            f"Stop-Loss: {candidate['stop']:.8g}\n"
+            f"Take-Profit: {candidate['target']:.8g} (2R)\n"
+            f"RSI(14): {candidate['rsi']:.1f}\n"
+            f"EMA200 4H: {candidate['ema200_4h']:.8g}\n"
+            f"Статус входа: {candidate.get('entry_window_status')}\n"
+            f"Буфер пробоя: {BREAKOUT_ATR:.2f} ATR | буфер SL: {STOP_ATR:.2f} ATR\n"
             "Только сигнал и виртуальная статистика; реальные ордера не открываются"
         )
         if not set(source_keys).issubset(notified):
