@@ -264,3 +264,5 @@ These three production strategies remain in the Telegram bot only. Their source 
 - Added `research/unified_paper_simulator/ema_macd_runner.py` and integrated it into the master family list as `ema_macd`. It preserves the original shared 1,000 USDT BTC/ETH portfolio, 10 USDT fixed notional per position, next-4H-open entry, signal-close-anchored 1.5 ATR stop, 2R target, stop-first ambiguity, fixed-notional fees and funding checks.
 - Updated master-runner regression suite: GitHub Actions run `47048584769` passed all 87 tests, including six EMA-MACD runner tests and five master-orchestrator tests.
 - Master workflow now defaults to all six completed historical families. Public-data master runs have started, but their results are still pending; unit tests alone do not establish that the full OKX replay succeeded.
+
+- Follow-up aggregation fix: master reports with a singular `account` object (EMA/MACD family) are now included in combined trade totals. GitHub Actions run `47048841143` passed all 88 unit tests.
