@@ -73,7 +73,14 @@ def _funding_for_symbol(symbol: str, state: dict, now_ms: int,
                         funding_fetcher: Callable) -> list[dict]:
     # Funding is fetched even before an entry exists: a newly opened position
     # in this cycle may span a settlement before the next invocation.
-    start = max(0, now_ms - max(source.TFS.values()) * WARMUP_CANDLES)
+    oldest_open_funding = []
+    short_symbol = symbol.split("-")[0]
+    for account_id, account in state["accounts"].items():
+        if account_id.split("_")[-2] == short_symbol and account.get("position"):
+            pos = account["position"]
+            oldest_open_funding.append(int(pos.get("last_funding_time", pos["entry_ts"])))
+    recent_warmup_start = max(0, now_ms - max(source.TFS.values()) * WARMUP_CANDLES)
+    start = min([recent_warmup_start] + [max(0, x - 1) for x in oldest_open_funding])
     records = funding_fetcher(symbol, start, now_ms)
     return [{"fundingTime": int(x["ts"]), "fundingRate": str(x["rate"])}
             for x in records]
