@@ -1,6 +1,6 @@
 # Unified Paper Simulator — source inventory (phase 1)
 
-Status: inventory started; no strategy source files have been merged yet.
+Status: source inventory and machine-readable manifest completed; shared PAPER accounting core implemented and its first regression suite passes. Strategy adapters and unified runner are not yet complete.
 Target branch: `unified-paper-simulator`.
 Safety: paper-only. No exchange order endpoints, API keys, or live execution are to be added.
 
@@ -117,3 +117,4 @@ The following entries are excluded from the unified simulator because their orig
 - `RSI70_XRP_SHORT_1H` — stop-loss anchor remains provisional/unverified.
 
 Scope: remove these configurations from the new unified simulator's inclusion/registry. Preserve original source files, historical records, old simulator states, branches, and workflows; do not delete repository history or legacy artifacts. Other strategies remain subject to the full source audit and are included only when their executable rules are recoverable.
+\n\n## Unified simulator implementation progress (2026-12-03)\n- Added `research/unified_strategy_manifest.json` with source refs, exact known parameters, account configurations, and preserved historical statuses.\n- Added `research/unified_paper_simulator/core.py`: isolated account ledger, adverse entry/exit fills, fees, funding cashflows, stop-first candle settlement, gap-stop handling, mark-to-market Equity, and per-account metrics.\n- Added 9 unit tests; GitHub Actions run `47038613631` completed successfully (`Ran 9 tests ... OK`).\n- Added `.github/workflows/unified-paper-simulator-tests.yml` scoped to the target branch and core/test paths.\n- No old simulator or workflow has been deleted. No strategy adapter or live data runner has been declared complete yet.\n- The seven user-excluded configurations remain excluded from the new manifest.\n
