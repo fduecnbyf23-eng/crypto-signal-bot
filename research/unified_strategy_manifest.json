@@ -3,7 +3,7 @@
   "updated_utc": "2026-12-03",
   "target_branch": "unified-paper-simulator",
   "mode": "PAPER_ONLY_NO_ORDERS",
-  "migration_status": "MULTIPLE_SOURCE_FAITHFUL_PAPER_RUNNERS_IMPLEMENTED; MASTER_ORCHESTRATOR_AND_CONTROLLED_LIVE_REPLAY_PENDING; ACTIVE_TELEGRAM_BOT_STRATEGIES_EXCLUDED",
+  "migration_status": "MASTER_PAPER_ORCHESTRATOR_AND_SIX_SOURCE_FAITHFUL_HISTORICAL_FAMILY_RUNNERS_IMPLEMENTED_AND_UNIT_TESTED; CONTROLLED_PUBLIC_DATA_REPLAY_IN_PROGRESS; ACTIVE_TELEGRAM_BOT_STRATEGIES_EXCLUDED",
   "safety": {
     "real_orders": false,
     "exchange_private_credentials": false,
@@ -41,7 +41,7 @@
         "fee_per_side": 0.0005,
         "slippage_per_side": 0.0002
       },
-      "execution_status": "SOURCE_FAITHFUL_PUBLIC_DATA_HISTORICAL_RUNNER_IMPLEMENTED; UNIT_TESTS_PENDING",
+      "execution_status": "SOURCE_FAITHFUL_PUBLIC_DATA_HISTORICAL_RUNNER_IMPLEMENTED; 6 RUNNER TESTS PASS",
       "adapter_path": "research/unified_paper_simulator/adapters.py",
       "runner_path": "research/unified_paper_simulator/ema_macd_runner.py",
       "master_family_id": "ema_macd"
@@ -1252,7 +1252,7 @@
   "master_runner": {
     "path": "research/unified_paper_simulator/master_runner.py",
     "workflow": ".github/workflows/unified-master-paper-run.yml",
-    "status": "IMPLEMENTED; 6 FAMILY RUNNERS INTEGRATED; FINAL UNIT VALIDATION PENDING; LIVE PUBLIC-DATA MASTER RUN NOT YET EXECUTED",
+    "status": "IMPLEMENTED; 6 FAMILY RUNNERS INTEGRATED; 88 UNIT TESTS PASS; PUBLIC_OKX_MASTER_REPLAY_IN_PROGRESS",
     "integrated_families": [
       "frozen_indicators",
       "six_strategy",
@@ -1269,9 +1269,17 @@
     },
     "safety": "PAPER_ONLY_NO_ORDERS; public GET data only; no private credentials, Telegram, or production bot modifications.",
     "last_test_run": {
-      "run_id": 47048265352,
+      "run_id": 47048841143,
       "conclusion": "success",
-      "tests_passed": 81
-    }
+      "tests_passed": 88
+    },
+    "workflow_dispatch_default": [
+      "frozen_indicators",
+      "six_strategy",
+      "professional",
+      "mfi_obv",
+      "ema_research",
+      "ema_macd"
+    ]
   }
 }
