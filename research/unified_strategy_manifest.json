@@ -1250,7 +1250,7 @@
   "master_runner": {
     "path": "research/unified_paper_simulator/master_runner.py",
     "workflow": ".github/workflows/unified-master-paper-run.yml",
-    "status": "IMPLEMENTED; UNIT_TESTS_ADDED; GITHUB_ACTIONS_VALIDATION_PENDING",
+    "status": "IMPLEMENTED; 5 FAMILY RUNNERS INTEGRATED; 81 UNIT TESTS PASS; MANUAL PUBLIC-DATA MASTER RUN NOT YET EXECUTED",
     "integrated_families": [
       "frozen_indicators",
       "six_strategy",
@@ -1265,6 +1265,11 @@
       "derivatives_metric_filters": "Blocked pending verified complete 4H public metric history.",
       "ema_macd_short_4h_btc_eth": "Signal adapter exists; source-faithful public-data account runner pending."
     },
-    "safety": "PAPER_ONLY_NO_ORDERS; public GET data only; no private credentials, Telegram, or production bot modifications."
+    "safety": "PAPER_ONLY_NO_ORDERS; public GET data only; no private credentials, Telegram, or production bot modifications.",
+    "last_test_run": {
+      "run_id": 47048265352,
+      "conclusion": "success",
+      "tests_passed": 81
+    }
   }
 }
