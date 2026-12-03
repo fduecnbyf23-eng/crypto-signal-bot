@@ -16,7 +16,7 @@ def rsi(values, period=14):
     if al==0: return 100.0 if ag else 50.0
     return 100.0-100.0/(1.0+ag/al)
 
-def make_signals(bars, strategy):
+def make_signals(bars, strategy, include_last=False):
     closes=[b["c"] for b in bars]
     volumes=[b["v"] for b in bars]
     ema50=bt.ema(closes,50)
@@ -24,7 +24,7 @@ def make_signals(bars, strategy):
     macd=[fast[i]-slow[i] for i in range(len(bars))]
     macd_signal=bt.ema(macd,9)
     out={}
-    for i in range(99,len(bars)-1):
+    for i in range(99,len(bars) if include_last else len(bars)-1):
         ind=bt.indicators(bars,i)
         if not ind: continue
         price=closes[i]; direction=None
