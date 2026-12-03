@@ -3,7 +3,7 @@
   "updated_utc": "2026-12-03",
   "target_branch": "unified-paper-simulator",
   "mode": "PAPER_ONLY_NO_ORDERS",
-  "migration_status": "ENGINE_CORE_AND_RESEARCH_ADAPTERS_ONLY; ACTIVE_TELEGRAM_BOT_STRATEGIES_EXCLUDED",
+  "migration_status": "MULTIPLE_SOURCE_FAITHFUL_PAPER_RUNNERS_IMPLEMENTED; MASTER_ORCHESTRATOR_AND_CONTROLLED_LIVE_REPLAY_PENDING; ACTIVE_TELEGRAM_BOT_STRATEGIES_EXCLUDED",
   "safety": {
     "real_orders": false,
     "exchange_private_credentials": false,
@@ -549,7 +549,7 @@
         "target_r": 2
       }
     ],
-    "execution_status": "EXACT_SOURCE_AND_HISTORICAL_EXECUTION_ENGINE_COPIED; FORWARD_DATA_ORCHESTRATION_PENDING",
+    "execution_status": "EXACT_SOURCE_AND_HISTORICAL_EXECUTION_ENGINE_COPIED; PUBLIC_DATA_BATCH_RUNNER_IMPLEMENTED_AND_UNIT_TESTED",
     "execution_source_path": "research/unified_paper_simulator/six_strategy_source.py",
     "note": "Verbatim source preserves all six signal definitions, indicator calculations, entry-next-open behavior, ATR stop/target logic, channel/momentum/rank exits, stop-first candle handling, fee/slippage, funding, 15/day cap, and isolated per-strategy historical replay.",
     "tests": "7 source-rule and exit tests; full unified suite 36 tests passing.",
@@ -567,7 +567,8 @@
       ],
       "universe": "BTC/ETH/SOL/BNB/XRP USDT-SWAP; 1H and 4H",
       "account_scope": "Preserves source portfolio account per strategy across all symbols/timeframes and source shared 15/day cap",
-      "funding": "Actual public funding archive required; missing/irregular data fails closed"
+      "funding": "Actual public funding archive required; missing/irregular data fails closed",
+      "live_data_status": "NOT_YET_EXECUTED_AGAINST_OKX"
     }
   },
   "ai_candidate_registry": {
@@ -864,11 +865,11 @@
       "id": "TRADING_ROOM_AI",
       "source_branch": "paper-trading-simulation",
       "source_path": "research/trading_room_ai.py",
-      "status": "COMPOSITE_SYSTEM_REQUIRES_EXTERNAL_NEWS_AND_FEAR_GREED_DATA",
+      "status": "SOURCE_AND_EXISTING_TESTS_RECOVERED; ORIGINAL_PUBLIC_DATA_FORWARD_MONITOR_AVAILABLE; UNIFIED_REPORT_ADAPTER_PENDING",
       "technical_rules": "EMA50, MACD12/26/9, RSI14, ATR14; bullish price>EMA50/MACD>signal/RSI48-68; bearish inverse RSI32-52; scoring, skeptic/chief gate, risk plan and time-machine bootstrap",
-      "execution_status": "SOURCE_AND_EXISTING_TESTS_RECOVERED; INCLUDE_AS_ONE_COMPOSITE_CANDIDATE; UNIFIED_ACCOUNT_ADAPTER_PENDING",
+      "execution_status": "STANDALONE_PAPER_MONITOR_SOURCE_AND_WORKFLOW_PRESENT; MASTER_ORCHESTRATION_PENDING",
       "included_for_unified_simulator_testing": true,
-      "missing_data_policy": "Preserve source behavior when news/Fear&Greed feeds are unavailable; do not silently remove sentiment agents or invent values. External inputs must be supplied or reported missing."
+      "missing_data_policy": "Keep the source's own behavior: missing all RSS headlines blocks entries; unavailable Fear & Greed is UNKNOWN and is not used as confirmation. Do not synthesize or backfill external sentiment/news values. Historical replay requires timestamped archives."
     }
   ],
   "shared_engine": {
@@ -1107,14 +1108,14 @@
         "source_rules": "EMA50/MACD/RSI baseline; MFI or OBV confirmation as separately defined in migrated source; 1.5 ATR stop, 2R target, source 15/day cap."
       }
     ],
-    "execution_status": "MFI_OBV_AND_EMA_RSI_VOLUME_BOLLINGER_MACD_EMA_FILTER_PUBLIC_DATA_RUNNERS_IMPLEMENTED_AND_UNIT_TESTED; DERIVATIVES_METRICS_FAMILY_PENDING",
+    "execution_status": "MFI_OBV_AND_EMA_RESEARCH_PUBLIC_DATA_RUNNERS_IMPLEMENTED_AND_UNIT_TESTED; DERIVATIVES_METRICS_FAMILY_BLOCKED_PENDING_VERIFIED_PUBLIC_HISTORY_SCHEMA_AND_COVERAGE",
     "excluded_exploration": [
       {
         "source": "research/short_strategy_experiments.py",
         "reason": "Exploratory 36-configuration parameter grid; no single independently frozen candidate is defined for migration. Do not create dozens of arbitrary strategies from grid permutations."
       }
     ],
-    "note": "These are recovered research candidates, not proof of profitability. Test all fixed/predeclared variants in the unified simulator; retain exact source settings and isolate accounts. Missing derivative-metric files must fail closed rather than silently disable filters.",
+    "note": "Derivatives metrics remain registered for testing but are not runnable until all five 4H metric series are sourced with verified fields and timestamps. Preserve 4h publication delay, 8h staleness cutoff, and fail-closed behavior.",
     "mfi_obv_runner": {
       "path": "research/unified_paper_simulator/mfi_obv_runner.py",
       "workflow": ".github/workflows/unified-mfi-obv-paper-run.yml",
@@ -1239,9 +1240,9 @@
     "report": "JSON with closed/open trade ledger, WIN/LOSS/DRAW, win rate, PF, balance, unrealized PnL and equity",
     "safety": "PAPER_ONLY_NO_ORDERS; public OKX GET endpoints only",
     "limitations": [
-      "Only frozen indicator engine is currently connected end-to-end; other recovered families still require their own source-faithful runner adapters.",
-      "This is a historical batch run, not yet a persistent live forward-paper scheduler.",
-      "Trading Room AI requires external sentiment/news data and remains blocked until those feeds are supplied or correctly marked unavailable."
+      "Family-specific runners are separate; one master runner and combined Russian report are still pending.",
+      "These are controlled historical public-data replays, not a persistent live forward-paper scheduler.",
+      "Trading Room AI is a separate public-data forward monitor; its current RSS and Fear & Greed inputs cannot be treated as timestamped historical inputs for a retrospective backtest."
     ],
     "workflow": ".github/workflows/unified-paper-historical-run.yml",
     "workflow_status": "MANUAL_DISPATCH_WORKFLOW_ADDED; REPORT_UPLOADED_AS_30_DAY_ARTIFACT"
