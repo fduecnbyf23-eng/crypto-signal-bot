@@ -9,6 +9,7 @@ Currently enabled forward monitors:
 - EMA Research: 19 shared portfolios (legacy, filter study, EMA/RSI/volume, Bollinger/MACD).
 - Frozen Indicators: 320 independent forward accounts across SPOT/SWAP, five symbols and four timeframes.
 - AI indicator candidates: 34 separate forward PAPER accounts, retaining their own frozen candidate rules.
+- Derivatives Filters: eight shared SWAP portfolios using delayed public 4H OKX Rubik statistics.
 
 Only families listed in `not_yet_live` below remain outside the forward cycle.
 """
@@ -26,6 +27,7 @@ from .six_strategy_live import run_live_cycle as run_six_strategy
 from .mfi_obv_live import run_live_cycle as run_mfi_obv
 from .ema_research_live import run_live_cycle as run_ema_research
 from .frozen_indicator_live import run_live_cycle as run_frozen_indicators
+from .derivatives_filters_live import run_live_cycle as run_derivatives_filters
 
 
 def run_unified_live_cycle(state_dir: str = "runtime_state",
@@ -46,6 +48,7 @@ def run_unified_live_cycle(state_dir: str = "runtime_state",
     mfi_obv = run_mfi_obv(os.path.join(state_dir, "mfi_obv_state.json"))
     ema_research = run_ema_research(os.path.join(state_dir, "ema_research_state.json"))
     frozen_indicators = run_frozen_indicators(os.path.join(state_dir, "frozen_indicator_state.json"))
+    derivatives_filters = run_derivatives_filters(os.path.join(state_dir, "derivatives_filters_state.json"))
 
     families = {
         "chart_patterns": chart,
@@ -55,6 +58,7 @@ def run_unified_live_cycle(state_dir: str = "runtime_state",
         "mfi_obv": mfi_obv,
         "ema_research": ema_research,
         "frozen_indicators": frozen_indicators,
+        "derivatives_filters": derivatives_filters,
     }
     report = {
         "schema_version": 1,
@@ -64,7 +68,6 @@ def run_unified_live_cycle(state_dir: str = "runtime_state",
         "active_families": list(families),
         "families": families,
         "not_yet_live": [
-            "derivatives_filters",
             "trading_room_ai",
         ],
         "safety": {
