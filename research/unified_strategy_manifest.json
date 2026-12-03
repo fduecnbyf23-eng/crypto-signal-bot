@@ -510,7 +510,8 @@
           "rule_family": "HOLY_GRAIL"
         }
       ],
-      "execution_status": "SOURCE_AUDITED_PENDING_ADAPTER"
+      "execution_status": "SIGNAL_ADAPTER_IMPLEMENTED_AND_UNIT_TESTED_ACCOUNT_ORCHESTRATION_PENDING",
+      "adapter_path": "research/unified_paper_simulator/professional.py"
     }
   ],
   "chart_pattern_frozen_candidates": {
@@ -950,5 +951,12 @@
       "closed-trade metrics and drawdown"
     ],
     "unit_tests": 9
+  },
+  "adapter_test_summary": {
+    "ema_macd_short_4h": 3,
+    "professional_strategy_families": 5,
+    "total_adapter_and_core_tests": 17,
+    "latest_github_actions_run": 47039231061,
+    "latest_result": "SUCCESS"
   }
 }
