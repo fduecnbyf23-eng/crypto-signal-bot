@@ -50,7 +50,7 @@ class ProfessionalAdapterTests(unittest.TestCase):
     def test_channel_exit_uses_prior_channel_and_current_closed_close(self):
         bars = self.bars()
         bars.append({"ts": 261 * 3600000, "open": 129.0, "high": 129.5,
-                     "low": 125.0, "close": 125.0})
+                     "low": 123.8, "close": 124.0})
         self.assertTrue(professional_channel_exit("TURTLE_STYLE", "LONG", bars, len(bars)-1, 10))
 
 
