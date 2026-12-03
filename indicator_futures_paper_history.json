@@ -54,5 +54,16 @@
     "target": 0.9176736790601063,
     "status": "PENDING",
     "opened_at_utc": "2026-12-03T03:30:00+00:00"
+  },
+  {
+    "symbol": "XRP-USDT-SWAP",
+    "direction": "SELL",
+    "signal_bar_ts": 1796273100000,
+    "entry_ts": 1796274000000,
+    "status": "MISSED",
+    "delay_sec": 79.042,
+    "missed_reason": "ENTRY_WINDOW_EXPIRED",
+    "paper_only": true,
+    "timeframe": "15m"
   }
 ]
