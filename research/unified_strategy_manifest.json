@@ -475,11 +475,20 @@
         }
       }
     ],
-    "execution_status": "SIGNAL_AND_FORWARD_EXECUTION_ADAPTER_IMPLEMENTED_AND_UNIT_TESTED; UNIFIED_MARKET_DATA_ORCHESTRATION_PENDING",
+    "execution_status": "SIGNAL_AND_FORWARD_EXECUTION_ADAPTER_IMPLEMENTED; RESUMABLE_CURRENT_TICKER_FORWARD_RUNNER_IMPLEMENTED_AND_UNIT_TESTED; HISTORICAL_TICK_REPLAY_UNAVAILABLE",
     "detector_adapter_path": "research/unified_paper_simulator/chart_pattern_detector.py",
     "signal_adapter_path": "research/unified_paper_simulator/chart_patterns.py",
     "execution_note": "Faithful pure-data adapter mirrors source first-post-signal ticker entry, 1m stop/target checks, adverse baseline/stress fills, funding, independent per-symbol state and unrealized PnL. Outer unified market-data orchestration remains pending.",
-    "execution_adapter_path": "research/unified_paper_simulator/chart_pattern_execution.py"
+    "execution_adapter_path": "research/unified_paper_simulator/chart_pattern_execution.py",
+    "runner": {
+      "path": "research/unified_paper_simulator/chart_pattern_runner.py",
+      "workflow": ".github/workflows/unified-chart-pattern-forward-run.yml",
+      "account_count": 10,
+      "status": "UNIT_TESTED; LIVE_PUBLIC_FORWARD_RUN_NOT_YET_EXECUTED",
+      "account_scope": "5 candidates x baseline/stress; each account maintains per-symbol state",
+      "execution": "Live first public ticker quote after signal; 1m trade and mark trigger candles; actual public funding; resumable state artifact",
+      "important_limit": "This is a forward monitor, not a historical backtest. Historical first-post-signal ticker quotes are unavailable from OHLC candle archives."
+    }
   },
   "six_strategy_historical": {
     "source_branch": "six-strategy-comparison",
@@ -880,8 +889,8 @@
   "adapter_test_summary": {
     "ema_macd_short_4h": 3,
     "professional_strategy_families": 3,
-    "total_adapter_and_core_tests": 64,
-    "latest_github_actions_run": 47046514725,
+    "total_adapter_and_core_tests": 70,
+    "latest_github_actions_run": 47046966533,
     "latest_result": "SUCCESS",
     "professional_adapter_unit_tests": 5,
     "chart_patterns": "5 signal-adapter tests and 6 forward-execution tests added; source detector and forward execution rules ported; 28 total unified tests pass.",
@@ -890,7 +899,8 @@
     "okx_public_data_tests": 7,
     "historical_runner_tests": 5,
     "six_strategy_runner_tests": 3,
-    "professional_runner_tests": 3
+    "professional_runner_tests": 3,
+    "chart_pattern_runner_tests": 3
   },
   "excluded_sources": [
     {
@@ -1124,6 +1134,10 @@
       "strict candle-gap rejection",
       "missing funding is explicit and never fabricated",
       "bounded requested time range"
+    ],
+    "ticker_endpoints": [
+      "/api/v5/market/ticker",
+      "/api/v5/public/mark-price"
     ]
   },
   "historical_runner": {
