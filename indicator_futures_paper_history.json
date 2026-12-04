@@ -208,5 +208,30 @@
     "target": 50552.84461975656,
     "status": "PENDING",
     "opened_at_utc": "2026-12-04T00:00:00+00:00"
+  },
+  {
+    "symbol": "BNB-USDT-SWAP",
+    "direction": "SELL",
+    "signal_bar_ts": 1796342400000,
+    "entry_ts": 1796343300000,
+    "risk_distance": 6.960665817058707,
+    "rsi": 48.883510904319486,
+    "adx": 22.517053913205906,
+    "atr": 4.640443878039138,
+    "macd": 1.3879509631256042,
+    "macd_signal": 1.494179737210192,
+    "ema50_15m": 520.353501197084,
+    "ema200_1h": 550.6304491680413,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "position_notional": 10.0,
+    "delay_sec": 39.836,
+    "signal_close": 517.98,
+    "entry_price": 518.0,
+    "stop": 524.9606658170587,
+    "target": 504.0786683658826,
+    "status": "PENDING",
+    "opened_at_utc": "2026-12-04T00:15:00+00:00"
   }
 ]
