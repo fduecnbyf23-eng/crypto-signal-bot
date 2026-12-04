@@ -272,8 +272,16 @@
     "entry_price": 51469.0,
     "stop": 52371.787036602844,
     "target": 49663.42592679431,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-04T15:00:00+00:00"
+    "status": "WIN",
+    "opened_at_utc": "2026-12-04T15:00:00+00:00",
+    "result": "WIN",
+    "exit_reason": "TAKE_PROFIT",
+    "exit_price": 49663.42592679431,
+    "exit_ts": 1796407200000,
+    "net_r": 1.9201842770459545,
+    "gross_pnl_usdt": 0.3508080734433712,
+    "net_pnl_usdt": 0.33680807344337127,
+    "closed_at_utc": "2026-12-04T18:00:00+00:00"
   },
   {
     "symbol": "ETH-USDT-SWAP",
