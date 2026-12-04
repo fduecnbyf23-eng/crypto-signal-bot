@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-03T04:07:54.606593+00:00",
+  "updated_utc": "2026-12-04T05:13:25.681229+00:00",
   "mode": "PAPER_ONLY_NO_ORDERS",
   "real_orders_enabled": false,
   "market_data": "OKX public endpoints only",
@@ -8,7 +8,7 @@
     "https://cointelegraph.com/rss"
   ],
   "fear_greed": {
-    "value": 13,
+    "value": 6,
     "classification": "Extreme Fear",
     "source": "Alternative.me Fear & Greed"
   },
@@ -27,578 +27,18 @@
   "decisions_this_run": [
     {
       "symbol": "BTC-USDT",
-      "direction": "SHORT",
-      "decision": "REJECT",
-      "price": 59409.6,
-      "candle_ts": 1796266800000,
-      "plan": {
-        "entry_reference": 59409.6,
-        "stop": 60061.864285714284,
-        "target": 58105.07142857143,
-        "quantity": 0.001680241743786301,
-        "notional_usdt": 99.82248990164663,
-        "risk_budget_usdt": 9.982248990164662,
-        "planned_loss_stress_usdt": 1.3954291505430394,
-        "risk_pct_balance": 0.13979105829938038,
-        "reward_risk": 2.0
-      },
-      "agents": {
-        "Разведчик": {
-          "verdict": "FOUND",
-          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
-          "score": 4
-        },
-        "Новости": {
-          "mood": "neutral",
-          "score": 0,
-          "headlines": [
-            {
-              "title": "Crypto prime broker FalconX weighs capital raise ahead of potential U.S. listing",
-              "published": "Wed, 02 Dec 2026 19:48:01 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Crypto Long & Short: Stablecoin supply is flat, but payments are up 45%",
-              "published": "Wed, 02 Dec 2026 16:00:00 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "SBI-backed B2C2 wins New York crypto license as it expands on Wall Street",
-              "published": "Wed, 02 Dec 2026 15:36:49 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Why crypto companies are rushing to get national bank status",
-              "published": "Wed, 02 Dec 2026 14:00:00 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Live updates: Bitcoin holding near $60,000 with interest rates back on the rise",
-              "published": "Wed, 02 Dec 2026 13:09:40 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            }
-          ]
-        },
-        "Настроение": {
-          "status": "CAUTION",
-          "note": "Очень высокий страх: 13/100"
-        },
-        "Графики": {
-          "direction": "SHORT",
-          "price": 59409.6,
-          "rsi": 42.195391150205765,
-          "atr": 434.8428571428579
-        },
-        "Машина времени": {
-          "runs": 10000,
-          "horizon_bars": 12,
-          "probability_positive_pct": 46.75,
-          "median_return_pct": -0.121,
-          "p10_return_pct": -2.264,
-          "p90_return_pct": 1.902,
-          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
-        },
-        "Скептик": {
-          "verdict": "BLOCK",
-          "objections": [
-            "Очень высокий страх: 13/100",
-            "Машина времени не показывает достаточного преимущества"
-          ]
-        },
-        "Шеф": {
-          "decision": "REJECT",
-          "votes": {
-            "Разведчик": "FOUND",
-            "Новости": "neutral",
-            "Настроение": "CAUTION",
-            "Графики": "SHORT",
-            "Скептик": "BLOCK"
-          },
-          "reason": "Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества"
-        }
-      }
-    },
-    {
-      "symbol": "ETH-USDT",
-      "direction": "SHORT",
-      "decision": "REJECT",
-      "price": 1664.86,
-      "candle_ts": 1796266800000,
-      "plan": {
-        "entry_reference": 1664.86,
-        "stop": 1686.4985714285713,
-        "target": 1621.582857142857,
-        "quantity": 0.0599584889430022,
-        "notional_usdt": 99.82248990164663,
-        "risk_budget_usdt": 9.982248990164662,
-        "planned_loss_stress_usdt": 1.596883515447305,
-        "risk_pct_balance": 0.15997231856475297,
-        "reward_risk": 2.0
-      },
-      "agents": {
-        "Разведчик": {
-          "verdict": "FOUND",
-          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
-          "score": 4
-        },
-        "Новости": {
-          "mood": "negative",
-          "score": -1,
-          "headlines": [
-            {
-              "title": "Crypto prime broker FalconX weighs capital raise ahead of potential U.S. listing",
-              "published": "Wed, 02 Dec 2026 19:48:01 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Crypto Long & Short: Stablecoin supply is flat, but payments are up 45%",
-              "published": "Wed, 02 Dec 2026 16:00:00 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "SBI-backed B2C2 wins New York crypto license as it expands on Wall Street",
-              "published": "Wed, 02 Dec 2026 15:36:49 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Why crypto companies are rushing to get national bank status",
-              "published": "Wed, 02 Dec 2026 14:00:00 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Russia's top stock exchange logs only 50 crypto trades on first day",
-              "published": "Wed, 02 Dec 2026 12:09:21 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            }
-          ]
-        },
-        "Настроение": {
-          "status": "CAUTION",
-          "note": "Очень высокий страх: 13/100"
-        },
-        "Графики": {
-          "direction": "SHORT",
-          "price": 1664.86,
-          "rsi": 42.1902874132804,
-          "atr": 14.425714285714305
-        },
-        "Машина времени": {
-          "runs": 10000,
-          "horizon_bars": 12,
-          "probability_positive_pct": 42.83,
-          "median_return_pct": -0.323,
-          "p10_return_pct": -2.791,
-          "p90_return_pct": 2.017,
-          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
-        },
-        "Скептик": {
-          "verdict": "BLOCK",
-          "objections": [
-            "Очень высокий страх: 13/100",
-            "Машина времени не показывает достаточного преимущества"
-          ]
-        },
-        "Шеф": {
-          "decision": "REJECT",
-          "votes": {
-            "Разведчик": "FOUND",
-            "Новости": "negative",
-            "Настроение": "CAUTION",
-            "Графики": "SHORT",
-            "Скептик": "BLOCK"
-          },
-          "reason": "Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества"
-        }
-      }
-    },
-    {
-      "symbol": "SOL-USDT",
-      "direction": "SHORT",
-      "decision": "REJECT",
-      "price": 71.38,
-      "candle_ts": 1796266800000,
-      "plan": {
-        "entry_reference": 71.38,
-        "stop": 72.39357142857142,
-        "target": 69.35285714285715,
-        "quantity": 1.395834330276421,
-        "notional_usdt": 99.63465449513092,
-        "risk_budget_usdt": 9.963465449513093,
-        "planned_loss_stress_usdt": 1.713681759672707,
-        "risk_pct_balance": 0.17199655765920818,
-        "reward_risk": 2.0
-      },
-      "agents": {
-        "Разведчик": {
-          "verdict": "FOUND",
-          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
-          "score": 4
-        },
-        "Новости": {
-          "mood": "neutral",
-          "score": 0,
-          "headlines": [
-            {
-              "title": "Crypto prime broker FalconX weighs capital raise ahead of potential U.S. listing",
-              "published": "Wed, 02 Dec 2026 19:48:01 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Crypto Long & Short: Stablecoin supply is flat, but payments are up 45%",
-              "published": "Wed, 02 Dec 2026 16:00:00 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "SBI-backed B2C2 wins New York crypto license as it expands on Wall Street",
-              "published": "Wed, 02 Dec 2026 15:36:49 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Why crypto companies are rushing to get national bank status",
-              "published": "Wed, 02 Dec 2026 14:00:00 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Russia's top stock exchange logs only 50 crypto trades on first day",
-              "published": "Wed, 02 Dec 2026 12:09:21 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            }
-          ]
-        },
-        "Настроение": {
-          "status": "CAUTION",
-          "note": "Очень высокий страх: 13/100"
-        },
-        "Графики": {
-          "direction": "SHORT",
-          "price": 71.38,
-          "rsi": 38.6233269598471,
-          "atr": 0.6757142857142853
-        },
-        "Машина времени": {
-          "runs": 10000,
-          "horizon_bars": 12,
-          "probability_positive_pct": 46.86,
-          "median_return_pct": -0.158,
-          "p10_return_pct": -2.712,
-          "p90_return_pct": 2.293,
-          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
-        },
-        "Скептик": {
-          "verdict": "BLOCK",
-          "objections": [
-            "Очень высокий страх: 13/100",
-            "Машина времени не показывает достаточного преимущества"
-          ]
-        },
-        "Шеф": {
-          "decision": "REJECT",
-          "votes": {
-            "Разведчик": "FOUND",
-            "Новости": "neutral",
-            "Настроение": "CAUTION",
-            "Графики": "SHORT",
-            "Скептик": "BLOCK"
-          },
-          "reason": "Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества"
-        }
-      }
-    },
-    {
-      "symbol": "BNB-USDT",
       "decision": "NO_TRADE",
       "reason": "Условия тренда и импульса не совпали",
       "agents": {
         "Разведчик": {
-          "symbol": "BNB-USDT",
+          "symbol": "BTC-USDT",
           "direction": "NONE",
           "score": 0,
           "reason": "Условия тренда и импульса не совпали",
-          "price": 562.93,
-          "atr": 3.537142857142872,
-          "rsi": 47.460674157303366,
-          "candle_ts": 1796266800000
-        }
-      }
-    },
-    {
-      "symbol": "XRP-USDT",
-      "direction": "SHORT",
-      "decision": "REJECT",
-      "price": 0.9319,
-      "candle_ts": 1796266800000,
-      "plan": {
-        "entry_reference": 0.9319,
-        "stop": 0.9429357142857142,
-        "target": 0.9098285714285713,
-        "quantity": 106.91560735607997,
-        "notional_usdt": 99.63465449513092,
-        "risk_budget_usdt": 9.963465449513093,
-        "planned_loss_stress_usdt": 1.4787940589507063,
-        "risk_pct_balance": 0.1484216577499121,
-        "reward_risk": 2.0
-      },
-      "agents": {
-        "Разведчик": {
-          "verdict": "FOUND",
-          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
-          "score": 4
-        },
-        "Новости": {
-          "mood": "neutral",
-          "score": 0,
-          "headlines": [
-            {
-              "title": "Crypto prime broker FalconX weighs capital raise ahead of potential U.S. listing",
-              "published": "Wed, 02 Dec 2026 19:48:01 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Crypto Long & Short: Stablecoin supply is flat, but payments are up 45%",
-              "published": "Wed, 02 Dec 2026 16:00:00 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "SBI-backed B2C2 wins New York crypto license as it expands on Wall Street",
-              "published": "Wed, 02 Dec 2026 15:36:49 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Why crypto companies are rushing to get national bank status",
-              "published": "Wed, 02 Dec 2026 14:00:00 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Russia's top stock exchange logs only 50 crypto trades on first day",
-              "published": "Wed, 02 Dec 2026 12:09:21 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            }
-          ]
-        },
-        "Настроение": {
-          "status": "CAUTION",
-          "note": "Очень высокий страх: 13/100"
-        },
-        "Графики": {
-          "direction": "SHORT",
-          "price": 0.9319,
-          "rsi": 39.59276018099537,
-          "atr": 0.007357142857142872
-        },
-        "Машина времени": {
-          "runs": 10000,
-          "horizon_bars": 12,
-          "probability_positive_pct": 48.73,
-          "median_return_pct": -0.044,
-          "p10_return_pct": -2.029,
-          "p90_return_pct": 1.854,
-          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
-        },
-        "Скептик": {
-          "verdict": "BLOCK",
-          "objections": [
-            "Очень высокий страх: 13/100",
-            "Машина времени не показывает достаточного преимущества"
-          ]
-        },
-        "Шеф": {
-          "decision": "REJECT",
-          "votes": {
-            "Разведчик": "FOUND",
-            "Новости": "neutral",
-            "Настроение": "CAUTION",
-            "Графики": "SHORT",
-            "Скептик": "BLOCK"
-          },
-          "reason": "Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества"
-        }
-      }
-    }
-  ],
-  "recent_decisions": [
-    {
-      "symbol": "XRP-USDT",
-      "direction": "SHORT",
-      "decision": "REJECT",
-      "price": 0.944,
-      "candle_ts": 1796173200000,
-      "plan": {
-        "entry_reference": 0.944,
-        "stop": 0.9557321428571428,
-        "target": 0.9205357142857142,
-        "quantity": 105.74416303140534,
-        "notional_usdt": 99.82248990164663,
-        "risk_budget_usdt": 9.982248990164662,
-        "planned_loss_stress_usdt": 1.540073096698391,
-        "risk_pct_balance": 0.1542811743341404,
-        "reward_risk": 2.0
-      },
-      "agents": {
-        "Разведчик": {
-          "verdict": "FOUND",
-          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
-          "score": 3
-        },
-        "Новости": {
-          "mood": "negative",
-          "score": -1,
-          "headlines": [
-            {
-              "title": "Las Vegas fraudster gets 12 years in prison for $24 million fake AI crypto mining scheme",
-              "published": "Tue, 01 Dec 2026 14:05:47 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Bitcoin investor’s Caribbean enclave would allow only crypto-focused banks",
-              "published": "Tue, 01 Dec 2026 12:29:12 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Russia blocks crypto purchases by investors from 'unfriendly' countries for six months",
-              "published": "Tue, 01 Dec 2026 10:46:47 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "WisdomTree wins UK regulatory approval to operate as a registered crypto provider",
-              "published": "Tue, 01 Dec 2026 09:56:03 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe",
-              "published": "Mon, 30 Nov 2026 20:38:01 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            }
-          ]
-        },
-        "Настроение": {
-          "status": "CAUTION",
-          "note": "Очень высокий страх: 12/100"
-        },
-        "Графики": {
-          "direction": "SHORT",
-          "price": 0.944,
-          "rsi": 35.28089887640445,
-          "atr": 0.007821428571428566
-        },
-        "Машина времени": {
-          "runs": 10000,
-          "horizon_bars": 12,
-          "probability_positive_pct": 49.64,
-          "median_return_pct": -0.018,
-          "p10_return_pct": -2.414,
-          "p90_return_pct": 2.311,
-          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
-        },
-        "Скептик": {
-          "verdict": "BLOCK",
-          "objections": [
-            "Очень высокий страх: 12/100",
-            "Машина времени не показывает достаточного преимущества"
-          ]
-        },
-        "Шеф": {
-          "decision": "REJECT",
-          "votes": {
-            "Разведчик": "FOUND",
-            "Новости": "negative",
-            "Настроение": "CAUTION",
-            "Графики": "SHORT",
-            "Скептик": "BLOCK"
-          },
-          "reason": "Очень высокий страх: 12/100; Машина времени не показывает достаточного преимущества"
-        }
-      }
-    },
-    {
-      "symbol": "BTC-USDT",
-      "direction": "SHORT",
-      "decision": "REJECT",
-      "price": 60140.8,
-      "candle_ts": 1796180400000,
-      "plan": {
-        "entry_reference": 60140.8,
-        "stop": 60896.46785714286,
-        "target": 58629.46428571429,
-        "quantity": 0.0016598131368662644,
-        "notional_usdt": 99.82248990164663,
-        "risk_budget_usdt": 9.982248990164662,
-        "planned_loss_stress_usdt": 1.5537349060982315,
-        "risk_pct_balance": 0.15564978469572333,
-        "reward_risk": 2.0
-      },
-      "agents": {
-        "Разведчик": {
-          "verdict": "FOUND",
-          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
-          "score": 4
-        },
-        "Новости": {
-          "mood": "neutral",
-          "score": 0,
-          "headlines": [
-            {
-              "title": "Las Vegas fraudster gets 12 years in prison for $24 million fake AI crypto mining scheme",
-              "published": "Tue, 01 Dec 2026 14:05:47 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Ethereum researcher says Anthropic's AI finding vindicates Bitcoin's bet on hashes",
-              "published": "Tue, 01 Dec 2026 12:55:42 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Live updates: Bitcoin rises to $60,000 in tepid bounce after November tumble",
-              "published": "Tue, 01 Dec 2026 12:51:11 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Bitcoin investor’s Caribbean enclave would allow only crypto-focused banks",
-              "published": "Tue, 01 Dec 2026 12:29:12 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Bitcoin rebound on thin ice as corporate accumulation stalls, ETFs bleed",
-              "published": "Tue, 01 Dec 2026 12:22:36 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            }
-          ]
-        },
-        "Настроение": {
-          "status": "CAUTION",
-          "note": "Очень высокий страх: 12/100"
-        },
-        "Графики": {
-          "direction": "SHORT",
-          "price": 60140.8,
-          "rsi": 36.06817141448642,
-          "atr": 503.7785714285705
-        },
-        "Машина времени": {
-          "runs": 10000,
-          "horizon_bars": 12,
-          "probability_positive_pct": 50.87,
-          "median_return_pct": 0.043,
-          "p10_return_pct": -2.371,
-          "p90_return_pct": 2.396,
-          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
-        },
-        "Скептик": {
-          "verdict": "BLOCK",
-          "objections": [
-            "Очень высокий страх: 12/100",
-            "Машина времени не показывает достаточного преимущества"
-          ]
-        },
-        "Шеф": {
-          "decision": "REJECT",
-          "votes": {
-            "Разведчик": "FOUND",
-            "Новости": "neutral",
-            "Настроение": "CAUTION",
-            "Графики": "SHORT",
-            "Скептик": "BLOCK"
-          },
-          "reason": "Очень высокий страх: 12/100; Машина времени не показывает достаточного преимущества"
+          "price": 51666.1,
+          "atr": 1309.500000000002,
+          "rsi": 44.115695222926654,
+          "candle_ts": 1796356800000
         }
       }
     },
@@ -612,10 +52,27 @@
           "direction": "NONE",
           "score": 0,
           "reason": "Условия тренда и импульса не совпали",
-          "price": 1665.05,
-          "atr": 15.522857142857138,
-          "rsi": 24.86472558618911,
-          "candle_ts": 1796180400000
+          "price": 1574.61,
+          "atr": 29.287857142857124,
+          "rsi": 51.05614484272125,
+          "candle_ts": 1796356800000
+        }
+      }
+    },
+    {
+      "symbol": "SOL-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "SOL-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 67.44,
+          "atr": 1.423571428571428,
+          "rsi": 55.434782608695656,
+          "candle_ts": 1796356800000
         }
       }
     },
@@ -629,106 +86,32 @@
           "direction": "NONE",
           "score": 0,
           "reason": "Условия тренда и импульса не совпали",
-          "price": 565.54,
-          "atr": 4.959285714285694,
-          "rsi": 55.75856443719411,
-          "candle_ts": 1796180400000
+          "price": 506.94,
+          "atr": 9.157857142857122,
+          "rsi": 43.43517753922378,
+          "candle_ts": 1796356800000
         }
       }
     },
     {
       "symbol": "XRP-USDT",
-      "direction": "SHORT",
-      "decision": "REJECT",
-      "price": 0.95,
-      "candle_ts": 1796180400000,
-      "plan": {
-        "entry_reference": 0.95,
-        "stop": 0.9619142857142856,
-        "target": 0.9261714285714285,
-        "quantity": 105.07630515962803,
-        "notional_usdt": 99.82248990164663,
-        "risk_budget_usdt": 9.982248990164662,
-        "planned_loss_stress_usdt": 1.5513765911782207,
-        "risk_pct_balance": 0.1554135338345863,
-        "reward_risk": 2.0
-      },
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
       "agents": {
         "Разведчик": {
-          "verdict": "FOUND",
-          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
-          "score": 3
-        },
-        "Новости": {
-          "mood": "negative",
-          "score": -1,
-          "headlines": [
-            {
-              "title": "Las Vegas fraudster gets 12 years in prison for $24 million fake AI crypto mining scheme",
-              "published": "Tue, 01 Dec 2026 14:05:47 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Bitcoin investor’s Caribbean enclave would allow only crypto-focused banks",
-              "published": "Tue, 01 Dec 2026 12:29:12 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Russia blocks crypto purchases by investors from 'unfriendly' countries for six months",
-              "published": "Tue, 01 Dec 2026 10:46:47 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "WisdomTree wins UK regulatory approval to operate as a registered crypto provider",
-              "published": "Tue, 01 Dec 2026 09:56:03 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe",
-              "published": "Mon, 30 Nov 2026 20:38:01 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            }
-          ]
-        },
-        "Настроение": {
-          "status": "CAUTION",
-          "note": "Очень высокий страх: 12/100"
-        },
-        "Графики": {
-          "direction": "SHORT",
-          "price": 0.95,
-          "rsi": 43.58974358974363,
-          "atr": 0.007942857142857132
-        },
-        "Машина времени": {
-          "runs": 10000,
-          "horizon_bars": 12,
-          "probability_positive_pct": 49.44,
-          "median_return_pct": -0.029,
-          "p10_return_pct": -2.428,
-          "p90_return_pct": 2.358,
-          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
-        },
-        "Скептик": {
-          "verdict": "BLOCK",
-          "objections": [
-            "Очень высокий страх: 12/100",
-            "Машина времени не показывает достаточного преимущества"
-          ]
-        },
-        "Шеф": {
-          "decision": "REJECT",
-          "votes": {
-            "Разведчик": "FOUND",
-            "Новости": "negative",
-            "Настроение": "CAUTION",
-            "Графики": "SHORT",
-            "Скептик": "BLOCK"
-          },
-          "reason": "Очень высокий страх: 12/100; Машина времени не показывает достаточного преимущества"
+          "symbol": "XRP-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 0.8414,
+          "atr": 0.017285714285714293,
+          "rsi": 35.061919504643996,
+          "candle_ts": 1796356800000
         }
       }
-    },
+    }
+  ],
+  "recent_decisions": [
     {
       "symbol": "BTC-USDT",
       "direction": "SHORT",
@@ -1115,6 +498,91 @@
             "Скептик": "BLOCK"
           },
           "reason": "Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества"
+        }
+      }
+    },
+    {
+      "symbol": "BTC-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "BTC-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 51666.1,
+          "atr": 1309.500000000002,
+          "rsi": 44.115695222926654,
+          "candle_ts": 1796356800000
+        }
+      }
+    },
+    {
+      "symbol": "ETH-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "ETH-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 1574.61,
+          "atr": 29.287857142857124,
+          "rsi": 51.05614484272125,
+          "candle_ts": 1796356800000
+        }
+      }
+    },
+    {
+      "symbol": "SOL-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "SOL-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 67.44,
+          "atr": 1.423571428571428,
+          "rsi": 55.434782608695656,
+          "candle_ts": 1796356800000
+        }
+      }
+    },
+    {
+      "symbol": "BNB-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "BNB-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 506.94,
+          "atr": 9.157857142857122,
+          "rsi": 43.43517753922378,
+          "candle_ts": 1796356800000
+        }
+      }
+    },
+    {
+      "symbol": "XRP-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "XRP-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 0.8414,
+          "atr": 0.017285714285714293,
+          "rsi": 35.061919504643996,
+          "candle_ts": 1796356800000
         }
       }
     }

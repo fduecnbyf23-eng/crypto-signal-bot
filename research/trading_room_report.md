@@ -1,6 +1,6 @@
 # Crypto Trading Room AI — виртуальный отчёт
 
-Обновлено UTC: 2026-12-03T04:07:54.606593+00:00
+Обновлено UTC: 2026-12-04T05:13:25.681229+00:00
 
 **Режим:** только виртуальная торговля. Реальные ордера отключены.
 **Источники:** публичные рыночные данные OKX; новостные RSS; Alternative.me Fear & Greed.
@@ -10,50 +10,30 @@
 
 ## Решения шести агентов
 
-### BTC-USDT — REJECT
-- Направление: SHORT
-- Причина: Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества
-- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "neutral", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества"}
-- **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 4}
-- **Новости:** {"mood": "neutral", "score": 0, "headlines": [{"title": "Crypto prime broker FalconX weighs capital raise ahead of potential U.S. listing", "published": "Wed, 02 Dec 2026 19:48:01 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Crypto Long & Short: Stablecoin supply is flat, but payments are up 45%", "published": "Wed, 02 Dec 2026 16:00:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "SBI-backed B2C2 wins New York crypto license as it expands on Wall Street", "published": "Wed, 02 Dec 2026 15:36:49 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Why crypto companies are rushing to get nationa
-- **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 13/100"}
-- **Графики:** {"direction": "SHORT", "price": 59409.6, "rsi": 42.195391150205765, "atr": 434.8428571428579}
-- **Скептик:** {"verdict": "BLOCK", "objections": ["Очень высокий страх: 13/100", "Машина времени не показывает достаточного преимущества"]}
+### BTC-USDT — NO_TRADE
+- Направление: —
+- Причина: Условия тренда и импульса не совпали
+- **Разведчик:** {"symbol": "BTC-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 51666.1, "atr": 1309.500000000002, "rsi": 44.115695222926654, "candle_ts": 1796356800000}
 
-### ETH-USDT — REJECT
-- Направление: SHORT
-- Причина: Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества
-- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "negative", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества"}
-- **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 4}
-- **Новости:** {"mood": "negative", "score": -1, "headlines": [{"title": "Crypto prime broker FalconX weighs capital raise ahead of potential U.S. listing", "published": "Wed, 02 Dec 2026 19:48:01 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Crypto Long & Short: Stablecoin supply is flat, but payments are up 45%", "published": "Wed, 02 Dec 2026 16:00:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "SBI-backed B2C2 wins New York crypto license as it expands on Wall Street", "published": "Wed, 02 Dec 2026 15:36:49 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Why crypto companies are rushing to get natio
-- **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 13/100"}
-- **Графики:** {"direction": "SHORT", "price": 1664.86, "rsi": 42.1902874132804, "atr": 14.425714285714305}
-- **Скептик:** {"verdict": "BLOCK", "objections": ["Очень высокий страх: 13/100", "Машина времени не показывает достаточного преимущества"]}
+### ETH-USDT — NO_TRADE
+- Направление: —
+- Причина: Условия тренда и импульса не совпали
+- **Разведчик:** {"symbol": "ETH-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 1574.61, "atr": 29.287857142857124, "rsi": 51.05614484272125, "candle_ts": 1796356800000}
 
-### SOL-USDT — REJECT
-- Направление: SHORT
-- Причина: Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества
-- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "neutral", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества"}
-- **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 4}
-- **Новости:** {"mood": "neutral", "score": 0, "headlines": [{"title": "Crypto prime broker FalconX weighs capital raise ahead of potential U.S. listing", "published": "Wed, 02 Dec 2026 19:48:01 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Crypto Long & Short: Stablecoin supply is flat, but payments are up 45%", "published": "Wed, 02 Dec 2026 16:00:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "SBI-backed B2C2 wins New York crypto license as it expands on Wall Street", "published": "Wed, 02 Dec 2026 15:36:49 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Why crypto companies are rushing to get nationa
-- **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 13/100"}
-- **Графики:** {"direction": "SHORT", "price": 71.38, "rsi": 38.6233269598471, "atr": 0.6757142857142853}
-- **Скептик:** {"verdict": "BLOCK", "objections": ["Очень высокий страх: 13/100", "Машина времени не показывает достаточного преимущества"]}
+### SOL-USDT — NO_TRADE
+- Направление: —
+- Причина: Условия тренда и импульса не совпали
+- **Разведчик:** {"symbol": "SOL-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 67.44, "atr": 1.423571428571428, "rsi": 55.434782608695656, "candle_ts": 1796356800000}
 
 ### BNB-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "BNB-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 562.93, "atr": 3.537142857142872, "rsi": 47.460674157303366, "candle_ts": 1796266800000}
+- **Разведчик:** {"symbol": "BNB-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 506.94, "atr": 9.157857142857122, "rsi": 43.43517753922378, "candle_ts": 1796356800000}
 
-### XRP-USDT — REJECT
-- Направление: SHORT
-- Причина: Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества
-- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "neutral", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества"}
-- **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 4}
-- **Новости:** {"mood": "neutral", "score": 0, "headlines": [{"title": "Crypto prime broker FalconX weighs capital raise ahead of potential U.S. listing", "published": "Wed, 02 Dec 2026 19:48:01 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Crypto Long & Short: Stablecoin supply is flat, but payments are up 45%", "published": "Wed, 02 Dec 2026 16:00:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "SBI-backed B2C2 wins New York crypto license as it expands on Wall Street", "published": "Wed, 02 Dec 2026 15:36:49 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Why crypto companies are rushing to get nationa
-- **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 13/100"}
-- **Графики:** {"direction": "SHORT", "price": 0.9319, "rsi": 39.59276018099537, "atr": 0.007357142857142872}
-- **Скептик:** {"verdict": "BLOCK", "objections": ["Очень высокий страх: 13/100", "Машина времени не показывает достаточного преимущества"]}
+### XRP-USDT — NO_TRADE
+- Направление: —
+- Причина: Условия тренда и импульса не совпали
+- **Разведчик:** {"symbol": "XRP-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 0.8414, "atr": 0.017285714285714293, "rsi": 35.061919504643996, "candle_ts": 1796356800000}
 
 ## Виртуальные счета
 
