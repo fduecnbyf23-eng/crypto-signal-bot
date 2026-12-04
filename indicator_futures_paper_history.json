@@ -231,7 +231,15 @@
     "entry_price": 518.0,
     "stop": 524.9606658170587,
     "target": 504.0786683658826,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-04T00:15:00+00:00"
+    "status": "LOSS",
+    "opened_at_utc": "2026-12-04T00:15:00+00:00",
+    "result": "LOSS",
+    "exit_reason": "STOP_LOSS",
+    "exit_price": 524.9606658170587,
+    "exit_ts": 1796343300000,
+    "net_r": -1.1041854355689293,
+    "gross_pnl_usdt": -0.13437578797410665,
+    "net_pnl_usdt": -0.14837578797410667,
+    "closed_at_utc": "2026-12-04T00:15:00+00:00"
   }
 ]
