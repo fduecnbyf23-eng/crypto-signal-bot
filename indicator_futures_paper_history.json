@@ -206,8 +206,16 @@
     "entry_price": 52827.3,
     "stop": 53964.52769012173,
     "target": 50552.84461975656,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-04T00:00:00+00:00"
+    "status": "WIN",
+    "opened_at_utc": "2026-12-04T00:00:00+00:00",
+    "result": "WIN",
+    "exit_reason": "TAKE_PROFIT",
+    "exit_price": 50552.84461975656,
+    "exit_ts": 1796370300000,
+    "net_r": 1.9349662159632397,
+    "gross_pnl_usdt": 0.43054545287066454,
+    "net_pnl_usdt": 0.4165454528706645,
+    "closed_at_utc": "2026-12-04T07:45:00+00:00"
   },
   {
     "symbol": "BNB-USDT-SWAP",
