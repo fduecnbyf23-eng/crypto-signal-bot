@@ -1,10 +1,11 @@
 {
-  "current_day": "2026-12-03",
-  "daily_count": 4,
-  "last_reported_day": "2026-12-02",
+  "current_day": "2026-12-04",
+  "daily_count": 1,
+  "last_reported_day": "2026-12-03",
   "last_opened_signal_keys": [
     "BNB-USDT-SWAP:1796320800000:SELL",
     "BTC-USDT-SWAP:1796320800000:SELL",
+    "BTC-USDT-SWAP:1796341500000:SELL",
     "SOL-USDT-SWAP:1796321700000:SELL",
     "XRP-USDT-SWAP:1796139900000:BUY",
     "XRP-USDT-SWAP:1796267700000:SELL",
@@ -14,6 +15,7 @@
   "notified_signal_keys": [
     "BNB-USDT-SWAP:1796320800000:SELL",
     "BTC-USDT-SWAP:1796320800000:SELL",
+    "BTC-USDT-SWAP:1796341500000:SELL",
     "SOL-USDT-SWAP:1796321700000:SELL",
     "XRP-USDT-SWAP:1796318100000:SELL"
   ]
