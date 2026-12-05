@@ -470,8 +470,16 @@
     "entry_price": 415.92,
     "stop": 426.00228359825604,
     "target": 395.75543280348796,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-05T15:15:00+00:00"
+    "status": "LOSS",
+    "opened_at_utc": "2026-12-05T15:15:00+00:00",
+    "result": "LOSS",
+    "exit_reason": "STOP_LOSS",
+    "exit_price": 426.00228359825604,
+    "exit_ts": 1796490900000,
+    "net_r": -1.057753582739998,
+    "gross_pnl_usdt": -0.24240920365108737,
+    "net_pnl_usdt": -0.2564092036510874,
+    "closed_at_utc": "2026-12-05T17:15:00+00:00"
   },
   {
     "symbol": "XRP-USDT-SWAP",
@@ -495,7 +503,15 @@
     "entry_price": 0.7147,
     "stop": 0.731768203826677,
     "target": 0.680563592346646,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-05T15:15:00+00:00"
+    "status": "LOSS",
+    "opened_at_utc": "2026-12-05T15:15:00+00:00",
+    "result": "LOSS",
+    "exit_reason": "STOP_LOSS",
+    "exit_price": 0.731768203826677,
+    "exit_ts": 1796490900000,
+    "net_r": -1.058622454369574,
+    "gross_pnl_usdt": -0.23881634009622155,
+    "net_pnl_usdt": -0.25281634009622156,
+    "closed_at_utc": "2026-12-05T17:15:00+00:00"
   }
 ]
