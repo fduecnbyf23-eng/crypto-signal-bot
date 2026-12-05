@@ -373,5 +373,30 @@
     "gross_pnl_usdt": -0.1444367314808658,
     "net_pnl_usdt": -0.1584367314808658,
     "closed_at_utc": "2026-12-05T10:00:00+00:00"
+  },
+  {
+    "symbol": "ETH-USDT-SWAP",
+    "direction": "SELL",
+    "signal_bar_ts": 1796465700000,
+    "entry_ts": 1796466600000,
+    "risk_distance": 22.373382045478948,
+    "rsi": 42.6129278846155,
+    "adx": 24.154156826593013,
+    "atr": 14.915588030319299,
+    "macd": -4.242692912254142,
+    "macd_signal": -4.038558378431915,
+    "ema50_15m": 1422.9275879241584,
+    "ema200_1h": 1613.4848742366185,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "position_notional": 10.0,
+    "delay_sec": 36.527,
+    "signal_close": 1391.82,
+    "entry_price": 1391.83,
+    "stop": 1414.203382045479,
+    "target": 1347.083235909042,
+    "status": "PENDING",
+    "opened_at_utc": "2026-12-05T10:30:00+00:00"
   }
 ]
