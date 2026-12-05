@@ -315,5 +315,30 @@
     "gross_pnl_usdt": 0.29135911768143846,
     "net_pnl_usdt": 0.2773591176814385,
     "closed_at_utc": "2026-12-04T20:15:00+00:00"
+  },
+  {
+    "symbol": "SOL-USDT-SWAP",
+    "direction": "SELL",
+    "signal_bar_ts": 1796462100000,
+    "entry_ts": 1796463000000,
+    "risk_distance": 1.0108769018591783,
+    "rsi": 42.38823212049263,
+    "adx": 20.077797388103132,
+    "atr": 0.6739179345727856,
+    "macd": -0.056019326212478404,
+    "macd_signal": -0.04681937366608829,
+    "ema50_15m": 58.29327886879884,
+    "ema200_1h": 68.4321043551015,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "position_notional": 10.0,
+    "delay_sec": 42.72,
+    "signal_close": 56.87,
+    "entry_price": 56.87,
+    "stop": 57.880876901859175,
+    "target": 54.84824619628164,
+    "status": "PENDING",
+    "opened_at_utc": "2026-12-05T09:30:00+00:00"
   }
 ]
