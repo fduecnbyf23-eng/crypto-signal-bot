@@ -4,11 +4,11 @@
   "created_utc": "2026-11-29T14:41:45.481893+00:00",
   "starting_balance_usdt": 1000.0,
   "last_processed": {
-    "BTC-USDT": 1796547600000,
-    "ETH-USDT": 1796547600000,
-    "SOL-USDT": 1796547600000,
-    "BNB-USDT": 1796547600000,
-    "XRP-USDT": 1796547600000
+    "BTC-USDT": 1796576400000,
+    "ETH-USDT": 1796576400000,
+    "SOL-USDT": 1796576400000,
+    "BNB-USDT": 1796576400000,
+    "XRP-USDT": 1796576400000
   },
   "accounts": {
     "baseline": {
@@ -10141,6 +10141,58 @@
           "candle_ts": 1796547600000
         }
       }
+    },
+    {
+      "symbol": "BTC-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "BTC-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 46458.5,
+          "atr": 819.4928571428578,
+          "rsi": 73.50569693523155,
+          "candle_ts": 1796576400000
+        }
+      }
+    },
+    {
+      "symbol": "ETH-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 2788475
+    },
+    {
+      "symbol": "SOL-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 2788672
+    },
+    {
+      "symbol": "BNB-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "BNB-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 459.11,
+          "atr": 6.671428571428562,
+          "rsi": 72.30088495575231,
+          "candle_ts": 1796576400000
+        }
+      }
+    },
+    {
+      "symbol": "XRP-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 2790160
     }
   ]
 }
