@@ -118,5 +118,65 @@
     "exit_price": 1559.5942857142857,
     "gross_r": 2.0,
     "cost_r": 0.05178744601589026
+  },
+  {
+    "strategy": "ascending_wedge",
+    "patterns": [
+      "ascending_wedge"
+    ],
+    "pattern_timeframes": {
+      "ascending_wedge": [
+        "1H"
+      ]
+    },
+    "symbol": "BNB-USDT-SWAP",
+    "timeframe": "1H",
+    "source_timeframes": [
+      "1H"
+    ],
+    "direction": "SHORT",
+    "signal_ts": 1796594400000,
+    "entry_ts": 1796598000000,
+    "entry": 455.04,
+    "stop": 463.6042857142857,
+    "target": 437.91142857142864,
+    "target_r": 2.0,
+    "risk": 8.564285714285688,
+    "rsi": 55.98692950966391,
+    "ema200_4h": 587.0033274418093,
+    "status": "OPEN",
+    "realized_r": null,
+    "paper_only": true,
+    "sample": "short_v2_ema200_4h"
+  },
+  {
+    "strategy": "ascending_wedge",
+    "patterns": [
+      "ascending_wedge"
+    ],
+    "pattern_timeframes": {
+      "ascending_wedge": [
+        "1H"
+      ]
+    },
+    "symbol": "XRP-USDT-SWAP",
+    "timeframe": "1H",
+    "source_timeframes": [
+      "1H"
+    ],
+    "direction": "SHORT",
+    "signal_ts": 1796594400000,
+    "entry_ts": 1796598000000,
+    "entry": 0.7643,
+    "stop": 0.78839,
+    "target": 0.7161199999999999,
+    "target_r": 2.0,
+    "risk": 0.024090000000000056,
+    "rsi": 52.41251518438932,
+    "ema200_4h": 0.9991337611494107,
+    "status": "OPEN",
+    "realized_r": null,
+    "paper_only": true,
+    "sample": "short_v2_ema200_4h"
   }
 ]
