@@ -10,6 +10,7 @@ from datetime import datetime, timezone, timedelta
 from research.paper_entry_window import classify_entry_window
 
 SYMBOLS = ["BTC-USDT", "ETH-USDT", "SOL-USDT", "BNB-USDT", "XRP-USDT"]
+SWAP_IDS = {symbol: symbol + "-SWAP" for symbol in SYMBOLS}
 PRIORITY = {"BTC-USDT": 0, "ETH-USDT": 1, "BNB-USDT": 2, "SOL-USDT": 3, "XRP-USDT": 4}
 BAR = "5m"
 BAR_MS = 5 * 60 * 1000
@@ -17,14 +18,22 @@ EXPIRY_MS = 10 * 60 * 1000
 UT_KEY_VALUE = 2.5
 UT_ATR_PERIOD = 14
 EMA_PERIOD = 200
+HTF_EMA_PERIOD = 200
+HTF_BAR = "1H"
 RSI_PERIOD = 14
+RSI_LONG_MIN = 55.0
+RSI_SHORT_MAX = 45.0
+ATR_SMA_PERIOD = 50
+EMA_DEAD_ZONE = 0.0025
+MIN_CLOSED_CANDLES = 300
+FETCH_PAGE_SIZE = 200
 MAX_ACTIVE_TRADES = 1
 BODY_ATR_MAX = 1.2
 EMA_DISTANCE_LIMITS = {
     "BTC-USDT": 0.006, "ETH-USDT": 0.006, "BNB-USDT": 0.006,
     "SOL-USDT": 0.009, "XRP-USDT": 0.009,
 }
-LIMIT = "300"
+LIMIT = str(FETCH_PAGE_SIZE)
 
 STATE_PATH = "research/utbot_ema200_paper_state.json"
 HISTORY_PATH = "research/utbot_ema200_paper_history.json"
@@ -42,16 +51,44 @@ def api(url):
         return json.loads(response.read().decode("utf-8"))
 
 
-def fetch_candles(symbol):
-    query = urllib.parse.urlencode({"instId": symbol, "bar": BAR, "limit": LIMIT})
-    response = api("https://www.okx.com/api/v5/market/candles?" + query)
-    if response.get("code") != "0":
-        raise RuntimeError("OKX returned code " + str(response.get("code")))
-    rows = sorted(response.get("data", []), key=lambda row: int(row[0]))
-    return [{
+def fetch_candle_pages(inst_id, bar, required_closed=MIN_CLOSED_CANDLES):
+    """Fetch two 200-candle pages from the OKX perpetual swap market."""
+    base_url = "https://www.okx.com/api/v5/market/candles?"
+    params = {"instId": inst_id, "bar": bar, "limit": str(FETCH_PAGE_SIZE)}
+    first = api(base_url + urllib.parse.urlencode(params))
+    if first.get("code") != "0":
+        raise RuntimeError("OKX returned code " + str(first.get("code")))
+    rows = list(first.get("data", []))
+    if not rows:
+        raise RuntimeError("OKX returned no candles for " + inst_id)
+    oldest_ts = min(int(row[0]) for row in rows)
+    params["after"] = str(oldest_ts)
+    second = api(base_url + urllib.parse.urlencode(params))
+    if second.get("code") != "0":
+        raise RuntimeError("OKX pagination failed: " + str(second.get("code")))
+    rows.extend(second.get("data", []))
+    by_ts = {int(row[0]): row for row in rows}
+    ordered = [by_ts[key] for key in sorted(by_ts)]
+    candles = [{
         "ts": int(row[0]), "open": float(row[1]), "high": float(row[2]),
         "low": float(row[3]), "close": float(row[4]), "confirmed": row[8] == "1",
-    } for row in rows]
+    } for row in ordered]
+    closed = [item for item in candles if item["confirmed"]]
+    interval_ms = BAR_MS if bar == BAR else 60 * 60 * 1000
+    if len(closed) < required_closed:
+        raise RuntimeError(f"{inst_id} {bar}: only {len(closed)} closed candles; need {required_closed}")
+    for previous, current in zip(closed, closed[1:]):
+        if current["ts"] - previous["ts"] != interval_ms:
+            raise RuntimeError(f"{inst_id} {bar}: candle gap between {previous['ts']} and {current['ts']}")
+    return candles
+
+
+def fetch_candles(symbol):
+    return fetch_candle_pages(SWAP_IDS[symbol], BAR, MIN_CLOSED_CANDLES)
+
+
+def fetch_hourly_candles(symbol):
+    return fetch_candle_pages(SWAP_IDS[symbol], HTF_BAR, HTF_EMA_PERIOD + 50)
 
 
 def calculate_ema(values, period):
@@ -125,6 +162,8 @@ def calculate_ut_signals(candles, key_value=UT_KEY_VALUE, atr_period=UT_ATR_PERI
     atr_values = calculate_atr(candles, atr_period)
     stops = [None] * len(candles)
     signals = [None] * len(candles)
+    if stops:
+        stops[0] = 0.0
     for index, candle in enumerate(candles):
         atr_value = atr_values[index]
         if atr_value is None:
@@ -162,25 +201,39 @@ def trend_filter(signal, close, ema_value):
     return None
 
 
-def passes_entry_filters(symbol, direction, candle, atr_value, ema_now, ema_five_bars_ago, rsi_value):
-    if atr_value is None or atr_value <= 0 or rsi_value is None or ema_now <= 0:
+def higher_timeframe_trend(candles):
+    closed = [item for item in candles if item["confirmed"]]
+    if len(closed) < HTF_EMA_PERIOD:
+        return None
+    closes = [item["close"] for item in closed]
+    ema_value = calculate_ema(closes, HTF_EMA_PERIOD)[-1]
+    return "BUY" if closes[-1] > ema_value else "SELL" if closes[-1] < ema_value else None
+
+
+def calculate_sma(values, period):
+    result = [None] * len(values)
+    for index in range(period - 1, len(values)):
+        window = values[index - period + 1:index + 1]
+        if all(value is not None for value in window):
+            result[index] = sum(window) / period
+    return result
+
+
+def passes_entry_filters(symbol, direction, candle, atr_value, atr_sma, ema_now, rsi_value):
+    if atr_value is None or atr_value <= 0 or atr_sma is None or atr_sma <= 0:
+        return False
+    if atr_value < atr_sma or rsi_value is None or ema_now <= 0:
+        return False
+    if abs(candle["close"] - ema_now) / ema_now <= EMA_DEAD_ZONE:
         return False
     body_size = abs(candle["close"] - candle["open"])
     if body_size > BODY_ATR_MAX * atr_value:
         return False
-    max_distance = EMA_DISTANCE_LIMITS[symbol]
-    if abs(candle["close"] - ema_now) / ema_now > max_distance:
+    if direction == "BUY" and rsi_value <= RSI_LONG_MIN:
         return False
-    if direction == "BUY":
-        if ema_now <= ema_five_bars_ago or not (50.0 <= rsi_value <= 68.0):
-            return False
-    elif direction == "SELL":
-        if ema_now >= ema_five_bars_ago or not (32.0 <= rsi_value <= 50.0):
-            return False
-    else:
+    if direction == "SELL" and rsi_value >= RSI_SHORT_MAX:
         return False
-    return True
-
+    return direction in ("BUY", "SELL")
 
 def candidate_sort_key(candidate):
     return (candidate["body_atr"], candidate["priority_index"])
@@ -323,11 +376,18 @@ def resolve_expired_trades(history, candles_by_symbol, now_ms):
             print(trade["symbol"], "Telegram result notification failed:", error)
 
 
-def scan_symbol(symbol, candles, last_scanned, common_closed_ts, history, pending_entries):
+def scan_symbol(symbol, candles, hourly_candles, last_scanned, common_closed_ts, history, pending_entries):
     closed = [item for item in candles if item["confirmed"]]
-    if len(closed) < EMA_PERIOD + UT_ATR_PERIOD + 6:
+    if len(closed) < MIN_CLOSED_CANDLES:
         print(symbol, "not enough closed 5m candles")
         return None, (closed[-1]["ts"] if closed else last_scanned)
+    if any(b["ts"] - a["ts"] != BAR_MS for a, b in zip(closed, closed[1:])):
+        print(symbol, "5m candle series has a gap; skipping signal calculation")
+        return None, closed[-1]["ts"]
+    htf_direction = higher_timeframe_trend(hourly_candles or [])
+    if htf_direction is None:
+        print(symbol, "1H trend unavailable; skipping")
+        return None, closed[-1]["ts"]
 
     latest_ts = closed[-1]["ts"]
     if last_scanned is None:
@@ -356,7 +416,7 @@ def scan_symbol(symbol, candles, last_scanned, common_closed_ts, history, pendin
     atr_values = calculate_atr(closed, UT_ATR_PERIOD)
     rsi_values = calculate_rsi(closes, RSI_PERIOD)
     direction = trend_filter(raw_signal, closes[index], ema_values[index])
-    if direction is None or index < 5:
+    if direction is None or direction != htf_direction:
         return None, latest_ts
 
     key = signal_key(symbol, latest_ts, direction)
@@ -364,10 +424,11 @@ def scan_symbol(symbol, candles, last_scanned, common_closed_ts, history, pendin
         return None, latest_ts
 
     atr_value = atr_values[index]
+    atr_sma = calculate_sma(atr_values, ATR_SMA_PERIOD)[index]
     rsi_value = rsi_values[index]
     if not passes_entry_filters(
-        symbol, direction, closed[index], atr_value, ema_values[index],
-        ema_values[index - 5], rsi_value,
+        symbol, direction, closed[index], atr_value, atr_sma,
+        ema_values[index], rsi_value,
     ):
         return None, latest_ts
 
@@ -379,6 +440,8 @@ def scan_symbol(symbol, candles, last_scanned, common_closed_ts, history, pendin
         "ema200": ema_values[index],
         "signal_close": closed[index]["close"],
         "atr14": atr_value,
+        "atr_sma50": atr_sma,
+        "htf_trend": htf_direction,
         "rsi14": rsi_value,
         "body_size": body_size,
         "body_atr": body_size / atr_value,
@@ -518,11 +581,13 @@ def main():
     state.setdefault("pending_entries", [])
     history = load_json(HISTORY_PATH, [])
     candles_by_symbol = {}
+    hourly_by_symbol = {}
     for symbol in SYMBOLS:
         try:
             candles_by_symbol[symbol] = fetch_candles(symbol)
+            hourly_by_symbol[symbol] = fetch_hourly_candles(symbol)
         except Exception as error:
-            print(symbol, "fetch error:", error)
+            print(symbol, "market-data fetch/validation error:", error)
 
     now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     resolve_expired_trades(history, candles_by_symbol, now_ms)
@@ -546,7 +611,8 @@ def main():
         if not rows:
             continue
         candidate, latest_ts = scan_symbol(
-            symbol, rows, state["last_scanned_bar"].get(symbol),
+            symbol, rows, hourly_by_symbol.get(symbol),
+            state["last_scanned_bar"].get(symbol),
             common_closed_ts, history, state["pending_entries"],
         )
         if latest_ts is not None:

@@ -3,7 +3,8 @@ import unittest
 from research.utbot_ema200_paper import (
     calculate_ema, calculate_atr, calculate_rsi, trend_filter,
     passes_entry_filters, candidate_sort_key, classify_expiry, expiry_is_due,
-    MAX_ACTIVE_TRADES, UT_KEY_VALUE, UT_ATR_PERIOD,
+    calculate_sma, higher_timeframe_trend, MAX_ACTIVE_TRADES, UT_KEY_VALUE, UT_ATR_PERIOD,
+    EMA_DEAD_ZONE, RSI_LONG_MIN, RSI_SHORT_MAX,
 )
 
 
@@ -43,13 +44,26 @@ class UTBotPaperTests(unittest.TestCase):
         self.assertEqual(trend_filter("SELL", 99, 100), "SELL")
         self.assertIsNone(trend_filter("SELL", 101, 100))
 
-    def test_all_four_entry_filters_for_buy_and_sell(self):
+    def test_new_entry_filters_for_buy_and_sell(self):
         candle = {"open": 100.0, "close": 100.5}
-        self.assertTrue(passes_entry_filters("BTC-USDT", "BUY", candle, 1.0, 100.0, 99.0, 55.0))
-        self.assertTrue(passes_entry_filters("BTC-USDT", "SELL", candle, 1.0, 100.0, 101.0, 45.0))
-        self.assertFalse(passes_entry_filters("BTC-USDT", "BUY", candle, 0.1, 100.0, 99.0, 55.0))
-        self.assertFalse(passes_entry_filters("BTC-USDT", "BUY", candle, 1.0, 100.0, 99.0, 69.0))
-        self.assertFalse(passes_entry_filters("SOL-USDT", "BUY", candle, 1.0, 100.0, 100.0, 55.0))
+        self.assertTrue(passes_entry_filters("BTC-USDT", "BUY", candle, 1.0, 0.9, 100.0, 56.0))
+        self.assertTrue(passes_entry_filters("BTC-USDT", "SELL", candle, 1.0, 0.9, 100.0, 44.0))
+        self.assertFalse(passes_entry_filters("BTC-USDT", "BUY", candle, 0.8, 0.9, 100.0, 56.0))
+        self.assertFalse(passes_entry_filters("BTC-USDT", "BUY", candle, 1.0, 0.9, 100.0, 55.0))
+        self.assertFalse(passes_entry_filters("BTC-USDT", "SELL", candle, 1.0, 0.9, 100.0, 45.0))
+        near_ema = {"open": 100.0, "close": 100.1}
+        self.assertFalse(passes_entry_filters("BTC-USDT", "BUY", near_ema, 1.0, 0.9, 100.0, 60.0))
+
+    def test_sma_requires_full_window(self):
+        values = calculate_sma([None, 2.0, 4.0, 6.0], 2)
+        self.assertIsNone(values[1])
+        self.assertEqual(values[2], 3.0)
+        self.assertEqual(values[3], 5.0)
+
+    def test_higher_timeframe_uses_closed_hourly_candles(self):
+        candles = [{"close": 100.0 + i, "confirmed": True} for i in range(200)]
+        candles.append({"close": 100000.0, "confirmed": False})
+        self.assertEqual(higher_timeframe_trend(candles), "BUY")
 
     def test_candidate_sort_prefers_lowest_body_atr_then_priority(self):
         candidates = [
