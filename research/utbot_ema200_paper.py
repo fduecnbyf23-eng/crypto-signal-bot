@@ -199,6 +199,24 @@ def trend_filter(signal, close, ema_value):
     return None
 
 
+def higher_timeframe_trend(candles):
+    closed = [item for item in candles if item["confirmed"]]
+    if len(closed) < HTF_EMA_PERIOD:
+        return None
+    closes = [item["close"] for item in closed]
+    ema_value = calculate_ema(closes, HTF_EMA_PERIOD)[-1]
+    return "BUY" if closes[-1] > ema_value else "SELL" if closes[-1] < ema_value else None
+
+
+def calculate_sma(values, period):
+    result = [None] * len(values)
+    for index in range(period - 1, len(values)):
+        window = values[index - period + 1:index + 1]
+        if all(value is not None for value in window):
+            result[index] = sum(window) / period
+    return result
+
+
 def passes_entry_filters(symbol, direction, candle, atr_value, ema_now, ema_five_bars_ago, rsi_value):
     if atr_value is None or atr_value <= 0 or rsi_value is None or ema_now <= 0:
         return False
