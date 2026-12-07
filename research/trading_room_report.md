@@ -1,6 +1,6 @@
 # Crypto Trading Room AI — виртуальный отчёт
 
-Обновлено UTC: 2026-12-07T00:43:57.044087+00:00
+Обновлено UTC: 2026-12-07T09:03:54.747151+00:00
 
 **Режим:** только виртуальная торговля. Реальные ордера отключены.
 **Источники:** публичные рыночные данные OKX; новостные RSS; Alternative.me Fear & Greed.
@@ -12,24 +12,33 @@
 
 ### BTC-USDT — NO_TRADE
 - Направление: —
-- Причина: Сигнал устарел или время котировки некорректно
+- Причина: Условия тренда и импульса не совпали
+- **Разведчик:** {"symbol": "BTC-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 48575.9, "atr": 691.0785714285729, "rsi": 72.68830816529525, "candle_ts": 1796630400000}
 
 ### ETH-USDT — NO_TRADE
 - Направление: —
-- Причина: Сигнал устарел или время котировки некорректно
+- Причина: Условия тренда и импульса не совпали
+- **Разведчик:** {"symbol": "ETH-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 1504.38, "atr": 18.77785714285712, "rsi": 75.77447867501944, "candle_ts": 1796630400000}
 
 ### SOL-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "SOL-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 61.19, "atr": 1.0364285714285733, "rsi": 60.78914919852034, "candle_ts": 1796598000000}
+- **Разведчик:** {"symbol": "SOL-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 62.64, "atr": 0.8850000000000021, "rsi": 57.27272727272728, "candle_ts": 1796630400000}
 
-### BNB-USDT — NO_TRADE
-- Направление: —
-- Причина: Сигнал устарел или время котировки некорректно
+### BNB-USDT — REJECT
+- Направление: LONG
+- Причина: Негативный новостной фон против LONG; Экстремальный страх: 6/100
+- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "negative", "Настроение": "CAUTION", "Графики": "LONG", "Скептик": "BLOCK"}, "reason": "Негативный новостной фон против LONG; Экстремальный страх: 6/100"}
+- **Разведчик:** {"verdict": "FOUND", "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне", "score": 4}
+- **Новости:** {"mood": "negative", "score": -2, "headlines": [{"title": "U.K.'s third-largest lender, Lloyds Bank, joins the FCA’s crypto asset register", "published": "Mon, 07 Dec 2026 05:15:43 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Unpacking the way AI threats to cryptography were disclosed: State of Crypto", "published": "Sun, 06 Dec 2026 19:30:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Iran restricts bank withdrawals at 8 crypto exchanges as rial weakens against dollar", "published": "Sat, 05 Dec 2026 16:10:48 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "FinCEN delays U.S. transfer ba
+- **Настроение:** {"status": "CAUTION", "note": "Экстремальный страх: 6/100"}
+- **Графики:** {"direction": "LONG", "price": 468.46, "rsi": 63.530778164924456, "atr": 5.220000000000003}
+- **Скептик:** {"verdict": "BLOCK", "objections": ["Негативный новостной фон против LONG", "Экстремальный страх: 6/100"]}
 
 ### XRP-USDT — NO_TRADE
 - Направление: —
-- Причина: Сигнал устарел или время котировки некорректно
+- Причина: Условия тренда и импульса не совпали
+- **Разведчик:** {"symbol": "XRP-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 0.8084, "atr": 0.010757142857142863, "rsi": 73.30097087378645, "candle_ts": 1796630400000}
 
 ## Виртуальные счета
 
