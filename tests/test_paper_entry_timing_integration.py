@@ -113,7 +113,7 @@ class ChartPatternCandidateTimingTests(unittest.TestCase):
             ])
         # The mocked SHORT breakout must satisfy the production body and volume filters.
         raw[59] = [
-            str(59 * 3_600_000), "100", "101", "98", "98.2", "1.5",
+            str(59 * 3_600_000), "100", "101", "98", "98.19", "1.6",
             "0", "0", "1",
         ]
         entry_ts = 60 * 3_600_000
