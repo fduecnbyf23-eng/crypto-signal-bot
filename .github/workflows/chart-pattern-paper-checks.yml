@@ -5,6 +5,7 @@ on:
     branches:
       - chart-pattern-paper-integration
       - chart-pattern-paper-v2
+      - chart-pattern-breakout-filters
   workflow_dispatch:
 
 permissions:
