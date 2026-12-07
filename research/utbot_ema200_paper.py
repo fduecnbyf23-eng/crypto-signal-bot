@@ -579,11 +579,13 @@ def main():
     state.setdefault("pending_entries", [])
     history = load_json(HISTORY_PATH, [])
     candles_by_symbol = {}
+    hourly_by_symbol = {}
     for symbol in SYMBOLS:
         try:
             candles_by_symbol[symbol] = fetch_candles(symbol)
+            hourly_by_symbol[symbol] = fetch_hourly_candles(symbol)
         except Exception as error:
-            print(symbol, "fetch error:", error)
+            print(symbol, "market-data fetch/validation error:", error)
 
     now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     resolve_expired_trades(history, candles_by_symbol, now_ms)
@@ -607,7 +609,8 @@ def main():
         if not rows:
             continue
         candidate, latest_ts = scan_symbol(
-            symbol, rows, state["last_scanned_bar"].get(symbol),
+            symbol, rows, hourly_by_symbol.get(symbol),
+            state["last_scanned_bar"].get(symbol),
             common_closed_ts, history, state["pending_entries"],
         )
         if latest_ts is not None:
