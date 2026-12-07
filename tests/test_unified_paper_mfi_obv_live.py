@@ -76,5 +76,44 @@ class MfiObvLiveTests(unittest.TestCase):
         self.assertEqual(account["trades"], [])
 
 
+    def test_stale_cursor_fetches_historical_candles_with_warmup(self):
+        cursor = 1_000_000_000
+        calls = []
+        def latest_fetcher(*args, **kwargs):
+            raise AssertionError("latest-only fetch must not be used for a saved cursor")
+        def history_fetcher(instrument, timeframe, start_ms, end_ms, **kwargs):
+            calls.append((instrument, timeframe, start_ms, end_ms, kwargs))
+            return [{"ts": cursor}]
+        rows = live._fetch_candles_for_accounts(
+            "BTC-USDT", "15m", 900_000, [{"cursor": cursor}], cursor + 400_000_000,
+            candle_fetcher=latest_fetcher, history_fetcher=history_fetcher,
+        )
+        self.assertEqual(rows[0]["ts"], cursor)
+        self.assertEqual(calls[0][2], cursor - live.WARMUP_BARS * 900_000)
+        self.assertEqual(calls[0][4]["price_type"], "trade")
+
+    def test_stale_cursor_refuses_incomplete_historical_coverage(self):
+        cursor = 1_000_000_000
+        with self.assertRaisesRegex(RuntimeError, "do not cover persisted"):
+            live._fetch_candles_for_accounts(
+                "BTC-USDT", "15m", 900_000, [{"cursor": cursor}], cursor + 400_000_000,
+                candle_fetcher=lambda *a, **k: [],
+                history_fetcher=lambda *a, **k: [{"ts": cursor + 900_000}],
+            )
+
+    def test_accounts_without_cursor_use_latest_warmup(self):
+        calls = []
+        def latest_fetcher(instrument, timeframe, **kwargs):
+            calls.append((instrument, timeframe, kwargs))
+            return [{"ts": 1}]
+        rows = live._fetch_candles_for_accounts(
+            "BTC-USDT", "15m", 900_000, [{"cursor": None}], 2_000_000,
+            candle_fetcher=latest_fetcher, history_fetcher=lambda *a, **k: [],
+        )
+        self.assertEqual(rows, [{"ts": 1}])
+        self.assertEqual(calls[0][2]["limit"], live.WARMUP_BARS)
+
+
+
 if __name__ == "__main__":
     unittest.main()
