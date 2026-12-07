@@ -186,5 +186,35 @@
     "exit_price": 0.78839,
     "gross_r": -1.0,
     "cost_r": 0.0451176006641759
+  },
+  {
+    "strategy": "ascending_wedge",
+    "patterns": [
+      "ascending_wedge"
+    ],
+    "pattern_timeframes": {
+      "ascending_wedge": [
+        "1H"
+      ]
+    },
+    "symbol": "XRP-USDT-SWAP",
+    "timeframe": "1H",
+    "source_timeframes": [
+      "1H"
+    ],
+    "direction": "SHORT",
+    "signal_ts": 1796652000000,
+    "entry_ts": 1796655600000,
+    "entry": 0.7811,
+    "stop": 0.8180428571428572,
+    "target": 0.7072142857142857,
+    "target_r": 2.0,
+    "risk": 0.036942857142857166,
+    "rsi": 50.894104612051606,
+    "ema200_4h": 0.9917835797439752,
+    "status": "OPEN",
+    "realized_r": null,
+    "paper_only": true,
+    "sample": "short_v2_ema200_4h"
   }
 ]
