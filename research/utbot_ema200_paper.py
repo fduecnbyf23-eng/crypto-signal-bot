@@ -10,6 +10,7 @@ from datetime import datetime, timezone, timedelta
 from research.paper_entry_window import classify_entry_window
 
 SYMBOLS = ["BTC-USDT", "ETH-USDT", "SOL-USDT", "BNB-USDT", "XRP-USDT"]
+SWAP_IDS = {symbol: symbol + "-SWAP" for symbol in SYMBOLS}
 PRIORITY = {"BTC-USDT": 0, "ETH-USDT": 1, "BNB-USDT": 2, "SOL-USDT": 3, "XRP-USDT": 4}
 BAR = "5m"
 BAR_MS = 5 * 60 * 1000
@@ -17,14 +18,22 @@ EXPIRY_MS = 10 * 60 * 1000
 UT_KEY_VALUE = 2.5
 UT_ATR_PERIOD = 14
 EMA_PERIOD = 200
+HTF_EMA_PERIOD = 200
+HTF_BAR = "1H"
 RSI_PERIOD = 14
+RSI_LONG_MIN = 55.0
+RSI_SHORT_MAX = 45.0
+ATR_SMA_PERIOD = 50
+EMA_DEAD_ZONE = 0.0025
+MIN_CLOSED_CANDLES = 300
+FETCH_PAGE_SIZE = 200
 MAX_ACTIVE_TRADES = 1
 BODY_ATR_MAX = 1.2
 EMA_DISTANCE_LIMITS = {
     "BTC-USDT": 0.006, "ETH-USDT": 0.006, "BNB-USDT": 0.006,
     "SOL-USDT": 0.009, "XRP-USDT": 0.009,
 }
-LIMIT = "300"
+LIMIT = str(FETCH_PAGE_SIZE)
 
 STATE_PATH = "research/utbot_ema200_paper_state.json"
 HISTORY_PATH = "research/utbot_ema200_paper_history.json"
