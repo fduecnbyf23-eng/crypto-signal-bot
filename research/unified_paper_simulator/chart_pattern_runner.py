@@ -56,8 +56,22 @@ def run_chart_pattern_forward(*, state_path=None, now_ms=None, candle_fetcher:Ca
             key=(symbol,tf,cfg["basis"])
             if key not in signal_data:
                 signal_data[key]=candle_fetcher(symbol,tf,start,end,price_type=cfg["basis"])
-    trigger_end=(now_ms//60000)*60000; trigger_start=max(0,trigger_end-300*60000)
+    trigger_end=(now_ms//60000)*60000
     for symbol in SYMBOLS:
+        # Normally only the latest five hours are needed. If a PAPER position
+        # survived a failed/stopped cycle, replay every confirmed 1m candle
+        # since its persisted cursor so exits and funding are not skipped.
+        # This preserves state rather than resetting an old cursor.
+        active_cursors=[]
+        for account in state["accounts"].values():
+            book=account["symbols"][symbol]
+            if book["position"] is not None:
+                cursor=book["last_trigger_candle"]
+                if cursor is None:
+                    cursor=(int(book["position"]["entry_ts"])//60000)*60000
+                active_cursors.append(int(cursor))
+        trigger_start=(min(active_cursors) if active_cursors
+                       else max(0,trigger_end-300*60000))
         trade_rows=candle_fetcher(symbol,"1m",trigger_start,trigger_end,price_type="trade")
         mark_rows=candle_fetcher(symbol,"1m",trigger_start,trigger_end,price_type="mark")
         trigger_data[symbol]=(trade_rows,mark_rows)
