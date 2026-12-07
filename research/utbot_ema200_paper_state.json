@@ -1,14 +1,14 @@
 {
   "version": 1,
   "last_scanned_bar": {
-    "BTC-USDT": 1796601000000,
-    "ETH-USDT": 1796601000000,
-    "SOL-USDT": 1796601000000,
-    "BNB-USDT": 1796601000000,
-    "XRP-USDT": 1796601000000
+    "BTC-USDT": 1796601300000,
+    "ETH-USDT": 1796601300000,
+    "SOL-USDT": 1796601300000,
+    "BNB-USDT": 1796601300000,
+    "XRP-USDT": 1796601300000
   },
   "pending_entries": [],
-  "last_reported_day": "2026-12-05",
+  "last_reported_day": "2026-12-06",
   "pending_signal_notifications": [],
   "notified_signal_keys": [
     "BNB-USDT|1796340000000|SELL",
