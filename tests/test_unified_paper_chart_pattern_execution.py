@@ -51,6 +51,37 @@ class ChartPatternExecutionTests(unittest.TestCase):
         self.assertAlmostEqual(long["funding_usdt"], -.1)
         self.assertAlmostEqual(short["funding_usdt"], .1)
 
+    def test_missing_old_cursor_is_safe_only_when_account_is_flat(self):
+        bars = [{"ts": 60000, "open": 100, "high": 101, "low": 99, "close": 100}]
+        book = self.account["symbols"][self.symbol]
+        book["last_trigger_candle"] = 0
+        with patch(
+            "research.unified_paper_simulator.chart_pattern_execution.chart_pattern_signal_candidates",
+            return_value={self.cfg["id"]: []},
+        ):
+            process_chart_pattern_account(
+                self.account, self.cfg, self.symbol,
+                [{"ts": 0, "open": 100, "high": 101, "low": 99, "close": 100}],
+                bars, bars, [], {"price": 100.0, "ts": 120000},
+            )
+        self.assertEqual(book["last_trigger_candle"], 60000)
+
+    def test_missing_old_cursor_with_open_position_fails_closed(self):
+        book = self.account["symbols"][self.symbol]
+        book["last_trigger_candle"] = 0
+        book["position"] = {
+            "direction": "LONG", "entry_ts": 1, "entry_fill": 100.0,
+            "quantity": 0.1, "stop": 95.0, "target": 110.0,
+            "entry_fee": 0.005, "funding_usdt": 0.0, "last_funding_time": 1,
+        }
+        bars = [{"ts": 60000, "open": 100, "high": 101, "low": 99, "close": 100}]
+        with self.assertRaisesRegex(ValueError, "open position"):
+            process_chart_pattern_account(
+                self.account, self.cfg, self.symbol,
+                [{"ts": 0, "open": 100, "high": 101, "low": 99, "close": 100}],
+                bars, bars, [], {"price": 100.0, "ts": 120000},
+            )
+
     def test_metrics_include_floating_and_equity(self):
         book = self.account["symbols"][self.symbol]
         book["position"] = {
