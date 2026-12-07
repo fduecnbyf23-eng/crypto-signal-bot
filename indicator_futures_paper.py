@@ -21,15 +21,6 @@ INITIAL_BALANCE = 1000.0
 POSITION_NOTIONAL = 10.0
 MAX_OPEN_TRADES = 2
 MAX_SIGNALS_PER_DAY = 15
-# Six independent PAPER variants: three ADX thresholds x two momentum rules.
-STRATEGY_VARIANTS = [
-    {"id": "ADX20_CROSSOVER", "adx_min": 20.0, "macd_mode": "CROSSOVER"},
-    {"id": "ADX23_CROSSOVER", "adx_min": 23.0, "macd_mode": "CROSSOVER"},
-    {"id": "ADX25_CROSSOVER", "adx_min": 25.0, "macd_mode": "CROSSOVER"},
-    {"id": "ADX20_HIST_GROW", "adx_min": 20.0, "macd_mode": "HIST_GROW"},
-    {"id": "ADX23_HIST_GROW", "adx_min": 23.0, "macd_mode": "HIST_GROW"},
-    {"id": "ADX25_HIST_GROW", "adx_min": 25.0, "macd_mode": "HIST_GROW"},
-]
 RISK_ATR_MULTIPLIER = 1.5
 REWARD_RISK = 2.0
 MIN_RISK_FRACTION = 0.005
@@ -196,89 +187,76 @@ def _is_within_entry_window(entry_ts, now_ms):
     return entry_ts <= now_ms <= entry_ts + ENTRY_WINDOW_MS
 
 
-def _candidate(symbol, candles_15m, raw_15m, candles_1h, variant, now_ms=None):
-    """Build one independent candidate for one of the six PAPER configurations."""
+def _candidate(symbol, candles_15m, raw_15m, candles_1h, now_ms=None):
     if len(candles_15m) < 220 or len(candles_1h) < 220:
         return None
 
     closes = [c["close"] for c in candles_15m]
     highs = [c["high"] for c in candles_15m]
     lows = [c["low"] for c in candles_15m]
-    ema50_15m = _ema_series(closes, 50)
+    ema50 = _ema_series(closes, 50)
     rsi14 = _rsi_series(closes, 14)
     atr14 = _atr_series(highs, lows, closes, 14)
     adx14 = _adx_series(highs, lows, closes, 14)
     macd, macd_signal = _macd_series(closes, 12, 26, 9)
-    macd_hist = [
-        None if macd[i] is None or macd_signal[i] is None
-        else macd[i] - macd_signal[i]
-        for i in range(len(closes))
-    ]
 
     i = len(candles_15m) - 1
     p = i - 1
-    if any(series[i] is None for series in (ema50_15m, rsi14, atr14, adx14, macd_hist)):
+    if any(series[i] is None for series in (ema50, rsi14, atr14, adx14, macd, macd_signal)):
         return None
-    if any(series[p] is None for series in (adx14, macd, macd_signal, macd_hist)):
+    if any(series[p] is None for series in (macd, macd_signal)):
         return None
 
     closes_1h = [c["close"] for c in candles_1h]
-    ema50_1h = _ema_series(closes_1h, 50)
     ema200_1h = _ema_series(closes_1h, 200)
     h = len(candles_1h) - 1
-    if ema50_1h[h] is None or ema200_1h[h] is None:
+    if ema200_1h[h] is None:
         return None
 
     current = candles_15m[i]
-    adx_ok = adx14[i] > variant["adx_min"] and adx14[i] > adx14[p]
-    long_trend = closes_1h[h] > ema50_1h[h] > ema200_1h[h]
-    short_trend = closes_1h[h] < ema50_1h[h] < ema200_1h[h]
-
-    if variant["macd_mode"] == "CROSSOVER":
-        long_momentum = macd[p] <= macd_signal[p] and macd[i] > macd_signal[i]
-        short_momentum = macd[p] >= macd_signal[p] and macd[i] < macd_signal[i]
-    else:  # HIST_GROW: histogram expands in the direction of the trend.
-        long_momentum = macd_hist[i] > 0 and macd_hist[i] > macd_hist[p]
-        short_momentum = macd_hist[i] < 0 and macd_hist[i] < macd_hist[p]
-
     direction = None
-    if (long_momentum and long_trend and current["close"] > ema50_15m[i]
-            and 50.0 <= rsi14[i] <= 68.0 and adx_ok):
-        direction = "BUY"
-    elif (short_momentum and short_trend and current["close"] < ema50_15m[i]
-            and 32.0 <= rsi14[i] <= 50.0 and adx_ok):
-        direction = "SELL"
+    if macd[p] <= macd_signal[p] and macd[i] > macd_signal[i]:
+        if (current["close"] > ema50[i]
+                and closes_1h[h] > ema200_1h[h]
+                and 50.0 <= rsi14[i] <= 68.0
+                and adx14[i] > 20.0):
+            direction = "BUY"
+    elif macd[p] >= macd_signal[p] and macd[i] < macd_signal[i]:
+        if (current["close"] < ema50[i]
+                and closes_1h[h] < ema200_1h[h]
+                and 32.0 <= rsi14[i] <= 50.0
+                and adx14[i] > 20.0):
+            direction = "SELL"
 
     if direction is None:
         return None
 
-    risk_distance = RISK_ATR_MULTIPLIER * atr14[i]
+    risk_distance = 1.5 * atr14[i]
     entry_ts = current["ts"] + BAR_MS
     if now_ms is None:
         now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     window_status, delay_sec = classify_entry_window(entry_ts, now_ms)
 
     common = {
-        "strategy_variant": variant["id"],
-        "adx_threshold": variant["adx_min"],
-        "macd_mode": variant["macd_mode"],
         "symbol": symbol, "direction": direction,
         "signal_bar_ts": current["ts"], "entry_ts": entry_ts,
         "risk_distance": risk_distance, "rsi": rsi14[i],
-        "adx": adx14[i], "adx_previous": adx14[p], "atr": atr14[i],
+        "adx": adx14[i], "atr": atr14[i],
         "macd": macd[i], "macd_signal": macd_signal[i],
-        "macd_histogram": macd_hist[i],
-        "ema50_15m": ema50_15m[i], "ema50_1h": ema50_1h[h],
-        "ema200_1h": ema200_1h[h],
+        "ema50_15m": ema50[i], "ema200_1h": ema200_1h[h],
         "timeframe": TIMEFRAME, "higher_timeframe": HIGHER_TIMEFRAME,
         "paper_only": True, "position_notional": POSITION_NOTIONAL,
-        "delay_sec": delay_sec, "signal_close": current["close"],
+        "delay_sec": delay_sec,
     }
     if window_status == "WAITING":
         return {**common, "status": "WAITING"}
     if window_status == "MISSED":
-        return {**common, "status": "MISSED", "missed_reason": "ENTRY_WINDOW_EXPIRED"}
+        return {
+            **common, "status": "MISSED",
+            "missed_reason": "ENTRY_WINDOW_EXPIRED",
+        }
 
+    # The next candle must actually exist and still be the live candle.
     next_candle = next((c for c in raw_15m if c["ts"] == entry_ts), None)
     if next_candle is None or next_candle["confirm"] != "0":
         return None
@@ -294,10 +272,12 @@ def _candidate(symbol, candles_15m, raw_15m, candles_1h, variant, now_ms=None):
         target = entry - REWARD_RISK * risk_distance
 
     return {
-        **common, "entry_price": entry, "stop": stop, "target": target,
+        **common,
+        "entry_price": entry, "stop": stop, "target": target,
         "status": "PENDING",
         "opened_at_utc": datetime.fromtimestamp(entry_ts / 1000, timezone.utc).isoformat(),
     }
+
 
 def _load_json(path, default):
     if not os.path.exists(path):
@@ -418,28 +398,32 @@ def _daily_report(history, report_day):
         if datetime.fromtimestamp(t["signal_bar_ts"] / 1000, timezone.utc).date().isoformat()
         == report_day
     ]
-    lines = [f"📊 НОВАЯ INDICATOR FUTURES — PAPER ОТЧЁТ ЗА {report_day} UTC"]
-    for variant in STRATEGY_VARIANTS:
-        rows = [t for t in daily if t.get("strategy_variant") == variant["id"]]
-        wins = sum(1 for t in rows if t.get("result") == "WIN" or t.get("status") == "WIN")
-        losses = sum(1 for t in rows if t.get("result") == "LOSS" or t.get("status") in ("LOSS", "AMBIGUOUS"))
-        opened = sum(1 for t in rows if t.get("status") == "PENDING")
-        missed = sum(1 for t in rows if t.get("status") == "MISSED")
-        decided = wins + losses
-        wr = 100.0 * wins / decided if decided else 0.0
-        lines.append(
-            f"\n{variant['id']}: сигналов {len(rows)} | WIN {wins} | LOSS {losses} "
-            f"| OPEN {opened} | MISSED {missed} | WR {wr:.1f}%"
-        )
-    lines.append("\nВсе шесть конфигураций работают только в PAPER. Реальных и демо-ордеров нет.")
-    return "\n".join(lines)
+    wins = sum(1 for t in daily if t.get("result") == "WIN" or t.get("status") == "WIN")
+    # Ambiguous candles are conservatively recorded as a LOSS by this simulator.
+    losses = sum(1 for t in daily if t.get("result") == "LOSS" or t.get("status") == "LOSS")
+    draws = sum(1 for t in daily if t.get("result") == "DRAW" or t.get("status") == "DRAW")
+    opened = sum(1 for t in daily if t.get("status") == "PENDING")
+    missed = sum(1 for t in daily if t.get("status") == "MISSED")
+    decided = wins + losses + draws
+    win_rate = 100.0 * wins / decided if decided else 0.0
+    return (
+        f"📊 ОТЧЁТ — ИНДИКАТОРНАЯ СТРАТЕГИЯ ФЬЮЧЕРСОВ ЗА {report_day} UTC\n\n"
+        f"Всего сигналов: {len(daily)}\n"
+        f"✅ WIN: {wins}\n"
+        f"❌ LOSS: {losses}\n"
+        f"➖ DRAW: {draws}\n"
+        f"⏳ OPEN: {opened}\n"
+        f"🚫 MISSED (вход упущен): {missed}\n\n"
+        f"Успешность: {win_rate:.1f}%\n"
+        "Только бумажная торговля."
+    )
 
 
 def run(send_message):
-    """One 15-minute cycle for six independent PAPER variants; no exchange orders."""
+    """One 15-minute PAPER cycle. Not connected to the active bot yet."""
     state = _load_json(STATE_FILE, {
-        "current_day": "", "daily_count": 0, "daily_count_by_variant": {},
-        "last_reported_day": "", "last_opened_signal_keys": [],
+        "current_day": "", "daily_count": 0, "last_reported_day": "",
+        "last_opened_signal_keys": [],
     })
     history = _load_json(HISTORY_FILE, [])
     _settle_open_trades(history)
@@ -450,89 +434,73 @@ def run(send_message):
     if state.get("current_day") != today:
         state["current_day"] = today
         state["daily_count"] = 0
-        state["daily_count_by_variant"] = {}
 
     yesterday = (now.date() - timedelta(days=1)).isoformat()
     if state.get("last_reported_day") != yesterday:
         send_message(_daily_report(history, yesterday))
         state["last_reported_day"] = yesterday
 
-    open_by_variant = {}
-    open_symbols_by_variant = {}
-    for trade in history:
-        if trade.get("status") != "PENDING":
-            continue
-        variant_id = trade.get("strategy_variant", "LEGACY_V2")
-        open_by_variant[variant_id] = open_by_variant.get(variant_id, 0) + 1
-        open_symbols_by_variant.setdefault(variant_id, set()).add(trade["symbol"])
-
+    open_count = sum(1 for t in history if t.get("status") == "PENDING")
+    open_symbols = {
+        t["symbol"] for t in history if t.get("status") == "PENDING"
+    }
     candidates = []
     for symbol in SYMBOLS:
         try:
             candles_15m, raw_15m = _fetch_candles(symbol, TIMEFRAME)
             candles_1h, _ = _fetch_candles(symbol, HIGHER_TIMEFRAME)
             now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
-            for variant in STRATEGY_VARIANTS:
-                candidate = _candidate(
-                    symbol, candles_15m, raw_15m, candles_1h,
-                    variant=variant, now_ms=now_ms,
-                )
-                if candidate:
-                    candidates.append(candidate)
+            candidate = _candidate(symbol, candles_15m, raw_15m, candles_1h, now_ms=now_ms)
+            if candidate:
+                candidates.append(candidate)
         except Exception as error:
             print("Analysis failed", symbol, error)
 
-    candidates.sort(key=lambda t: (
-        t.get("strategy_variant", ""), SYMBOL_PRIORITY[t["symbol"]]
-    ))
+    candidates.sort(key=lambda t: SYMBOL_PRIORITY[t["symbol"]])
     seen_keys = set(state.get("last_opened_signal_keys", []))
-    daily_counts = state.setdefault("daily_count_by_variant", {})
     for trade in candidates:
-        variant_id = trade["strategy_variant"]
-        key = f'{variant_id}:{trade["symbol"]}:{trade["signal_bar_ts"]}:{trade["direction"]}'
-        if key in seen_keys or trade.get("status") == "WAITING":
+        key = f'{trade["symbol"]}:{trade["signal_bar_ts"]}:{trade["direction"]}'
+        if key in seen_keys:
             continue
-
+        if trade.get("status") == "WAITING":
+            continue
         if trade.get("status") == "MISSED":
             history.append({
-                **trade, "paper_only": True, "status": "MISSED",
+                "symbol": trade["symbol"],
+                "direction": trade["direction"],
+                "signal_bar_ts": trade["signal_bar_ts"],
+                "entry_ts": trade["entry_ts"],
+                "status": "MISSED",
+                "delay_sec": trade["delay_sec"],
+                "missed_reason": trade["missed_reason"],
+                "paper_only": True,
+                "timeframe": TIMEFRAME,
             })
             seen_keys.add(key)
             continue
-
         if trade.get("status") != "PENDING":
             continue
-        opened = open_by_variant.get(variant_id, 0)
-        open_symbols = open_symbols_by_variant.setdefault(variant_id, set())
-        if opened >= MAX_OPEN_TRADES or daily_counts.get(variant_id, 0) >= MAX_SIGNALS_PER_DAY:
-            continue
+        if open_count >= MAX_OPEN_TRADES or state["daily_count"] >= MAX_SIGNALS_PER_DAY:
+            break
         if trade["symbol"] in open_symbols:
             continue
-
         history.append(trade)
         seen_keys.add(key)
         open_symbols.add(trade["symbol"])
-        open_by_variant[variant_id] = opened + 1
-        daily_counts[variant_id] = daily_counts.get(variant_id, 0) + 1
+        open_count += 1
+        state["daily_count"] += 1
         message = (
-            f"🧪 INDICATOR FUTURES — {variant_id}: {trade['symbol']}\n"
+            f"🧪 INDICATOR FUTURES V2.0 PAPER: {trade['symbol']}\n"
             f"Направление: {trade['direction']}\n"
             f"Вход (open следующей 15m свечи): {trade['entry_price']:.8f}\n"
             f"SL: {trade['stop']:.8f} | TP: {trade['target']:.8f}\n"
-            f"RSI: {trade['rsi']:.2f} | ADX: {trade['adx']:.2f} "
-            f"(предыдущий {trade['adx_previous']:.2f})\n"
-            f"EMA 1H: EMA50 {trade['ema50_1h']:.8f} / EMA200 {trade['ema200_1h']:.8f}\n"
-            f"MACD: {trade['macd_mode']} | ADX порог: {trade['adx_threshold']:.0f}\n"
+            f"RSI: {trade['rsi']:.2f} | ADX: {trade['adx']:.2f}\n"
             f"Позиция: {POSITION_NOTIONAL:.2f} USDT (виртуально)\n"
-            "Только PAPER — реальные и демо-ордера не отправляются."
+            f"Только PAPER — реальных ордеров нет."
         )
         send_message(message)
 
-    state["last_opened_signal_keys"] = sorted(seen_keys)[-10000:]
-    state["daily_count_by_variant"] = daily_counts
+    state["last_opened_signal_keys"] = sorted(seen_keys)[-5000:]
     _save_json(STATE_FILE, state)
     _save_json(HISTORY_FILE, history)
-    print("Indicator Futures six-variant PAPER balances:")
-    for variant in STRATEGY_VARIANTS:
-        rows = [t for t in history if t.get("strategy_variant") == variant["id"]]
-        print(variant["id"], _balance(rows))
+    print("Indicator Futures V2.0 PAPER balance:", _balance(history))
