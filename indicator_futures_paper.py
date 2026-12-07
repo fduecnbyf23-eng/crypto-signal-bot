@@ -20,7 +20,7 @@ CANDLE_LIMIT = 300
 INITIAL_BALANCE = 1000.0
 POSITION_NOTIONAL = 10.0
 MAX_OPEN_TRADES = 2
-MAX_SIGNALS_PER_DAY = 15
+MAX_SIGNALS_PER_DAY = None  # Daily signal cap disabled by user request.
 # Six independent PAPER variants: three ADX thresholds x two momentum rules.
 STRATEGY_VARIANTS = [
     {"id": "ADX20_CROSSOVER", "adx_min": 20.0, "macd_mode": "CROSSOVER"},
@@ -517,7 +517,9 @@ def run(send_message):
 
         opened = open_by_variant.get(variant_id, 0)
         open_symbols = open_symbols_by_variant.setdefault(variant_id, set())
-        if opened >= MAX_OPEN_TRADES or daily_counts.get(variant_id, 0) >= MAX_SIGNALS_PER_DAY:
+        if opened >= MAX_OPEN_TRADES:
+            continue
+        if MAX_SIGNALS_PER_DAY is not None and daily_counts.get(variant_id, 0) >= MAX_SIGNALS_PER_DAY:
             continue
         if trade["symbol"] in open_symbols:
             continue
