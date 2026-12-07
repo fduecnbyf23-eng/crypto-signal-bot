@@ -217,25 +217,21 @@ def calculate_sma(values, period):
     return result
 
 
-def passes_entry_filters(symbol, direction, candle, atr_value, ema_now, ema_five_bars_ago, rsi_value):
-    if atr_value is None or atr_value <= 0 or rsi_value is None or ema_now <= 0:
+def passes_entry_filters(symbol, direction, candle, atr_value, atr_sma, ema_now, rsi_value):
+    if atr_value is None or atr_value <= 0 or atr_sma is None or atr_sma <= 0:
+        return False
+    if atr_value < atr_sma or rsi_value is None or ema_now <= 0:
+        return False
+    if abs(candle["close"] - ema_now) / ema_now <= EMA_DEAD_ZONE:
         return False
     body_size = abs(candle["close"] - candle["open"])
     if body_size > BODY_ATR_MAX * atr_value:
         return False
-    max_distance = EMA_DISTANCE_LIMITS[symbol]
-    if abs(candle["close"] - ema_now) / ema_now > max_distance:
+    if direction == "BUY" and rsi_value <= RSI_LONG_MIN:
         return False
-    if direction == "BUY":
-        if ema_now <= ema_five_bars_ago or not (50.0 <= rsi_value <= 68.0):
-            return False
-    elif direction == "SELL":
-        if ema_now >= ema_five_bars_ago or not (32.0 <= rsi_value <= 50.0):
-            return False
-    else:
+    if direction == "SELL" and rsi_value >= RSI_SHORT_MAX:
         return False
-    return True
-
+    return direction in ("BUY", "SELL")
 
 def candidate_sort_key(candidate):
     return (candidate["body_atr"], candidate["priority_index"])
