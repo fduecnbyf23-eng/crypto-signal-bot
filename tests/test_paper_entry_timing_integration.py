@@ -108,12 +108,13 @@ class ChartPatternCandidateTimingTests(unittest.TestCase):
         raw = []
         for i in range(60):
             raw.append([
-                str(i * 3_600_000), "100", "101", "99", "100", "1",
-                "0", "0", "1",
+                str(i * 3_600_000), str(100.0 + i * 0.1),
+                str(101.5 + i * 0.1), str(99.5 + i * 0.1),
+                str(100.1 + i * 0.1), "1", "0", "0", "1",
             ])
         # The mocked SHORT breakout must satisfy the production body and volume filters.
         raw[59] = [
-            str(59 * 3_600_000), "100", "101", "98", "98.19", "1.6",
+            str(59 * 3_600_000), "106.0", "106.5", "104.9", "105.0", "1.6",
             "0", "0", "1",
         ]
         entry_ts = 60 * 3_600_000
