@@ -374,11 +374,18 @@ def resolve_expired_trades(history, candles_by_symbol, now_ms):
             print(trade["symbol"], "Telegram result notification failed:", error)
 
 
-def scan_symbol(symbol, candles, last_scanned, common_closed_ts, history, pending_entries):
+def scan_symbol(symbol, candles, hourly_candles, last_scanned, common_closed_ts, history, pending_entries):
     closed = [item for item in candles if item["confirmed"]]
-    if len(closed) < EMA_PERIOD + UT_ATR_PERIOD + 6:
+    if len(closed) < MIN_CLOSED_CANDLES:
         print(symbol, "not enough closed 5m candles")
         return None, (closed[-1]["ts"] if closed else last_scanned)
+    if any(b["ts"] - a["ts"] != BAR_MS for a, b in zip(closed, closed[1:])):
+        print(symbol, "5m candle series has a gap; skipping signal calculation")
+        return None, closed[-1]["ts"]
+    htf_direction = higher_timeframe_trend(hourly_candles or [])
+    if htf_direction is None:
+        print(symbol, "1H trend unavailable; skipping")
+        return None, closed[-1]["ts"]
 
     latest_ts = closed[-1]["ts"]
     if last_scanned is None:
@@ -407,7 +414,7 @@ def scan_symbol(symbol, candles, last_scanned, common_closed_ts, history, pendin
     atr_values = calculate_atr(closed, UT_ATR_PERIOD)
     rsi_values = calculate_rsi(closes, RSI_PERIOD)
     direction = trend_filter(raw_signal, closes[index], ema_values[index])
-    if direction is None or index < 5:
+    if direction is None or direction != htf_direction:
         return None, latest_ts
 
     key = signal_key(symbol, latest_ts, direction)
@@ -415,10 +422,11 @@ def scan_symbol(symbol, candles, last_scanned, common_closed_ts, history, pendin
         return None, latest_ts
 
     atr_value = atr_values[index]
+    atr_sma = calculate_sma(atr_values, ATR_SMA_PERIOD)[index]
     rsi_value = rsi_values[index]
     if not passes_entry_filters(
-        symbol, direction, closed[index], atr_value, ema_values[index],
-        ema_values[index - 5], rsi_value,
+        symbol, direction, closed[index], atr_value, atr_sma,
+        ema_values[index], rsi_value,
     ):
         return None, latest_ts
 
@@ -430,6 +438,8 @@ def scan_symbol(symbol, candles, last_scanned, common_closed_ts, history, pendin
         "ema200": ema_values[index],
         "signal_close": closed[index]["close"],
         "atr14": atr_value,
+        "atr_sma50": atr_sma,
+        "htf_trend": htf_direction,
         "rsi14": rsi_value,
         "body_size": body_size,
         "body_atr": body_size / atr_value,
