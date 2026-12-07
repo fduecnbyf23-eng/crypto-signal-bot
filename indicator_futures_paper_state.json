@@ -46,5 +46,6 @@
     "SOL-USDT-SWAP:1796660100000:SELL",
     "XRP-USDT-SWAP:1796318100000:SELL",
     "XRP-USDT-SWAP:1796482800000:SELL"
-  ]
+  ],
+  "daily_count_by_variant": {}
 }
