@@ -51,16 +51,44 @@ def api(url):
         return json.loads(response.read().decode("utf-8"))
 
 
-def fetch_candles(symbol):
-    query = urllib.parse.urlencode({"instId": symbol, "bar": BAR, "limit": LIMIT})
-    response = api("https://www.okx.com/api/v5/market/candles?" + query)
-    if response.get("code") != "0":
-        raise RuntimeError("OKX returned code " + str(response.get("code")))
-    rows = sorted(response.get("data", []), key=lambda row: int(row[0]))
-    return [{
+def fetch_candle_pages(inst_id, bar, required_closed=MIN_CLOSED_CANDLES):
+    """Fetch two 200-candle pages from the OKX perpetual swap market."""
+    base_url = "https://www.okx.com/api/v5/market/candles?"
+    params = {"instId": inst_id, "bar": bar, "limit": str(FETCH_PAGE_SIZE)}
+    first = api(base_url + urllib.parse.urlencode(params))
+    if first.get("code") != "0":
+        raise RuntimeError("OKX returned code " + str(first.get("code")))
+    rows = list(first.get("data", []))
+    if not rows:
+        raise RuntimeError("OKX returned no candles for " + inst_id)
+    oldest_ts = min(int(row[0]) for row in rows)
+    params["after"] = str(oldest_ts)
+    second = api(base_url + urllib.parse.urlencode(params))
+    if second.get("code") != "0":
+        raise RuntimeError("OKX pagination failed: " + str(second.get("code")))
+    rows.extend(second.get("data", []))
+    by_ts = {int(row[0]): row for row in rows}
+    ordered = [by_ts[key] for key in sorted(by_ts)]
+    candles = [{
         "ts": int(row[0]), "open": float(row[1]), "high": float(row[2]),
         "low": float(row[3]), "close": float(row[4]), "confirmed": row[8] == "1",
-    } for row in rows]
+    } for row in ordered]
+    closed = [item for item in candles if item["confirmed"]]
+    interval_ms = BAR_MS if bar == BAR else 60 * 60 * 1000
+    if len(closed) < required_closed:
+        raise RuntimeError(f"{inst_id} {bar}: only {len(closed)} closed candles; need {required_closed}")
+    for previous, current in zip(closed, closed[1:]):
+        if current["ts"] - previous["ts"] != interval_ms:
+            raise RuntimeError(f"{inst_id} {bar}: candle gap between {previous['ts']} and {current['ts']}")
+    return candles
+
+
+def fetch_candles(symbol):
+    return fetch_candle_pages(SWAP_IDS[symbol], BAR, MIN_CLOSED_CANDLES)
+
+
+def fetch_hourly_candles(symbol):
+    return fetch_candle_pages(SWAP_IDS[symbol], HTF_BAR, HTF_EMA_PERIOD + 50)
 
 
 def calculate_ema(values, period):
