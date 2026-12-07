@@ -162,6 +162,8 @@ def calculate_ut_signals(candles, key_value=UT_KEY_VALUE, atr_period=UT_ATR_PERI
     atr_values = calculate_atr(candles, atr_period)
     stops = [None] * len(candles)
     signals = [None] * len(candles)
+    if stops:
+        stops[0] = 0.0
     for index, candle in enumerate(candles):
         atr_value = atr_values[index]
         if atr_value is None:
