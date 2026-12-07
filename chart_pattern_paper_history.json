@@ -144,10 +144,14 @@
     "risk": 8.564285714285688,
     "rsi": 55.98692950966391,
     "ema200_4h": 587.0033274418093,
-    "status": "OPEN",
-    "realized_r": null,
+    "status": "LOSS",
+    "realized_r": -1.0750851876563805,
     "paper_only": true,
-    "sample": "short_v2_ema200_4h"
+    "sample": "short_v2_ema200_4h",
+    "exit_ts": 1796608800000,
+    "exit_price": 463.6042857142857,
+    "gross_r": -1.0,
+    "cost_r": 0.07508518765638054
   },
   {
     "strategy": "ascending_wedge",
