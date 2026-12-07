@@ -145,8 +145,14 @@ def process_chart_pattern_account(
     else:
         found = [i for i, b in enumerate(trigger_candles) if int(b["ts"]) == int(last_trigger)]
         if not found:
-            raise ValueError("Last processed 1m trigger candle missing; refusing state reset")
-        trigger_start = found[-1] + 1
+            if book["position"] is not None:
+                raise ValueError("Last processed 1m trigger candle missing for open position; refusing state reset")
+            # With no open position there are no missed exits to reconstruct.
+            # Resume from the oldest available candle without replaying or
+            # altering the account's trade history.
+            trigger_start = 0
+        else:
+            trigger_start = found[-1] + 1
 
     position = book["position"]
     for i in range(trigger_start, len(trigger_candles)):
