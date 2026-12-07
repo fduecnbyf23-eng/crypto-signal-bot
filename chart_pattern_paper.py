@@ -24,6 +24,10 @@ SELECTED = {
     "rounding_top": "Круглая вершина",
     "double_top": "Двойная вершина",
     "triple_top": "Тройная вершина",
+    "double_bottom": "Двойное дно",
+    "inverse_head_and_shoulders": "Перевёрнутая голова и плечи",
+    "descending_wedge": "Нисходящий клин",
+    "bullish_broadening": "Бычья расширяющаяся формация",
 }
 
 MAX_OPEN_TRADES = 2
@@ -34,7 +38,10 @@ MIN_RSI = 35.0
 MIN_STOP_PCT = 0.007
 EMA_PERIOD = 200
 RSI_PERIOD = 14
-SAMPLE_VERSION = "short_v2_ema200_4h"
+VOLUME_PERIOD = 20
+VOLUME_MULTIPLIER = 1.5
+MIN_BODY_RATIO = 0.60
+SAMPLE_VERSION = "breakout_v3_ema200_volume_body"
 LEGACY_SAMPLE = "legacy_pre_v2"
 
 STATE_FILE = "chart_pattern_paper_state.json"
@@ -92,6 +99,37 @@ def ema(values, period):
     for price in values[period:]:
         value = alpha * price + (1.0 - alpha) * value
     return value
+
+
+def breakout_candle_quality(bar, direction):
+    """Require a decisive candle body aligned with the breakout direction."""
+    candle_range = bar.high - bar.low
+    if candle_range <= 0:
+        return False
+    body_ratio = abs(bar.close - bar.open) / candle_range
+    if body_ratio < MIN_BODY_RATIO:
+        return False
+    return bar.close > bar.open if direction == "LONG" else bar.close < bar.open
+
+
+def volume_breakout_ok(bars, signal_index):
+    """Compare breakout volume with the prior 20 closed candles only."""
+    if signal_index < VOLUME_PERIOD:
+        return False
+    previous_volumes = [bar.volume for bar in bars[signal_index - VOLUME_PERIOD:signal_index]]
+    average_volume = sum(previous_volumes) / VOLUME_PERIOD
+    if average_volume <= 0:
+        return False
+    return bars[signal_index].volume >= average_volume * VOLUME_MULTIPLIER
+
+
+def trend_allowed(direction, last_4h_close, ema_value):
+    """Use only the last confirmed 4H close; keep LONG/SHORT filters symmetric."""
+    if ema_value is None:
+        return False
+    if direction == "LONG":
+        return last_4h_close > ema_value
+    return last_4h_close < ema_value
 
 
 def rsi(values, period=RSI_PERIOD):
@@ -157,7 +195,7 @@ def structure_key(symbol, tf, sig):
 
 
 def collect_candidates(symbol, tf, raw, closed_4h, state, now_ms=None):
-    """Return eligible SHORT candidates using confirmed candles only."""
+    """Return eligible LONG/SHORT candidates using confirmed candles only."""
     closed_rows = [row for row in raw if row[8] == "1"]
     forming_rows = [row for row in raw if row[8] != "1"]
     if not forming_rows or len(closed_rows) < 60 or len(closed_4h) < EMA_PERIOD:
@@ -168,8 +206,8 @@ def collect_candidates(symbol, tf, raw, closed_4h, state, now_ms=None):
     bars_for_detector = closed + [entry_bar]
     ema_value = ema([bar.close for bar in closed_4h], EMA_PERIOD)
     last_4h_close = closed_4h[-1].close
-    # Trend filter is read from the latest fully closed 4H candle.
-    if ema_value is None or not last_4h_close < ema_value:
+    # EMA200 context comes only from confirmed 4H candles (confirm == "1").
+    if ema_value is None:
         return []
 
     seen = set(state["seen_structures_v2"])
@@ -179,9 +217,17 @@ def collect_candidates(symbol, tf, raw, closed_4h, state, now_ms=None):
         breakout_atr=BREAKOUT_ATR,
         sl_buffer_atr=STOP_ATR,
     ):
-        if sig.pattern not in SELECTED or sig.direction != "SHORT":
+        if sig.pattern not in SELECTED or sig.direction not in ("LONG", "SHORT"):
             continue
         if sig.entry_index != len(bars_for_detector) - 1:
+            continue
+
+        signal_bar = closed[sig.signal_index]
+        if not trend_allowed(sig.direction, last_4h_close, ema_value):
+            continue
+        if not breakout_candle_quality(signal_bar, sig.direction):
+            continue
+        if not volume_breakout_ok(closed, sig.signal_index):
             continue
 
         signal_rsi = rsi([bar.close for bar in closed[:sig.signal_index + 1]])
@@ -193,7 +239,10 @@ def collect_candidates(symbol, tf, raw, closed_4h, state, now_ms=None):
             continue
         breakout_buffer = BREAKOUT_ATR * breakout_atr
         previous_close = closed[sig.signal_index - 1].close
-        if previous_close < sig.boundary - breakout_buffer:
+        if sig.direction == "SHORT":
+            if previous_close < sig.boundary - breakout_buffer:
+                continue
+        elif previous_close > sig.boundary + breakout_buffer:
             continue
 
         key = structure_key(symbol, tf, sig)
@@ -209,11 +258,11 @@ def collect_candidates(symbol, tf, raw, closed_4h, state, now_ms=None):
         risk = abs(stop - entry)
         if entry <= 0 or risk <= 0 or risk / entry < MIN_STOP_PCT:
             continue
-        target = entry - 2.0 * risk
+        target = entry + 2.0 * risk if sig.direction == "LONG" else entry - 2.0 * risk
         candidates.append({
             "symbol": symbol,
             "timeframe": tf,
-            "direction": "SHORT",
+            "direction": sig.direction,
             "entry_ts": entry_bar.ts,
             "signal_ts": closed[sig.signal_index].ts,
             "entry": entry,
@@ -224,6 +273,9 @@ def collect_candidates(symbol, tf, raw, closed_4h, state, now_ms=None):
             "rsi": signal_rsi,
             "ema200_4h": ema_value,
             "last_4h_close": last_4h_close,
+            "breakout_volume": signal_bar.volume,
+            "volume_sma20_previous": sum(bar.volume for bar in closed[sig.signal_index - VOLUME_PERIOD:sig.signal_index]) / VOLUME_PERIOD,
+            "breakout_body_ratio": abs(signal_bar.close - signal_bar.open) / (signal_bar.high - signal_bar.low),
             "pattern": sig.pattern,
             "key": key,
             "pivot_indices": list(sig.pivot_indices),
@@ -392,7 +444,7 @@ def run(send_message):
             f"Модели: {pattern_labels}\n"
             f"Пара: {symbol}\nТаймфрейм сделки: {candidate['timeframe']}\n"
             f"Совпавшие таймфреймы: {', '.join(candidate['source_timeframes'])}\n"
-            "Направление: SHORT\n"
+            f"Направление: {candidate['direction']}\n"
             f"Вход (open следующей свечи): {candidate['entry']:.8g}\n"
             f"Stop-Loss: {candidate['stop']:.8g}\n"
             f"Take-Profit: {candidate['target']:.8g} (2R)\n"
@@ -400,6 +452,8 @@ def run(send_message):
             f"EMA200 4H: {candidate['ema200_4h']:.8g}\n"
             f"Статус входа: {candidate.get('entry_window_status')}\n"
             f"Буфер пробоя: {BREAKOUT_ATR:.2f} ATR | буфер SL: {STOP_ATR:.2f} ATR\n"
+            f"Объём: {candidate['breakout_volume']:.8g} (SMA20 предыдущих свечей: {candidate['volume_sma20_previous']:.8g})\n"
+            f"Тело пробоя: {candidate['breakout_body_ratio']:.1%}\n"
             "Только сигнал и виртуальная статистика; реальные ордера не открываются"
         )
         if not set(source_keys).issubset(notified):
@@ -424,7 +478,7 @@ def run(send_message):
                 "symbol": symbol,
                 "timeframe": candidate["timeframe"],
                 "source_timeframes": candidate["source_timeframes"],
-                "direction": "SHORT",
+                "direction": candidate["direction"],
                 "signal_ts": candidate["signal_ts"],
                 "entry_ts": candidate["entry_ts"],
                 "status": "MISSED",
@@ -457,7 +511,7 @@ def run(send_message):
             "symbol": symbol,
             "timeframe": candidate["timeframe"],
             "source_timeframes": candidate["source_timeframes"],
-            "direction": "SHORT",
+            "direction": candidate["direction"],
             "signal_ts": candidate["signal_ts"],
             "entry_ts": candidate["entry_ts"],
             "entry": candidate["entry"],

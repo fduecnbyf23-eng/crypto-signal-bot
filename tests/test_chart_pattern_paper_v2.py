@@ -1,8 +1,13 @@
 import unittest
 
+from research.chart_pattern_detectors import Candle
+
 from chart_pattern_paper import (
     SAMPLE_VERSION,
     active_symbols,
+    breakout_candle_quality,
+    trend_allowed,
+    volume_breakout_ok,
     ema,
     max_drawdown_r,
     merge_symbol_candidates,
@@ -22,6 +27,35 @@ class IndicatorTests(unittest.TestCase):
 
     def test_rsi_is_100_for_only_gains(self):
         self.assertEqual(rsi(list(range(16))), 100.0)
+
+
+class BreakoutFilterTests(unittest.TestCase):
+    def candle(self, open_price, high, low, close, volume=100.0, ts=0):
+        return Candle(ts, open_price, high, low, close, volume)
+
+    def test_volume_average_excludes_breakout_candle(self):
+        bars = [self.candle(10, 11, 9, 10, 100, i) for i in range(20)]
+        bars.append(self.candle(10, 12, 9, 11.8, 151, 20))
+        self.assertTrue(volume_breakout_ok(bars, 20))
+
+    def test_volume_filter_requires_twenty_previous_bars(self):
+        bars = [self.candle(10, 11, 9, 10, 100, i) for i in range(20)]
+        self.assertFalse(volume_breakout_ok(bars, 19))
+
+    def test_breakout_body_must_be_large_and_directional(self):
+        bullish = self.candle(10, 12, 9, 11.9)
+        bearish = self.candle(11.9, 12, 9, 10)
+        weak = self.candle(10, 12, 9, 10.5)
+        self.assertTrue(breakout_candle_quality(bullish, "LONG"))
+        self.assertFalse(breakout_candle_quality(bullish, "SHORT"))
+        self.assertTrue(breakout_candle_quality(bearish, "SHORT"))
+        self.assertFalse(breakout_candle_quality(weak, "LONG"))
+
+    def test_4h_ema_filter_is_symmetric(self):
+        self.assertTrue(trend_allowed("LONG", 101, 100))
+        self.assertFalse(trend_allowed("LONG", 99, 100))
+        self.assertTrue(trend_allowed("SHORT", 99, 100))
+        self.assertFalse(trend_allowed("SHORT", 101, 100))
 
 
 class CandidateRankingTests(unittest.TestCase):
