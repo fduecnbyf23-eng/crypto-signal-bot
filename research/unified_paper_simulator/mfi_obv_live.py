@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from typing import Callable
 
 from . import mfi_obv_source as source
-from .okx_public_data import fetch_latest_confirmed_candles, fetch_funding
+from .okx_public_data import fetch_latest_confirmed_candles, fetch_candles, fetch_funding
 from .live_state import MODE
 
 STATE_VERSION = 1
@@ -231,16 +231,51 @@ def _metrics(account: dict, bars: list[dict], funding: list[tuple[int, float]]) 
     }
 
 
+def _fetch_candles_for_accounts(instrument: str, timeframe: str, interval: int,
+                                accounts: list[dict], now_ms: int, *,
+                                candle_fetcher: Callable,
+                                history_fetcher: Callable) -> list[dict]:
+    """Fetch enough history to resume every account without skipping candles."""
+    cursors = [int(a["cursor"]) for a in accounts if a.get("cursor") is not None]
+    if not cursors:
+        return candle_fetcher(
+            instrument, timeframe, price_type="trade", limit=WARMUP_BARS
+        )
+    start_ms = max(0, min(cursors) - WARMUP_BARS * interval)
+    end_ms = now_ms - (now_ms % interval)
+    if end_ms <= start_ms:
+        raise RuntimeError(f"Invalid MFI/OBV recovery range for {instrument} {timeframe}")
+    rows = history_fetcher(
+        instrument, timeframe, start_ms, end_ms, price_type="trade"
+    )
+    if not rows or not any(int(row["ts"]) == min(cursors) for row in rows):
+        raise RuntimeError(
+            f"Historical candles do not cover persisted MFI/OBV cursor: "
+            f"{instrument} {timeframe}; refusing replay"
+        )
+    return rows
+
+
 def run_live_cycle(state_path: str, *,
                    candle_fetcher: Callable = fetch_latest_confirmed_candles,
+                   history_fetcher: Callable = fetch_candles,
                    funding_fetcher: Callable = fetch_funding) -> dict:
     state = load_state(state_path)
+    now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     data = {}
     for market in MARKETS:
         for symbol in source.SYMBOLS:
             instrument = symbol if market == "SPOT" else symbol + "-SWAP"
             for timeframe, interval in source.TIMEFRAMES.items():
-                rows = candle_fetcher(instrument, timeframe, price_type="trade", limit=WARMUP_BARS)
+                matching_accounts = [
+                    account for account in state["accounts"].values()
+                    if account["market"] == market and account["symbol"] == symbol
+                    and account["timeframe"] == timeframe
+                ]
+                rows = _fetch_candles_for_accounts(
+                    instrument, timeframe, interval, matching_accounts, now_ms,
+                    candle_fetcher=candle_fetcher, history_fetcher=history_fetcher,
+                )
                 bars = _bars(rows, market)
                 if any(int(b["ts"])-int(a["ts"]) != interval for a,b in zip(bars,bars[1:])):
                     raise RuntimeError(f"Candle gap in {market} {instrument} {timeframe}; cycle aborted")
@@ -249,7 +284,6 @@ def run_live_cycle(state_path: str, *,
                 signals = source.signals_for(bars, indicators, market_arg)
                 data[(market, symbol, timeframe)] = {"bars": bars, "signals": signals}
 
-    now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     funding_by_symbol = {}
     for symbol in source.SYMBOLS:
         instrument = symbol + "-SWAP"
@@ -259,7 +293,13 @@ def run_live_cycle(state_path: str, *,
             if account["market"] == "SWAP" and account["symbol"] == symbol
             and account.get("position") is not None
         ]
-        start = min(open_entries)-1 if open_entries else max(
+        saved_cursors = [
+            int(account["cursor"]) for account in state["accounts"].values()
+            if account["market"] == "SWAP" and account["symbol"] == symbol
+            and account.get("cursor") is not None
+        ]
+        required_history = open_entries + saved_cursors
+        start = min(required_history)-1 if required_history else max(
             0, now_ms - max(source.TIMEFRAMES.values()) * WARMUP_BARS
         )
         rows = funding_fetcher(instrument, start, now_ms)
