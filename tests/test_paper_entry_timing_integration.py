@@ -3,7 +3,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from chart_pattern_paper import collect_candidates
-from indicator_futures_paper import BAR_MS, _candidate
+from indicator_futures_paper import BAR_MS, _candidate, STRATEGY_VARIANTS
 from research.chart_pattern_detectors import Candle
 from research.utbot_ema200_paper import materialize_pending_entry
 
@@ -25,14 +25,20 @@ class IndicatorCandidateTimingTests(unittest.TestCase):
         signal = [0.5] * 220
         macd[-2] = 0.0
         macd[-1] = 1.0
-        with patch("indicator_futures_paper._ema_series", return_value=[100.0] * 220), \
+        ema_15m = [100.0] * 220
+        ema_50_1h = [100.0] * 220
+        ema_200_1h = [99.0] * 220
+        adx = [24.0] * 220
+        adx[-1] = 25.0
+        with patch("indicator_futures_paper._ema_series",
+                   side_effect=[ema_15m, ema_50_1h, ema_200_1h]), \
              patch("indicator_futures_paper._rsi_series", return_value=[55.0] * 220), \
              patch("indicator_futures_paper._atr_series", return_value=[1.0] * 220), \
-             patch("indicator_futures_paper._adx_series", return_value=[25.0] * 220), \
+             patch("indicator_futures_paper._adx_series", return_value=adx), \
              patch("indicator_futures_paper._macd_series", return_value=(macd, signal)):
             return _candidate(
                 "BTC-USDT-SWAP", candles_15m, raw_15m, candles_1h,
-                now_ms=now_ms,
+                variant=STRATEGY_VARIANTS[0], now_ms=now_ms,
             )
 
     def test_expired_candidate_is_returned_as_missed(self):

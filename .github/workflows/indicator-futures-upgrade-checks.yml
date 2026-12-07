@@ -1,0 +1,26 @@
+name: Indicator Futures Upgrade Checks
+
+on:
+  push:
+    branches:
+      - indicator-futures-demo-upgrade
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile strategy and bot modules
+        run: python -m compileall -q bot.py indicator_futures_paper.py research
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -p 'test_*.py'

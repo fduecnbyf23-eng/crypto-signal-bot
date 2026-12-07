@@ -4,11 +4,16 @@ from unittest.mock import patch
 from indicator_futures_paper import (
     _ema_series, _rsi_series, _macd_series, _net_r, _net_pnl_usdt,
     _is_within_entry_window, _settle_open_trades, _balance,
-    _max_drawdown, _daily_report,
+    _max_drawdown, _daily_report, STRATEGY_VARIANTS,
 )
 
 
 class IndicatorMathTests(unittest.TestCase):
+    def test_six_variants_cover_three_adx_levels_and_two_macd_modes(self):
+        self.assertEqual(len(STRATEGY_VARIANTS), 6)
+        self.assertEqual({v['adx_min'] for v in STRATEGY_VARIANTS}, {20.0, 23.0, 25.0})
+        self.assertEqual({v['macd_mode'] for v in STRATEGY_VARIANTS}, {'CROSSOVER', 'HIST_GROW'})
+
     def test_ema_sma_seed(self):
         values = [1.0, 2.0, 3.0, 4.0, 5.0]
         result = _ema_series(values, 3)
@@ -132,22 +137,20 @@ class ReportingTests(unittest.TestCase):
     def test_daily_report_counts_missed_but_excludes_them_from_win_rate(self):
         signal_ts = 1767312000 * 1000  # 2026-01-02 00:00:00 UTC
         history = [
-            {"signal_bar_ts": signal_ts, "status": "WIN", "result": "WIN",
-             "net_pnl_usdt": 0.2},
-            {"signal_bar_ts": signal_ts, "status": "LOSS", "result": "LOSS",
-             "net_pnl_usdt": -0.1},
-            {"signal_bar_ts": signal_ts, "status": "PENDING"},
-            {"signal_bar_ts": signal_ts, "status": "MISSED",
-             "delay_sec": 61.25, "missed_reason": "ENTRY_WINDOW_EXPIRED"},
+            {"signal_bar_ts": signal_ts, "strategy_variant": "ADX20_CROSSOVER",
+             "status": "WIN", "result": "WIN", "net_pnl_usdt": 0.2},
+            {"signal_bar_ts": signal_ts, "strategy_variant": "ADX20_CROSSOVER",
+             "status": "LOSS", "result": "LOSS", "net_pnl_usdt": -0.1},
+            {"signal_bar_ts": signal_ts, "strategy_variant": "ADX20_CROSSOVER",
+             "status": "PENDING"},
+            {"signal_bar_ts": signal_ts, "strategy_variant": "ADX20_CROSSOVER",
+             "status": "MISSED", "delay_sec": 61.25,
+             "missed_reason": "ENTRY_WINDOW_EXPIRED"},
         ]
         report = _daily_report(history, "2026-01-02")
-        self.assertIn("Всего сигналов: 4", report)
-        self.assertIn("✅ WIN: 1", report)
-        self.assertIn("❌ LOSS: 1", report)
-        self.assertIn("⏳ OPEN: 1", report)
-        self.assertIn("🚫 MISSED (вход упущен): 1", report)
-        self.assertIn("Успешность: 50.0%", report)
-        self.assertIn("Только сигналы; реальные ордера не открываются.", report)
+        self.assertIn("ADX20_CROSSOVER: сигналов 4 | WIN 1 | LOSS 1 | OPEN 1 | MISSED 1 | WR 50.0%", report)
+        self.assertIn("ADX23_CROSSOVER: сигналов 0", report)
+        self.assertIn("Все шесть конфигураций работают только в PAPER.", report)
 
 
 if __name__ == "__main__":
