@@ -686,8 +686,16 @@
     "entry_price": 59.61,
     "stop": 60.43787044942749,
     "target": 57.95425910114502,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-07T19:00:00+00:00"
+    "status": "LOSS",
+    "opened_at_utc": "2026-12-07T19:00:00+00:00",
+    "result": "LOSS",
+    "exit_reason": "STOP_LOSS",
+    "exit_price": 60.43787044942749,
+    "exit_ts": 1796728500000,
+    "net_r": -1.1008056273269746,
+    "gross_pnl_usdt": -0.13888113561944193,
+    "net_pnl_usdt": -0.15288113561944192,
+    "closed_at_utc": "2026-12-08T11:15:00+00:00"
   },
   {
     "strategy_variant": "ADX20_HIST_GROW",
@@ -717,8 +725,16 @@
     "entry_price": 59.61,
     "stop": 60.43787044942749,
     "target": 57.95425910114502,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-07T19:00:00+00:00"
+    "status": "LOSS",
+    "opened_at_utc": "2026-12-07T19:00:00+00:00",
+    "result": "LOSS",
+    "exit_reason": "STOP_LOSS",
+    "exit_price": 60.43787044942749,
+    "exit_ts": 1796728500000,
+    "net_r": -1.1008056273269746,
+    "gross_pnl_usdt": -0.13888113561944193,
+    "net_pnl_usdt": -0.15288113561944192,
+    "closed_at_utc": "2026-12-08T11:15:00+00:00"
   },
   {
     "strategy_variant": "ADX23_CROSSOVER",
@@ -748,8 +764,16 @@
     "entry_price": 59.61,
     "stop": 60.43787044942749,
     "target": 57.95425910114502,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-07T19:00:00+00:00"
+    "status": "LOSS",
+    "opened_at_utc": "2026-12-07T19:00:00+00:00",
+    "result": "LOSS",
+    "exit_reason": "STOP_LOSS",
+    "exit_price": 60.43787044942749,
+    "exit_ts": 1796728500000,
+    "net_r": -1.1008056273269746,
+    "gross_pnl_usdt": -0.13888113561944193,
+    "net_pnl_usdt": -0.15288113561944192,
+    "closed_at_utc": "2026-12-08T11:15:00+00:00"
   },
   {
     "strategy_variant": "ADX23_HIST_GROW",
@@ -779,8 +803,16 @@
     "entry_price": 59.61,
     "stop": 60.43787044942749,
     "target": 57.95425910114502,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-07T19:00:00+00:00"
+    "status": "LOSS",
+    "opened_at_utc": "2026-12-07T19:00:00+00:00",
+    "result": "LOSS",
+    "exit_reason": "STOP_LOSS",
+    "exit_price": 60.43787044942749,
+    "exit_ts": 1796728500000,
+    "net_r": -1.1008056273269746,
+    "gross_pnl_usdt": -0.13888113561944193,
+    "net_pnl_usdt": -0.15288113561944192,
+    "closed_at_utc": "2026-12-08T11:15:00+00:00"
   },
   {
     "strategy_variant": "ADX20_HIST_GROW",
