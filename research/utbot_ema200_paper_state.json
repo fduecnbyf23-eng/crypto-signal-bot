@@ -9,24 +9,7 @@
   },
   "pending_entries": [],
   "last_reported_day": "2026-12-07",
-  "pending_signal_notifications": [
-    {
-      "symbol": "ETH-USDT",
-      "direction": "SELL",
-      "signal_bar": 1796724000000,
-      "ema200": 1447.4791502047153,
-      "signal_close": 1439.77,
-      "atr14": 4.1382641289180215,
-      "atr_sma50": 3.937073843874805,
-      "htf_trend": "SELL",
-      "rsi14": 40.181173255872785,
-      "body_size": 3.259999999999991,
-      "body_atr": 0.7877699195706827,
-      "priority_index": 1,
-      "expected_entry_bar": 1796724300000,
-      "signal_notified": false
-    }
-  ],
+  "pending_signal_notifications": [],
   "notified_signal_keys": [
     "BNB-USDT|1796340000000|SELL",
     "BNB-USDT|1796698500000|SELL",
@@ -35,6 +18,7 @@
     "ETH-USDT|1796606100000|BUY",
     "ETH-USDT|1796687400000|SELL",
     "ETH-USDT|1796698500000|SELL",
+    "ETH-USDT|1796724000000|SELL",
     "SOL-USDT|1796354700000|BUY",
     "SOL-USDT|1796367000000|SELL",
     "SOL-USDT|1796381400000|SELL",
