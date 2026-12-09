@@ -1,7 +1,7 @@
 {
-  "current_day": "2026-12-08",
+  "current_day": "2026-12-09",
   "daily_count": 0,
-  "last_reported_day": "2026-12-07",
+  "last_reported_day": "2026-12-08",
   "last_opened_signal_keys": [
     "ADX20_CROSSOVER:SOL-USDT-SWAP:1796669100000:SELL",
     "ADX20_HIST_GROW:ETH-USDT-SWAP:1796693400000:SELL",
@@ -81,8 +81,5 @@
     "XRP-USDT-SWAP:1796318100000:SELL",
     "XRP-USDT-SWAP:1796482800000:SELL"
   ],
-  "daily_count_by_variant": {
-    "ADX20_HIST_GROW": 1,
-    "ADX23_HIST_GROW": 2
-  }
+  "daily_count_by_variant": {}
 }
