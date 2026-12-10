@@ -2020,8 +2020,16 @@
     "entry_price": 59.08,
     "stop": 59.698551005202845,
     "target": 57.842897989594306,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-10T16:45:00+00:00"
+    "status": "WIN",
+    "opened_at_utc": "2026-12-10T16:45:00+00:00",
+    "result": "WIN",
+    "exit_reason": "TAKE_PROFIT",
+    "exit_price": 57.842897989594306,
+    "exit_ts": 1796943600000,
+    "net_r": 1.8662810353482904,
+    "gross_pnl_usdt": 0.20939438226230406,
+    "net_pnl_usdt": 0.19539438226230407,
+    "closed_at_utc": "2026-12-10T23:00:00+00:00"
   },
   {
     "strategy_variant": "ADX20_HIST_GROW",
