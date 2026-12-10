@@ -1222,8 +1222,16 @@
     "entry_price": 451.92,
     "stop": 455.6812483902624,
     "target": 444.39750321947525,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-10T01:00:00+00:00"
+    "status": "WIN",
+    "opened_at_utc": "2026-12-10T01:00:00+00:00",
+    "result": "WIN",
+    "exit_reason": "TAKE_PROFIT",
+    "exit_price": 444.39750321947525,
+    "exit_ts": 1796892300000,
+    "net_r": 1.831787764499155,
+    "gross_pnl_usdt": 0.16645638122952647,
+    "net_pnl_usdt": 0.15245638122952648,
+    "closed_at_utc": "2026-12-10T08:45:00+00:00"
   },
   {
     "strategy_variant": "ADX20_HIST_GROW",
@@ -1376,8 +1384,16 @@
     "entry_price": 60.77,
     "stop": 61.3165133299205,
     "target": 59.67697334015902,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-10T04:00:00+00:00"
+    "status": "WIN",
+    "opened_at_utc": "2026-12-10T04:00:00+00:00",
+    "result": "WIN",
+    "exit_reason": "TAKE_PROFIT",
+    "exit_price": 59.67697334015902,
+    "exit_ts": 1796892300000,
+    "net_r": 1.8443258465216579,
+    "gross_pnl_usdt": 0.17986286981092317,
+    "net_pnl_usdt": 0.16586286981092319,
+    "closed_at_utc": "2026-12-10T08:45:00+00:00"
   },
   {
     "strategy_variant": "ADX23_HIST_GROW",
@@ -1407,8 +1423,16 @@
     "entry_price": 60.77,
     "stop": 61.3165133299205,
     "target": 59.67697334015902,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-10T04:00:00+00:00"
+    "status": "WIN",
+    "opened_at_utc": "2026-12-10T04:00:00+00:00",
+    "result": "WIN",
+    "exit_reason": "TAKE_PROFIT",
+    "exit_price": 59.67697334015902,
+    "exit_ts": 1796892300000,
+    "net_r": 1.8443258465216579,
+    "gross_pnl_usdt": 0.17986286981092317,
+    "net_pnl_usdt": 0.16586286981092319,
+    "closed_at_utc": "2026-12-10T08:45:00+00:00"
   },
   {
     "strategy_variant": "ADX25_HIST_GROW",
@@ -1438,8 +1462,16 @@
     "entry_price": 60.77,
     "stop": 61.3165133299205,
     "target": 59.67697334015902,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-10T04:00:00+00:00"
+    "status": "WIN",
+    "opened_at_utc": "2026-12-10T04:00:00+00:00",
+    "result": "WIN",
+    "exit_reason": "TAKE_PROFIT",
+    "exit_price": 59.67697334015902,
+    "exit_ts": 1796892300000,
+    "net_r": 1.8443258465216579,
+    "gross_pnl_usdt": 0.17986286981092317,
+    "net_pnl_usdt": 0.16586286981092319,
+    "closed_at_utc": "2026-12-10T08:45:00+00:00"
   },
   {
     "strategy_variant": "ADX20_CROSSOVER",
