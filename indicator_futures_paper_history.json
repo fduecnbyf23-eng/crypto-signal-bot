@@ -2062,5 +2062,33 @@
     "signal_close": 59.08,
     "status": "MISSED",
     "missed_reason": "ENTRY_WINDOW_EXPIRED"
+  },
+  {
+    "strategy_variant": "ADX20_HIST_GROW",
+    "adx_threshold": 20.0,
+    "macd_mode": "HIST_GROW",
+    "symbol": "SOL-USDT-SWAP",
+    "direction": "SELL",
+    "signal_bar_ts": 1796937300000,
+    "entry_ts": 1796938200000,
+    "risk_distance": 0.47287333387384545,
+    "rsi": 34.6132996216802,
+    "adx": 20.46081335800298,
+    "adx_previous": 19.90125525183978,
+    "atr": 0.3152488892492303,
+    "macd": -0.18743739524198588,
+    "macd_signal": -0.1791139986115059,
+    "macd_histogram": -0.008323396630479984,
+    "ema50_15m": 59.55269418616547,
+    "ema50_1h": 60.257970180734596,
+    "ema200_1h": 63.066024563763534,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "position_notional": 10.0,
+    "delay_sec": 80.285,
+    "signal_close": 58.83,
+    "status": "MISSED",
+    "missed_reason": "ENTRY_WINDOW_EXPIRED"
   }
 ]
