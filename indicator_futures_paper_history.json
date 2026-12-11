@@ -3850,8 +3850,16 @@
     "entry_price": 1443.88,
     "stop": 1454.8715048018985,
     "target": 1421.8969903962034,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-11T05:45:00+00:00"
+    "status": "LOSS",
+    "opened_at_utc": "2026-12-11T05:45:00+00:00",
+    "result": "LOSS",
+    "exit_reason": "STOP_LOSS",
+    "exit_price": 1454.8715048018985,
+    "exit_ts": 1796982300000,
+    "net_r": -1.1839085763444257,
+    "gross_pnl_usdt": -0.07612478046581692,
+    "net_pnl_usdt": -0.09012478046581691,
+    "closed_at_utc": "2026-12-11T09:45:00+00:00"
   },
   {
     "strategy_variant": "ADX20_HIST_GROW",
@@ -3881,8 +3889,16 @@
     "entry_price": 1443.88,
     "stop": 1454.8715048018985,
     "target": 1421.8969903962034,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-11T05:45:00+00:00"
+    "status": "LOSS",
+    "opened_at_utc": "2026-12-11T05:45:00+00:00",
+    "result": "LOSS",
+    "exit_reason": "STOP_LOSS",
+    "exit_price": 1454.8715048018985,
+    "exit_ts": 1796982300000,
+    "net_r": -1.1839085763444257,
+    "gross_pnl_usdt": -0.07612478046581692,
+    "net_pnl_usdt": -0.09012478046581691,
+    "closed_at_utc": "2026-12-11T09:45:00+00:00"
   },
   {
     "strategy_variant": "ADX23_CROSSOVER",
@@ -3912,8 +3928,16 @@
     "entry_price": 1443.88,
     "stop": 1454.8715048018985,
     "target": 1421.8969903962034,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-11T05:45:00+00:00"
+    "status": "LOSS",
+    "opened_at_utc": "2026-12-11T05:45:00+00:00",
+    "result": "LOSS",
+    "exit_reason": "STOP_LOSS",
+    "exit_price": 1454.8715048018985,
+    "exit_ts": 1796982300000,
+    "net_r": -1.1839085763444257,
+    "gross_pnl_usdt": -0.07612478046581692,
+    "net_pnl_usdt": -0.09012478046581691,
+    "closed_at_utc": "2026-12-11T09:45:00+00:00"
   },
   {
     "strategy_variant": "ADX23_HIST_GROW",
@@ -3943,8 +3967,16 @@
     "entry_price": 1443.88,
     "stop": 1454.8715048018985,
     "target": 1421.8969903962034,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-11T05:45:00+00:00"
+    "status": "LOSS",
+    "opened_at_utc": "2026-12-11T05:45:00+00:00",
+    "result": "LOSS",
+    "exit_reason": "STOP_LOSS",
+    "exit_price": 1454.8715048018985,
+    "exit_ts": 1796982300000,
+    "net_r": -1.1839085763444257,
+    "gross_pnl_usdt": -0.07612478046581692,
+    "net_pnl_usdt": -0.09012478046581691,
+    "closed_at_utc": "2026-12-11T09:45:00+00:00"
   },
   {
     "strategy_variant": "ADX25_CROSSOVER",
@@ -3974,8 +4006,16 @@
     "entry_price": 1443.88,
     "stop": 1454.8715048018985,
     "target": 1421.8969903962034,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-11T05:45:00+00:00"
+    "status": "LOSS",
+    "opened_at_utc": "2026-12-11T05:45:00+00:00",
+    "result": "LOSS",
+    "exit_reason": "STOP_LOSS",
+    "exit_price": 1454.8715048018985,
+    "exit_ts": 1796982300000,
+    "net_r": -1.1839085763444257,
+    "gross_pnl_usdt": -0.07612478046581692,
+    "net_pnl_usdt": -0.09012478046581691,
+    "closed_at_utc": "2026-12-11T09:45:00+00:00"
   },
   {
     "strategy_variant": "ADX25_HIST_GROW",
@@ -4005,8 +4045,16 @@
     "entry_price": 1443.88,
     "stop": 1454.8715048018985,
     "target": 1421.8969903962034,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-11T05:45:00+00:00"
+    "status": "LOSS",
+    "opened_at_utc": "2026-12-11T05:45:00+00:00",
+    "result": "LOSS",
+    "exit_reason": "STOP_LOSS",
+    "exit_price": 1454.8715048018985,
+    "exit_ts": 1796982300000,
+    "net_r": -1.1839085763444257,
+    "gross_pnl_usdt": -0.07612478046581692,
+    "net_pnl_usdt": -0.09012478046581691,
+    "closed_at_utc": "2026-12-11T09:45:00+00:00"
   },
   {
     "strategy_variant": "ADX20_CROSSOVER",
