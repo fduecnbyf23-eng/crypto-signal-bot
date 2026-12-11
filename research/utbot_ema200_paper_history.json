@@ -930,5 +930,24 @@
     "entry_notified": true,
     "status": "LOSS",
     "resolved_time_utc": "2026-12-11 09:15:00 UTC"
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "SELL",
+    "signal_bar": 1796999400000,
+    "entry_bar": 1796999700000,
+    "entry_time_utc": "2026-12-11 14:35:00 UTC",
+    "entry_price": 0.7662,
+    "entry_delay_sec": 26.218,
+    "ema200": 0.7811002318817593,
+    "signal_close": 0.7662,
+    "atr14": 0.0022327804133918288,
+    "rsi14": 31.98773381639394,
+    "body_atr": 0.8509569452527186,
+    "expiry_bar": 1797000300000,
+    "expiry_time_utc": "2026-12-11 14:45:00 UTC",
+    "expiry_price": null,
+    "entry_notified": true,
+    "status": "PENDING"
   }
 ]
