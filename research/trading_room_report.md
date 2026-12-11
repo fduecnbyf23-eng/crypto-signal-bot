@@ -1,6 +1,6 @@
 # Crypto Trading Room AI — виртуальный отчёт
 
-Обновлено UTC: 2026-12-11T01:22:14.100122+00:00
+Обновлено UTC: 2026-12-11T16:52:00.082830+00:00
 
 **Режим:** только виртуальная торговля. Реальные ордера отключены.
 **Источники:** публичные рыночные данные OKX; новостные RSS; Alternative.me Fear & Greed.
@@ -10,55 +10,27 @@
 
 ## Решения шести агентов
 
-### BTC-USDT — REJECT
-- Направление: SHORT
-- Причина: Очень высокий страх: 5/100; Машина времени не показывает достаточного преимущества
-- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "negative", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Очень высокий страх: 5/100; Машина времени не показывает достаточного преимущества"}
-- **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 4}
-- **Новости:** {"mood": "negative", "score": -1, "headlines": [{"title": "Wave of U.S. rules coming for crypto, prediction markets in 2027, despite legislative gap", "published": "Thu, 10 Dec 2026 20:05:47 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Crypto has more blockchains than it can pay for. 2027 might close more of them", "published": "Thu, 10 Dec 2026 19:55:57 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "How the Trump family's crypto venture became lender, borrower and depositor all at once", "published": "Thu, 10 Dec 2026 18:01:59 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Bitcoin’s 2026 
-- **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 5/100"}
-- **Графики:** {"direction": "SHORT", "price": 47347.8, "rsi": 40.43825377951423, "atr": 537.5857142857141}
-- **Скептик:** {"verdict": "BLOCK", "objections": ["Очень высокий страх: 5/100", "Машина времени не показывает достаточного преимущества"]}
+### BTC-USDT — NO_TRADE
+- Направление: —
+- Причина: Условия тренда и импульса не совпали
+- **Разведчик:** {"symbol": "BTC-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 46717.8, "atr": 557.2071428571419, "rsi": 43.88381290058639, "candle_ts": 1797001200000}
 
-### ETH-USDT — REJECT
-- Направление: SHORT
-- Причина: Очень высокий страх: 5/100; Машина времени не показывает достаточного преимущества
-- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "neutral", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Очень высокий страх: 5/100; Машина времени не показывает достаточного преимущества"}
-- **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 4}
-- **Новости:** {"mood": "neutral", "score": 0, "headlines": [{"title": "Wave of U.S. rules coming for crypto, prediction markets in 2027, despite legislative gap", "published": "Thu, 10 Dec 2026 20:05:47 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Crypto has more blockchains than it can pay for. 2027 might close more of them", "published": "Thu, 10 Dec 2026 19:55:57 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "How the Trump family's crypto venture became lender, borrower and depositor all at once", "published": "Thu, 10 Dec 2026 18:01:59 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Crypto for Adviso
-- **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 5/100"}
-- **Графики:** {"direction": "SHORT", "price": 1461.35, "rsi": 47.68613850655685, "atr": 16.810000000000027}
-- **Скептик:** {"verdict": "BLOCK", "objections": ["Очень высокий страх: 5/100", "Машина времени не показывает достаточного преимущества"]}
+### ETH-USDT — NO_TRADE
+- Направление: —
+- Причина: Сигнал устарел или время котировки некорректно
 
-### SOL-USDT — REJECT
-- Направление: SHORT
-- Причина: Очень высокий страх: 5/100
-- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "neutral", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Очень высокий страх: 5/100"}
-- **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 4}
-- **Новости:** {"mood": "neutral", "score": 0, "headlines": [{"title": "Wave of U.S. rules coming for crypto, prediction markets in 2027, despite legislative gap", "published": "Thu, 10 Dec 2026 20:05:47 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Crypto has more blockchains than it can pay for. 2027 might close more of them", "published": "Thu, 10 Dec 2026 19:55:57 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "How the Trump family's crypto venture became lender, borrower and depositor all at once", "published": "Thu, 10 Dec 2026 18:01:59 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Crypto for Adviso
-- **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 5/100"}
-- **Графики:** {"direction": "SHORT", "price": 58.59, "rsi": 37.08920187793429, "atr": 0.7078571428571416}
-- **Скептик:** {"verdict": "BLOCK", "objections": ["Очень высокий страх: 5/100"]}
+### SOL-USDT — NO_TRADE
+- Направление: —
+- Причина: Сигнал устарел или время котировки некорректно
 
-### BNB-USDT — REJECT
-- Направление: SHORT
-- Причина: Очень высокий страх: 5/100; Машина времени не показывает достаточного преимущества
-- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "neutral", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Очень высокий страх: 5/100; Машина времени не показывает достаточного преимущества"}
-- **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 3}
-- **Новости:** {"mood": "neutral", "score": 0, "headlines": [{"title": "Wave of U.S. rules coming for crypto, prediction markets in 2027, despite legislative gap", "published": "Thu, 10 Dec 2026 20:05:47 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Crypto has more blockchains than it can pay for. 2027 might close more of them", "published": "Thu, 10 Dec 2026 19:55:57 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "How the Trump family's crypto venture became lender, borrower and depositor all at once", "published": "Thu, 10 Dec 2026 18:01:59 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Crypto for Adviso
-- **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 5/100"}
-- **Графики:** {"direction": "SHORT", "price": 444.93, "rsi": 48.34550923936389, "atr": 4.157142857142857}
-- **Скептик:** {"verdict": "BLOCK", "objections": ["Очень высокий страх: 5/100", "Машина времени не показывает достаточного преимущества"]}
+### BNB-USDT — NO_TRADE
+- Направление: —
+- Причина: Условия тренда и импульса не совпали
+- **Разведчик:** {"symbol": "BNB-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 441.14, "atr": 4.572142857142849, "rsi": 46.582423894313614, "candle_ts": 1797001200000}
 
-### XRP-USDT — REJECT
-- Направление: SHORT
-- Причина: Очень высокий страх: 5/100
-- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "neutral", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Очень высокий страх: 5/100"}
-- **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 4}
-- **Новости:** {"mood": "neutral", "score": 0, "headlines": [{"title": "Wave of U.S. rules coming for crypto, prediction markets in 2027, despite legislative gap", "published": "Thu, 10 Dec 2026 20:05:47 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Crypto has more blockchains than it can pay for. 2027 might close more of them", "published": "Thu, 10 Dec 2026 19:55:57 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "How the Trump family's crypto venture became lender, borrower and depositor all at once", "published": "Thu, 10 Dec 2026 18:01:59 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Crypto for Adviso
-- **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 5/100"}
-- **Графики:** {"direction": "SHORT", "price": 0.7844, "rsi": 35.55093555093541, "atr": 0.008178571428571424}
-- **Скептик:** {"verdict": "BLOCK", "objections": ["Очень высокий страх: 5/100"]}
+### XRP-USDT — NO_TRADE
+- Направление: —
+- Причина: Сигнал устарел или время котировки некорректно
 
 ## Виртуальные счета
 
