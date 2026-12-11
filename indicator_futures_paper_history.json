@@ -6346,5 +6346,33 @@
     "target": 55.008451083117265,
     "status": "PENDING",
     "opened_at_utc": "2026-12-11T20:15:00+00:00"
+  },
+  {
+    "strategy_variant": "ADX20_HIST_GROW",
+    "adx_threshold": 20.0,
+    "macd_mode": "HIST_GROW",
+    "symbol": "SOL-USDT-SWAP",
+    "direction": "SELL",
+    "signal_bar_ts": 1797020100000,
+    "entry_ts": 1797021000000,
+    "risk_distance": 0.5010762828317672,
+    "rsi": 33.64236866855566,
+    "adx": 21.507372570175498,
+    "adx_previous": 20.245053192331305,
+    "atr": 0.3340508552211781,
+    "macd": -0.22366909607724494,
+    "macd_signal": -0.16219292094399373,
+    "macd_histogram": -0.06147617513325121,
+    "ema50_15m": 56.8893264124636,
+    "ema50_1h": 58.43048839316727,
+    "ema200_1h": 61.96773552974453,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "position_notional": 10.0,
+    "delay_sec": 78.01,
+    "signal_close": 56.0,
+    "status": "MISSED",
+    "missed_reason": "ENTRY_WINDOW_EXPIRED"
   }
 ]
