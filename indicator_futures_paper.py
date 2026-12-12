@@ -21,9 +21,9 @@ INITIAL_BALANCE = 1000.0
 POSITION_NOTIONAL = 10.0
 MAX_OPEN_TRADES = 2
 MAX_SIGNALS_PER_DAY = 15
-RISK_ATR_MULTIPLIER = 1.5
+RISK_ATR_MULTIPLIER = 2.1
 REWARD_RISK = 2.0
-MIN_RISK_FRACTION = 0.005
+MIN_RISK_FRACTION = 0.011
 ROUND_TRIP_COST_RATE = 0.0014
 STATE_FILE = "indicator_futures_paper_state.json"
 HISTORY_FILE = "indicator_futures_paper_history.json"
@@ -188,9 +188,9 @@ def _is_within_entry_window(entry_ts, now_ms):
 
 
 def _candidate(symbol, candles_15m, raw_15m, candles_1h, now_ms=None):
+    """Return qualified PAPER candidates for the two approved ADX25 branches."""
     if len(candles_15m) < 220 or len(candles_1h) < 220:
-        return None
-
+        return []
     closes = [c["close"] for c in candles_15m]
     highs = [c["high"] for c in candles_15m]
     lows = [c["low"] for c in candles_15m]
@@ -199,84 +199,81 @@ def _candidate(symbol, candles_15m, raw_15m, candles_1h, now_ms=None):
     atr14 = _atr_series(highs, lows, closes, 14)
     adx14 = _adx_series(highs, lows, closes, 14)
     macd, macd_signal = _macd_series(closes, 12, 26, 9)
-
     i = len(candles_15m) - 1
     p = i - 1
     if any(series[i] is None for series in (ema50, rsi14, atr14, adx14, macd, macd_signal)):
-        return None
+        return []
     if any(series[p] is None for series in (macd, macd_signal)):
-        return None
-
+        return []
     closes_1h = [c["close"] for c in candles_1h]
     ema200_1h = _ema_series(closes_1h, 200)
     h = len(candles_1h) - 1
     if ema200_1h[h] is None:
-        return None
-
+        return []
     current = candles_15m[i]
-    direction = None
+    hist_now = macd[i] - macd_signal[i]
+    hist_prev = macd[p] - macd_signal[p]
+    branch_directions = []
     if macd[p] <= macd_signal[p] and macd[i] > macd_signal[i]:
-        if (current["close"] > ema50[i]
-                and closes_1h[h] > ema200_1h[h]
-                and 50.0 <= rsi14[i] <= 68.0
-                and adx14[i] > 20.0):
-            direction = "BUY"
-    elif macd[p] >= macd_signal[p] and macd[i] < macd_signal[i]:
-        if (current["close"] < ema50[i]
-                and closes_1h[h] < ema200_1h[h]
-                and 32.0 <= rsi14[i] <= 50.0
-                and adx14[i] > 20.0):
-            direction = "SELL"
-
-    if direction is None:
-        return None
-
-    risk_distance = 1.5 * atr14[i]
-    entry_ts = current["ts"] + BAR_MS
+        branch_directions.append(("ADX25_CROSSOVER", "BUY"))
+    if macd[p] >= macd_signal[p] and macd[i] < macd_signal[i]:
+        branch_directions.append(("ADX25_CROSSOVER", "SELL"))
+    if hist_now > 0 and hist_now > hist_prev:
+        branch_directions.append(("ADX25_HIST_GROW", "BUY"))
+    if hist_now < 0 and hist_now < hist_prev:
+        branch_directions.append(("ADX25_HIST_GROW", "SELL"))
     if now_ms is None:
         now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
+    entry_ts = current["ts"] + BAR_MS
     window_status, delay_sec = classify_entry_window(entry_ts, now_ms)
-
-    common = {
-        "symbol": symbol, "direction": direction,
-        "signal_bar_ts": current["ts"], "entry_ts": entry_ts,
-        "risk_distance": risk_distance, "rsi": rsi14[i],
-        "adx": adx14[i], "atr": atr14[i],
-        "macd": macd[i], "macd_signal": macd_signal[i],
-        "ema50_15m": ema50[i], "ema200_1h": ema200_1h[h],
-        "timeframe": TIMEFRAME, "higher_timeframe": HIGHER_TIMEFRAME,
-        "paper_only": True, "position_notional": POSITION_NOTIONAL,
-        "delay_sec": delay_sec,
-    }
-    if window_status == "WAITING":
-        return {**common, "status": "WAITING"}
-    if window_status == "MISSED":
-        return {
-            **common, "status": "MISSED",
-            "missed_reason": "ENTRY_WINDOW_EXPIRED",
-        }
-
-    # The next candle must actually exist and still be the live candle.
     next_candle = next((c for c in raw_15m if c["ts"] == entry_ts), None)
-    if next_candle is None or next_candle["confirm"] != "0":
-        return None
-    entry = next_candle["open"]
-    if entry <= 0 or risk_distance / entry < MIN_RISK_FRACTION:
-        return None
-
-    if direction == "BUY":
-        stop = entry - risk_distance
-        target = entry + REWARD_RISK * risk_distance
-    else:
-        stop = entry + risk_distance
-        target = entry - REWARD_RISK * risk_distance
-
-    return {
-        **common,
-        "entry_price": entry, "stop": stop, "target": target,
-        "status": "PENDING",
-        "opened_at_utc": datetime.fromtimestamp(entry_ts / 1000, timezone.utc).isoformat(),
-    }
+    candidates = []
+    for branch, direction in branch_directions:
+        if adx14[i] < 25.0:
+            continue
+        if direction == "BUY":
+            if not (current["close"] > ema50[i] and closes_1h[h] > ema200_1h[h]
+                    and 50.0 <= rsi14[i] <= 64.0):
+                continue
+        else:
+            if not (current["close"] < ema50[i] and closes_1h[h] < ema200_1h[h]
+                    and 36.0 <= rsi14[i] <= 50.0):
+                continue
+        common = {
+            "strategy_variant": branch, "symbol": symbol, "direction": direction,
+            "signal_bar_ts": current["ts"], "entry_ts": entry_ts,
+            "rsi": rsi14[i], "adx": adx14[i], "atr": atr14[i],
+            "macd": macd[i], "macd_signal": macd_signal[i],
+            "macd_histogram": hist_now,
+            "ema50_15m": ema50[i], "ema200_1h": ema200_1h[h],
+            "timeframe": TIMEFRAME, "higher_timeframe": HIGHER_TIMEFRAME,
+            "paper_only": True, "position_notional": POSITION_NOTIONAL,
+            "delay_sec": delay_sec,
+        }
+        if window_status == "WAITING":
+            candidates.append({**common, "status": "WAITING"})
+            continue
+        if window_status == "MISSED":
+            candidates.append({**common, "status": "MISSED",
+                               "missed_reason": "ENTRY_WINDOW_EXPIRED"})
+            continue
+        if next_candle is None or next_candle["confirm"] != "0":
+            continue
+        entry = next_candle["open"]
+        if entry <= 0:
+            continue
+        risk_distance = max(RISK_ATR_MULTIPLIER * atr14[i], entry * MIN_RISK_FRACTION)
+        if direction == "BUY":
+            stop, target = entry - risk_distance, entry + REWARD_RISK * risk_distance
+        else:
+            stop, target = entry + risk_distance, entry - REWARD_RISK * risk_distance
+        candidates.append({
+            **common, "risk_distance": risk_distance,
+            "entry_price": entry, "stop": stop, "target": target,
+            "status": "PENDING",
+            "opened_at_utc": datetime.fromtimestamp(entry_ts / 1000, timezone.utc).isoformat(),
+        })
+    return candidates
 
 
 def _load_json(path, default):
@@ -450,22 +447,22 @@ def run(send_message):
             candles_15m, raw_15m = _fetch_candles(symbol, TIMEFRAME)
             candles_1h, _ = _fetch_candles(symbol, HIGHER_TIMEFRAME)
             now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
-            candidate = _candidate(symbol, candles_15m, raw_15m, candles_1h, now_ms=now_ms)
-            if candidate:
-                candidates.append(candidate)
+            symbol_candidates = _candidate(symbol, candles_15m, raw_15m, candles_1h, now_ms=now_ms)
+            candidates.extend(symbol_candidates)
         except Exception as error:
             print("Analysis failed", symbol, error)
 
-    candidates.sort(key=lambda t: SYMBOL_PRIORITY[t["symbol"]])
+    candidates.sort(key=lambda t: (SYMBOL_PRIORITY[t["symbol"]], 0 if t.get("strategy_variant") == "ADX25_CROSSOVER" else 1))
     seen_keys = set(state.get("last_opened_signal_keys", []))
     for trade in candidates:
-        key = f'{trade["symbol"]}:{trade["signal_bar_ts"]}:{trade["direction"]}'
+        key = f'{trade["symbol"]}:{trade["timeframe"]}:{trade["entry_ts"]}:{trade["strategy_variant"]}'
         if key in seen_keys:
             continue
         if trade.get("status") == "WAITING":
             continue
         if trade.get("status") == "MISSED":
             history.append({
+                "strategy_variant": trade["strategy_variant"],
                 "symbol": trade["symbol"],
                 "direction": trade["direction"],
                 "signal_bar_ts": trade["signal_bar_ts"],
@@ -490,7 +487,7 @@ def run(send_message):
         open_count += 1
         state["daily_count"] += 1
         message = (
-            f"🧪 INDICATOR FUTURES V2.0 PAPER: {trade['symbol']}\n"
+            f"🧪 INDICATOR FUTURES V2.0 PAPER — {trade['strategy_variant']}: {trade['symbol']}\n"
             f"Направление: {trade['direction']}\n"
             f"Вход (open следующей 15m свечи): {trade['entry_price']:.8f}\n"
             f"SL: {trade['stop']:.8f} | TP: {trade['target']:.8f}\n"
