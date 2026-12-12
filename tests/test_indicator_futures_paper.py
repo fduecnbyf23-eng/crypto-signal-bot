@@ -5,14 +5,20 @@ from indicator_futures_paper import (
     _ema_series, _rsi_series, _macd_series, _net_r, _net_pnl_usdt,
     _is_within_entry_window, _settle_open_trades, _balance,
     _max_drawdown, _daily_report, STRATEGY_VARIANTS,
+    RISK_ATR_MULTIPLIER, MIN_RISK_FRACTION, REWARD_RISK,
 )
 
 
 class IndicatorMathTests(unittest.TestCase):
-    def test_six_variants_cover_three_adx_levels_and_two_macd_modes(self):
-        self.assertEqual(len(STRATEGY_VARIANTS), 6)
-        self.assertEqual({v['adx_min'] for v in STRATEGY_VARIANTS}, {20.0, 23.0, 25.0})
-        self.assertEqual({v['macd_mode'] for v in STRATEGY_VARIANTS}, {'CROSSOVER', 'HIST_GROW'})
+    def test_only_two_adx25_branches_are_enabled(self):
+        self.assertEqual([v["id"] for v in STRATEGY_VARIANTS],
+                         ["ADX25_CROSSOVER", "ADX25_HIST_GROW"])
+        self.assertEqual({v["adx_min"] for v in STRATEGY_VARIANTS}, {25.0})
+
+    def test_approved_risk_and_reward_settings(self):
+        self.assertEqual(RISK_ATR_MULTIPLIER, 2.1)
+        self.assertEqual(MIN_RISK_FRACTION, 0.011)
+        self.assertEqual(REWARD_RISK, 2.0)
 
     def test_ema_sma_seed(self):
         values = [1.0, 2.0, 3.0, 4.0, 5.0]
