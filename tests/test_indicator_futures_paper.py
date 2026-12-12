@@ -155,8 +155,8 @@ class ReportingTests(unittest.TestCase):
         ]
         report = _daily_report(history, "2026-01-02")
         self.assertIn("ADX25_CROSSOVER: сигналов 4 | WIN 1 | LOSS 1 | OPEN 1 | MISSED 1 | WR 50.0%", report)
-        self.assertIn("ADX23_CROSSOVER: сигналов 0", report)
-        self.assertIn("Все шесть конфигураций работают только в PAPER.", report)
+        self.assertIn("ADX25_HIST_GROW: сигналов 0", report)
+        self.assertIn("Обе конфигурации работают только в PAPER.", report)
 
 
 if __name__ == "__main__":
