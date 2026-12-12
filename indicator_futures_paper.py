@@ -226,7 +226,7 @@ def _candidate(symbol, candles_15m, raw_15m, candles_1h, variant, now_ms=None):
         return None
 
     current = candles_15m[i]
-    adx_ok = adx14[i] > variant["adx_min"] and adx14[i] > adx14[p]
+    adx_ok = adx14[i] >= variant["adx_min"] and adx14[i] > adx14[p]
     long_trend = closes_1h[h] > ema50_1h[h] > ema200_1h[h]
     short_trend = closes_1h[h] < ema50_1h[h] < ema200_1h[h]
 
