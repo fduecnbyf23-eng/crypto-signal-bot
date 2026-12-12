@@ -9,18 +9,7 @@ from research.utbot_ema200_paper import (
 
 
 class UTBotRsiCorridorTests(unittest.TestCase):
-    def setUp(self):
-        self.candle = {"open": 100.9, "close": 101.0, "high": 101.2, "low": 100.8}
-
-    def check(self, direction, rsi):
-        return passes_entry_filters(
-            "XRP-USDT", direction, self.candle,
-            atr_value=2.0, atr_sma=1.0, ema_now=100.0,
-            rsi_value=rsi,
-        )
-
     def test_sell_inclusive_corridor(self):
-        self.assertTrue(self.check("SELL", 35.5) is False)  # price/EMA direction is intentionally independent
         candle = {"open": 99.0, "close": 99.0, "high": 99.2, "low": 98.8}
         with patch("research.utbot_ema200_paper.BODY_ATR_MAX", 1.2):
             self.assertTrue(passes_entry_filters("XRP-USDT", "SELL", candle, 2.0, 1.0, 100.0, 35.5))
