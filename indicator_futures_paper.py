@@ -20,7 +20,7 @@ CANDLE_LIMIT = 300
 INITIAL_BALANCE = 1000.0
 POSITION_NOTIONAL = 10.0
 MAX_OPEN_TRADES = 2
-MAX_SIGNALS_PER_DAY = 15
+MAX_SIGNALS_PER_DAY = None  # No daily signal cap; only open-position limit applies.
 RISK_ATR_MULTIPLIER = 2.1
 REWARD_RISK = 2.0
 MIN_RISK_FRACTION = 0.011
@@ -485,7 +485,7 @@ def run(send_message):
             continue
         if trade.get("status") != "PENDING":
             continue
-        if open_count >= MAX_OPEN_TRADES or state["daily_count"] >= MAX_SIGNALS_PER_DAY:
+        if open_count >= MAX_OPEN_TRADES:
             break
         if trade["symbol"] in open_symbols:
             continue
