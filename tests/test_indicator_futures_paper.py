@@ -143,18 +143,18 @@ class ReportingTests(unittest.TestCase):
     def test_daily_report_counts_missed_but_excludes_them_from_win_rate(self):
         signal_ts = 1767312000 * 1000  # 2026-01-02 00:00:00 UTC
         history = [
-            {"signal_bar_ts": signal_ts, "strategy_variant": "ADX20_CROSSOVER",
+            {"signal_bar_ts": signal_ts, "strategy_variant": "ADX25_CROSSOVER",
              "status": "WIN", "result": "WIN", "net_pnl_usdt": 0.2},
-            {"signal_bar_ts": signal_ts, "strategy_variant": "ADX20_CROSSOVER",
+            {"signal_bar_ts": signal_ts, "strategy_variant": "ADX25_CROSSOVER",
              "status": "LOSS", "result": "LOSS", "net_pnl_usdt": -0.1},
-            {"signal_bar_ts": signal_ts, "strategy_variant": "ADX20_CROSSOVER",
+            {"signal_bar_ts": signal_ts, "strategy_variant": "ADX25_CROSSOVER",
              "status": "PENDING"},
-            {"signal_bar_ts": signal_ts, "strategy_variant": "ADX20_CROSSOVER",
+            {"signal_bar_ts": signal_ts, "strategy_variant": "ADX25_CROSSOVER",
              "status": "MISSED", "delay_sec": 61.25,
              "missed_reason": "ENTRY_WINDOW_EXPIRED"},
         ]
         report = _daily_report(history, "2026-01-02")
-        self.assertIn("ADX20_CROSSOVER: сигналов 4 | WIN 1 | LOSS 1 | OPEN 1 | MISSED 1 | WR 50.0%", report)
+        self.assertIn("ADX25_CROSSOVER: сигналов 4 | WIN 1 | LOSS 1 | OPEN 1 | MISSED 1 | WR 50.0%", report)
         self.assertIn("ADX23_CROSSOVER: сигналов 0", report)
         self.assertIn("Все шесть конфигураций работают только в PAPER.", report)
 
