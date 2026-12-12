@@ -45,12 +45,17 @@ class UTBotPaperTests(unittest.TestCase):
         self.assertIsNone(trend_filter("SELL", 101, 100))
 
     def test_new_entry_filters_for_buy_and_sell(self):
-        candle = {"open": 100.0, "close": 100.5}
-        self.assertTrue(passes_entry_filters("BTC-USDT", "BUY", candle, 1.0, 0.9, 100.0, 56.0))
-        self.assertTrue(passes_entry_filters("BTC-USDT", "SELL", candle, 1.0, 0.9, 100.0, 44.0))
-        self.assertFalse(passes_entry_filters("BTC-USDT", "BUY", candle, 0.8, 0.9, 100.0, 56.0))
-        self.assertFalse(passes_entry_filters("BTC-USDT", "BUY", candle, 1.0, 0.9, 100.0, 55.0))
-        self.assertFalse(passes_entry_filters("BTC-USDT", "SELL", candle, 1.0, 0.9, 100.0, 45.0))
+        buy = {"open": 101.0, "close": 101.0}
+        sell = {"open": 99.0, "close": 99.0}
+        self.assertTrue(passes_entry_filters("BTC-USDT", "BUY", buy, 1.0, 0.9, 100.0, 50.0))
+        self.assertTrue(passes_entry_filters("BTC-USDT", "BUY", buy, 1.0, 0.9, 100.0, 64.5))
+        self.assertFalse(passes_entry_filters("BTC-USDT", "BUY", buy, 1.0, 0.9, 100.0, 49.99))
+        self.assertFalse(passes_entry_filters("BTC-USDT", "BUY", buy, 1.0, 0.9, 100.0, 64.51))
+        self.assertTrue(passes_entry_filters("BTC-USDT", "SELL", sell, 1.0, 0.9, 100.0, 35.5))
+        self.assertTrue(passes_entry_filters("BTC-USDT", "SELL", sell, 1.0, 0.9, 100.0, 50.0))
+        self.assertFalse(passes_entry_filters("BTC-USDT", "SELL", sell, 1.0, 0.9, 100.0, 35.49))
+        self.assertFalse(passes_entry_filters("BTC-USDT", "SELL", sell, 1.0, 0.9, 100.0, 50.01))
+        self.assertFalse(passes_entry_filters("BTC-USDT", "BUY", buy, 0.8, 0.9, 100.0, 60.0))
         near_ema = {"open": 100.0, "close": 100.1}
         self.assertFalse(passes_entry_filters("BTC-USDT", "BUY", near_ema, 1.0, 0.9, 100.0, 60.0))
 
