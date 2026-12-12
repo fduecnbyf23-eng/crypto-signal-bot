@@ -4,9 +4,36 @@ from unittest.mock import patch
 from indicator_futures_paper import (
     _ema_series, _rsi_series, _macd_series, _net_r, _net_pnl_usdt,
     _is_within_entry_window, _settle_open_trades, _balance,
-    _max_drawdown, _daily_report,
+    _max_drawdown, _daily_report, _signal_key,
+    RISK_ATR_MULTIPLIER, MIN_RISK_FRACTION, REWARD_RISK,
 )
 
+
+
+class UpdatedStrategyRulesTests(unittest.TestCase):
+    def test_requested_risk_and_reward_configuration(self):
+        self.assertEqual(RISK_ATR_MULTIPLIER, 2.1)
+        self.assertEqual(MIN_RISK_FRACTION, 0.011)
+        self.assertEqual(REWARD_RISK, 2.0)
+
+    def test_signal_identity_includes_symbol_timeframe_open_and_branch(self):
+        base = {
+            "symbol": "BTC-USDT-SWAP", "timeframe": "15m",
+            "entry_ts": 123456789, "strategy_variant": "ADX25_CROSSOVER",
+        }
+        self.assertEqual(_signal_key(base), _signal_key(dict(base)))
+        self.assertNotEqual(
+            _signal_key(base),
+            _signal_key({**base, "strategy_variant": "ADX25_HIST_GROW"}),
+        )
+        self.assertNotEqual(
+            _signal_key(base),
+            _signal_key({**base, "entry_ts": 123456790}),
+        )
+        self.assertNotEqual(
+            _signal_key(base),
+            _signal_key({**base, "timeframe": "1H"}),
+        )
 
 class IndicatorMathTests(unittest.TestCase):
     def test_ema_sma_seed(self):
