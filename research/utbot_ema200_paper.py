@@ -348,16 +348,27 @@ def fetch_expiry_close(symbol, expiry_ts, attempts=3):
     target_candle_ts = int(expiry_ts) - BAR_MS
     for attempt in range(1, attempts + 1):
         try:
-            # Pull fresh OKX kline history rather than relying on the scan's cached tick.
-            candles = fetch_candles(symbol)
-            candle = next(
-                (item for item in candles
-                 if item["ts"] == target_candle_ts and item["confirmed"]),
+            # Query OKX historical 5m klines for the exact candle ending at expiry.
+            params = {
+                "instId": SWAP_IDS[symbol],
+                "bar": BAR,
+                "after": str(target_candle_ts + 1),
+                "limit": "100",
+            }
+            payload = api(
+                "https://www.okx.com/api/v5/market/history-candles?"
+                + urllib.parse.urlencode(params)
+            )
+            if payload.get("code") != "0":
+                raise RuntimeError("OKX history-candles returned code " + str(payload.get("code")))
+            row = next(
+                (item for item in payload.get("data", [])
+                 if int(item[0]) == target_candle_ts and item[8] == "1"),
                 None,
             )
-            if candle is not None:
-                return candle["close"]
-            print(symbol, "expiry kline not confirmed yet; attempt", attempt, "of", attempts)
+            if row is not None:
+                return float(row[4])
+            print(symbol, "expiry history kline not confirmed yet; attempt", attempt, "of", attempts)
         except Exception as error:
             print(symbol, "expiry kline fetch failed; attempt", attempt, "of", attempts, error)
         if attempt < attempts:
