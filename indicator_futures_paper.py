@@ -425,7 +425,7 @@ def _daily_report(history, report_day):
 
 
 def run(send_message):
-    """One 15-minute PAPER cycle. Not connected to the active bot yet."""
+    """One 15-minute PAPER cycle, called by the Telegram bot runner."""
     state = _load_json(STATE_FILE, {
         "current_day": "", "daily_count": 0, "last_reported_day": "",
         "last_opened_signal_keys": [],
