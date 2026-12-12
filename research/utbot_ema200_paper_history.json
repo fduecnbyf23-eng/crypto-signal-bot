@@ -173,7 +173,8 @@
     "expiry_price": 59008.1,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-11-30 15:20:00 UTC"
+    "resolved_time_utc": "2026-11-30 15:20:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "ETH-USDT",
@@ -189,7 +190,8 @@
     "expiry_price": 1638.32,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-11-30 15:20:00 UTC"
+    "resolved_time_utc": "2026-11-30 15:20:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "SOL-USDT",
@@ -205,7 +207,8 @@
     "expiry_price": 70.81,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-11-30 15:20:00 UTC"
+    "resolved_time_utc": "2026-11-30 15:20:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "BNB-USDT",
@@ -221,7 +224,8 @@
     "expiry_price": 552.38,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-11-30 15:20:00 UTC"
+    "resolved_time_utc": "2026-11-30 15:20:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "XRP-USDT",
@@ -237,7 +241,8 @@
     "expiry_price": 0.9307,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-11-30 15:20:00 UTC"
+    "resolved_time_utc": "2026-11-30 15:20:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "SOL-USDT",
@@ -253,7 +258,8 @@
     "expiry_price": 70.64,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-11-30 16:45:00 UTC"
+    "resolved_time_utc": "2026-11-30 16:45:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "BNB-USDT",
@@ -269,7 +275,8 @@
     "expiry_price": 552.83,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-11-30 17:25:00 UTC"
+    "resolved_time_utc": "2026-11-30 17:25:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "BTC-USDT",
@@ -289,7 +296,8 @@
     "expiry_price": 60890.6,
     "entry_notified": true,
     "status": "WIN",
-    "resolved_time_utc": "2026-12-01 18:50:00 UTC"
+    "resolved_time_utc": "2026-12-01 18:50:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "ETH-USDT",
@@ -309,7 +317,8 @@
     "expiry_price": 1678.83,
     "entry_notified": true,
     "status": "WIN",
-    "resolved_time_utc": "2026-12-01 21:15:00 UTC"
+    "resolved_time_utc": "2026-12-01 21:15:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "BNB-USDT",
@@ -329,7 +338,8 @@
     "expiry_price": 566.98,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-12-02 00:15:00 UTC"
+    "resolved_time_utc": "2026-12-02 00:15:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "BNB-USDT",
@@ -349,7 +359,8 @@
     "expiry_price": 568.28,
     "entry_notified": true,
     "status": "WIN",
-    "resolved_time_utc": "2026-12-02 04:50:00 UTC"
+    "resolved_time_utc": "2026-12-02 04:50:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "SOL-USDT",
@@ -369,7 +380,8 @@
     "expiry_price": 72.45,
     "entry_notified": true,
     "status": "WIN",
-    "resolved_time_utc": "2026-12-02 05:50:00 UTC"
+    "resolved_time_utc": "2026-12-02 05:50:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "XRP-USDT",
@@ -389,7 +401,8 @@
     "expiry_price": 0.9458,
     "entry_notified": true,
     "status": "DRAW",
-    "resolved_time_utc": "2026-12-02 06:15:00 UTC"
+    "resolved_time_utc": "2026-12-02 06:15:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "ETH-USDT",
@@ -409,7 +422,8 @@
     "expiry_price": 1668.3,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-12-02 07:00:00 UTC"
+    "resolved_time_utc": "2026-12-02 07:00:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "BNB-USDT",
@@ -429,7 +443,8 @@
     "expiry_price": 563.63,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-12-02 13:15:00 UTC"
+    "resolved_time_utc": "2026-12-02 13:15:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "XRP-USDT",
@@ -449,7 +464,8 @@
     "expiry_price": 0.9348,
     "entry_notified": true,
     "status": "WIN",
-    "resolved_time_utc": "2026-12-02 15:20:00 UTC"
+    "resolved_time_utc": "2026-12-02 15:20:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "ETH-USDT",
@@ -469,7 +485,8 @@
     "expiry_price": 1664.94,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-12-02 17:25:00 UTC"
+    "resolved_time_utc": "2026-12-02 17:25:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "XRP-USDT",
@@ -489,7 +506,8 @@
     "expiry_price": 0.9333,
     "entry_notified": true,
     "status": "WIN",
-    "resolved_time_utc": "2026-12-02 18:40:00 UTC"
+    "resolved_time_utc": "2026-12-02 18:40:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "XRP-USDT",
@@ -509,7 +527,8 @@
     "expiry_price": 0.9382,
     "entry_notified": true,
     "status": "WIN",
-    "resolved_time_utc": "2026-12-02 21:15:00 UTC"
+    "resolved_time_utc": "2026-12-02 21:15:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "BNB-USDT",
@@ -529,7 +548,8 @@
     "expiry_price": 561.83,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-12-03 02:45:00 UTC"
+    "resolved_time_utc": "2026-12-03 02:45:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "BTC-USDT",
@@ -549,7 +569,8 @@
     "expiry_price": 59395.5,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-12-03 03:10:00 UTC"
+    "resolved_time_utc": "2026-12-03 03:10:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "XRP-USDT",
@@ -569,7 +590,8 @@
     "expiry_price": 0.9277,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-12-03 04:35:00 UTC"
+    "resolved_time_utc": "2026-12-03 04:35:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "BNB-USDT",
@@ -589,7 +611,8 @@
     "expiry_price": 520.28,
     "entry_notified": true,
     "status": "WIN",
-    "resolved_time_utc": "2026-12-03 23:35:00 UTC"
+    "resolved_time_utc": "2026-12-03 23:35:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "SOL-USDT",
@@ -609,7 +632,8 @@
     "expiry_price": 68.77,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-12-04 03:40:00 UTC"
+    "resolved_time_utc": "2026-12-04 03:40:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "SOL-USDT",
@@ -629,7 +653,8 @@
     "expiry_price": 67.77,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-12-04 07:05:00 UTC"
+    "resolved_time_utc": "2026-12-04 07:05:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "SOL-USDT",
@@ -649,7 +674,8 @@
     "expiry_price": 66.86,
     "entry_notified": true,
     "status": "WIN",
-    "resolved_time_utc": "2026-12-04 11:05:00 UTC"
+    "resolved_time_utc": "2026-12-04 11:05:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "XRP-USDT",
@@ -669,7 +695,8 @@
     "expiry_price": 0.7519,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-12-05 09:45:00 UTC"
+    "resolved_time_utc": "2026-12-05 09:45:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "XRP-USDT",
@@ -689,7 +716,8 @@
     "expiry_price": 0.7327,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-12-05 19:15:00 UTC"
+    "resolved_time_utc": "2026-12-05 19:15:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "XRP-USDT",
@@ -709,7 +737,8 @@
     "expiry_price": 0.7415,
     "entry_notified": true,
     "status": "WIN",
-    "resolved_time_utc": "2026-12-05 21:35:00 UTC"
+    "resolved_time_utc": "2026-12-05 21:35:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "BTC-USDT",
@@ -729,7 +758,8 @@
     "expiry_price": 44084.6,
     "entry_notified": true,
     "status": "WIN",
-    "resolved_time_utc": "2026-12-06 07:50:00 UTC"
+    "resolved_time_utc": "2026-12-06 07:50:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "ETH-USDT",
@@ -749,7 +779,8 @@
     "expiry_price": 1430.9,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-12-07 01:30:00 UTC"
+    "resolved_time_utc": "2026-12-07 01:30:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "ETH-USDT",
@@ -769,7 +800,8 @@
     "expiry_price": 1444.11,
     "entry_notified": true,
     "status": "WIN",
-    "resolved_time_utc": "2026-12-08 00:05:00 UTC"
+    "resolved_time_utc": "2026-12-08 00:05:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "BTC-USDT",
@@ -789,7 +821,8 @@
     "expiry_price": 46772.2,
     "entry_notified": true,
     "status": "WIN",
-    "resolved_time_utc": "2026-12-08 03:05:00 UTC"
+    "resolved_time_utc": "2026-12-08 03:05:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "ETH-USDT",
@@ -809,7 +842,8 @@
     "expiry_price": 1442.73,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-12-08 10:15:00 UTC"
+    "resolved_time_utc": "2026-12-08 10:15:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "BNB-USDT",
@@ -829,7 +863,8 @@
     "expiry_price": 448.19,
     "entry_notified": true,
     "status": "WIN",
-    "resolved_time_utc": "2026-12-08 12:50:00 UTC"
+    "resolved_time_utc": "2026-12-08 12:50:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "BTC-USDT",
@@ -849,7 +884,8 @@
     "expiry_price": 46790.5,
     "entry_notified": true,
     "status": "WIN",
-    "resolved_time_utc": "2026-12-08 14:50:00 UTC"
+    "resolved_time_utc": "2026-12-08 14:50:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "ETH-USDT",
@@ -869,7 +905,8 @@
     "expiry_price": 1423.57,
     "entry_notified": true,
     "status": "WIN",
-    "resolved_time_utc": "2026-12-09 02:30:00 UTC"
+    "resolved_time_utc": "2026-12-09 02:30:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "XRP-USDT",
@@ -889,7 +926,8 @@
     "expiry_price": 0.7839,
     "entry_notified": true,
     "status": "WIN",
-    "resolved_time_utc": "2026-12-09 02:45:00 UTC"
+    "resolved_time_utc": "2026-12-09 02:45:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "XRP-USDT",
@@ -909,7 +947,8 @@
     "expiry_price": 0.8009,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-12-10 15:15:00 UTC"
+    "resolved_time_utc": "2026-12-10 15:15:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "SOL-USDT",
@@ -929,7 +968,8 @@
     "expiry_price": 56.86,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-12-11 09:15:00 UTC"
+    "resolved_time_utc": "2026-12-11 09:15:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "XRP-USDT",
@@ -949,7 +989,8 @@
     "expiry_price": 0.7625,
     "entry_notified": true,
     "status": "WIN",
-    "resolved_time_utc": "2026-12-11 14:45:00 UTC"
+    "resolved_time_utc": "2026-12-11 14:45:00 UTC",
+    "result_notified": true
   },
   {
     "symbol": "XRP-USDT",
@@ -969,6 +1010,7 @@
     "expiry_price": 0.7671,
     "entry_notified": true,
     "status": "LOSS",
-    "resolved_time_utc": "2026-12-11 17:00:00 UTC"
+    "resolved_time_utc": "2026-12-11 17:00:00 UTC",
+    "result_notified": true
   }
 ]
