@@ -376,11 +376,11 @@ def notify_unreported_results(history):
         if expiry_price is None:
             continue
         result_message = (
-            "⏱ РЕЗУЛЬТАТ СИГНАЛА — EMA 200 + UT Bot\\n"
-            + trade["symbol"] + " " + trade["direction"] + "\\n"
-            + "Результат: " + trade["status"] + "\\n"
-            + "Вход: " + format(trade["entry_price"], ".8f") + "\\n"
-            + "Цена закрытия через 10 минут: " + format(expiry_price, ".8f") + "\\n"
+            "⏱ РЕЗУЛЬТАТ СИГНАЛА — EMA 200 + UT Bot\n"
+            + trade["symbol"] + " " + trade["direction"] + "\n"
+            + "Результат: " + trade["status"] + "\n"
+            + "Вход: " + format(trade["entry_price"], ".8f") + "\n"
+            + "Цена закрытия через 10 минут: " + format(expiry_price, ".8f") + "\n"
             + "Сигнальная свеча: " + utc_text(trade["signal_bar"])
         )
         try:
