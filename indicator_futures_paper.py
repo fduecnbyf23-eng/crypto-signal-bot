@@ -276,6 +276,14 @@ def _candidate(symbol, candles_15m, raw_15m, candles_1h, now_ms=None):
     return candidates
 
 
+
+def _signal_key(trade):
+    """Stable identity: symbol + timeframe + next 15m candle open + strategy branch."""
+    return ":".join(str(trade[field]) for field in (
+        "symbol", "timeframe", "entry_ts", "strategy_variant"
+    ))
+
+
 def _load_json(path, default):
     if not os.path.exists(path):
         return default
@@ -455,7 +463,7 @@ def run(send_message):
     candidates.sort(key=lambda t: (SYMBOL_PRIORITY[t["symbol"]], 0 if t.get("strategy_variant") == "ADX25_CROSSOVER" else 1))
     seen_keys = set(state.get("last_opened_signal_keys", []))
     for trade in candidates:
-        key = f'{trade["symbol"]}:{trade["timeframe"]}:{trade["entry_ts"]}:{trade["strategy_variant"]}'
+        key = _signal_key(trade)
         if key in seen_keys:
             continue
         if trade.get("status") == "WAITING":
