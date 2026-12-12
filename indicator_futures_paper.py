@@ -428,12 +428,12 @@ def _daily_report(history, report_day):
             f"\n{variant['id']}: сигналов {len(rows)} | WIN {wins} | LOSS {losses} "
             f"| OPEN {opened} | MISSED {missed} | WR {wr:.1f}%"
         )
-    lines.append("\nВсе шесть конфигураций работают только в PAPER. Реальных и демо-ордеров нет.")
+    lines.append("\nОбе конфигурации работают только в PAPER. Реальных и демо-ордеров нет.")
     return "\n".join(lines)
 
 
 def run(send_message):
-    """One 15-minute cycle for six independent PAPER variants; no exchange orders."""
+    """One 15-minute cycle for two independent PAPER variants; no exchange orders."""
     state = _load_json(STATE_FILE, {
         "current_day": "", "daily_count": 0, "daily_count_by_variant": {},
         "last_reported_day": "", "last_opened_signal_keys": [],
