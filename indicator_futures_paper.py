@@ -21,18 +21,14 @@ INITIAL_BALANCE = 1000.0
 POSITION_NOTIONAL = 10.0
 MAX_OPEN_TRADES = 2
 MAX_SIGNALS_PER_DAY = None  # Daily signal cap disabled by user request.
-# Six independent PAPER variants: three ADX thresholds x two momentum rules.
+# Two approved PAPER branches; both require ADX >= 25.
 STRATEGY_VARIANTS = [
-    {"id": "ADX20_CROSSOVER", "adx_min": 20.0, "macd_mode": "CROSSOVER"},
-    {"id": "ADX23_CROSSOVER", "adx_min": 23.0, "macd_mode": "CROSSOVER"},
     {"id": "ADX25_CROSSOVER", "adx_min": 25.0, "macd_mode": "CROSSOVER"},
-    {"id": "ADX20_HIST_GROW", "adx_min": 20.0, "macd_mode": "HIST_GROW"},
-    {"id": "ADX23_HIST_GROW", "adx_min": 23.0, "macd_mode": "HIST_GROW"},
     {"id": "ADX25_HIST_GROW", "adx_min": 25.0, "macd_mode": "HIST_GROW"},
 ]
-RISK_ATR_MULTIPLIER = 1.5
+RISK_ATR_MULTIPLIER = 2.1
 REWARD_RISK = 2.0
-MIN_RISK_FRACTION = 0.005
+MIN_RISK_FRACTION = 0.011
 ROUND_TRIP_COST_RATE = 0.0014
 STATE_FILE = "indicator_futures_paper_state.json"
 HISTORY_FILE = "indicator_futures_paper_history.json"
@@ -243,10 +239,10 @@ def _candidate(symbol, candles_15m, raw_15m, candles_1h, variant, now_ms=None):
 
     direction = None
     if (long_momentum and long_trend and current["close"] > ema50_15m[i]
-            and 50.0 <= rsi14[i] <= 68.0 and adx_ok):
+            and 50.0 <= rsi14[i] <= 64.0 and adx_ok):
         direction = "BUY"
     elif (short_momentum and short_trend and current["close"] < ema50_15m[i]
-            and 32.0 <= rsi14[i] <= 50.0 and adx_ok):
+            and 36.0 <= rsi14[i] <= 50.0 and adx_ok):
         direction = "SELL"
 
     if direction is None:
@@ -283,8 +279,9 @@ def _candidate(symbol, candles_15m, raw_15m, candles_1h, variant, now_ms=None):
     if next_candle is None or next_candle["confirm"] != "0":
         return None
     entry = next_candle["open"]
-    if entry <= 0 or risk_distance / entry < MIN_RISK_FRACTION:
+    if entry <= 0:
         return None
+    risk_distance = max(risk_distance, entry * MIN_RISK_FRACTION)
 
     if direction == "BUY":
         stop = entry - risk_distance
@@ -494,7 +491,7 @@ def run(send_message):
     notified_keys = set(state.get("notified_signal_keys", []))
     for trade in candidates:
         variant_id = trade["strategy_variant"]
-        key = f'{variant_id}:{trade["symbol"]}:{trade["signal_bar_ts"]}:{trade["direction"]}'
+        key = f'{trade.get("symbol", "")}:{trade.get("timeframe", TIMEFRAME)}:{trade.get("entry_ts", 0)}:{variant_id}'
         if key not in notified_keys:
             signal_message = (
                 f"📡 СИГНАЛ — {variant_id}: {trade['symbol']}\n"
@@ -548,7 +545,7 @@ def run(send_message):
     state["daily_count_by_variant"] = daily_counts
     _save_json(STATE_FILE, state)
     _save_json(HISTORY_FILE, history)
-    print("Indicator Futures six-variant PAPER balances:")
+    print("Indicator Futures two-branch PAPER balances:")
     for variant in STRATEGY_VARIANTS:
         rows = [t for t in history if t.get("strategy_variant") == variant["id"]]
         print(variant["id"], _balance(rows))
