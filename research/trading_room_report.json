@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-11T16:52:00.082830+00:00",
+  "updated_utc": "2026-12-12T08:34:36.212238+00:00",
   "mode": "PAPER_ONLY_NO_ORDERS",
   "real_orders_enabled": false,
   "market_data": "OKX public endpoints only",
@@ -8,7 +8,7 @@
     "https://cointelegraph.com/rss"
   ],
   "fear_greed": {
-    "value": 5,
+    "value": 7,
     "classification": "Extreme Fear",
     "source": "Alternative.me Fear & Greed"
   },
@@ -28,31 +28,31 @@
     {
       "symbol": "BTC-USDT",
       "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "BTC-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 46717.8,
-          "atr": 557.2071428571419,
-          "rsi": 43.88381290058639,
-          "candle_ts": 1797001200000
-        }
-      }
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 2074569
     },
     {
       "symbol": "ETH-USDT",
       "decision": "NO_TRADE",
       "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 3118519
+      "signal_age_ms": 2074370
     },
     {
       "symbol": "SOL-USDT",
       "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 3118573
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "SOL-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 57.86,
+          "atr": 0.4557142857142864,
+          "rsi": 64.66876971608835,
+          "candle_ts": 1797058800000
+        }
+      }
     },
     {
       "symbol": "BNB-USDT",
@@ -64,486 +64,34 @@
           "direction": "NONE",
           "score": 0,
           "reason": "Условия тренда и импульса не совпали",
-          "price": 441.14,
-          "atr": 4.572142857142849,
-          "rsi": 46.582423894313614,
-          "candle_ts": 1797001200000
+          "price": 448.6,
+          "atr": 2.2842857142857116,
+          "rsi": 71.06710671067123,
+          "candle_ts": 1797058800000
         }
       }
     },
     {
       "symbol": "XRP-USDT",
       "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 3119370
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "XRP-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 0.7786,
+          "atr": 0.004864285714285718,
+          "rsi": 71.3675213675213,
+          "candle_ts": 1797058800000
+        }
+      }
     }
   ],
   "recent_decisions": [
     {
       "symbol": "BTC-USDT",
-      "direction": "SHORT",
-      "decision": "REJECT",
-      "price": 47347.8,
-      "candle_ts": 1796947200000,
-      "plan": {
-        "entry_reference": 47347.8,
-        "stop": 48154.17857142857,
-        "target": 45735.042857142864,
-        "quantity": 0.002104314339739775,
-        "notional_usdt": 99.63465449513092,
-        "risk_budget_usdt": 9.963465449513093,
-        "planned_loss_stress_usdt": 1.9957779546014094,
-        "risk_pct_balance": 0.20030961764402383,
-        "reward_risk": 2.0
-      },
-      "agents": {
-        "Разведчик": {
-          "verdict": "FOUND",
-          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
-          "score": 4
-        },
-        "Новости": {
-          "mood": "negative",
-          "score": -1,
-          "headlines": [
-            {
-              "title": "Wave of U.S. rules coming for crypto, prediction markets in 2027, despite legislative gap",
-              "published": "Thu, 10 Dec 2026 20:05:47 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Crypto has more blockchains than it can pay for. 2027 might close more of them",
-              "published": "Thu, 10 Dec 2026 19:55:57 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "How the Trump family's crypto venture became lender, borrower and depositor all at once",
-              "published": "Thu, 10 Dec 2026 18:01:59 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Bitcoin’s 2026 treasury bust leaves Strategy below NAV and rivals heading for the exit",
-              "published": "Thu, 10 Dec 2026 17:02:39 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Crypto for Advisors: Crypto learned the wrong lesson from one of its worst crashes",
-              "published": "Thu, 10 Dec 2026 16:12:47 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            }
-          ]
-        },
-        "Настроение": {
-          "status": "CAUTION",
-          "note": "Очень высокий страх: 5/100"
-        },
-        "Графики": {
-          "direction": "SHORT",
-          "price": 47347.8,
-          "rsi": 40.43825377951423,
-          "atr": 537.5857142857141
-        },
-        "Машина времени": {
-          "runs": 10000,
-          "horizon_bars": 12,
-          "probability_positive_pct": 50.57,
-          "median_return_pct": 0.04,
-          "p10_return_pct": -3.566,
-          "p90_return_pct": 3.86,
-          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
-        },
-        "Скептик": {
-          "verdict": "BLOCK",
-          "objections": [
-            "Очень высокий страх: 5/100",
-            "Машина времени не показывает достаточного преимущества"
-          ]
-        },
-        "Шеф": {
-          "decision": "REJECT",
-          "votes": {
-            "Разведчик": "FOUND",
-            "Новости": "negative",
-            "Настроение": "CAUTION",
-            "Графики": "SHORT",
-            "Скептик": "BLOCK"
-          },
-          "reason": "Очень высокий страх: 5/100; Машина времени не показывает достаточного преимущества"
-        }
-      }
-    },
-    {
-      "symbol": "ETH-USDT",
-      "direction": "SHORT",
-      "decision": "REJECT",
-      "price": 1461.35,
-      "candle_ts": 1796947200000,
-      "plan": {
-        "entry_reference": 1461.35,
-        "stop": 1486.565,
-        "target": 1410.9199999999998,
-        "quantity": 0.06817987100635092,
-        "notional_usdt": 99.63465449513092,
-        "risk_budget_usdt": 9.963465449513093,
-        "planned_loss_stress_usdt": 2.018059410910534,
-        "risk_pct_balance": 0.20254593355459022,
-        "reward_risk": 2.0
-      },
-      "agents": {
-        "Разведчик": {
-          "verdict": "FOUND",
-          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
-          "score": 4
-        },
-        "Новости": {
-          "mood": "neutral",
-          "score": 0,
-          "headlines": [
-            {
-              "title": "Wave of U.S. rules coming for crypto, prediction markets in 2027, despite legislative gap",
-              "published": "Thu, 10 Dec 2026 20:05:47 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Crypto has more blockchains than it can pay for. 2027 might close more of them",
-              "published": "Thu, 10 Dec 2026 19:55:57 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "How the Trump family's crypto venture became lender, borrower and depositor all at once",
-              "published": "Thu, 10 Dec 2026 18:01:59 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Crypto for Advisors: Crypto learned the wrong lesson from one of its worst crashes",
-              "published": "Thu, 10 Dec 2026 16:12:47 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Coinbase, PayPal among crypto firms pledging to publish quantum security roadmaps",
-              "published": "Thu, 10 Dec 2026 10:56:46 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            }
-          ]
-        },
-        "Настроение": {
-          "status": "CAUTION",
-          "note": "Очень высокий страх: 5/100"
-        },
-        "Графики": {
-          "direction": "SHORT",
-          "price": 1461.35,
-          "rsi": 47.68613850655685,
-          "atr": 16.810000000000027
-        },
-        "Машина времени": {
-          "runs": 10000,
-          "horizon_bars": 12,
-          "probability_positive_pct": 47.92,
-          "median_return_pct": -0.149,
-          "p10_return_pct": -4.0,
-          "p90_return_pct": 3.535,
-          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
-        },
-        "Скептик": {
-          "verdict": "BLOCK",
-          "objections": [
-            "Очень высокий страх: 5/100",
-            "Машина времени не показывает достаточного преимущества"
-          ]
-        },
-        "Шеф": {
-          "decision": "REJECT",
-          "votes": {
-            "Разведчик": "FOUND",
-            "Новости": "neutral",
-            "Настроение": "CAUTION",
-            "Графики": "SHORT",
-            "Скептик": "BLOCK"
-          },
-          "reason": "Очень высокий страх: 5/100; Машина времени не показывает достаточного преимущества"
-        }
-      }
-    },
-    {
-      "symbol": "SOL-USDT",
-      "direction": "SHORT",
-      "decision": "REJECT",
-      "price": 58.59,
-      "candle_ts": 1796947200000,
-      "plan": {
-        "entry_reference": 58.59,
-        "stop": 59.651785714285715,
-        "target": 56.46642857142858,
-        "quantity": 1.7005402712942637,
-        "notional_usdt": 99.63465449513092,
-        "risk_budget_usdt": 9.963465449513093,
-        "planned_loss_stress_usdt": 2.1045133301131917,
-        "risk_pct_balance": 0.21122302684514635,
-        "reward_risk": 2.0
-      },
-      "agents": {
-        "Разведчик": {
-          "verdict": "FOUND",
-          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
-          "score": 4
-        },
-        "Новости": {
-          "mood": "neutral",
-          "score": 0,
-          "headlines": [
-            {
-              "title": "Wave of U.S. rules coming for crypto, prediction markets in 2027, despite legislative gap",
-              "published": "Thu, 10 Dec 2026 20:05:47 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Crypto has more blockchains than it can pay for. 2027 might close more of them",
-              "published": "Thu, 10 Dec 2026 19:55:57 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "How the Trump family's crypto venture became lender, borrower and depositor all at once",
-              "published": "Thu, 10 Dec 2026 18:01:59 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Crypto for Advisors: Crypto learned the wrong lesson from one of its worst crashes",
-              "published": "Thu, 10 Dec 2026 16:12:47 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Coinbase, PayPal among crypto firms pledging to publish quantum security roadmaps",
-              "published": "Thu, 10 Dec 2026 10:56:46 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            }
-          ]
-        },
-        "Настроение": {
-          "status": "CAUTION",
-          "note": "Очень высокий страх: 5/100"
-        },
-        "Графики": {
-          "direction": "SHORT",
-          "price": 58.59,
-          "rsi": 37.08920187793429,
-          "atr": 0.7078571428571416
-        },
-        "Машина времени": {
-          "runs": 10000,
-          "horizon_bars": 12,
-          "probability_positive_pct": 54.95,
-          "median_return_pct": 0.386,
-          "p10_return_pct": -3.245,
-          "p90_return_pct": 4.09,
-          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
-        },
-        "Скептик": {
-          "verdict": "BLOCK",
-          "objections": [
-            "Очень высокий страх: 5/100"
-          ]
-        },
-        "Шеф": {
-          "decision": "REJECT",
-          "votes": {
-            "Разведчик": "FOUND",
-            "Новости": "neutral",
-            "Настроение": "CAUTION",
-            "Графики": "SHORT",
-            "Скептик": "BLOCK"
-          },
-          "reason": "Очень высокий страх: 5/100"
-        }
-      }
-    },
-    {
-      "symbol": "BNB-USDT",
-      "direction": "SHORT",
-      "decision": "REJECT",
-      "price": 444.93,
-      "candle_ts": 1796947200000,
-      "plan": {
-        "entry_reference": 444.93,
-        "stop": 451.1657142857143,
-        "target": 432.4585714285714,
-        "quantity": 0.2239333254559839,
-        "notional_usdt": 99.63465449513092,
-        "risk_budget_usdt": 9.963465449513093,
-        "planned_loss_stress_usdt": 1.695288200078778,
-        "risk_pct_balance": 0.17015045705423965,
-        "reward_risk": 2.0
-      },
-      "agents": {
-        "Разведчик": {
-          "verdict": "FOUND",
-          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
-          "score": 3
-        },
-        "Новости": {
-          "mood": "neutral",
-          "score": 0,
-          "headlines": [
-            {
-              "title": "Wave of U.S. rules coming for crypto, prediction markets in 2027, despite legislative gap",
-              "published": "Thu, 10 Dec 2026 20:05:47 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Crypto has more blockchains than it can pay for. 2027 might close more of them",
-              "published": "Thu, 10 Dec 2026 19:55:57 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "How the Trump family's crypto venture became lender, borrower and depositor all at once",
-              "published": "Thu, 10 Dec 2026 18:01:59 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Crypto for Advisors: Crypto learned the wrong lesson from one of its worst crashes",
-              "published": "Thu, 10 Dec 2026 16:12:47 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Coinbase, PayPal among crypto firms pledging to publish quantum security roadmaps",
-              "published": "Thu, 10 Dec 2026 10:56:46 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            }
-          ]
-        },
-        "Настроение": {
-          "status": "CAUTION",
-          "note": "Очень высокий страх: 5/100"
-        },
-        "Графики": {
-          "direction": "SHORT",
-          "price": 444.93,
-          "rsi": 48.34550923936389,
-          "atr": 4.157142857142857
-        },
-        "Машина времени": {
-          "runs": 10000,
-          "horizon_bars": 12,
-          "probability_positive_pct": 51.03,
-          "median_return_pct": 0.06,
-          "p10_return_pct": -2.881,
-          "p90_return_pct": 3.102,
-          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
-        },
-        "Скептик": {
-          "verdict": "BLOCK",
-          "objections": [
-            "Очень высокий страх: 5/100",
-            "Машина времени не показывает достаточного преимущества"
-          ]
-        },
-        "Шеф": {
-          "decision": "REJECT",
-          "votes": {
-            "Разведчик": "FOUND",
-            "Новости": "neutral",
-            "Настроение": "CAUTION",
-            "Графики": "SHORT",
-            "Скептик": "BLOCK"
-          },
-          "reason": "Очень высокий страх: 5/100; Машина времени не показывает достаточного преимущества"
-        }
-      }
-    },
-    {
-      "symbol": "XRP-USDT",
-      "direction": "SHORT",
-      "decision": "REJECT",
-      "price": 0.7844,
-      "candle_ts": 1796947200000,
-      "plan": {
-        "entry_reference": 0.7844,
-        "stop": 0.7966678571428571,
-        "target": 0.7598642857142857,
-        "quantity": 127.02021225794354,
-        "notional_usdt": 99.63465449513092,
-        "risk_budget_usdt": 9.963465449513093,
-        "planned_loss_stress_usdt": 1.857169781721235,
-        "risk_pct_balance": 0.18639797479420112,
-        "reward_risk": 2.0
-      },
-      "agents": {
-        "Разведчик": {
-          "verdict": "FOUND",
-          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
-          "score": 4
-        },
-        "Новости": {
-          "mood": "neutral",
-          "score": 0,
-          "headlines": [
-            {
-              "title": "Wave of U.S. rules coming for crypto, prediction markets in 2027, despite legislative gap",
-              "published": "Thu, 10 Dec 2026 20:05:47 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Crypto has more blockchains than it can pay for. 2027 might close more of them",
-              "published": "Thu, 10 Dec 2026 19:55:57 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "How the Trump family's crypto venture became lender, borrower and depositor all at once",
-              "published": "Thu, 10 Dec 2026 18:01:59 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Crypto for Advisors: Crypto learned the wrong lesson from one of its worst crashes",
-              "published": "Thu, 10 Dec 2026 16:12:47 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Coinbase, PayPal among crypto firms pledging to publish quantum security roadmaps",
-              "published": "Thu, 10 Dec 2026 10:56:46 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            }
-          ]
-        },
-        "Настроение": {
-          "status": "CAUTION",
-          "note": "Очень высокий страх: 5/100"
-        },
-        "Графики": {
-          "direction": "SHORT",
-          "price": 0.7844,
-          "rsi": 35.55093555093541,
-          "atr": 0.008178571428571424
-        },
-        "Машина времени": {
-          "runs": 10000,
-          "horizon_bars": 12,
-          "probability_positive_pct": 55.7,
-          "median_return_pct": 0.416,
-          "p10_return_pct": -3.269,
-          "p90_return_pct": 3.85,
-          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
-        },
-        "Скептик": {
-          "verdict": "BLOCK",
-          "objections": [
-            "Очень высокий страх: 5/100"
-          ]
-        },
-        "Шеф": {
-          "decision": "REJECT",
-          "votes": {
-            "Разведчик": "FOUND",
-            "Новости": "neutral",
-            "Настроение": "CAUTION",
-            "Графики": "SHORT",
-            "Скептик": "BLOCK"
-          },
-          "reason": "Очень высокий страх: 5/100"
-        }
-      }
-    },
-    {
-      "symbol": "BTC-USDT",
       "decision": "NO_TRADE",
       "reason": "Условия тренда и импульса не совпали",
       "agents": {
@@ -593,6 +141,69 @@
       "decision": "NO_TRADE",
       "reason": "Сигнал устарел или время котировки некорректно",
       "signal_age_ms": 3119370
+    },
+    {
+      "symbol": "BTC-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 2074569
+    },
+    {
+      "symbol": "ETH-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 2074370
+    },
+    {
+      "symbol": "SOL-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "SOL-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 57.86,
+          "atr": 0.4557142857142864,
+          "rsi": 64.66876971608835,
+          "candle_ts": 1797058800000
+        }
+      }
+    },
+    {
+      "symbol": "BNB-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "BNB-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 448.6,
+          "atr": 2.2842857142857116,
+          "rsi": 71.06710671067123,
+          "candle_ts": 1797058800000
+        }
+      }
+    },
+    {
+      "symbol": "XRP-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "XRP-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 0.7786,
+          "atr": 0.004864285714285718,
+          "rsi": 71.3675213675213,
+          "candle_ts": 1797058800000
+        }
+      }
     }
   ],
   "data_errors": [],
