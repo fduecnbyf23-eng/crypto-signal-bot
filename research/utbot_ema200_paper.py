@@ -229,9 +229,10 @@ def passes_entry_filters(symbol, direction, candle, atr_value, atr_sma, ema_now,
     body_size = abs(candle["close"] - candle["open"])
     if body_size > BODY_ATR_MAX * atr_value:
         return False
-    if direction == "BUY" and rsi_value <= RSI_LONG_MIN:
+    # Strict inclusive RSI corridors requested for the EMA200 + UT Bot strategy.
+    if direction == "BUY" and not (50.0 <= rsi_value <= 64.5):
         return False
-    if direction == "SELL" and rsi_value >= RSI_SHORT_MAX:
+    if direction == "SELL" and not (35.5 <= rsi_value <= 50.0):
         return False
     return direction in ("BUY", "SELL")
 
@@ -342,38 +343,71 @@ def notify_pending_signal(state):
     state["notified_signal_keys"] = sorted(notified_keys)[-5000:]
 
 
+def fetch_expiry_close(symbol, expiry_ts, attempts=3):
+    """Fetch the exact closed 5m kline ending at expiry, retrying transient failures."""
+    target_candle_ts = int(expiry_ts) - BAR_MS
+    for attempt in range(1, attempts + 1):
+        try:
+            # Pull fresh OKX kline history rather than relying on the scan's cached tick.
+            candles = fetch_candles(symbol)
+            candle = next(
+                (item for item in candles
+                 if item["ts"] == target_candle_ts and item["confirmed"]),
+                None,
+            )
+            if candle is not None:
+                return candle["close"]
+            print(symbol, "expiry kline not confirmed yet; attempt", attempt, "of", attempts)
+        except Exception as error:
+            print(symbol, "expiry kline fetch failed; attempt", attempt, "of", attempts, error)
+        if attempt < attempts:
+            time.sleep(attempt)
+    return None
+
+
+def notify_unreported_results(history):
+    """Retry Telegram result delivery until Telegram confirms acceptance."""
+    for trade in history:
+        if trade.get("status") not in ("WIN", "LOSS", "DRAW"):
+            continue
+        if trade.get("result_notified", False):
+            continue
+        expiry_price = trade.get("expiry_price")
+        if expiry_price is None:
+            continue
+        result_message = (
+            "⏱ РЕЗУЛЬТАТ СИГНАЛА — EMA 200 + UT Bot\\n"
+            + trade["symbol"] + " " + trade["direction"] + "\\n"
+            + "Результат: " + trade["status"] + "\\n"
+            + "Вход: " + format(trade["entry_price"], ".8f") + "\\n"
+            + "Цена закрытия через 10 минут: " + format(expiry_price, ".8f") + "\\n"
+            + "Сигнальная свеча: " + utc_text(trade["signal_bar"])
+        )
+        try:
+            if send_telegram(result_message):
+                trade["result_notified"] = True
+        except Exception as error:
+            print(trade["symbol"], "Telegram result notification failed; will retry:", error)
+
+
 def resolve_expired_trades(history, candles_by_symbol, now_ms):
-    """Resolve only once expiry time has arrived, using the expiry candle open."""
+    """Resolve at expiry using the close of the 5m kline that ends at expiry."""
     for trade in history:
         if trade.get("status") != "PENDING":
             continue
         expiry_ts = int(trade["expiry_bar"])
         if not expiry_is_due(now_ms, expiry_ts):
             continue
-        expiry_candle = next(
-            (item for item in candles_by_symbol.get(trade["symbol"], [])
-             if item["ts"] == expiry_ts),
-            None,
-        )
-        if expiry_candle is None:
+        expiry_price = fetch_expiry_close(trade["symbol"], expiry_ts, attempts=3)
+        if expiry_price is None:
+            # Keep PENDING; the next scheduled cycle will retry the exact kline.
             continue
-        expiry_price = expiry_candle["open"]
         outcome = classify_expiry(trade["direction"], trade["entry_price"], expiry_price)
         trade["expiry_price"] = expiry_price
         trade["status"] = outcome
         trade["resolved_time_utc"] = utc_text(expiry_ts)
-        result_message = (
-            "⏱ РЕЗУЛЬТАТ СИГНАЛА — EMA 200 + UT Bot\n"
-            + trade["symbol"] + " " + trade["direction"] + "\n"
-            + "Результат: " + outcome + "\n"
-            + "Вход: " + format(trade["entry_price"], ".8f") + "\n"
-            + "Цена через 10 минут: " + format(expiry_price, ".8f") + "\n"
-            + "Сигнальная свеча: " + utc_text(trade["signal_bar"])
-        )
-        try:
-            send_telegram(result_message)
-        except Exception as error:
-            print(trade["symbol"], "Telegram result notification failed:", error)
+        trade["result_notified"] = False
+
 
 
 def scan_symbol(symbol, candles, hourly_candles, last_scanned, common_closed_ts, history, pending_entries):
@@ -591,6 +625,7 @@ def main():
 
     now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     resolve_expired_trades(history, candles_by_symbol, now_ms)
+    notify_unreported_results(history)
     notify_pending_signal(state)
     materialize_pending_entry(
         state, history, candles_by_symbol,
