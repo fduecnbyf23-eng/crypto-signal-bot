@@ -1112,8 +1112,10 @@
     "body_atr": 0.5774980920227178,
     "expiry_bar": 1797219600000,
     "expiry_time_utc": "2026-12-14 03:40:00 UTC",
-    "expiry_price": null,
+    "expiry_price": 57.53,
     "entry_notified": true,
-    "status": "PENDING"
+    "status": "LOSS",
+    "resolved_time_utc": "2026-12-14 03:40:00 UTC",
+    "result_notified": true
   }
 ]
