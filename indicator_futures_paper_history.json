@@ -6444,5 +6444,33 @@
     "target": 1411.471379389066,
     "status": "PENDING",
     "opened_at_utc": "2026-12-14T17:00:00+00:00"
+  },
+  {
+    "strategy_variant": "ADX25_HIST_GROW",
+    "adx_threshold": 25.0,
+    "macd_mode": "HIST_GROW",
+    "symbol": "ETH-USDT-SWAP",
+    "direction": "SELL",
+    "signal_bar_ts": 1797267600000,
+    "entry_ts": 1797268500000,
+    "risk_distance": 17.79078813913459,
+    "rsi": 36.518867698358065,
+    "adx": 26.383914164989,
+    "adx_previous": 26.073254467108793,
+    "atr": 8.471803875778376,
+    "macd": -2.6897409239727494,
+    "macd_signal": -2.106609666626286,
+    "macd_histogram": -0.5831312573464635,
+    "ema50_15m": 1460.5580582835394,
+    "ema50_1h": 1466.5768395221048,
+    "ema200_1h": 1472.4802059643107,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "position_notional": 10.0,
+    "delay_sec": 81.562,
+    "signal_close": 1444.73,
+    "status": "MISSED",
+    "missed_reason": "ENTRY_WINDOW_EXPIRED"
   }
 ]
