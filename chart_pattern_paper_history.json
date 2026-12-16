@@ -220,5 +220,29 @@
     "exit_price": 0.8180428571428572,
     "gross_r": -1.0,
     "cost_r": 0.030300850734725427
+  },
+  {
+    "strategy": "rounding_top",
+    "patterns": [
+      "rounding_top"
+    ],
+    "pattern_timeframes": {
+      "rounding_top": [
+        "1H"
+      ]
+    },
+    "symbol": "SOL-USDT-SWAP",
+    "timeframe": "1H",
+    "source_timeframes": [
+      "1H"
+    ],
+    "direction": "SHORT",
+    "signal_ts": 1797429600000,
+    "entry_ts": 1797433200000,
+    "status": "MISSED",
+    "delay_sec": 72.872,
+    "missed_reason": "ENTRY_WINDOW_EXPIRED",
+    "paper_only": true,
+    "sample": "breakout_v3_ema200_volume_body"
   }
 ]

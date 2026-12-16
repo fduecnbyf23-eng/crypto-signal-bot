@@ -9,6 +9,7 @@
     "ETH-USDT-SWAP|1H|double_top|SHORT|287|290|295",
     "SOL-USDT-SWAP|1H|double_top|SHORT|281|283|287",
     "SOL-USDT-SWAP|1H|double_top|SHORT|285|287|291",
+    "SOL-USDT-SWAP|1H|rounding_top|SHORT|272|275|278|284|289|293",
     "SOL-USDT-SWAP|1H|triple_top|SHORT|271|275|281|283|287",
     "SOL-USDT-SWAP|1H|triple_top|SHORT|275|279|285|287|291",
     "XRP-USDT-SWAP|1H|ascending_wedge|SHORT|263|274|280|291",
@@ -18,6 +19,7 @@
   ],
   "notified_structures_v2": [
     "BNB-USDT-SWAP|1H|ascending_wedge|SHORT|275|279|283|288",
+    "SOL-USDT-SWAP|1H|rounding_top|SHORT|272|275|278|284|289|293",
     "XRP-USDT-SWAP|1H|ascending_wedge|SHORT|263|274|280|291",
     "XRP-USDT-SWAP|1H|ascending_wedge|SHORT|265|276|282|293",
     "XRP-USDT-SWAP|1H|ascending_wedge|SHORT|273|277|279|290",
