@@ -6718,5 +6718,33 @@
     "signal_close": 0.7336,
     "status": "MISSED",
     "missed_reason": "ENTRY_WINDOW_EXPIRED"
+  },
+  {
+    "strategy_variant": "ADX25_HIST_GROW",
+    "adx_threshold": 25.0,
+    "macd_mode": "HIST_GROW",
+    "symbol": "XRP-USDT-SWAP",
+    "direction": "SELL",
+    "signal_bar_ts": 1797426000000,
+    "entry_ts": 1797426900000,
+    "risk_distance": 0.0075419523827218666,
+    "rsi": 37.12483269428709,
+    "adx": 28.409837560720938,
+    "adx_previous": 27.613534678659274,
+    "atr": 0.003591405896534222,
+    "macd": -0.001969063962497186,
+    "macd_signal": -0.0017459737375398858,
+    "macd_histogram": -0.0002230902249573004,
+    "ema50_15m": 0.7402807904508326,
+    "ema50_1h": 0.7505470300835274,
+    "ema200_1h": 0.7689320466990175,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "position_notional": 10.0,
+    "delay_sec": 82.672,
+    "signal_close": 0.7333,
+    "status": "MISSED",
+    "missed_reason": "ENTRY_WINDOW_EXPIRED"
   }
 ]
