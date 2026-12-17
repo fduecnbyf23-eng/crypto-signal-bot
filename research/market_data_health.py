@@ -76,6 +76,8 @@ def notify_market_data_issues(send_message, strategy, issues, state_path):
     if len(fresh) > 12:
         lines.append(f"…и ещё {len(fresh) - 12} проблем.")
     result = send_message("\n".join(lines))
-    if isinstance(result, dict) and result.get("ok"):
+    delivered = result is True or (isinstance(result, dict) and result.get("ok"))
+    if delivered:
+        os.makedirs(os.path.dirname(state_path) or ".", exist_ok=True)
         with open(state_path, "w", encoding="utf-8") as handle:
             json.dump(state, handle, ensure_ascii=False, indent=2)
