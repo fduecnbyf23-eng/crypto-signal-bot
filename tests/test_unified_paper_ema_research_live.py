@@ -2,6 +2,7 @@ import json
 import os
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from research.unified_paper_simulator import ema_research_live as live
 from research.unified_paper_simulator import ema_filter_study_source as filters
@@ -29,6 +30,30 @@ class EmaResearchLiveTests(unittest.TestCase):
                 json.dump(loaded, handle)
             with self.assertRaises(ValueError):
                 live.load_state(path)
+
+    def test_historical_backfill_covers_cursor_and_indicator_warmup(self):
+        cursor = 1200 * 3600000
+        end_ms = cursor + 12 * 3600000
+        calls = []
+        intervals = {"15m": 900000, "1H": 3600000, "4H": 14400000}
+
+        def historical_fetcher(instrument, timeframe, start_ms, end_ms, *, price_type):
+            calls.append((instrument, timeframe, start_ms, end_ms, price_type))
+            step = intervals[timeframe]
+            return [{"ts": ts, "open": 100, "high": 101, "low": 99,
+                     "close": 100, "volume": 1}
+                    for ts in range(start_ms, end_ms, step)]
+
+        with patch.object(live, "_legacy_data", return_value={"signals": {}}), \\
+             patch.object(live.efs, "build_signals", return_value={}), \\
+             patch.object(live.evb, "make_signals", return_value={}):
+            market = live._backfill_symbol_market("BTC-USDT", cursor, end_ms, historical_fetcher)
+
+        self.assertIn(cursor, [bar["ts"] for bar in market["bars"]])
+        self.assertGreater(len(market["bars"]), live.WARMUP)
+        self.assertEqual({call[1] for call in calls}, {"15m", "1H", "4H"})
+        self.assertTrue(all(call[0] == "BTC-USDT-SWAP" and call[4] == "trade" for call in calls))
+        self.assertLess(calls[0][2], cursor)
 
     def test_filter_variants_use_exact_frozen_source_combinations(self):
         sig = {"mtf": True, "adx": True, "sr_room": True, "atr_regime": False}
