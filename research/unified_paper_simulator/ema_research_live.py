@@ -173,15 +173,14 @@ def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_c
             "filters":filter_signals,"evb":evb_signals}
     # A persisted cursor can age out of the latest-candles window. Backfill
     # the exact missing period; never jump a cursor forward or discard trades.
+    latest_timeline = sorted({bar["ts"] for item in market.values() for bar in item["bars"]})
     persisted_cursors = [int(value) for account in state["accounts"].values()
                          for value in account.get("cursors", {}).values()]
-    if persisted_cursors and any(value not in {b["ts"] for b in timeline}
-                                 for value in persisted_cursors):
+    if persisted_cursors and any(value not in set(latest_timeline) for value in persisted_cursors):
         oldest_cursor = min(persisted_cursors)
-        end_ms = timeline[-1] + INTERVAL
+        end_ms = latest_timeline[-1] + INTERVAL
         for symbol in bt.SYMBOLS:
             market[symbol] = _backfill_symbol_market(symbol, oldest_cursor, end_ms, historical_fetcher)
-        timeline = sorted({bar["ts"] for item in market.values() for bar in item["bars"]})
 
     for symbol in bt.SYMBOLS:
         oldest=[int(p["entry_ts"]) for a in state["accounts"].values()
