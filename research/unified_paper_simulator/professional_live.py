@@ -13,7 +13,7 @@ from typing import Callable
 
 from . import professional_runner as source
 from .live_state import MODE
-from .okx_public_data import fetch_latest_confirmed_candles, fetch_funding, fetch_ticker
+from .okx_public_data import fetch_latest_confirmed_candles, fetch_funding, fetch_ticker, fetch_candles
 
 STATE_VERSION = 1
 WARMUP_CANDLES = 260
@@ -88,7 +88,8 @@ def _funding_for_symbol(symbol: str, state: dict, now_ms: int,
 def run_live_cycle(state_path: str, *,
                    candle_fetcher: Callable = fetch_latest_confirmed_candles,
                    funding_fetcher: Callable = fetch_funding,
-                   ticker_fetcher: Callable = fetch_ticker) -> dict:
+                   ticker_fetcher: Callable = fetch_ticker,
+                   history_fetcher: Callable = fetch_candles) -> dict:
     state = load_live_state(state_path)
     now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     data = {}
@@ -100,6 +101,16 @@ def run_live_cycle(state_path: str, *,
         for timeframe, interval in source.TFS.items():
             rows = candle_fetcher(symbol, timeframe, price_type="trade",
                                   limit=WARMUP_CANDLES)
+            short_symbol = symbol.split("-")[0]
+            saved = [int(a["last_processed_candle"]) for aid, a in state["accounts"].items()
+                     if aid.endswith(f"_{short_symbol}_{timeframe}")
+                     and a.get("last_processed_candle") is not None]
+            if saved and not any(int(row["ts"]) == min(saved) for row in rows):
+                start_ms = max(0, min(saved) - WARMUP_CANDLES * interval)
+                end_ms = now_ms - (now_ms % interval)
+                rows = history_fetcher(symbol, timeframe, start_ms, end_ms, price_type="trade")
+                if not any(int(row["ts"]) == min(saved) for row in rows):
+                    raise RuntimeError(f"Historical candles do not cover Professional cursor for {symbol} {timeframe}")
             if len(rows) < 220:
                 raise RuntimeError(f"Insufficient warm-up candles for {symbol} {timeframe}")
             timestamps = [int(x["ts"]) for x in rows]
