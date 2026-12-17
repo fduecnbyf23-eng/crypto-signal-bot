@@ -9,6 +9,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone, timedelta
 from research.paper_entry_window import classify_entry_window
+from research.market_data_health import validate_okx_candles, notify_market_data_issues
 
 SYMBOLS = [
     "BTC-USDT-SWAP", "ETH-USDT-SWAP", "BNB-USDT-SWAP",
@@ -181,6 +182,7 @@ def _fetch_candles(symbol, bar):
         payload = json.loads(response.read().decode("utf-8"))
     if payload.get("code") != "0":
         raise RuntimeError("OKX candle error: " + str(payload.get("msg", payload.get("code"))))
+    validate_okx_candles(payload.get("data", []), symbol, bar)
     raw = [_parse_candle(c) for c in payload.get("data", [])]
     raw.sort(key=lambda x: x["ts"])
     closed = [c for c in raw if c["confirm"] == "1"]
@@ -468,6 +470,7 @@ def run(send_message):
         open_symbols_by_variant.setdefault(variant_id, set()).add(trade["symbol"])
 
     candidates = []
+    market_data_issues = []
     for symbol in SYMBOLS:
         try:
             candles_15m, raw_15m = _fetch_candles(symbol, TIMEFRAME)
@@ -482,7 +485,9 @@ def run(send_message):
                     candidates.append(candidate)
         except Exception as error:
             print("Analysis failed", symbol, error)
+            market_data_issues.append(f"{symbol}|{TIMEFRAME}/{HIGHER_TIMEFRAME}|{error}")
 
+    notify_market_data_issues(send_message, "Indicator Futures", market_data_issues, "indicator_futures_market_health.json")
     candidates.sort(key=lambda t: (
         t.get("strategy_variant", ""), SYMBOL_PRIORITY[t["symbol"]]
     ))
