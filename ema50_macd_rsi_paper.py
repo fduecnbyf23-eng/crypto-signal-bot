@@ -177,7 +177,7 @@ def _daily_report(history, day):
         f"📊 EMA 50 + MACD + RSI — PAPER ОТЧЁТ {day} UTC\n"
         f"Сигналов: {len(rows)} | WIN: {wins} | LOSS: {losses} | OPEN: {opened} | MISSED: {missed}\n"
         f"Win rate: {wr:.1f}%\n"
-        "Фильтры: MACD crossover, EMA50 1H, ADX14 > 22 и растёт, SL не меньше 0.50%.\n"
+        "Фильтры: EMA50 15m + EMA50 1H, MACD crossover, ADX14 > 22 и растёт, SL не меньше 0.50%.\n"
         "Только виртуальные сделки, без ордеров."
     )
 
