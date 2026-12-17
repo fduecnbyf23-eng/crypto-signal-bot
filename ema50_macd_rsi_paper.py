@@ -39,6 +39,11 @@ def _save(path, value):
     os.replace(temp, path)
 
 
+def _risk_distance(entry, atr_value):
+    """Use 1.5 ATR, but never allow a stop narrower than 0.50%."""
+    return max(ATR_MULTIPLIER * float(atr_value), float(entry) * MIN_STOP_FRACTION)
+
+
 def _candidate(symbol, candles15, raw15, candles1h, now_ms):
     if len(candles15) < 80 or len(candles1h) < 60:
         return None
@@ -97,7 +102,7 @@ def _candidate(symbol, candles15, raw15, candles1h, now_ms):
     entry = next_candle["open"]
     if entry <= 0:
         return None
-    risk = max(ATR_MULTIPLIER * atr[i], entry * MIN_STOP_FRACTION)
+    risk = _risk_distance(entry, atr[i])
     stop = entry - risk if direction == "BUY" else entry + risk
     target = entry + REWARD_RISK * risk if direction == "BUY" else entry - REWARD_RISK * risk
     return {
