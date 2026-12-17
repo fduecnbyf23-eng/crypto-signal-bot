@@ -13,7 +13,7 @@ from . import legacy_15m_strategy_source as bt
 from . import ema_filter_study_source as efs
 from . import ema_volume_bollinger_source as evb
 from .ema_research_runner import _legacy_data
-from .okx_public_data import fetch_latest_confirmed_candles, fetch_funding
+from .okx_public_data import fetch_latest_confirmed_candles, fetch_funding, fetch_candles
 from .live_state import MODE
 
 VERSION=1
@@ -64,6 +64,25 @@ def _bars(rows):
         raise RuntimeError("EMA research 15m candle gap; cycle aborted")
     return out
 
+
+
+def _backfill_symbol_market(symbol, cursor, end_ms, historical_fetcher):
+    """Load complete history around an old cursor without resetting it."""
+    inst = symbol + "-SWAP"
+    start_15m = max(0, int(cursor) - WARMUP * INTERVAL)
+    bars = _bars(historical_fetcher(inst, "15m", start_15m, end_ms, price_type="trade"))
+    h1_end = (end_ms // 3600000) * 3600000
+    h1_start = max(0, (int(cursor) // 3600000 - WARMUP) * 3600000)
+    h4_end = (end_ms // 14400000) * 14400000
+    h4_start = max(0, (int(cursor) // 14400000 - WARMUP) * 14400000)
+    if h1_end <= h1_start or h4_end <= h4_start:
+        raise RuntimeError("EMA historical backfill range is not sufficient")
+    h1 = _bars_higher(historical_fetcher(inst, "1H", h1_start, h1_end, price_type="trade"), 3600000)
+    h4 = _bars_higher(historical_fetcher(inst, "4H", h4_start, h4_end, price_type="trade"), 14400000)
+    legacy = _legacy_data(symbol, bars, h1, h4, [], include_last=True)
+    filter_signals = efs.build_signals(bars, h1, h4, include_last=True)
+    evb_signals = {name: evb.make_signals(bars, name, include_last=True) for name in EVB_VARIANTS}
+    return {"bars": bars, "legacy": legacy["signals"], "filters": filter_signals, "evb": evb_signals}
 
 def _funding_cash(funding,entry_ts,exit_ts,direction):
     d=1 if direction=="LONG" else -1
@@ -135,7 +154,8 @@ def _metrics(account_id,account,marks,funding_by_symbol):
 
 
 def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_candles,
-                   funding_fetcher:Callable=fetch_funding):
+                   funding_fetcher:Callable=fetch_funding,
+                   historical_fetcher:Callable=fetch_candles):
     state=load_state(state_path); market={}; funding_by_symbol={}
     now=int(datetime.now(timezone.utc).timestamp()*1000)
     for symbol in bt.SYMBOLS:
@@ -151,6 +171,18 @@ def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_c
         evb_signals={name:evb.make_signals(bars,name,include_last=True) for name in EVB_VARIANTS}
         market[symbol]={"bars":bars,"legacy":legacy["signals"],
             "filters":filter_signals,"evb":evb_signals}
+    # A persisted cursor can age out of the latest-candles window. Backfill
+    # the exact missing period; never jump a cursor forward or discard trades.
+    persisted_cursors = [int(value) for account in state["accounts"].values()
+                         for value in account.get("cursors", {}).values()]
+    if persisted_cursors and any(value not in {b["ts"] for b in timeline}
+                                 for value in persisted_cursors):
+        oldest_cursor = min(persisted_cursors)
+        end_ms = timeline[-1] + INTERVAL
+        for symbol in bt.SYMBOLS:
+            market[symbol] = _backfill_symbol_market(symbol, oldest_cursor, end_ms, historical_fetcher)
+        timeline = sorted({bar["ts"] for item in market.values() for bar in item["bars"]})
+
     for symbol in bt.SYMBOLS:
         oldest=[int(p["entry_ts"]) for a in state["accounts"].values()
             for s,p in a["open"].items() if s==symbol]
