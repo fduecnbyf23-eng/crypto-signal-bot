@@ -95,7 +95,7 @@ class ChartPatternExecutionTests(unittest.TestCase):
             {"ts": 3_600_000, "open": 100, "high": 101, "low": 99, "close": 100},
             {"ts": 7_200_000, "open": 100, "high": 101, "low": 99, "close": 100},
         ]
-        trigger = [{"ts": 180_000, "open": 100, "high": 101, "low": 99, "close": 100}]
+        trigger = [{"ts": 120_000, "open": 100, "high": 101, "low": 99, "close": 100}]
         with patch(
             "research.unified_paper_simulator.chart_pattern_execution.chart_pattern_signal_candidates",
             return_value={self.cfg["id"]: []},
