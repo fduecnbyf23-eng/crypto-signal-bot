@@ -44,10 +44,10 @@ class EmaResearchLiveTests(unittest.TestCase):
                      "close": 100, "volume": 1}
                     for ts in range(start_ms, end_ms, step)]
 
-        with patch.object(live, "_legacy_data", return_value={"signals": {}}), \\
-             patch.object(live.efs, "build_signals", return_value={}), \\
-             patch.object(live.evb, "make_signals", return_value={}):
-            market = live._backfill_symbol_market("BTC-USDT", cursor, end_ms, historical_fetcher)
+        with patch.object(live, "_legacy_data", return_value={"signals": {}}):
+            with patch.object(live.efs, "build_signals", return_value={}):
+                with patch.object(live.evb, "make_signals", return_value={}):
+                    market = live._backfill_symbol_market("BTC-USDT", cursor, end_ms, historical_fetcher)
 
         self.assertIn(cursor, [bar["ts"] for bar in market["bars"]])
         self.assertGreater(len(market["bars"]), live.WARMUP)
