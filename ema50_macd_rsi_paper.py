@@ -72,9 +72,9 @@ def _candidate(symbol, candles15, raw15, candles1h, now_ms):
     cross_down = macd[p] >= signal[p] and macd[i] < signal[i]
 
     direction = None
-    if above_1h and cross_up and 50.0 <= rsi[i] <= 68.0 and adx_ok:
+    if above_1h and closes[i] > ema50[i] and cross_up and 50.0 <= rsi[i] <= 68.0 and adx_ok:
         direction = "BUY"
-    elif below_1h and cross_down and 32.0 <= rsi[i] <= 50.0 and adx_ok:
+    elif below_1h and closes[i] < ema50[i] and cross_down and 32.0 <= rsi[i] <= 50.0 and adx_ok:
         direction = "SELL"
     if direction is None:
         return None
@@ -170,6 +170,7 @@ def _daily_report(history, day):
     losses = sum(t.get("status") == "LOSS" for t in rows)
     opened = sum(t.get("status") == "OPEN" for t in rows)
     missed = sum(t.get("status") == "MISSED" for t in rows)
+    ambiguous = sum(bool(t.get("ambiguous")) for t in rows)
     decided = wins + losses
     wr = 100.0 * wins / decided if decided else 0.0
     return (
