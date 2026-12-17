@@ -180,21 +180,23 @@ def _risk_pause(history, today):
 
 
 def _daily_report(history, day):
-    rows = [t for t in history if t.get("signal_ts") and
-            datetime.fromtimestamp(t["signal_ts"] / 1000, timezone.utc).date().isoformat() == day]
-    wins = sum(t.get("status") == "WIN" for t in rows)
-    losses = sum(t.get("status") == "LOSS" for t in rows)
-    opened = sum(t.get("status") == "OPEN" for t in rows)
-    missed = sum(t.get("status") == "MISSED" for t in rows)
-    ambiguous = sum(bool(t.get("ambiguous")) for t in rows)
-    decided = wins + losses
-    wr = 100.0 * wins / decided if decided else 0.0
+    rows = [
+        t for t in history
+        if t.get("status") != "MISSED" and t.get("signal_ts")
+        and datetime.fromtimestamp(t["signal_ts"] / 1000, timezone.utc).date().isoformat() == day
+    ]
+    wins = sum(t.get("status") == "WIN" and not t.get("ambiguous") for t in rows)
+    ambiguous = sum(bool(t.get("ambiguous")) or t.get("status") == "AMBIGUOUS" for t in rows)
+    losses = sum(t.get("status") == "LOSS" and not t.get("ambiguous") for t in rows)
+    opened = sum(t.get("status") in ("OPEN", "PENDING") for t in rows)
+    total = wins + losses + opened + ambiguous
     return (
-        f"📊 EMA 50 + MACD + RSI — PAPER ОТЧЁТ {day} UTC\n"
-        f"Сигналов: {len(rows)} | WIN: {wins} | LOSS: {losses} | OPEN: {opened} | MISSED: {missed}\n"
-        f"Win rate: {wr:.1f}%\n"
-        "Фильтры: EMA50 15m + EMA50 1H, MACD crossover, ADX14 > 22 и растёт, SL не меньше 0.50%.\n"
-        "Только виртуальные сделки, без ордеров."
+        f"📊 ОТЧЁТ ЗА {day} UTC\\n\\n"
+        f"Всего сигналов: {total}\\n"
+        f"✅ WIN: {wins}\\n"
+        f"❌ LOSS: {losses}\\n"
+        f"⏳ OPEN: {opened}\\n"
+        f"⚠️ AMBIGUOUS: {ambiguous}"
     )
 
 
