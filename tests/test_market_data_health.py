@@ -27,7 +27,8 @@ class MarketDataHealthTests(unittest.TestCase):
     def test_rejects_stale_candles(self):
         now_ms = 1_800_000_000_000
         rows = self.make_rows(900_000, now_ms)
-        rows[-1][0] = str(int(rows[-1][0]) - 3 * 900_000)
+        for row in rows:
+            row[0] = str(int(row[0]) - 3 * 900_000)
         with self.assertRaisesRegex(ValueError, "stale"):
             validate_okx_candles(rows, "BTC-USDT-SWAP", "15m", now_ms)
 
@@ -47,7 +48,7 @@ class MarketDataHealthTests(unittest.TestCase):
                 notify_market_data_issues(sender, "test", issues, path)
             self.assertTrue(os.path.exists(path))
             with patch("research.market_data_health.time.time", return_value=100_100):
-                with patch.object(__import__("research.market_data_health", fromlist=["x"]), "open", create=True) if False else patch("builtins.open", wraps=open) as opener:
+                with patch("builtins.open", wraps=open) as opener:
                     notify_market_data_issues(sender, "test", issues, path)
                     self.assertEqual(opener.call_count, 1)
 
