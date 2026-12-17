@@ -8,7 +8,7 @@ from typing import Callable
 from . import derivatives_filters_source as source
 from . import legacy_15m_strategy_source as bt
 from .ema_research_runner import _bars, _legacy_data
-from .okx_public_data import fetch_latest_confirmed_candles, fetch_funding
+from .okx_public_data import fetch_latest_confirmed_candles, fetch_funding, fetch_candles
 from .okx_derivatives_public import fetch_latest_derivatives_metrics
 from .live_state import MODE
 
@@ -137,13 +137,34 @@ def _metrics(variant,account,data,funding_by_symbol):
 
 def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_candles,
                    funding_fetcher:Callable=fetch_funding,
-                   metrics_fetcher:Callable=fetch_latest_derivatives_metrics):
+                   metrics_fetcher:Callable=fetch_latest_derivatives_metrics,
+                   history_fetcher:Callable=fetch_candles):
     state=load_state(state_path); data={}; metric_quality={}
+    now=int(datetime.now(timezone.utc).timestamp()*1000)
+    saved_cursors=[int(value) for account in state["accounts"].values()
+                   for value in account.get("cursors",{}).values()]
     for symbol in bt.SYMBOLS:
         instrument=symbol+"-SWAP"
         rows15=candle_fetcher(instrument,"15m",price_type="trade",limit=WARMUP)
         rows1=candle_fetcher(instrument,"1H",price_type="trade",limit=WARMUP)
         rows4=candle_fetcher(instrument,"4H",price_type="trade",limit=WARMUP)
+        if saved_cursors:
+            oldest_cursor=min(saved_cursors)
+            if not any(int(row["ts"])==oldest_cursor for row in rows15):
+                start15=max(0,oldest_cursor-WARMUP*INTERVAL)
+                end15=now-(now%INTERVAL)
+                rows15=history_fetcher(instrument,"15m",start15,end15,price_type="trade")
+            if not any(int(row["ts"])==oldest_cursor for row in rows1):
+                start1=max(0,(oldest_cursor//3600000-WARMUP)*3600000)
+                end1=now-(now%3600000)
+                rows1=history_fetcher(instrument,"1H",start1,end1,price_type="trade")
+            if not any(int(row["ts"])==oldest_cursor for row in rows4):
+                start4=max(0,(oldest_cursor//14400000-WARMUP)*14400000)
+                end4=now-(now%14400000)
+                rows4=history_fetcher(instrument,"4H",start4,end4,price_type="trade")
+        if saved_cursors and not all(any(int(row["ts"])==oldest_cursor for row in rows)
+                                     for rows in (rows15,rows1,rows4)):
+            raise RuntimeError("Historical candles do not cover derivatives cursor: "+variant if False else "Historical candles do not cover derivatives portfolio cursor")
         bars=_bars(rows15); h1=_bars_higher(rows1,3600000); h4=_bars_higher(rows4,14400000)
         metrics=metrics_fetcher(instrument)
         base=_legacy_data(symbol,bars,h1,h4,[],include_last=True)
@@ -158,7 +179,6 @@ def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_c
         stamps=[int(x["ts"]) for x in data[symbol]["bars"]]
         if stamps!=[int(x["ts"]) for x in data[bt.SYMBOLS[0]]["bars"]]:
             raise RuntimeError("Derivatives filter symbol candles are not aligned")
-    now=int(datetime.now(timezone.utc).timestamp()*1000)
     funding_by_symbol={}
     for symbol in bt.SYMBOLS:
         oldest=[int(pos["entry_ts"]) for account in state["accounts"].values()
