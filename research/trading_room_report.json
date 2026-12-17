@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-17T06:29:29.135692+00:00",
+  "updated_utc": "2026-12-17T13:42:18.475989+00:00",
   "mode": "PAPER_ONLY_NO_ORDERS",
   "real_orders_enabled": false,
   "market_data": "OKX public endpoints only",
@@ -26,23 +26,6 @@
   ],
   "decisions_this_run": [
     {
-      "symbol": "BTC-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "BTC-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 45101.7,
-          "atr": 517.3999999999999,
-          "rsi": 82.48950002876708,
-          "candle_ts": 1797483600000
-        }
-      }
-    },
-    {
       "symbol": "ETH-USDT",
       "decision": "NO_TRADE",
       "reason": "Условия тренда и импульса не совпали",
@@ -52,83 +35,15 @@
           "direction": "NONE",
           "score": 0,
           "reason": "Условия тренда и импульса не совпали",
-          "price": 1403.26,
-          "atr": 14.85714285714289,
-          "rsi": 92.77588721438984,
-          "candle_ts": 1797483600000
-        }
-      }
-    },
-    {
-      "symbol": "SOL-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "SOL-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 55.7,
-          "atr": 0.5928571428571426,
-          "rsi": 74.63768115942045,
-          "candle_ts": 1797483600000
-        }
-      }
-    },
-    {
-      "symbol": "BNB-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "BNB-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 434.68,
-          "atr": 3.592857142857148,
-          "rsi": 87.07577870757795,
-          "candle_ts": 1797483600000
-        }
-      }
-    },
-    {
-      "symbol": "XRP-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "XRP-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 0.7487,
-          "atr": 0.0066142857142856915,
-          "rsi": 78.20773930753575,
-          "candle_ts": 1797483600000
+          "price": 1441.21,
+          "atr": 13.87000000000002,
+          "rsi": 93.90655352213473,
+          "candle_ts": 1797508800000
         }
       }
     }
   ],
   "recent_decisions": [
-    {
-      "symbol": "BTC-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "BTC-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 44040.3,
-          "atr": 538.5642857142864,
-          "rsi": 53.309970003860926,
-          "candle_ts": 1797462000000
-        }
-      }
-    },
     {
       "symbol": "ETH-USDT",
       "decision": "NO_TRADE",
@@ -281,9 +196,31 @@
           "candle_ts": 1797483600000
         }
       }
+    },
+    {
+      "symbol": "ETH-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "ETH-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 1441.21,
+          "atr": 13.87000000000002,
+          "rsi": 93.90655352213473,
+          "candle_ts": 1797508800000
+        }
+      }
     }
   ],
-  "data_errors": [],
+  "data_errors": [
+    "BTC-USDT: HTTPError: HTTP Error 429: Too Many Requests",
+    "SOL-USDT: HTTPError: HTTP Error 429: Too Many Requests",
+    "BNB-USDT: HTTPError: HTTP Error 429: Too Many Requests",
+    "XRP-USDT: HTTPError: HTTP Error 429: Too Many Requests"
+  ],
   "news_errors": [],
   "accounts": {
     "baseline": {
