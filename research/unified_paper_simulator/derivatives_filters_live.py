@@ -154,17 +154,14 @@ def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_c
                 start15=max(0,oldest_cursor-WARMUP*INTERVAL)
                 end15=now-(now%INTERVAL)
                 rows15=history_fetcher(instrument,"15m",start15,end15,price_type="trade")
-            if not any(int(row["ts"])==oldest_cursor for row in rows1):
                 start1=max(0,(oldest_cursor//3600000-WARMUP)*3600000)
                 end1=now-(now%3600000)
                 rows1=history_fetcher(instrument,"1H",start1,end1,price_type="trade")
-            if not any(int(row["ts"])==oldest_cursor for row in rows4):
                 start4=max(0,(oldest_cursor//14400000-WARMUP)*14400000)
                 end4=now-(now%14400000)
                 rows4=history_fetcher(instrument,"4H",start4,end4,price_type="trade")
-        if saved_cursors and not all(any(int(row["ts"])==oldest_cursor for row in rows)
-                                     for rows in (rows15,rows1,rows4)):
-            raise RuntimeError("Historical candles do not cover derivatives cursor: "+variant if False else "Historical candles do not cover derivatives portfolio cursor")
+                if not any(int(row["ts"])==oldest_cursor for row in rows15):
+                    raise RuntimeError("Historical candles do not cover derivatives portfolio cursor: "+instrument)
         bars=_bars(rows15); h1=_bars_higher(rows1,3600000); h4=_bars_higher(rows4,14400000)
         metrics=metrics_fetcher(instrument)
         base=_legacy_data(symbol,bars,h1,h4,[],include_last=True)
