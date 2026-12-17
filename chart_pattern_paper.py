@@ -347,25 +347,21 @@ def daily_report(history, state, send_message):
     rows_day = [
         x for x in history
         if x.get("sample") == SAMPLE_VERSION
+        and x.get("status") != "MISSED"
         and datetime.fromtimestamp(x["signal_ts"] / 1000, timezone.utc).date().isoformat() == day
     ]
     wins = sum(x.get("status") == "WIN" for x in rows_day)
+    ambiguous = sum(x.get("status") == "AMBIGUOUS" for x in rows_day)
     losses = sum(x.get("status") == "LOSS" for x in rows_day)
     draws = sum(x.get("status") == "DRAW" for x in rows_day)
     opened = sum(x.get("status") == "OPEN" for x in rows_day)
-    missed = sum(x.get("status") == "MISSED" for x in rows_day)
-    decided = wins + losses + draws
-    win_rate = wins / decided * 100 if decided else 0.0
     message = (
-        f"📊 ОТЧЁТ — ГРАФИЧЕСКИЕ МОДЕЛИ ЗА {day} UTC\n\n"
-        f"Всего сигналов: {len(rows_day)}\n"
-        f"✅ WIN: {wins}\n"
-        f"❌ LOSS: {losses}\n"
-        f"➖ DRAW: {draws}\n"
-        f"⏳ OPEN: {opened}\n"
-        f"🚫 MISSED (вход упущен): {missed}\n\n"
-        f"Успешность: {win_rate:.1f}%\n"
-        "Только сигналы; реальные ордера не открываются."
+        f"📊 ОТЧЁТ ЗА {day} UTC\\n\\n"
+        f"Всего сигналов: {len(rows_day)}\\n"
+        f"✅ WIN: {wins}\\n"
+        f"❌ LOSS: {losses}\\n"
+        f"⏳ OPEN: {opened}\\n"
+        f"⚠️ AMBIGUOUS: {ambiguous}"
     )
     result = send_message(message)
     if isinstance(result, dict) and result.get("ok"):
