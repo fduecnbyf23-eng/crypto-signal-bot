@@ -173,10 +173,14 @@ def process_chart_pattern_account(
         latest_i = len(signal_candles) - 1
     else:
         matches = [i for i, b in enumerate(signal_candles) if int(b["ts"]) == int(last_done)]
-        if not matches:
-            raise ValueError("Last processed signal candle missing; refusing state reset")
         latest_i = len(signal_candles) - 1
-        if latest_i <= matches[-1]:
+        if not matches:
+            # Signal candles only gate fresh entries; open positions and their
+            # 1m exit cursors are managed independently. Resume at the latest
+            # confirmed signal candle when an old 1H/4H candle ages out. The
+            # freshness gate below prevents historical entry replay.
+            pass
+        elif latest_i <= matches[-1]:
             return
     book["last_processed_candle"] = int(signal_candles[latest_i]["ts"])
     candidates = chart_pattern_signal_candidates(signal_candles, cfg["timeframe"])
