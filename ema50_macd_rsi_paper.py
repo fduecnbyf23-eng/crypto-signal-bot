@@ -44,6 +44,22 @@ def _risk_distance(entry, atr_value):
     return max(ATR_MULTIPLIER * float(atr_value), float(entry) * MIN_STOP_FRACTION)
 
 
+def _macd_crossed_up(previous_macd, previous_signal, current_macd, current_signal):
+    return previous_macd <= previous_signal and current_macd > current_signal
+
+
+def _macd_crossed_down(previous_macd, previous_signal, current_macd, current_signal):
+    return previous_macd >= previous_signal and current_macd < current_signal
+
+
+def _trend_aligned(direction, close15, ema15, close1h, ema1h):
+    if direction == "BUY":
+        return close15 > ema15 and close1h > ema1h
+    if direction == "SELL":
+        return close15 < ema15 and close1h < ema1h
+    return False
+
+
 def _candidate(symbol, candles15, raw15, candles1h, now_ms):
     if len(candles15) < 80 or len(candles1h) < 60:
         return None
@@ -68,13 +84,13 @@ def _candidate(symbol, candles15, raw15, candles1h, now_ms):
     adx_ok = adx[i] > ADX_MIN and adx[i] > adx[p]
     above_1h = closes1h[h] > ema50_1h[h]
     below_1h = closes1h[h] < ema50_1h[h]
-    cross_up = macd[p] <= signal[p] and macd[i] > signal[i]
-    cross_down = macd[p] >= signal[p] and macd[i] < signal[i]
+    cross_up = _macd_crossed_up(macd[p], signal[p], macd[i], signal[i])
+    cross_down = _macd_crossed_down(macd[p], signal[p], macd[i], signal[i])
 
     direction = None
-    if above_1h and closes[i] > ema50[i] and cross_up and 50.0 <= rsi[i] <= 68.0 and adx_ok:
+    if cross_up and _trend_aligned("BUY", closes[i], ema50[i], closes1h[h], ema50_1h[h]) and 50.0 <= rsi[i] <= 68.0 and adx_ok:
         direction = "BUY"
-    elif below_1h and closes[i] < ema50[i] and cross_down and 32.0 <= rsi[i] <= 50.0 and adx_ok:
+    elif cross_down and _trend_aligned("SELL", closes[i], ema50[i], closes1h[h], ema50_1h[h]) and 32.0 <= rsi[i] <= 50.0 and adx_ok:
         direction = "SELL"
     if direction is None:
         return None
