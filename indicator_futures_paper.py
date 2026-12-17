@@ -412,24 +412,24 @@ def _max_drawdown(history):
 def _daily_report(history, report_day):
     daily = [
         t for t in history
-        if datetime.fromtimestamp(t["signal_bar_ts"] / 1000, timezone.utc).date().isoformat()
+        if t.get("status") != "MISSED"
+        and datetime.fromtimestamp(t["signal_bar_ts"] / 1000, timezone.utc).date().isoformat()
         == report_day
     ]
-    lines = [f"📊 НОВАЯ INDICATOR FUTURES — PAPER ОТЧЁТ ЗА {report_day} UTC"]
-    for variant in STRATEGY_VARIANTS:
-        rows = [t for t in daily if t.get("strategy_variant") == variant["id"]]
-        wins = sum(1 for t in rows if t.get("result") == "WIN" or t.get("status") == "WIN")
-        losses = sum(1 for t in rows if t.get("result") == "LOSS" or t.get("status") in ("LOSS", "AMBIGUOUS"))
-        opened = sum(1 for t in rows if t.get("status") == "PENDING")
-        missed = sum(1 for t in rows if t.get("status") == "MISSED")
-        decided = wins + losses
-        wr = 100.0 * wins / decided if decided else 0.0
-        lines.append(
-            f"\n{variant['id']}: сигналов {len(rows)} | WIN {wins} | LOSS {losses} "
-            f"| OPEN {opened} | MISSED {missed} | WR {wr:.1f}%"
-        )
-    lines.append("\nОбе конфигурации работают только в PAPER. Реальных и демо-ордеров нет.")
-    return "\n".join(lines)
+    wins = sum(1 for t in daily if t.get("result") == "WIN" or t.get("status") == "WIN")
+    ambiguous = sum(1 for t in daily if t.get("status") == "AMBIGUOUS")
+    losses = sum(1 for t in daily if (t.get("result") == "LOSS" or t.get("status") == "LOSS") and t.get("status") != "AMBIGUOUS")
+    opened = sum(1 for t in daily if t.get("status") in ("PENDING", "OPEN"))
+    draws = sum(1 for t in daily if t.get("status") == "DRAW")
+    total = wins + losses + opened + ambiguous + draws
+    return (
+        f"📊 ОТЧЁТ ЗА {report_day} UTC\\n\\n"
+        f"Всего сигналов: {total}\\n"
+        f"✅ WIN: {wins}\\n"
+        f"❌ LOSS: {losses}\\n"
+        f"⏳ OPEN: {opened}\\n"
+        f"⚠️ AMBIGUOUS: {ambiguous}"
+    )
 
 
 def run(send_message):
