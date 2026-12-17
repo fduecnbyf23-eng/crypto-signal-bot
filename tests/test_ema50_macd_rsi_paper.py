@@ -1,7 +1,10 @@
 import unittest
 from datetime import datetime, timezone
 
-from ema50_macd_rsi_paper import (\n    _risk_distance, _risk_pause, MIN_STOP_FRACTION,\n    _macd_crossed_up, _macd_crossed_down, _trend_aligned,\n)
+from ema50_macd_rsi_paper import (
+    _risk_distance, _risk_pause, MIN_STOP_FRACTION,
+    _macd_crossed_up, _macd_crossed_down, _trend_aligned,
+)
 
 
 class EMA50MACDRSIPaperTests(unittest.TestCase):
