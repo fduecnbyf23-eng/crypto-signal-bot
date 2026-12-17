@@ -36,7 +36,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_*.py'
           python -m unittest research.test_utbot_ema200_paper
 
-      - name: Run three active signal strategies
+      - name: Run four active signal strategies
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
