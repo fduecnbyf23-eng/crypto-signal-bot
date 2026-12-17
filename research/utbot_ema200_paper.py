@@ -8,6 +8,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone, timedelta
 from research.paper_entry_window import classify_entry_window
+from research.market_data_health import validate_okx_candles, notify_market_data_issues
 
 SYMBOLS = ["BTC-USDT", "ETH-USDT", "SOL-USDT", "BNB-USDT", "XRP-USDT"]
 SWAP_IDS = {symbol: symbol + "-SWAP" for symbol in SYMBOLS}
@@ -73,6 +74,7 @@ def fetch_candle_pages(inst_id, bar, required_closed=MIN_CLOSED_CANDLES):
         "ts": int(row[0]), "open": float(row[1]), "high": float(row[2]),
         "low": float(row[3]), "close": float(row[4]), "confirmed": row[8] == "1",
     } for row in ordered]
+    validate_okx_candles(ordered, inst_id, bar)
     closed = [item for item in candles if item["confirmed"]]
     interval_ms = BAR_MS if bar == BAR else 60 * 60 * 1000
     if len(closed) < required_closed:
@@ -623,12 +625,16 @@ def main():
     history = load_json(HISTORY_PATH, [])
     candles_by_symbol = {}
     hourly_by_symbol = {}
+    market_data_issues = []
     for symbol in SYMBOLS:
         try:
             candles_by_symbol[symbol] = fetch_candles(symbol)
             hourly_by_symbol[symbol] = fetch_hourly_candles(symbol)
         except Exception as error:
             print(symbol, "market-data fetch/validation error:", error)
+            market_data_issues.append(f"{symbol}|{BAR}/{HTF_BAR}|{error}")
+
+    notify_market_data_issues(send_telegram, "EMA 200 + UT Bot", market_data_issues, "research/utbot_market_health.json")
 
     now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     resolve_expired_trades(history, candles_by_symbol, now_ms)
