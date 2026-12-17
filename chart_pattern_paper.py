@@ -14,6 +14,7 @@ from datetime import datetime, timezone, timedelta
 
 from research.chart_pattern_detectors import Candle, detect
 from research.paper_entry_window import classify_entry_window
+from research.market_data_health import validate_okx_candles, notify_market_data_issues
 
 SYMBOLS = ["BTC-USDT-SWAP", "ETH-USDT-SWAP", "BNB-USDT-SWAP", "SOL-USDT-SWAP", "XRP-USDT-SWAP"]
 SYMBOL_PRIORITY = {symbol: i for i, symbol in enumerate(SYMBOLS)}
@@ -58,6 +59,7 @@ def api(symbol, bar):
         payload = json.loads(response.read().decode())
     if payload.get("code") != "0":
         raise RuntimeError(f"OKX {symbol} {bar}: {payload}")
+    validate_okx_candles(payload.get("data", []), symbol, bar)
     # OKX returns newest first; internal processing is oldest to newest.
     return list(reversed(payload.get("data", [])))
 
@@ -386,6 +388,7 @@ def run(send_message):
     raw_by_key = {}
     closed_by_key = {}
     all_candidates = []
+    market_data_issues = []
 
     # Phase 1: fetch all five markets and both timeframes; settle existing virtual trades.
     for symbol in SYMBOLS:
@@ -398,6 +401,9 @@ def run(send_message):
                 settle(history, symbol, tf, closed)
             except Exception as exc:
                 print(f"Chart Pattern V2 fetch/settle error {symbol} {tf}: {exc}")
+                market_data_issues.append(f"{symbol}|{bar}|{exc}")
+
+    notify_market_data_issues(send_message, "Графические модели", market_data_issues, "chart_pattern_market_health.json")
 
     # Phase 2: build every eligible candidate only after all 4H context is available.
     for symbol in SYMBOLS:
