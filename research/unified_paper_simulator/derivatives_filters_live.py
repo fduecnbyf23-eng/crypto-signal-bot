@@ -180,7 +180,10 @@ def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_c
     for symbol in bt.SYMBOLS:
         oldest=[int(pos["entry_ts"]) for account in state["accounts"].values()
             for sym,pos in account["open"].items() if sym==symbol]
-        start=max(0,min(oldest)-bt.FUNDING_INTERVAL_MS) if oldest else max(0,now-WARMUP*INTERVAL)
+        saved=[int(value) for account in state["accounts"].values()
+            for sym,value in account.get("cursors",{}).items() if sym==symbol]
+        required=oldest+saved
+        start=max(0,min(required)-bt.FUNDING_INTERVAL_MS) if required else max(0,now-WARMUP*INTERVAL)
         rows=funding_fetcher(symbol+"-SWAP",start,now)
         funding=sorted((int(x["ts"]),float(x["rate"])) for x in rows)
         if not funding: raise RuntimeError("Missing OKX funding for derivatives filter "+symbol)
