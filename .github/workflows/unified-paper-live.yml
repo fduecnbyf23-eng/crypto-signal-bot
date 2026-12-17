@@ -1,5 +1,7 @@
 name: Unified Live PAPER Simulator
 
+# Recovery uses paginated public history; saved PAPER cursors are never advanced to skip candles.
+
 on:
   workflow_dispatch:
   push:
