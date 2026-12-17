@@ -1,4 +1,4 @@
-"""Telegram signal bot: runs only the three approved strategy engines."""
+"""Telegram signal bot: runs the approved PAPER strategy engines."""
 import os
 import urllib.request
 import urllib.error
@@ -51,6 +51,11 @@ def run_ema_utbot():
     main()
 
 
+def run_ema50_macd_rsi():
+    from ema50_macd_rsi_paper import run
+    run(send_message)
+
+
 def main():
     if os.environ.get("TELEGRAM_DIAGNOSTIC_TEST", "").lower() == "true":
         result = send_message(
@@ -64,8 +69,9 @@ def main():
         ("Chart Pattern V2", run_chart_patterns),
         ("Indicator Futures V2.0", run_indicator_futures),
         ("EMA 200 + UT Bot", run_ema_utbot),
+        ("EMA 50 + MACD + RSI", run_ema50_macd_rsi),
     )
-    with ThreadPoolExecutor(max_workers=3) as executor:
+    with ThreadPoolExecutor(max_workers=4) as executor:
         futures = {
             executor.submit(runner): label
             for label, runner in strategies
