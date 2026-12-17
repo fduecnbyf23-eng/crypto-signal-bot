@@ -7,7 +7,7 @@ from typing import Callable
 from . import frozen_indicator_engine as engine
 from .indicator_features import build_features, apply_timeframe_scope
 from .ai_indicator_adapters import AI_CANDIDATES, build_ai_features, candidate_signal
-from .okx_public_data import fetch_latest_confirmed_candles, fetch_funding
+from .okx_public_data import fetch_latest_confirmed_candles, fetch_funding, fetch_candles
 from .live_state import MODE
 
 VERSION=2
@@ -248,13 +248,24 @@ def _summary(account,funding_context,last_row,interval):
 
 
 def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_candles,
-                   funding_fetcher:Callable=fetch_funding):
-    state=load_state(state_path); data={}
+                   funding_fetcher:Callable=fetch_funding,
+                   history_fetcher:Callable=fetch_candles):
+    state=load_state(state_path); data={}; now=int(datetime.now(timezone.utc).timestamp()*1000)
     for market in MARKETS:
         for symbol in SYMBOLS:
             inst=symbol+"-USDT" if market=="SPOT" else symbol+"-USDT-SWAP"
             for tf in TIMEFRAMES:
                 rows=candle_fetcher(inst,tf,price_type="trade",limit=WARMUP)
+                interval=engine.TF_MS[tf]
+                saved=[int(a["cursor"]) for a in state["accounts"].values()
+                    if a.get("market")==market and a.get("symbol")==symbol and a.get("timeframe")==tf
+                    and a.get("cursor") is not None]
+                if saved and not any(int(row["ts"])==min(saved) for row in rows):
+                    start_ms=max(0,min(saved)-WARMUP*interval)
+                    end_ms=now-(now%interval)
+                    rows=history_fetcher(inst,tf,start_ms,end_ms,price_type="trade")
+                    if not any(int(row["ts"])==min(saved) for row in rows):
+                        raise RuntimeError("Historical candles do not cover frozen indicator cursor: "+inst+" "+tf)
                 if len(rows)<210: raise RuntimeError("Frozen indicators need 210 candles: "+inst+" "+tf)
                 stamps=[int(x["ts"]) for x in rows]
                 interval=engine.TF_MS[tf]
@@ -262,7 +273,6 @@ def run_live_cycle(state_path,*,candle_fetcher:Callable=fetch_latest_confirmed_c
                     raise RuntimeError("Frozen indicator candle gap/duplicate: "+inst+" "+tf)
                 data[(market,symbol,tf)]={"rows":rows,"features":apply_timeframe_scope(build_features(rows),tf),
                     "ai_features":(build_ai_features(rows,tf) if market=="SWAP" and tf in ("1H","4H") else None)}
-    now=int(datetime.now(timezone.utc).timestamp()*1000)
     funding={}
     for symbol in SYMBOLS:
         open_entries=[int(a["position"]["entry_ts"]) for a in state["accounts"].values()
