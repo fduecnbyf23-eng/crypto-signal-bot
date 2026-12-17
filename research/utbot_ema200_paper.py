@@ -591,25 +591,21 @@ def send_daily_report(state, history):
         return
     daily = [
         item for item in history
-        if datetime.fromtimestamp(int(item["signal_bar"]) / 1000, timezone.utc).date().isoformat() == report_day
+        if item.get("status") != "MISSED"
+        and datetime.fromtimestamp(int(item["signal_bar"]) / 1000, timezone.utc).date().isoformat() == report_day
     ]
     wins = sum(1 for item in daily if item["status"] == "WIN")
     losses = sum(1 for item in daily if item["status"] == "LOSS")
-    draws = sum(1 for item in daily if item["status"] == "DRAW")
-    opened = sum(1 for item in daily if item["status"] == "PENDING")
-    missed = sum(1 for item in daily if item["status"] == "MISSED")
-    decided = wins + losses + draws
-    accuracy = wins / decided * 100 if decided else 0.0
+    ambiguous = sum(1 for item in daily if item["status"] == "AMBIGUOUS")
+    opened = sum(1 for item in daily if item["status"] in ("PENDING", "OPEN"))
+    total = wins + losses + ambiguous + opened
     message = (
-        "📊 ОТЧЁТ — EMA 200 + UT BOT ЗА " + report_day + " UTC\n\n"
-        + "Всего сигналов: " + str(len(daily)) + "\n"
-        + "✅ WIN: " + str(wins) + "\n"
-        + "❌ LOSS: " + str(losses) + "\n"
-        + "➖ DRAW: " + str(draws) + "\n"
-        + "⏳ OPEN: " + str(opened) + "\n"
-        + "🚫 MISSED (вход упущен): " + str(missed) + "\n\n"
-        + "Успешность: " + format(accuracy, ".1f") + "%\n"
-        + "Только сигналы; реальные ордера не открываются."
+        "📊 ОТЧЁТ ЗА " + report_day + " UTC\\n\\n"
+        + "Всего сигналов: " + str(total) + "\\n"
+        + "✅ WIN: " + str(wins) + "\\n"
+        + "❌ LOSS: " + str(losses) + "\\n"
+        + "⏳ OPEN: " + str(opened) + "\\n"
+        + "⚠️ AMBIGUOUS: " + str(ambiguous)
     )
     if not TOKEN or not CHAT_ID:
         print("Daily report not sent: Telegram secrets are missing.")
