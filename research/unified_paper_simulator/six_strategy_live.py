@@ -183,19 +183,25 @@ def run_live_cycle(state_path: str, *,
                    history_fetcher: Callable = fetch_candles) -> dict:
     state = load_state(state_path)
     now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
+    oldest_by_timeframe = {}
+    for timeframe in source.TIMEFRAMES:
+        saved = [int(value) for account in state["accounts"].values()
+                 for key, value in account.get("cursors", {}).items()
+                 if key.endswith("|" + timeframe)]
+        if saved:
+            oldest_by_timeframe[timeframe] = min(saved)
     data = {}
     raw_latest = {}
     for symbol in source.SYMBOLS:
         for timeframe, interval in source.TIMEFRAMES.items():
             rows = candle_fetcher(symbol, timeframe, price_type="trade", limit=WARMUP_BARS)
             key = symbol + "|" + timeframe
-            saved = [int(account["cursors"][key]) for account in state["accounts"].values()
-                     if key in account.get("cursors", {})]
-            if saved and not any(int(row["ts"]) == min(saved) for row in rows):
-                start_ms = max(0, min(saved) - WARMUP_BARS * interval)
+            oldest_cursor = oldest_by_timeframe.get(timeframe)
+            if oldest_cursor is not None and not any(int(row["ts"]) == oldest_cursor for row in rows):
+                start_ms = max(0, oldest_cursor - WARMUP_BARS * interval)
                 end_ms = now_ms - (now_ms % interval)
                 rows = history_fetcher(symbol, timeframe, start_ms, end_ms, price_type="trade")
-                if not any(int(row["ts"]) == min(saved) for row in rows):
+                if not any(int(row["ts"]) == oldest_cursor for row in rows):
                     raise RuntimeError(f"Historical candles do not cover six-strategy cursor: {key}")
             bars = _bars(rows)
             timestamps = [int(x["ts"]) for x in bars]
