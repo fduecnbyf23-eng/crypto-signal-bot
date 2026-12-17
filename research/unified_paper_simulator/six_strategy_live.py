@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from typing import Callable
 
 from . import six_strategy_source as source
-from .okx_public_data import fetch_latest_confirmed_candles, fetch_funding, fetch_ticker
+from .okx_public_data import fetch_latest_confirmed_candles, fetch_funding, fetch_ticker, fetch_candles
 from .live_state import MODE
 
 STATE_VERSION = 1
@@ -179,13 +179,24 @@ def _account_metrics(strategy: str, account: dict, data: dict,
 def run_live_cycle(state_path: str, *,
                    candle_fetcher: Callable = fetch_latest_confirmed_candles,
                    funding_fetcher: Callable = fetch_funding,
-                   ticker_fetcher: Callable = fetch_ticker) -> dict:
+                   ticker_fetcher: Callable = fetch_ticker,
+                   history_fetcher: Callable = fetch_candles) -> dict:
     state = load_state(state_path)
+    now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     data = {}
     raw_latest = {}
     for symbol in source.SYMBOLS:
         for timeframe, interval in source.TIMEFRAMES.items():
             rows = candle_fetcher(symbol, timeframe, price_type="trade", limit=WARMUP_BARS)
+            key = symbol + "|" + timeframe
+            saved = [int(account["cursors"][key]) for account in state["accounts"].values()
+                     if key in account.get("cursors", {})]
+            if saved and not any(int(row["ts"]) == min(saved) for row in rows):
+                start_ms = max(0, min(saved) - WARMUP_BARS * interval)
+                end_ms = now_ms - (now_ms % interval)
+                rows = history_fetcher(symbol, timeframe, start_ms, end_ms, price_type="trade")
+                if not any(int(row["ts"]) == min(saved) for row in rows):
+                    raise RuntimeError(f"Historical candles do not cover six-strategy cursor: {key}")
             bars = _bars(rows)
             timestamps = [int(x["ts"]) for x in bars]
             if any(b - a != interval for a, b in zip(timestamps, timestamps[1:])):
@@ -194,7 +205,6 @@ def run_live_cycle(state_path: str, *,
             data[(symbol, timeframe)] = {"bars": bars, "ind": source.indicators(bars)}
     cross = _cross_maps(data)
 
-    now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     funding_by_symbol = {}
     for symbol in source.SYMBOLS:
         oldest = [
