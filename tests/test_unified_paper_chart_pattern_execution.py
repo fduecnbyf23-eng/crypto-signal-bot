@@ -85,7 +85,7 @@ class ChartPatternExecutionTests(unittest.TestCase):
     def test_missing_old_signal_cursor_resumes_without_resetting_open_position(self):
         book = self.account["symbols"][self.symbol]
         book["last_processed_candle"] = 0
-        book["last_trigger_candle"] = 60_000
+        book["last_trigger_candle"] = 120_000
         book["position"] = {
             "direction": "LONG", "entry_ts": 1, "entry_fill": 100.0,
             "quantity": 0.1, "stop": 95.0, "target": 110.0,
@@ -95,7 +95,7 @@ class ChartPatternExecutionTests(unittest.TestCase):
             {"ts": 3_600_000, "open": 100, "high": 101, "low": 99, "close": 100},
             {"ts": 7_200_000, "open": 100, "high": 101, "low": 99, "close": 100},
         ]
-        trigger = [{"ts": 120_000, "open": 100, "high": 101, "low": 99, "close": 100}]
+        trigger = [{"ts": 180_000, "open": 100, "high": 101, "low": 99, "close": 100}]
         with patch(
             "research.unified_paper_simulator.chart_pattern_execution.chart_pattern_signal_candidates",
             return_value={self.cfg["id"]: []},
