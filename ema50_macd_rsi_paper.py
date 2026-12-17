@@ -8,6 +8,7 @@ from indicator_futures_paper import (
     _macd_series, _fetch_candles,
 )
 from research.paper_entry_window import classify_entry_window
+from research.market_data_health import notify_market_data_issues
 
 TIMEFRAME = "15m"
 HIGHER_TIMEFRAME = "1H"
@@ -216,6 +217,7 @@ def run(send_message):
             state["last_reported_day"] = yesterday
 
     candidates = []
+    market_data_issues = []
     for symbol in SYMBOLS:
         try:
             candles15, raw15 = _fetch_candles(symbol, TIMEFRAME)
@@ -228,6 +230,9 @@ def run(send_message):
                 candidates.append(candidate)
         except Exception as error:
             print("EMA50 MACD RSI analysis failed", symbol, error)
+            market_data_issues.append(f"{symbol}|{TIMEFRAME}/{HIGHER_TIMEFRAME}|{error}")
+
+    notify_market_data_issues(send_message, "EMA 50 + MACD + RSI", market_data_issues, "ema50_macd_rsi_market_health.json")
 
     seen = set(state.get("last_signal_keys", []))
     notified = set(state.get("notified_keys", []))
