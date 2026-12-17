@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timezone
 
-from ema50_macd_rsi_paper import _risk_distance, _risk_pause, MIN_STOP_FRACTION
+from ema50_macd_rsi_paper import (\n    _risk_distance, _risk_pause, MIN_STOP_FRACTION,\n    _macd_crossed_up, _macd_crossed_down, _trend_aligned,\n)
 
 
 class EMA50MACDRSIPaperTests(unittest.TestCase):
@@ -35,6 +35,20 @@ class EMA50MACDRSIPaperTests(unittest.TestCase):
         paused, _, net_r = _risk_pause(history, day)
         self.assertTrue(paused)
         self.assertLessEqual(net_r, -3.0)
+
+    def test_macd_requires_actual_upward_cross(self):
+        self.assertTrue(_macd_crossed_up(-0.2, -0.1, 0.1, 0.0))
+        self.assertFalse(_macd_crossed_up(0.1, 0.0, 0.2, 0.1))
+
+    def test_macd_requires_actual_downward_cross(self):
+        self.assertTrue(_macd_crossed_down(0.2, 0.1, -0.1, 0.0))
+        self.assertFalse(_macd_crossed_down(-0.1, 0.0, -0.2, -0.1))
+
+    def test_both_timeframes_must_agree_with_direction(self):
+        self.assertTrue(_trend_aligned("BUY", 102, 100, 202, 200))
+        self.assertFalse(_trend_aligned("BUY", 102, 100, 198, 200))
+        self.assertTrue(_trend_aligned("SELL", 98, 100, 198, 200))
+        self.assertFalse(_trend_aligned("SELL", 98, 100, 202, 200))
 
     def test_daily_pause_resets_for_new_utc_day(self):
         old = int(datetime(2026, 12, 17, 23, 55, tzinfo=timezone.utc).timestamp() * 1000)
