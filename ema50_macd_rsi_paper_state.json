@@ -1,5 +1,9 @@
 {
-  "last_signal_keys": [],
-  "notified_keys": [],
+  "last_signal_keys": [
+    "BNB-USDT-SWAP:1797570000000:SELL"
+  ],
+  "notified_keys": [
+    "BNB-USDT-SWAP:1797570000000:SELL"
+  ],
   "last_reported_day": "2026-12-17"
 }
