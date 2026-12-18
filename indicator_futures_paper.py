@@ -425,7 +425,7 @@ def _daily_report(history, report_day):
     draws = sum(1 for t in daily if t.get("status") == "DRAW")
     total = wins + losses + opened + ambiguous + draws
     return (
-        f"📊 ОТЧЁТ ЗА {report_day} UTC\n\n"
+        f"📊 ОТЧЁТ — 📊 INDICATOR FUTURES V2.0\nДата: {report_day} UTC\n\n"
         f"Всего сигналов: {total}\n"
         f"✅ WIN: {wins}\n"
         f"❌ LOSS: {losses}\n"
