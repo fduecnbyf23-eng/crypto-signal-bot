@@ -602,7 +602,7 @@ def send_daily_report(state, history):
     opened = sum(1 for item in daily if item["status"] in ("PENDING", "OPEN"))
     total = wins + losses + ambiguous + opened
     message = (
-        "📊 ОТЧЁТ ЗА " + report_day + " UTC\n\n"
+        "📊 ОТЧЁТ — 🤖 EMA 200 + UT BOT\nДата: " + report_day + " UTC\n\n"
         + "Всего сигналов: " + str(total) + "\n"
         + "✅ WIN: " + str(wins) + "\n"
         + "❌ LOSS: " + str(losses) + "\n"
