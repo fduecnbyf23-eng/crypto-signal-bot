@@ -154,7 +154,8 @@ class ReportingTests(unittest.TestCase):
              "missed_reason": "ENTRY_WINDOW_EXPIRED"},
         ]
         report = _daily_report(history, "2026-01-02")
-        self.assertIn("📊 ОТЧЁТ ЗА 2026-01-02 UTC", report)
+        self.assertIn("📊 ОТЧЁТ — 📊 INDICATOR FUTURES V2.0", report)
+        self.assertIn("Дата: 2026-01-02 UTC", report)
         self.assertIn("Всего сигналов: 3", report)
         self.assertIn("✅ WIN: 1", report)
         self.assertIn("❌ LOSS: 1", report)
