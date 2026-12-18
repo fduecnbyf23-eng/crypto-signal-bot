@@ -192,7 +192,7 @@ def _daily_report(history, day):
     opened = sum(t.get("status") in ("OPEN", "PENDING") for t in rows)
     total = wins + losses + opened + ambiguous
     return (
-        f"📊 ОТЧЁТ ЗА {day} UTC\n\n"
+        f"📊 ОТЧЁТ — 📈 EMA 50 + MACD + RSI\nДата: {day} UTC\n\n"
         f"Всего сигналов: {total}\n"
         f"✅ WIN: {wins}\n"
         f"❌ LOSS: {losses}\n"
