@@ -1,6 +1,6 @@
 # Crypto Trading Room AI — виртуальный отчёт
 
-Обновлено UTC: 2026-12-18T01:43:23.719988+00:00
+Обновлено UTC: 2026-12-18T07:19:37.484181+00:00
 
 **Режим:** только виртуальная торговля. Реальные ордера отключены.
 **Источники:** публичные рыночные данные OKX; новостные RSS; Alternative.me Fear & Greed.
@@ -10,30 +10,45 @@
 
 ## Решения шести агентов
 
-### BTC-USDT — NO_TRADE
-- Направление: —
-- Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "BTC-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 45277.1, "atr": 602.7857142857127, "rsi": 48.336876605545164, "candle_ts": 1797552000000}
+### BTC-USDT — REJECT
+- Направление: SHORT
+- Причина: Позитивный новостной фон против SHORT; Очень высокий страх: 10/100; Машина времени не показывает достаточного преимущества
+- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "positive", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Позитивный новостной фон против SHORT; Очень высокий страх: 10/100; Машина времени не показывает достаточного преимущества"}
+- **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 4}
+- **Новости:** {"mood": "positive", "score": 7, "headlines": [{"title": "Bitcoin developers pitch 'Waystone' to guard against quantum computers", "published": "Fri, 18 Dec 2026 05:30:56 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Crypto for Advisors: Payments, trust and AI: the year in digital assets", "published": "Thu, 17 Dec 2026 16:11:38 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "EU cuts off Kyrgyzstan’s entire crypto sector in latest Russia sanctions package", "published": "Thu, 17 Dec 2026 16:09:17 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Bitcoin's scariest signal is here and it has a bu
+- **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 10/100"}
+- **Графики:** {"direction": "SHORT", "price": 44866.0, "rsi": 38.61464183663412, "atr": 529.9642857142857}
+- **Скептик:** {"verdict": "BLOCK", "objections": ["Позитивный новостной фон против SHORT", "Очень высокий страх: 10/100", "Машина времени не показывает достаточного преимущества"]}
 
 ### ETH-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "ETH-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 1453.11, "atr": 22.862142857142853, "rsi": 58.56142584341181, "candle_ts": 1797552000000}
+- **Разведчик:** {"symbol": "ETH-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 1429.86, "atr": 17.92571428571429, "rsi": 31.364368320890023, "candle_ts": 1797573600000}
 
-### SOL-USDT — NO_TRADE
-- Направление: —
-- Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "SOL-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 56.51, "atr": 0.7700000000000001, "rsi": 47.62633996937211, "candle_ts": 1797552000000}
+### SOL-USDT — REJECT
+- Направление: SHORT
+- Причина: Позитивный новостной фон против SHORT; Очень высокий страх: 10/100; Машина времени не показывает достаточного преимущества
+- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "positive", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Позитивный новостной фон против SHORT; Очень высокий страх: 10/100; Машина времени не показывает достаточного преимущества"}
+- **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 4}
+- **Новости:** {"mood": "positive", "score": 4, "headlines": [{"title": "Crypto for Advisors: Payments, trust and AI: the year in digital assets", "published": "Thu, 17 Dec 2026 16:11:38 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "EU cuts off Kyrgyzstan’s entire crypto sector in latest Russia sanctions package", "published": "Thu, 17 Dec 2026 16:09:17 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Ukraine raises $7.7 million for war effort with first-ever sale of seized crypto", "published": "Wed, 16 Dec 2026 17:53:34 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Here’s what happened in crypto today", 
+- **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 10/100"}
+- **Графики:** {"direction": "SHORT", "price": 55.72, "rsi": 33.39253996447597, "atr": 0.6742857142857152}
+- **Скептик:** {"verdict": "BLOCK", "objections": ["Позитивный новостной фон против SHORT", "Очень высокий страх: 10/100", "Машина времени не показывает достаточного преимущества"]}
 
-### BNB-USDT — NO_TRADE
-- Направление: —
-- Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "BNB-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 439.25, "atr": 4.5028571428571444, "rsi": 56.42877780988153, "candle_ts": 1797552000000}
+### BNB-USDT — REJECT
+- Направление: SHORT
+- Причина: Позитивный новостной фон против SHORT; Очень высокий страх: 10/100
+- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "positive", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Позитивный новостной фон против SHORT; Очень высокий страх: 10/100"}
+- **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 4}
+- **Новости:** {"mood": "positive", "score": 4, "headlines": [{"title": "Crypto for Advisors: Payments, trust and AI: the year in digital assets", "published": "Thu, 17 Dec 2026 16:11:38 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "EU cuts off Kyrgyzstan’s entire crypto sector in latest Russia sanctions package", "published": "Thu, 17 Dec 2026 16:09:17 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Ukraine raises $7.7 million for war effort with first-ever sale of seized crypto", "published": "Wed, 16 Dec 2026 17:53:34 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Here’s what happened in crypto today", 
+- **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 10/100"}
+- **Графики:** {"direction": "SHORT", "price": 433.18, "rsi": 34.29310902620516, "atr": 4.092142857142859}
+- **Скептик:** {"verdict": "BLOCK", "objections": ["Позитивный новостной фон против SHORT", "Очень высокий страх: 10/100"]}
 
 ### XRP-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "XRP-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 0.7733, "atr": 0.010757142857142878, "rsi": 56.140350877192965, "candle_ts": 1797552000000}
+- **Разведчик:** {"symbol": "XRP-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 0.7629, "atr": 0.009371428571428595, "rsi": 44.931163954943685, "candle_ts": 1797573600000}
 
 ## Виртуальные счета
 
