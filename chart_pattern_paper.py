@@ -358,7 +358,7 @@ def daily_report(history, state, send_message):
     draws = sum(x.get("status") == "DRAW" for x in rows_day)
     opened = sum(x.get("status") == "OPEN" for x in rows_day)
     message = (
-        f"📊 ОТЧЁТ ЗА {day} UTC\n\n"
+        f"📊 ОТЧЁТ — 📐 ГРАФИЧЕСКИЕ МОДЕЛИ — Chart Pattern V2\nДата: {day} UTC\n\n"
         f"Всего сигналов: {len(rows_day)}\n"
         f"✅ WIN: {wins}\n"
         f"❌ LOSS: {losses}\n"
