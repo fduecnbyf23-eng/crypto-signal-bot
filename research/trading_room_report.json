@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-20T18:55:49.670746+00:00",
+  "updated_utc": "2026-12-20T22:12:57.211114+00:00",
   "mode": "PAPER_ONLY_NO_ORDERS",
   "real_orders_enabled": false,
   "market_data": "OKX public endpoints only",
@@ -27,18 +27,95 @@
   "decisions_this_run": [
     {
       "symbol": "BTC-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
+      "direction": "SHORT",
+      "decision": "REJECT",
+      "price": 46456.1,
+      "candle_ts": 1797800400000,
+      "plan": {
+        "entry_reference": 46456.1,
+        "stop": 47068.4,
+        "target": 45231.5,
+        "quantity": 0.002144705528340324,
+        "notional_usdt": 99.63465449513092,
+        "risk_budget_usdt": 9.963465449513093,
+        "planned_loss_stress_usdt": 1.6121071584881754,
+        "risk_pct_balance": 0.16180185164058133,
+        "reward_risk": 2.0
+      },
       "agents": {
         "Разведчик": {
-          "symbol": "BTC-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 46716.8,
-          "atr": 370.442857142858,
-          "rsi": 54.012654012654004,
-          "candle_ts": 1797786000000
+          "verdict": "FOUND",
+          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "positive",
+          "score": 5,
+          "headlines": [
+            {
+              "title": "Tether says it can put more money behind USDT after risky bitcoin, gold bets revive scrutiny",
+              "published": "Sat, 19 Dec 2026 13:00:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Bitcoin tops $47,000 after 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts",
+              "published": "Sat, 19 Dec 2026 12:39:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Bitcoin’s year in summary: More pain, less gain",
+              "published": "Fri, 18 Dec 2026 12:22:40 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Live updates: Bitcoin pulls off worst levels as stocks move higher",
+              "published": "Fri, 18 Dec 2026 10:37:46 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Bitcoin developers pitch 'Waystone' to guard against quantum computers",
+              "published": "Fri, 18 Dec 2026 05:30:56 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Очень высокий страх: 13/100"
+        },
+        "Графики": {
+          "direction": "SHORT",
+          "price": 46456.1,
+          "rsi": 47.45493450914279,
+          "atr": 408.2000000000007
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 31.77,
+          "median_return_pct": -0.892,
+          "p10_return_pct": -3.424,
+          "p90_return_pct": 1.564,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Позитивный новостной фон против SHORT",
+            "Очень высокий страх: 13/100",
+            "Машина времени не показывает достаточного преимущества"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "positive",
+            "Настроение": "CAUTION",
+            "Графики": "SHORT",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Позитивный новостной фон против SHORT; Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества"
         }
       }
     },
@@ -52,10 +129,10 @@
           "direction": "NONE",
           "score": 0,
           "reason": "Условия тренда и импульса не совпали",
-          "price": 1548.21,
-          "atr": 14.453571428571406,
-          "rsi": 50.00518081027872,
-          "candle_ts": 1797786000000
+          "price": 1536.98,
+          "atr": 16.06428571428569,
+          "rsi": 43.75998579797625,
+          "candle_ts": 1797800400000
         }
       }
     },
@@ -69,10 +146,10 @@
           "direction": "NONE",
           "score": 0,
           "reason": "Условия тренда и импульса не совпали",
-          "price": 60.16,
-          "atr": 0.5599999999999997,
-          "rsi": 58.82352941176468,
-          "candle_ts": 1797786000000
+          "price": 59.49,
+          "atr": 0.63,
+          "rsi": 47.58771929824563,
+          "candle_ts": 1797800400000
         }
       }
     },
@@ -86,27 +163,104 @@
           "direction": "NONE",
           "score": 0,
           "reason": "Условия тренда и импульса не совпали",
-          "price": 452.02,
-          "atr": 3.047142857142863,
-          "rsi": 54.06392694063921,
-          "candle_ts": 1797786000000
+          "price": 451.28,
+          "atr": 3.382857142857148,
+          "rsi": 49.89587671803413,
+          "candle_ts": 1797800400000
         }
       }
     },
     {
       "symbol": "XRP-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
+      "direction": "SHORT",
+      "decision": "REJECT",
+      "price": 0.7798,
+      "candle_ts": 1797800400000,
+      "plan": {
+        "entry_reference": 0.7798,
+        "stop": 0.7906857142857143,
+        "target": 0.7580285714285715,
+        "quantity": 127.76949794194782,
+        "notional_usdt": 99.63465449513092,
+        "risk_budget_usdt": 9.963465449513093,
+        "planned_loss_stress_usdt": 1.689766212510592,
+        "risk_pct_balance": 0.16959623346645616,
+        "reward_risk": 2.0
+      },
       "agents": {
         "Разведчик": {
-          "symbol": "XRP-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 0.7861,
-          "atr": 0.006278571428571411,
-          "rsi": 54.70737913486008,
-          "candle_ts": 1797786000000
+          "verdict": "FOUND",
+          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "positive",
+          "score": 3,
+          "headlines": [
+            {
+              "title": "Bitcoin tops $47,000 after 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts",
+              "published": "Sat, 19 Dec 2026 12:39:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Crypto for Advisors: Payments, trust and AI: the year in digital assets",
+              "published": "Thu, 17 Dec 2026 16:11:38 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "EU cuts off Kyrgyzstan’s entire crypto sector in latest Russia sanctions package",
+              "published": "Thu, 17 Dec 2026 16:09:17 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Here’s what happened in crypto today",
+              "published": "Sun, 20 Dec 2026 12:15:00 +0000",
+              "source": "https://cointelegraph.com/rss"
+            },
+            {
+              "title": "Korean crypto investors feeling quantum anxiety as they near retirement: Report",
+              "published": "Sun, 20 Dec 2026 07:43:00 +0000",
+              "source": "https://cointelegraph.com/rss"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Очень высокий страх: 13/100"
+        },
+        "Графики": {
+          "direction": "SHORT",
+          "price": 0.7798,
+          "rsi": 45.224171539961,
+          "atr": 0.007257142857142835
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 36.75,
+          "median_return_pct": -0.652,
+          "p10_return_pct": -3.198,
+          "p90_return_pct": 1.903,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Позитивный новостной фон против SHORT",
+            "Очень высокий страх: 13/100",
+            "Машина времени не показывает достаточного преимущества"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "positive",
+            "Настроение": "CAUTION",
+            "Графики": "SHORT",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Позитивный новостной фон против SHORT; Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества"
         }
       }
     }
@@ -122,69 +276,6 @@
           "direction": "NONE",
           "score": 0,
           "reason": "Условия тренда и импульса не совпали",
-          "price": 47081.2,
-          "atr": 309.6499999999999,
-          "rsi": 50.16713244561342,
-          "candle_ts": 1797771600000
-        }
-      }
-    },
-    {
-      "symbol": "ETH-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "ETH-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 1564.5,
-          "atr": 11.6592857142857,
-          "rsi": 50.21432945499085,
-          "candle_ts": 1797771600000
-        }
-      }
-    },
-    {
-      "symbol": "SOL-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 2778672
-    },
-    {
-      "symbol": "BNB-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "BNB-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 455.98,
-          "atr": 2.576428571428571,
-          "rsi": 54.98349834983496,
-          "candle_ts": 1797771600000
-        }
-      }
-    },
-    {
-      "symbol": "XRP-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 2779269
-    },
-    {
-      "symbol": "BTC-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "BTC-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
           "price": 46716.8,
           "atr": 370.442857142858,
           "rsi": 54.012654012654004,
@@ -259,12 +350,249 @@
           "candle_ts": 1797786000000
         }
       }
+    },
+    {
+      "symbol": "BTC-USDT",
+      "direction": "SHORT",
+      "decision": "REJECT",
+      "price": 46456.1,
+      "candle_ts": 1797800400000,
+      "plan": {
+        "entry_reference": 46456.1,
+        "stop": 47068.4,
+        "target": 45231.5,
+        "quantity": 0.002144705528340324,
+        "notional_usdt": 99.63465449513092,
+        "risk_budget_usdt": 9.963465449513093,
+        "planned_loss_stress_usdt": 1.6121071584881754,
+        "risk_pct_balance": 0.16180185164058133,
+        "reward_risk": 2.0
+      },
+      "agents": {
+        "Разведчик": {
+          "verdict": "FOUND",
+          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "positive",
+          "score": 5,
+          "headlines": [
+            {
+              "title": "Tether says it can put more money behind USDT after risky bitcoin, gold bets revive scrutiny",
+              "published": "Sat, 19 Dec 2026 13:00:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Bitcoin tops $47,000 after 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts",
+              "published": "Sat, 19 Dec 2026 12:39:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Bitcoin’s year in summary: More pain, less gain",
+              "published": "Fri, 18 Dec 2026 12:22:40 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Live updates: Bitcoin pulls off worst levels as stocks move higher",
+              "published": "Fri, 18 Dec 2026 10:37:46 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Bitcoin developers pitch 'Waystone' to guard against quantum computers",
+              "published": "Fri, 18 Dec 2026 05:30:56 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Очень высокий страх: 13/100"
+        },
+        "Графики": {
+          "direction": "SHORT",
+          "price": 46456.1,
+          "rsi": 47.45493450914279,
+          "atr": 408.2000000000007
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 31.77,
+          "median_return_pct": -0.892,
+          "p10_return_pct": -3.424,
+          "p90_return_pct": 1.564,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Позитивный новостной фон против SHORT",
+            "Очень высокий страх: 13/100",
+            "Машина времени не показывает достаточного преимущества"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "positive",
+            "Настроение": "CAUTION",
+            "Графики": "SHORT",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Позитивный новостной фон против SHORT; Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества"
+        }
+      }
+    },
+    {
+      "symbol": "ETH-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "ETH-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 1536.98,
+          "atr": 16.06428571428569,
+          "rsi": 43.75998579797625,
+          "candle_ts": 1797800400000
+        }
+      }
+    },
+    {
+      "symbol": "SOL-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "SOL-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 59.49,
+          "atr": 0.63,
+          "rsi": 47.58771929824563,
+          "candle_ts": 1797800400000
+        }
+      }
+    },
+    {
+      "symbol": "BNB-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "BNB-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 451.28,
+          "atr": 3.382857142857148,
+          "rsi": 49.89587671803413,
+          "candle_ts": 1797800400000
+        }
+      }
+    },
+    {
+      "symbol": "XRP-USDT",
+      "direction": "SHORT",
+      "decision": "REJECT",
+      "price": 0.7798,
+      "candle_ts": 1797800400000,
+      "plan": {
+        "entry_reference": 0.7798,
+        "stop": 0.7906857142857143,
+        "target": 0.7580285714285715,
+        "quantity": 127.76949794194782,
+        "notional_usdt": 99.63465449513092,
+        "risk_budget_usdt": 9.963465449513093,
+        "planned_loss_stress_usdt": 1.689766212510592,
+        "risk_pct_balance": 0.16959623346645616,
+        "reward_risk": 2.0
+      },
+      "agents": {
+        "Разведчик": {
+          "verdict": "FOUND",
+          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "positive",
+          "score": 3,
+          "headlines": [
+            {
+              "title": "Bitcoin tops $47,000 after 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts",
+              "published": "Sat, 19 Dec 2026 12:39:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Crypto for Advisors: Payments, trust and AI: the year in digital assets",
+              "published": "Thu, 17 Dec 2026 16:11:38 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "EU cuts off Kyrgyzstan’s entire crypto sector in latest Russia sanctions package",
+              "published": "Thu, 17 Dec 2026 16:09:17 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Here’s what happened in crypto today",
+              "published": "Sun, 20 Dec 2026 12:15:00 +0000",
+              "source": "https://cointelegraph.com/rss"
+            },
+            {
+              "title": "Korean crypto investors feeling quantum anxiety as they near retirement: Report",
+              "published": "Sun, 20 Dec 2026 07:43:00 +0000",
+              "source": "https://cointelegraph.com/rss"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Очень высокий страх: 13/100"
+        },
+        "Графики": {
+          "direction": "SHORT",
+          "price": 0.7798,
+          "rsi": 45.224171539961,
+          "atr": 0.007257142857142835
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 36.75,
+          "median_return_pct": -0.652,
+          "p10_return_pct": -3.198,
+          "p90_return_pct": 1.903,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Позитивный новостной фон против SHORT",
+            "Очень высокий страх: 13/100",
+            "Машина времени не показывает достаточного преимущества"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "positive",
+            "Настроение": "CAUTION",
+            "Графики": "SHORT",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Позитивный новостной фон против SHORT; Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества"
+        }
+      }
     }
   ],
   "data_errors": [],
-  "news_errors": [
-    "HTTPError: HTTP Error 429: Too Many Requests"
-  ],
+  "news_errors": [],
   "accounts": {
     "baseline": {
       "balance_usdt": 996.6638153,

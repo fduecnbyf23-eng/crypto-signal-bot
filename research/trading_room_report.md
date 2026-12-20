@@ -1,6 +1,6 @@
 # Crypto Trading Room AI — виртуальный отчёт
 
-Обновлено UTC: 2026-12-20T18:55:49.670746+00:00
+Обновлено UTC: 2026-12-20T22:12:57.211114+00:00
 
 **Режим:** только виртуальная торговля. Реальные ордера отключены.
 **Источники:** публичные рыночные данные OKX; новостные RSS; Alternative.me Fear & Greed.
@@ -10,30 +10,40 @@
 
 ## Решения шести агентов
 
-### BTC-USDT — NO_TRADE
-- Направление: —
-- Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "BTC-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 46716.8, "atr": 370.442857142858, "rsi": 54.012654012654004, "candle_ts": 1797786000000}
+### BTC-USDT — REJECT
+- Направление: SHORT
+- Причина: Позитивный новостной фон против SHORT; Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества
+- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "positive", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Позитивный новостной фон против SHORT; Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества"}
+- **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 4}
+- **Новости:** {"mood": "positive", "score": 5, "headlines": [{"title": "Tether says it can put more money behind USDT after risky bitcoin, gold bets revive scrutiny", "published": "Sat, 19 Dec 2026 13:00:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Bitcoin tops $47,000 after 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts", "published": "Sat, 19 Dec 2026 12:39:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Bitcoin’s year in summary: More pain, less gain", "published": "Fri, 18 Dec 2026 12:22:40 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Live updates: Bitcoin pulls off worst le
+- **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 13/100"}
+- **Графики:** {"direction": "SHORT", "price": 46456.1, "rsi": 47.45493450914279, "atr": 408.2000000000007}
+- **Скептик:** {"verdict": "BLOCK", "objections": ["Позитивный новостной фон против SHORT", "Очень высокий страх: 13/100", "Машина времени не показывает достаточного преимущества"]}
 
 ### ETH-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "ETH-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 1548.21, "atr": 14.453571428571406, "rsi": 50.00518081027872, "candle_ts": 1797786000000}
+- **Разведчик:** {"symbol": "ETH-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 1536.98, "atr": 16.06428571428569, "rsi": 43.75998579797625, "candle_ts": 1797800400000}
 
 ### SOL-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "SOL-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 60.16, "atr": 0.5599999999999997, "rsi": 58.82352941176468, "candle_ts": 1797786000000}
+- **Разведчик:** {"symbol": "SOL-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 59.49, "atr": 0.63, "rsi": 47.58771929824563, "candle_ts": 1797800400000}
 
 ### BNB-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "BNB-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 452.02, "atr": 3.047142857142863, "rsi": 54.06392694063921, "candle_ts": 1797786000000}
+- **Разведчик:** {"symbol": "BNB-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 451.28, "atr": 3.382857142857148, "rsi": 49.89587671803413, "candle_ts": 1797800400000}
 
-### XRP-USDT — NO_TRADE
-- Направление: —
-- Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "XRP-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 0.7861, "atr": 0.006278571428571411, "rsi": 54.70737913486008, "candle_ts": 1797786000000}
+### XRP-USDT — REJECT
+- Направление: SHORT
+- Причина: Позитивный новостной фон против SHORT; Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества
+- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "positive", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Позитивный новостной фон против SHORT; Очень высокий страх: 13/100; Машина времени не показывает достаточного преимущества"}
+- **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 4}
+- **Новости:** {"mood": "positive", "score": 3, "headlines": [{"title": "Bitcoin tops $47,000 after 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts", "published": "Sat, 19 Dec 2026 12:39:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Crypto for Advisors: Payments, trust and AI: the year in digital assets", "published": "Thu, 17 Dec 2026 16:11:38 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "EU cuts off Kyrgyzstan’s entire crypto sector in latest Russia sanctions package", "published": "Thu, 17 Dec 2026 16:09:17 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Here’s what happened in cryp
+- **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 13/100"}
+- **Графики:** {"direction": "SHORT", "price": 0.7798, "rsi": 45.224171539961, "atr": 0.007257142857142835}
+- **Скептик:** {"verdict": "BLOCK", "objections": ["Позитивный новостной фон против SHORT", "Очень высокий страх: 13/100", "Машина времени не показывает достаточного преимущества"]}
 
 ## Виртуальные счета
 
@@ -48,9 +58,6 @@
 - Реализованный PnL: -3.6535 USDT
 - Открытые позиции: 0
 - ИТОГ: 996.35 USDT (девятьсот девяносто шесть долларов и 35 центов)
-
-## Недоступные новостные источники
-- HTTPError: HTTP Error 429: Too Many Requests
 
 ## Важные ограничения
 - Если данные недоступны, система не выдумывает сигнал и не открывает сделку.
