@@ -6791,8 +6791,16 @@
     "entry_price": 0.7452,
     "stop": 0.7533972,
     "target": 0.7288055999999999,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-21T20:45:00+00:00"
+    "status": "LOSS",
+    "opened_at_utc": "2026-12-21T20:45:00+00:00",
+    "result": "LOSS",
+    "exit_reason": "STOP_LOSS",
+    "exit_price": 0.7533972,
+    "exit_ts": 1797890400000,
+    "net_r": -1.4295619910140893,
+    "gross_pnl_usdt": -0.11000000000000022,
+    "net_pnl_usdt": -0.12400000000000022,
+    "closed_at_utc": "2026-12-21T22:00:00+00:00"
   },
   {
     "strategy_variant": "ADX25_HIST_GROW",
@@ -6822,7 +6830,15 @@
     "entry_price": 0.7452,
     "stop": 0.7533972,
     "target": 0.7288055999999999,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-21T20:45:00+00:00"
+    "status": "LOSS",
+    "opened_at_utc": "2026-12-21T20:45:00+00:00",
+    "result": "LOSS",
+    "exit_reason": "STOP_LOSS",
+    "exit_price": 0.7533972,
+    "exit_ts": 1797890400000,
+    "net_r": -1.4295619910140893,
+    "gross_pnl_usdt": -0.11000000000000022,
+    "net_pnl_usdt": -0.12400000000000022,
+    "closed_at_utc": "2026-12-21T22:00:00+00:00"
   }
 ]
