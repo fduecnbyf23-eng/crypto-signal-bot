@@ -334,5 +334,31 @@
     "stop_pct": 0.005120134210010567,
     "opened_at_utc": "2026-12-21T20:30:00+00:00",
     "balance_start_usdt": 1000.0
+  },
+  {
+    "strategy": "EMA 50 + MACD + RSI (усиленная)",
+    "symbol": "XRP-USDT-SWAP",
+    "direction": "SELL",
+    "signal_ts": 1797885000000,
+    "entry_ts": 1797885900000,
+    "rsi": 37.044840994333136,
+    "adx": 31.353953190092067,
+    "adx_previous": 30.98329571656692,
+    "ema50_1h": 0.7690528393939583,
+    "macd": -0.0018329285722263888,
+    "macd_signal": -0.001737808758218847,
+    "atr": 0.0030780257163295073,
+    "delay_sec": 33.31,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "status": "OPEN",
+    "entry_price": 0.7452,
+    "risk_distance": 0.004617038574494261,
+    "stop": 0.7498170385744942,
+    "target": 0.7359659228510115,
+    "stop_pct": 0.006195703937861327,
+    "opened_at_utc": "2026-12-21T20:45:00+00:00",
+    "balance_start_usdt": 1000.0
   }
 ]
