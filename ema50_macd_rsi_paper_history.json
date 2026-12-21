@@ -308,5 +308,31 @@
     "higher_timeframe": "1H",
     "paper_only": true,
     "status": "MISSED"
+  },
+  {
+    "strategy": "EMA 50 + MACD + RSI (усиленная)",
+    "symbol": "BNB-USDT-SWAP",
+    "direction": "SELL",
+    "signal_ts": 1797884100000,
+    "entry_ts": 1797885000000,
+    "rsi": 35.449328853401354,
+    "adx": 26.353817925620586,
+    "adx_previous": 24.551651729441936,
+    "ema50_1h": 445.38331090991613,
+    "macd": -0.7208914156739183,
+    "macd_signal": -0.6197347245593954,
+    "atr": 1.4898907866569415,
+    "delay_sec": 49.776,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "status": "OPEN",
+    "entry_price": 436.48,
+    "risk_distance": 2.2348361799854124,
+    "stop": 438.7148361799854,
+    "target": 432.0103276400292,
+    "stop_pct": 0.005120134210010567,
+    "opened_at_utc": "2026-12-21T20:30:00+00:00",
+    "balance_start_usdt": 1000.0
   }
 ]
