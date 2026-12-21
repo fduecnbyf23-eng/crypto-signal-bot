@@ -326,14 +326,22 @@
     "timeframe": "15m",
     "higher_timeframe": "1H",
     "paper_only": true,
-    "status": "OPEN",
+    "status": "LOSS",
     "entry_price": 436.48,
     "risk_distance": 2.2348361799854124,
     "stop": 438.7148361799854,
     "target": 432.0103276400292,
     "stop_pct": 0.005120134210010567,
     "opened_at_utc": "2026-12-21T20:30:00+00:00",
-    "balance_start_usdt": 1000.0
+    "balance_start_usdt": 1000.0,
+    "result": "LOSS",
+    "ambiguous": false,
+    "exit_price": 438.7148361799854,
+    "exit_ts": 1797887700000,
+    "exit_reason": "STOP",
+    "net_r": -1.2734303326000251,
+    "net_pnl_usdt": -0.06520134210010523,
+    "closed_at_utc": "2026-12-21T21:15:00+00:00"
   },
   {
     "strategy": "EMA 50 + MACD + RSI (усиленная)",
@@ -352,13 +360,21 @@
     "timeframe": "15m",
     "higher_timeframe": "1H",
     "paper_only": true,
-    "status": "OPEN",
+    "status": "LOSS",
     "entry_price": 0.7452,
     "risk_distance": 0.004617038574494261,
     "stop": 0.7498170385744942,
     "target": 0.7359659228510115,
     "stop_pct": 0.006195703937861327,
     "opened_at_utc": "2026-12-21T20:45:00+00:00",
-    "balance_start_usdt": 1000.0
+    "balance_start_usdt": 1000.0,
+    "result": "LOSS",
+    "ambiguous": false,
+    "exit_price": 0.7498170385744942,
+    "exit_ts": 1797887700000,
+    "exit_reason": "STOP",
+    "net_r": -1.2259630243860948,
+    "net_pnl_usdt": -0.0759570393786131,
+    "closed_at_utc": "2026-12-21T21:15:00+00:00"
   }
 ]
