@@ -1327,5 +1327,16 @@
     "status": "WIN",
     "resolved_time_utc": "2026-12-22 09:50:00 UTC",
     "result_notified": true
+  },
+  {
+    "symbol": "XRP-USDT",
+    "direction": "SELL",
+    "signal_bar": 1797958500000,
+    "entry_bar": 1797958800000,
+    "entry_time_utc": "2026-12-22 17:00:00 UTC",
+    "status": "MISSED",
+    "delay_sec": 72.457,
+    "missed_reason": "ENTRY_WINDOW_EXPIRED",
+    "paper_only": true
   }
 ]
