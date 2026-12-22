@@ -4,11 +4,11 @@
   "created_utc": "2026-11-29T14:41:45.481893+00:00",
   "starting_balance_usdt": 1000.0,
   "last_processed": {
-    "BTC-USDT": 1797933600000,
-    "ETH-USDT": 1797933600000,
-    "SOL-USDT": 1797933600000,
-    "BNB-USDT": 1797933600000,
-    "XRP-USDT": 1797933600000
+    "BTC-USDT": 1797958800000,
+    "ETH-USDT": 1797958800000,
+    "SOL-USDT": 1797958800000,
+    "BNB-USDT": 1797958800000,
+    "XRP-USDT": 1797958800000
   },
   "accounts": {
     "baseline": {
@@ -15733,6 +15733,166 @@
           "atr": 0.006257142857142858,
           "rsi": 52.370203160270854,
           "candle_ts": 1797933600000
+        }
+      }
+    },
+    {
+      "symbol": "BTC-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "BTC-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 45063.6,
+          "atr": 440.76428571428653,
+          "rsi": 38.769126722461735,
+          "candle_ts": 1797958800000
+        }
+      }
+    },
+    {
+      "symbol": "ETH-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "ETH-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 1462.22,
+          "atr": 17.46071428571424,
+          "rsi": 33.06089389588392,
+          "candle_ts": 1797958800000
+        }
+      }
+    },
+    {
+      "symbol": "SOL-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "SOL-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 57.02,
+          "atr": 0.6235714285714279,
+          "rsi": 37.711864406779696,
+          "candle_ts": 1797958800000
+        }
+      }
+    },
+    {
+      "symbol": "BNB-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "BNB-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 440.52,
+          "atr": 3.5628571428571547,
+          "rsi": 39.11649447809053,
+          "candle_ts": 1797958800000
+        }
+      }
+    },
+    {
+      "symbol": "XRP-USDT",
+      "direction": "SHORT",
+      "decision": "REJECT",
+      "price": 0.7366,
+      "candle_ts": 1797958800000,
+      "plan": {
+        "entry_reference": 0.7366,
+        "stop": 0.7466714285714287,
+        "target": 0.7164571428571429,
+        "quantity": 135.26290319729964,
+        "notional_usdt": 99.63465449513092,
+        "risk_budget_usdt": 9.963465449513093,
+        "planned_loss_stress_usdt": 1.6611946314010528,
+        "risk_pct_balance": 0.16672859858034983,
+        "reward_risk": 2.0
+      },
+      "agents": {
+        "Разведчик": {
+          "verdict": "FOUND",
+          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "neutral",
+          "score": 0,
+          "headlines": [
+            {
+              "title": "Circle bets on booming crypto-style trading of stocks, oil with $300 million Variational deal",
+              "published": "Tue, 22 Dec 2026 16:28:39 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "U.S. seizes 48 domains tied to crypto-linked Ponzi scheme PO Wealth Sharing, Vantapeak",
+              "published": "Tue, 22 Dec 2026 08:10:47 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Speculation isn't dying, it's relocating, crypto execs tell Coinbase CEO Armstrong",
+              "published": "Tue, 22 Dec 2026 06:27:57 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Here’s what happened in crypto today",
+              "published": "Tue, 22 Dec 2026 13:37:09 +0000",
+              "source": "https://cointelegraph.com/rss"
+            },
+            {
+              "title": "Russia passes bill with up to 5 years in prison for illegal crypto mining",
+              "published": "Tue, 22 Dec 2026 12:21:50 +0000",
+              "source": "https://cointelegraph.com/rss"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Очень высокий страх: 12/100"
+        },
+        "Графики": {
+          "direction": "SHORT",
+          "price": 0.7366,
+          "rsi": 32.044198895027634,
+          "atr": 0.006714285714285713
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 71.98,
+          "median_return_pct": 1.146,
+          "p10_return_pct": -1.381,
+          "p90_return_pct": 3.815,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Очень высокий страх: 12/100"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "neutral",
+            "Настроение": "CAUTION",
+            "Графики": "SHORT",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Очень высокий страх: 12/100"
         }
       }
     }

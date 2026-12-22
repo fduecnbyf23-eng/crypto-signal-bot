@@ -1,6 +1,6 @@
 # Crypto Trading Room AI — виртуальный отчёт
 
-Обновлено UTC: 2026-12-22T11:46:48.337101+00:00
+Обновлено UTC: 2026-12-22T18:21:38.692643+00:00
 
 **Режим:** только виртуальная торговля. Реальные ордера отключены.
 **Источники:** публичные рыночные данные OKX; новостные RSS; Alternative.me Fear & Greed.
@@ -12,26 +12,33 @@
 
 ### BTC-USDT — NO_TRADE
 - Направление: —
-- Причина: Сигнал устарел или время котировки некорректно
+- Причина: Условия тренда и импульса не совпали
+- **Разведчик:** {"symbol": "BTC-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 45063.6, "atr": 440.76428571428653, "rsi": 38.769126722461735, "candle_ts": 1797958800000}
 
 ### ETH-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "ETH-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 1478.83, "atr": 17.715714285714235, "rsi": 52.792458220254225, "candle_ts": 1797933600000}
+- **Разведчик:** {"symbol": "ETH-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 1462.22, "atr": 17.46071428571424, "rsi": 33.06089389588392, "candle_ts": 1797958800000}
 
 ### SOL-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "SOL-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 57.83, "atr": 0.6207142857142856, "rsi": 58.36734693877552, "candle_ts": 1797933600000}
+- **Разведчик:** {"symbol": "SOL-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 57.02, "atr": 0.6235714285714279, "rsi": 37.711864406779696, "candle_ts": 1797958800000}
 
 ### BNB-USDT — NO_TRADE
 - Направление: —
-- Причина: Сигнал устарел или время котировки некорректно
-
-### XRP-USDT — NO_TRADE
-- Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "XRP-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 0.7501, "atr": 0.006257142857142858, "rsi": 52.370203160270854, "candle_ts": 1797933600000}
+- **Разведчик:** {"symbol": "BNB-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 440.52, "atr": 3.5628571428571547, "rsi": 39.11649447809053, "candle_ts": 1797958800000}
+
+### XRP-USDT — REJECT
+- Направление: SHORT
+- Причина: Очень высокий страх: 12/100
+- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "neutral", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Очень высокий страх: 12/100"}
+- **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 4}
+- **Новости:** {"mood": "neutral", "score": 0, "headlines": [{"title": "Circle bets on booming crypto-style trading of stocks, oil with $300 million Variational deal", "published": "Tue, 22 Dec 2026 16:28:39 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "U.S. seizes 48 domains tied to crypto-linked Ponzi scheme PO Wealth Sharing, Vantapeak", "published": "Tue, 22 Dec 2026 08:10:47 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Speculation isn't dying, it's relocating, crypto execs tell Coinbase CEO Armstrong", "published": "Tue, 22 Dec 2026 06:27:57 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Here’s wha
+- **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 12/100"}
+- **Графики:** {"direction": "SHORT", "price": 0.7366, "rsi": 32.044198895027634, "atr": 0.006714285714285713}
+- **Скептик:** {"verdict": "BLOCK", "objections": ["Очень высокий страх: 12/100"]}
 
 ## Виртуальные счета
 
