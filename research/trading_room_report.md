@@ -1,6 +1,6 @@
 # Crypto Trading Room AI — виртуальный отчёт
 
-Обновлено UTC: 2026-12-21T23:36:06.114877+00:00
+Обновлено UTC: 2026-12-22T04:13:45.918461+00:00
 
 **Режим:** только виртуальная торговля. Реальные ордера отключены.
 **Источники:** публичные рыночные данные OKX; новостные RSS; Alternative.me Fear & Greed.
@@ -10,30 +10,40 @@
 
 ## Решения шести агентов
 
-### BTC-USDT — NO_TRADE
-- Направление: —
-- Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "BTC-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 45126.9, "atr": 336.97857142857225, "rsi": 44.933010682877985, "candle_ts": 1797890400000}
+### BTC-USDT — REJECT
+- Направление: LONG
+- Причина: Негативный новостной фон против LONG; Экстремальный страх: 12/100; Машина времени не показывает достаточного преимущества
+- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "negative", "Настроение": "CAUTION", "Графики": "LONG", "Скептик": "BLOCK"}, "reason": "Негативный новостной фон против LONG; Экстремальный страх: 12/100; Машина времени не показывает достаточного преимущества"}
+- **Разведчик:** {"verdict": "FOUND", "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне", "score": 3}
+- **Новости:** {"mood": "negative", "score": -3, "headlines": [{"title": "Bitcoin developers propose new ways to protect BTC without retiring existing security", "published": "Mon, 21 Dec 2026 13:59:30 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Coinbase CEO says crypto’s speculative token era is over. Industry leaders largely agree.", "published": "Mon, 21 Dec 2026 12:02:08 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Live updates: Bitcoin is heading for its first-ever back-to-back annual loss", "published": "Mon, 21 Dec 2026 10:02:30 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Bitcoin is again st
+- **Настроение:** {"status": "CAUTION", "note": "Экстремальный страх: 12/100"}
+- **Графики:** {"direction": "LONG", "price": 45850.0, "rsi": 66.36645088657465, "atr": 378.4500000000007}
+- **Скептик:** {"verdict": "BLOCK", "objections": ["Негативный новостной фон против LONG", "Экстремальный страх: 12/100", "Машина времени не показывает достаточного преимущества"]}
 
-### ETH-USDT — NO_TRADE
-- Направление: —
-- Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "ETH-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 1484.91, "atr": 13.218571428571408, "rsi": 46.79186228482007, "candle_ts": 1797890400000}
+### ETH-USDT — REJECT
+- Направление: LONG
+- Причина: Экстремальный страх: 12/100; Машина времени не показывает достаточного преимущества
+- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "neutral", "Настроение": "CAUTION", "Графики": "LONG", "Скептик": "BLOCK"}, "reason": "Экстремальный страх: 12/100; Машина времени не показывает достаточного преимущества"}
+- **Разведчик:** {"verdict": "FOUND", "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне", "score": 3}
+- **Новости:** {"mood": "neutral", "score": 0, "headlines": [{"title": "Tom Lee says Bitmine is done buying ether after amassing 5% of its supply", "published": "Mon, 21 Dec 2026 16:45:59 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Ethereum plans to suspend security penalty over quantum attack concerns", "published": "Mon, 21 Dec 2026 12:49:28 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Coinbase CEO says crypto’s speculative token era is over. Industry leaders largely agree.", "published": "Mon, 21 Dec 2026 12:02:08 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "U.S. Senate confirms SEC, CFTC nominee
+- **Настроение:** {"status": "CAUTION", "note": "Экстремальный страх: 12/100"}
+- **Графики:** {"direction": "LONG", "price": 1506.47, "rsi": 60.15847468119354, "atr": 13.812857142857101}
+- **Скептик:** {"verdict": "BLOCK", "objections": ["Экстремальный страх: 12/100", "Машина времени не показывает достаточного преимущества"]}
 
 ### SOL-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "SOL-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 58.0, "atr": 0.46642857142856997, "rsi": 51.877133105802024, "candle_ts": 1797890400000}
+- **Разведчик:** {"symbol": "SOL-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 58.18, "atr": 0.5221428571428568, "rsi": 56.49122807017536, "candle_ts": 1797908400000}
 
 ### BNB-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "BNB-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 441.67, "atr": 2.8221428571428526, "rsi": 50.49504950495049, "candle_ts": 1797890400000}
+- **Разведчик:** {"symbol": "BNB-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 446.63, "atr": 2.867857142857141, "rsi": 69.93689041881797, "candle_ts": 1797908400000}
 
 ### XRP-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "XRP-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 0.7545, "atr": 0.005678571428571422, "rsi": 42.24999999999982, "candle_ts": 1797890400000}
+- **Разведчик:** {"symbol": "XRP-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 0.7568, "atr": 0.005764285714285698, "rsi": 54.103343465045675, "candle_ts": 1797908400000}
 
 ## Виртуальные счета
 
