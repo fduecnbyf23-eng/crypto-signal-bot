@@ -4,11 +4,11 @@
   "created_utc": "2026-11-29T14:41:45.481893+00:00",
   "starting_balance_usdt": 1000.0,
   "last_processed": {
-    "BTC-USDT": 1798041600000,
-    "ETH-USDT": 1798041600000,
-    "SOL-USDT": 1798041600000,
-    "BNB-USDT": 1798041600000,
-    "XRP-USDT": 1798041600000
+    "BTC-USDT": 1798059600000,
+    "ETH-USDT": 1798059600000,
+    "SOL-USDT": 1798059600000,
+    "BNB-USDT": 1798059600000,
+    "XRP-USDT": 1798059600000
   },
   "accounts": {
     "baseline": {
@@ -87,47 +87,6 @@
     }
   },
   "decision_log": [
-    {
-      "symbol": "BTC-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 2505868
-    },
-    {
-      "symbol": "ETH-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "ETH-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 1654.03,
-          "atr": 14.656428571428608,
-          "rsi": 53.25227362593906,
-          "candle_ts": 1795957200000
-        }
-      }
-    },
-    {
-      "symbol": "SOL-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 2506823
-    },
-    {
-      "symbol": "BNB-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 2507663
-    },
-    {
-      "symbol": "XRP-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 2507671
-    },
     {
       "symbol": "BTC-USDT",
       "direction": "LONG",
@@ -16147,6 +16106,166 @@
       "decision": "NO_TRADE",
       "reason": "Сигнал устарел или время котировки некорректно",
       "signal_age_ms": 2471462
+    },
+    {
+      "symbol": "BTC-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "BTC-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 46970.0,
+          "atr": 384.2714285714298,
+          "rsi": 37.687354865948926,
+          "candle_ts": 1798059600000
+        }
+      }
+    },
+    {
+      "symbol": "ETH-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "ETH-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 1519.36,
+          "atr": 13.132857142857135,
+          "rsi": 44.29846938775507,
+          "candle_ts": 1798059600000
+        }
+      }
+    },
+    {
+      "symbol": "SOL-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "SOL-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 58.9,
+          "atr": 0.5849999999999989,
+          "rsi": 44.086021505376394,
+          "candle_ts": 1798059600000
+        }
+      }
+    },
+    {
+      "symbol": "BNB-USDT",
+      "direction": "LONG",
+      "decision": "REJECT",
+      "price": 456.21,
+      "candle_ts": 1798059600000,
+      "plan": {
+        "entry_reference": 456.21,
+        "stop": 451.89214285714286,
+        "target": 464.8457142857143,
+        "quantity": 0.21839647200879184,
+        "notional_usdt": 99.63465449513092,
+        "risk_budget_usdt": 9.963465449513093,
+        "planned_loss_stress_usdt": 1.241908730123355,
+        "risk_pct_balance": 0.12464626252947424,
+        "reward_risk": 2.0
+      },
+      "agents": {
+        "Разведчик": {
+          "verdict": "FOUND",
+          "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "neutral",
+          "score": 0,
+          "headlines": [
+            {
+              "title": "Zcash outperformed bitcoin in crypto's latest bounce. That's only half the story.",
+              "published": "Wed, 23 Dec 2026 05:21:39 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Bitcoin jumps to $48,000 as Anthropic's Claude has good things to say on cryptography upgrades",
+              "published": "Tue, 22 Dec 2026 22:04:29 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Circle bets on booming crypto-style trading of stocks, oil with $300 million Variational deal",
+              "published": "Tue, 22 Dec 2026 16:28:39 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Live updates: Bitcoin jolted higher after Anthropic research note on cryptography",
+              "published": "Tue, 22 Dec 2026 12:58:36 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "U.S. seizes 48 domains tied to crypto-linked Ponzi scheme PO Wealth Sharing, Vantapeak",
+              "published": "Tue, 22 Dec 2026 08:10:47 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Экстремальный страх: 10/100"
+        },
+        "Графики": {
+          "direction": "LONG",
+          "price": 456.21,
+          "rsi": 56.08619685497972,
+          "atr": 2.8785714285714294
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 57.84,
+          "median_return_pct": 0.408,
+          "p10_return_pct": -2.177,
+          "p90_return_pct": 3.288,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Экстремальный страх: 10/100"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "neutral",
+            "Настроение": "CAUTION",
+            "Графики": "LONG",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Экстремальный страх: 10/100"
+        }
+      }
+    },
+    {
+      "symbol": "XRP-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "XRP-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 0.7711,
+          "atr": 0.006178571428571438,
+          "rsi": 45.21963824289398,
+          "candle_ts": 1798059600000
+        }
+      }
     }
   ]
 }
