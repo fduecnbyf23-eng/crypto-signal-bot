@@ -4,11 +4,11 @@
   "created_utc": "2026-11-29T14:41:45.481893+00:00",
   "starting_balance_usdt": 1000.0,
   "last_processed": {
-    "BTC-USDT": 1798016400000,
-    "ETH-USDT": 1798016400000,
-    "SOL-USDT": 1798016400000,
-    "BNB-USDT": 1798016400000,
-    "XRP-USDT": 1798016400000
+    "BTC-USDT": 1798041600000,
+    "ETH-USDT": 1798041600000,
+    "SOL-USDT": 1798041600000,
+    "BNB-USDT": 1798041600000,
+    "XRP-USDT": 1798041600000
   },
   "accounts": {
     "baseline": {
@@ -16095,6 +16095,58 @@
       "decision": "NO_TRADE",
       "reason": "Сигнал устарел или время котировки некорректно",
       "signal_age_ms": 3062374
+    },
+    {
+      "symbol": "BTC-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "BTC-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 46759.9,
+          "atr": 400.0928571428584,
+          "rsi": 34.00406963599367,
+          "candle_ts": 1798041600000
+        }
+      }
+    },
+    {
+      "symbol": "ETH-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 2470675
+    },
+    {
+      "symbol": "SOL-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 2470674
+    },
+    {
+      "symbol": "BNB-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "BNB-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 449.41,
+          "atr": 3.1135714285714227,
+          "rsi": 42.20095693779902,
+          "candle_ts": 1798041600000
+        }
+      }
+    },
+    {
+      "symbol": "XRP-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 2471462
     }
   ]
 }
