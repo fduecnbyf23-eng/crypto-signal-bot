@@ -1,7 +1,7 @@
 {
-  "current_day": "2026-12-23",
+  "current_day": "2026-12-24",
   "daily_count": 0,
-  "last_reported_day": "2026-12-22",
+  "last_reported_day": "2026-12-23",
   "last_opened_signal_keys": [
     "ADX20_CROSSOVER:BNB-USDT-SWAP:1796880600000:SELL",
     "ADX20_CROSSOVER:BNB-USDT-SWAP:1796890500000:SELL",
@@ -440,6 +440,7 @@
     "ETH-USDT-SWAP:15m:1797280200000:ADX25_CROSSOVER",
     "ETH-USDT-SWAP:15m:1797280200000:ADX25_HIST_GROW",
     "ETH-USDT-SWAP:15m:1798065000000:ADX25_HIST_GROW",
+    "ETH-USDT-SWAP:15m:1798070400000:ADX25_HIST_GROW",
     "ETH-USDT-SWAP:1796395500000:SELL",
     "ETH-USDT-SWAP:1796463900000:SELL",
     "ETH-USDT-SWAP:1796465700000:SELL",
@@ -459,7 +460,5 @@
     "XRP-USDT-SWAP:1796318100000:SELL",
     "XRP-USDT-SWAP:1796482800000:SELL"
   ],
-  "daily_count_by_variant": {
-    "ADX25_HIST_GROW": 1
-  }
+  "daily_count_by_variant": {}
 }
