@@ -7022,5 +7022,33 @@
     "signal_close": 1526.77,
     "status": "MISSED",
     "missed_reason": "ENTRY_WINDOW_EXPIRED"
+  },
+  {
+    "strategy_variant": "ADX25_HIST_GROW",
+    "adx_threshold": 25.0,
+    "macd_mode": "HIST_GROW",
+    "symbol": "ETH-USDT-SWAP",
+    "direction": "BUY",
+    "signal_bar_ts": 1798074000000,
+    "entry_ts": 1798074900000,
+    "risk_distance": 14.96647965043991,
+    "rsi": 59.509147125692955,
+    "adx": 29.705180599882016,
+    "adx_previous": 29.589147146724375,
+    "atr": 7.126895071638052,
+    "macd": 3.6910309857673838,
+    "macd_signal": 3.497397800233439,
+    "macd_histogram": 0.19363318553394482,
+    "ema50_15m": 1518.5579427439266,
+    "ema50_1h": 1509.9263092171045,
+    "ema200_1h": 1487.087361394745,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "position_notional": 10.0,
+    "delay_sec": 84.522,
+    "signal_close": 1529.84,
+    "status": "MISSED",
+    "missed_reason": "ENTRY_WINDOW_EXPIRED"
   }
 ]
