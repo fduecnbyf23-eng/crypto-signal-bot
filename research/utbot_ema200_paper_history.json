@@ -1443,5 +1443,16 @@
     "status": "LOSS",
     "resolved_time_utc": "2026-12-24 12:25:00 UTC",
     "result_notified": true
+  },
+  {
+    "symbol": "ETH-USDT",
+    "direction": "BUY",
+    "signal_bar": 1798124100000,
+    "entry_bar": 1798124400000,
+    "entry_time_utc": "2026-12-24 15:00:00 UTC",
+    "status": "MISSED",
+    "delay_sec": 68.335,
+    "missed_reason": "ENTRY_WINDOW_EXPIRED",
+    "paper_only": true
   }
 ]
