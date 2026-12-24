@@ -7204,5 +7204,33 @@
     "target": 0.8107526,
     "status": "PENDING",
     "opened_at_utc": "2026-12-24T13:45:00+00:00"
+  },
+  {
+    "strategy_variant": "ADX25_HIST_GROW",
+    "adx_threshold": 25.0,
+    "macd_mode": "HIST_GROW",
+    "symbol": "XRP-USDT-SWAP",
+    "direction": "BUY",
+    "signal_bar_ts": 1798122600000,
+    "entry_ts": 1798123500000,
+    "risk_distance": 0.008430613953417517,
+    "rsi": 63.234228461351364,
+    "adx": 29.24745107602121,
+    "adx_previous": 28.82394168263972,
+    "atr": 0.00401457807305596,
+    "macd": 0.002316339521795996,
+    "macd_signal": 0.001754206663348423,
+    "macd_histogram": 0.0005621328584475729,
+    "ema50_15m": 0.7866111079349719,
+    "ema50_1h": 0.7730863859625292,
+    "ema200_1h": 0.7673329900189385,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "position_notional": 10.0,
+    "delay_sec": 85.955,
+    "signal_close": 0.7964,
+    "status": "MISSED",
+    "missed_reason": "ENTRY_WINDOW_EXPIRED"
   }
 ]
