@@ -1,7 +1,7 @@
 {
-  "current_day": "2026-12-24",
+  "current_day": "2026-12-25",
   "daily_count": 0,
-  "last_reported_day": "2026-12-23",
+  "last_reported_day": "2026-12-24",
   "last_opened_signal_keys": [
     "ADX20_CROSSOVER:BNB-USDT-SWAP:1796880600000:SELL",
     "ADX20_CROSSOVER:BNB-USDT-SWAP:1796890500000:SELL",
@@ -450,6 +450,7 @@
     "BNB-USDT-SWAP:15m:1798153200000:ADX25_HIST_GROW",
     "BNB-USDT-SWAP:15m:1798154100000:ADX25_HIST_GROW",
     "BNB-USDT-SWAP:15m:1798155900000:ADX25_HIST_GROW",
+    "BNB-USDT-SWAP:15m:1798156800000:ADX25_HIST_GROW",
     "BNB-USDT-SWAP:1796320800000:SELL",
     "BNB-USDT-SWAP:1796342400000:SELL",
     "BNB-USDT-SWAP:1796396400000:SELL",
@@ -505,8 +506,5 @@
     "XRP-USDT-SWAP:1796318100000:SELL",
     "XRP-USDT-SWAP:1796482800000:SELL"
   ],
-  "daily_count_by_variant": {
-    "ADX25_CROSSOVER": 1,
-    "ADX25_HIST_GROW": 4
-  }
+  "daily_count_by_variant": {}
 }
