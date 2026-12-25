@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-25T08:50:06.344620+00:00",
+  "updated_utc": "2026-12-25T16:06:57.585671+00:00",
   "mode": "PAPER_ONLY_NO_ORDERS",
   "real_orders_enabled": false,
   "market_data": "OKX public endpoints only",
@@ -28,49 +28,6 @@
     {
       "symbol": "BTC-USDT",
       "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 3004072
-    },
-    {
-      "symbol": "ETH-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 3004964
-    },
-    {
-      "symbol": "SOL-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 3005028
-    },
-    {
-      "symbol": "BNB-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 3005074
-    },
-    {
-      "symbol": "XRP-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "XRP-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 0.8188,
-          "atr": 0.008242857142857147,
-          "rsi": 51.77935943060498,
-          "candle_ts": 1798182000000
-        }
-      }
-    }
-  ],
-  "recent_decisions": [
-    {
-      "symbol": "BTC-USDT",
-      "decision": "NO_TRADE",
       "reason": "Условия тренда и импульса не совпали",
       "agents": {
         "Разведчик": {
@@ -78,10 +35,10 @@
           "direction": "NONE",
           "score": 0,
           "reason": "Условия тренда и импульса не совпали",
-          "price": 49336.6,
-          "atr": 563.0500000000009,
-          "rsi": 63.993675175062116,
-          "candle_ts": 1798156800000
+          "price": 49464.1,
+          "atr": 455.95714285714297,
+          "rsi": 48.08413719185418,
+          "candle_ts": 1798210800000
         }
       }
     },
@@ -95,18 +52,29 @@
           "direction": "NONE",
           "score": 0,
           "reason": "Условия тренда и импульса не совпали",
-          "price": 1560.52,
-          "atr": 17.727142857142862,
-          "rsi": 46.72748909163036,
-          "candle_ts": 1798156800000
+          "price": 1574.34,
+          "atr": 15.474285714285738,
+          "rsi": 52.54398982404067,
+          "candle_ts": 1798210800000
         }
       }
     },
     {
       "symbol": "SOL-USDT",
       "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 3354374
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "SOL-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 61.0,
+          "atr": 0.5342857142857146,
+          "rsi": 41.97952218430038,
+          "candle_ts": 1798210800000
+        }
+      }
     },
     {
       "symbol": "BNB-USDT",
@@ -118,10 +86,10 @@
           "direction": "NONE",
           "score": 0,
           "reason": "Условия тренда и импульса не совпали",
-          "price": 463.48,
-          "atr": 3.7907142857142935,
-          "rsi": 54.49695121951222,
-          "candle_ts": 1798156800000
+          "price": 465.4,
+          "atr": 3.454999999999992,
+          "rsi": 51.48183556405355,
+          "candle_ts": 1798210800000
         }
       }
     },
@@ -135,13 +103,15 @@
           "direction": "NONE",
           "score": 0,
           "reason": "Условия тренда и импульса не совпали",
-          "price": 0.811,
-          "atr": 0.010664285714285722,
-          "rsi": 66.62198391420912,
-          "candle_ts": 1798156800000
+          "price": 0.8108,
+          "atr": 0.007600000000000011,
+          "rsi": 43.652561247215985,
+          "candle_ts": 1798210800000
         }
       }
-    },
+    }
+  ],
+  "recent_decisions": [
     {
       "symbol": "BTC-USDT",
       "decision": "NO_TRADE",
@@ -180,6 +150,91 @@
           "atr": 0.008242857142857147,
           "rsi": 51.77935943060498,
           "candle_ts": 1798182000000
+        }
+      }
+    },
+    {
+      "symbol": "BTC-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "BTC-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 49464.1,
+          "atr": 455.95714285714297,
+          "rsi": 48.08413719185418,
+          "candle_ts": 1798210800000
+        }
+      }
+    },
+    {
+      "symbol": "ETH-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "ETH-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 1574.34,
+          "atr": 15.474285714285738,
+          "rsi": 52.54398982404067,
+          "candle_ts": 1798210800000
+        }
+      }
+    },
+    {
+      "symbol": "SOL-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "SOL-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 61.0,
+          "atr": 0.5342857142857146,
+          "rsi": 41.97952218430038,
+          "candle_ts": 1798210800000
+        }
+      }
+    },
+    {
+      "symbol": "BNB-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "BNB-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 465.4,
+          "atr": 3.454999999999992,
+          "rsi": 51.48183556405355,
+          "candle_ts": 1798210800000
+        }
+      }
+    },
+    {
+      "symbol": "XRP-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "XRP-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 0.8108,
+          "atr": 0.007600000000000011,
+          "rsi": 43.652561247215985,
+          "candle_ts": 1798210800000
         }
       }
     }
