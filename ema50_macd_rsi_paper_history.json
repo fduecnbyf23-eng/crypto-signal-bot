@@ -512,5 +512,31 @@
     "net_r": 1.7639492396578678,
     "net_pnl_usdt": 0.10461855458299113,
     "closed_at_utc": "2026-12-24T15:00:00+00:00"
+  },
+  {
+    "strategy": "EMA 50 + MACD + RSI (усиленная)",
+    "symbol": "BNB-USDT-SWAP",
+    "direction": "BUY",
+    "signal_ts": 1798174800000,
+    "entry_ts": 1798175700000,
+    "rsi": 60.98700400987637,
+    "adx": 32.14853557160504,
+    "adx_previous": 31.803994052612456,
+    "ema50_1h": 457.9291562086915,
+    "macd": 0.659513222551368,
+    "macd_signal": 0.6110648904431926,
+    "atr": 1.4970500756011624,
+    "delay_sec": 36.418,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "status": "OPEN",
+    "entry_price": 465.77,
+    "risk_distance": 2.32885,
+    "stop": 463.44115,
+    "target": 470.42769999999996,
+    "stop_pct": 0.005,
+    "opened_at_utc": "2026-12-25T05:15:00+00:00",
+    "balance_start_usdt": 1000.0
   }
 ]
