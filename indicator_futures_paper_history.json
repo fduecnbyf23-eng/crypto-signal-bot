@@ -8569,5 +8569,33 @@
     "target": 477.6828,
     "status": "PENDING",
     "opened_at_utc": "2026-12-25T21:45:00+00:00"
+  },
+  {
+    "strategy_variant": "ADX25_HIST_GROW",
+    "adx_threshold": 25.0,
+    "macd_mode": "HIST_GROW",
+    "symbol": "BNB-USDT-SWAP",
+    "direction": "BUY",
+    "signal_bar_ts": 1798235100000,
+    "entry_ts": 1798236000000,
+    "risk_distance": 2.72006704085345,
+    "rsi": 56.7209126647116,
+    "adx": 25.39431183854992,
+    "adx_previous": 25.337658161986354,
+    "atr": 1.2952700194540239,
+    "macd": -0.1492363296727035,
+    "macd_signal": -0.5311556833942869,
+    "macd_histogram": 0.38191935372158337,
+    "ema50_15m": 466.1193016854496,
+    "ema50_1h": 462.6220795452568,
+    "ema200_1h": 451.47069653559873,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "position_notional": 10.0,
+    "delay_sec": 72.582,
+    "signal_close": 466.86,
+    "status": "MISSED",
+    "missed_reason": "ENTRY_WINDOW_EXPIRED"
   }
 ]
