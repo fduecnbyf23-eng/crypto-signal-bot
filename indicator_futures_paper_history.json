@@ -7657,5 +7657,33 @@
     "signal_close": 0.8119,
     "status": "MISSED",
     "missed_reason": "ENTRY_WINDOW_EXPIRED"
+  },
+  {
+    "strategy_variant": "ADX25_HIST_GROW",
+    "adx_threshold": 25.0,
+    "macd_mode": "HIST_GROW",
+    "symbol": "BNB-USDT-SWAP",
+    "direction": "BUY",
+    "signal_bar_ts": 1798155900000,
+    "entry_ts": 1798156800000,
+    "risk_distance": 4.0643002078941,
+    "rsi": 56.848452795990745,
+    "adx": 29.034078232311362,
+    "adx_previous": 28.42360606362098,
+    "atr": 1.9353810513781429,
+    "macd": 0.12439037018447152,
+    "macd_signal": -0.482768669466984,
+    "macd_histogram": 0.6071590396514555,
+    "ema50_15m": 461.6258151287766,
+    "ema50_1h": 456.55464745814226,
+    "ema200_1h": 448.2098115305472,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "position_notional": 10.0,
+    "delay_sec": 83.435,
+    "signal_close": 463.63,
+    "status": "MISSED",
+    "missed_reason": "ENTRY_WINDOW_EXPIRED"
   }
 ]
