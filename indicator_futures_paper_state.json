@@ -1,7 +1,7 @@
 {
-  "current_day": "2026-12-25",
+  "current_day": "2026-12-26",
   "daily_count": 0,
-  "last_reported_day": "2026-12-24",
+  "last_reported_day": "2026-12-25",
   "last_opened_signal_keys": [
     "ADX20_CROSSOVER:BNB-USDT-SWAP:1796880600000:SELL",
     "ADX20_CROSSOVER:BNB-USDT-SWAP:1796890500000:SELL",
@@ -571,8 +571,5 @@
     "XRP-USDT-SWAP:1796318100000:SELL",
     "XRP-USDT-SWAP:1796482800000:SELL"
   ],
-  "daily_count_by_variant": {
-    "ADX25_CROSSOVER": 2,
-    "ADX25_HIST_GROW": 2
-  }
+  "daily_count_by_variant": {}
 }
