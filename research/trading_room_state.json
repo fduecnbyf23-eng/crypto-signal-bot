@@ -4,11 +4,11 @@
   "created_utc": "2026-11-29T14:41:45.481893+00:00",
   "starting_balance_usdt": 1000.0,
   "last_processed": {
-    "BTC-USDT": 1798290000000,
-    "ETH-USDT": 1798290000000,
-    "SOL-USDT": 1798290000000,
-    "BNB-USDT": 1798290000000,
-    "XRP-USDT": 1798290000000
+    "BTC-USDT": 1798308000000,
+    "ETH-USDT": 1798308000000,
+    "SOL-USDT": 1798308000000,
+    "BNB-USDT": 1798308000000,
+    "XRP-USDT": 1798308000000
   },
   "accounts": {
     "baseline": {
@@ -87,69 +87,6 @@
     }
   },
   "decision_log": [
-    {
-      "symbol": "BTC-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 3358773
-    },
-    {
-      "symbol": "ETH-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "ETH-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 1653.96,
-          "atr": 18.966428571428587,
-          "rsi": 56.67625655779318,
-          "candle_ts": 1796000400000
-        }
-      }
-    },
-    {
-      "symbol": "SOL-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "SOL-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 71.3,
-          "atr": 0.8614285714285695,
-          "rsi": 57.09219858156026,
-          "candle_ts": 1796000400000
-        }
-      }
-    },
-    {
-      "symbol": "BNB-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 3359469
-    },
-    {
-      "symbol": "XRP-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "XRP-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 0.9354,
-          "atr": 0.0103,
-          "rsi": 56.15835777126101,
-          "candle_ts": 1796000400000
-        }
-      }
-    },
     {
       "symbol": "BTC-USDT",
       "direction": "LONG",
@@ -13405,6 +13342,241 @@
           "atr": 0.005585714285714297,
           "rsi": 35.77023498694528,
           "candle_ts": 1798290000000
+        }
+      }
+    },
+    {
+      "symbol": "BTC-USDT",
+      "direction": "LONG",
+      "decision": "REJECT",
+      "price": 49571.7,
+      "candle_ts": 1798308000000,
+      "plan": {
+        "entry_reference": 49571.7,
+        "stop": 49155.41785714286,
+        "target": 50404.26428571428,
+        "quantity": 0.0020099099787808552,
+        "notional_usdt": 99.63465449513092,
+        "risk_budget_usdt": 9.963465449513093,
+        "planned_loss_stress_usdt": 1.1355935964022392,
+        "risk_pct_balance": 0.1139757649741973,
+        "reward_risk": 2.0
+      },
+      "agents": {
+        "Разведчик": {
+          "verdict": "FOUND",
+          "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне",
+          "score": 4
+        },
+        "Новости": {
+          "mood": "positive",
+          "score": 3,
+          "headlines": [
+            {
+              "title": "Bitcoin’s 'Santa rally' reputation is mostly a myth, an 11-year review finds",
+              "published": "Sat, 26 Dec 2026 17:30:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "AI models built to catch bitcoin criminals look far better on paper than they are",
+              "published": "Sat, 26 Dec 2026 12:30:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Japan’s biggest power company sold its bitcoin miner business. An onsen may give it a second life.",
+              "published": "Sat, 26 Dec 2026 02:00:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Inside Venice, bitcoin pioneer Erik Voorhees’ $1 billion private AI company",
+              "published": "Fri, 25 Dec 2026 17:00:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "The SEC is breaking down the barriers between Wall Street and crypto",
+              "published": "Fri, 25 Dec 2026 13:00:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Экстремальный страх: 15/100"
+        },
+        "Графики": {
+          "direction": "LONG",
+          "price": 49571.7,
+          "rsi": 62.90076335877856,
+          "atr": 277.52142857142775
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 69.6,
+          "median_return_pct": 0.888,
+          "p10_return_pct": -1.471,
+          "p90_return_pct": 3.084,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Экстремальный страх: 15/100"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "positive",
+            "Настроение": "CAUTION",
+            "Графики": "LONG",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Экстремальный страх: 15/100"
+        }
+      }
+    },
+    {
+      "symbol": "ETH-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "ETH-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 1583.06,
+          "atr": 8.872857142857145,
+          "rsi": 71.2614544745566,
+          "candle_ts": 1798308000000
+        }
+      }
+    },
+    {
+      "symbol": "SOL-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "SOL-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 60.4,
+          "atr": 0.3249999999999983,
+          "rsi": 61.6822429906542,
+          "candle_ts": 1798308000000
+        }
+      }
+    },
+    {
+      "symbol": "BNB-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "BNB-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 467.99,
+          "atr": 2.031428571428567,
+          "rsi": 77.65505522514842,
+          "candle_ts": 1798308000000
+        }
+      }
+    },
+    {
+      "symbol": "XRP-USDT",
+      "direction": "LONG",
+      "decision": "REJECT",
+      "price": 0.8076,
+      "candle_ts": 1798308000000,
+      "plan": {
+        "entry_reference": 0.8076,
+        "stop": 0.80085,
+        "target": 0.8211,
+        "quantity": 123.3712908557837,
+        "notional_usdt": 99.63465449513092,
+        "risk_budget_usdt": 9.963465449513093,
+        "planned_loss_stress_usdt": 1.131660176761935,
+        "risk_pct_balance": 0.1135809806835069,
+        "reward_risk": 2.0
+      },
+      "agents": {
+        "Разведчик": {
+          "verdict": "FOUND",
+          "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне",
+          "score": 3
+        },
+        "Новости": {
+          "mood": "neutral",
+          "score": 0,
+          "headlines": [
+            {
+              "title": "The SEC is breaking down the barriers between Wall Street and crypto",
+              "published": "Fri, 25 Dec 2026 13:00:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Ripple brings forward XRP’s quantum security upgrade with March 2027 vote target",
+              "published": "Fri, 25 Dec 2026 11:30:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Experimental crypto projects are ditching decimals to let miners train AI",
+              "published": "Thu, 24 Dec 2026 06:12:18 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "US crypto regulation: The year in review and what’s at stake in 2027",
+              "published": "Sat, 26 Dec 2026 18:00:00 +0000",
+              "source": "https://cointelegraph.com/rss"
+            },
+            {
+              "title": "EU’s MiCA crypto register shows cracks 2 years after rollout",
+              "published": "Sat, 26 Dec 2026 12:00:00 +0000",
+              "source": "https://cointelegraph.com/rss"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Экстремальный страх: 15/100"
+        },
+        "Графики": {
+          "direction": "LONG",
+          "price": 0.8076,
+          "rsi": 59.13312693498448,
+          "atr": 0.004500000000000012
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 60.72,
+          "median_return_pct": 0.531,
+          "p10_return_pct": -1.927,
+          "p90_return_pct": 3.251,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Экстремальный страх: 15/100"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "neutral",
+            "Настроение": "CAUTION",
+            "Графики": "LONG",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Экстремальный страх: 15/100"
         }
       }
     }
