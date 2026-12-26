@@ -682,5 +682,31 @@
     "net_r": -1.2799999999999936,
     "net_pnl_usdt": -0.06399999999999968,
     "closed_at_utc": "2026-12-26T11:00:00+00:00"
+  },
+  {
+    "strategy": "EMA 50 + MACD + RSI (усиленная)",
+    "symbol": "ETH-USDT-SWAP",
+    "direction": "BUY",
+    "signal_ts": 1798308000000,
+    "entry_ts": 1798308900000,
+    "rsi": 66.50118083820185,
+    "adx": 26.408045714713484,
+    "adx_previous": 24.11903754989035,
+    "ema50_1h": 1568.3103294319849,
+    "macd": 2.1313563246428657,
+    "macd_signal": 1.8102813268816131,
+    "atr": 4.625823914522816,
+    "delay_sec": 36.531,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "status": "OPEN",
+    "entry_price": 1583.66,
+    "risk_distance": 7.9183,
+    "stop": 1575.7417,
+    "target": 1599.4966000000002,
+    "stop_pct": 0.005,
+    "opened_at_utc": "2026-12-26T18:15:00+00:00",
+    "balance_start_usdt": 1000.0
   }
 ]
