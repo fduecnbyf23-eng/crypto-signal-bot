@@ -1,6 +1,6 @@
 # Crypto Trading Room AI — виртуальный отчёт
 
-Обновлено UTC: 2026-12-26T19:03:29.053342+00:00
+Обновлено UTC: 2026-12-26T22:44:56.170718+00:00
 
 **Режим:** только виртуальная торговля. Реальные ордера отключены.
 **Источники:** публичные рыночные данные OKX; новостные RSS; Alternative.me Fear & Greed.
@@ -10,40 +10,27 @@
 
 ## Решения шести агентов
 
-### BTC-USDT — REJECT
-- Направление: LONG
-- Причина: Экстремальный страх: 15/100
-- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "positive", "Настроение": "CAUTION", "Графики": "LONG", "Скептик": "BLOCK"}, "reason": "Экстремальный страх: 15/100"}
-- **Разведчик:** {"verdict": "FOUND", "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне", "score": 4}
-- **Новости:** {"mood": "positive", "score": 3, "headlines": [{"title": "Bitcoin’s 'Santa rally' reputation is mostly a myth, an 11-year review finds", "published": "Sat, 26 Dec 2026 17:30:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "AI models built to catch bitcoin criminals look far better on paper than they are", "published": "Sat, 26 Dec 2026 12:30:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Japan’s biggest power company sold its bitcoin miner business. An onsen may give it a second life.", "published": "Sat, 26 Dec 2026 02:00:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Inside Venice, 
-- **Настроение:** {"status": "CAUTION", "note": "Экстремальный страх: 15/100"}
-- **Графики:** {"direction": "LONG", "price": 49571.7, "rsi": 62.90076335877856, "atr": 277.52142857142775}
-- **Скептик:** {"verdict": "BLOCK", "objections": ["Экстремальный страх: 15/100"]}
+### BTC-USDT — NO_TRADE
+- Направление: —
+- Причина: Сигнал устарел или время котировки некорректно
 
 ### ETH-USDT — NO_TRADE
 - Направление: —
-- Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "ETH-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 1583.06, "atr": 8.872857142857145, "rsi": 71.2614544745566, "candle_ts": 1798308000000}
+- Причина: Сигнал устарел или время котировки некорректно
 
 ### SOL-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "SOL-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 60.4, "atr": 0.3249999999999983, "rsi": 61.6822429906542, "candle_ts": 1798308000000}
+- **Разведчик:** {"symbol": "SOL-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 59.96, "atr": 0.34999999999999937, "rsi": 50.61728395061731, "candle_ts": 1798318800000}
 
 ### BNB-USDT — NO_TRADE
 - Направление: —
-- Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "BNB-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 467.99, "atr": 2.031428571428567, "rsi": 77.65505522514842, "candle_ts": 1798308000000}
+- Причина: Сигнал устарел или время котировки некорректно
 
-### XRP-USDT — REJECT
-- Направление: LONG
-- Причина: Экстремальный страх: 15/100
-- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "neutral", "Настроение": "CAUTION", "Графики": "LONG", "Скептик": "BLOCK"}, "reason": "Экстремальный страх: 15/100"}
-- **Разведчик:** {"verdict": "FOUND", "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне", "score": 3}
-- **Новости:** {"mood": "neutral", "score": 0, "headlines": [{"title": "The SEC is breaking down the barriers between Wall Street and crypto", "published": "Fri, 25 Dec 2026 13:00:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Ripple brings forward XRP’s quantum security upgrade with March 2027 vote target", "published": "Fri, 25 Dec 2026 11:30:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Experimental crypto projects are ditching decimals to let miners train AI", "published": "Thu, 24 Dec 2026 06:12:18 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "US crypto regulation: The year in review and what’
-- **Настроение:** {"status": "CAUTION", "note": "Экстремальный страх: 15/100"}
-- **Графики:** {"direction": "LONG", "price": 0.8076, "rsi": 59.13312693498448, "atr": 0.004500000000000012}
-- **Скептик:** {"verdict": "BLOCK", "objections": ["Экстремальный страх: 15/100"]}
+### XRP-USDT — NO_TRADE
+- Направление: —
+- Причина: Условия тренда и импульса не совпали
+- **Разведчик:** {"symbol": "XRP-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 0.8036, "atr": 0.00454285714285715, "rsi": 47.66081871345024, "candle_ts": 1798318800000}
 
 ## Виртуальные счета
 
