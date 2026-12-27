@@ -742,5 +742,31 @@
     "stop_pct": 0.005987159978627037,
     "opened_at_utc": "2026-12-27T15:30:00+00:00",
     "balance_start_usdt": 1000.0
+  },
+  {
+    "strategy": "EMA 50 + MACD + RSI (усиленная)",
+    "symbol": "SOL-USDT-SWAP",
+    "direction": "BUY",
+    "signal_ts": 1798393500000,
+    "entry_ts": 1798394400000,
+    "rsi": 64.89631447419,
+    "adx": 24.232723483208392,
+    "adx_previous": 22.625452733536143,
+    "ema50_1h": 60.31316600236835,
+    "macd": 0.10519877677662492,
+    "macd_signal": 0.09071712878144848,
+    "atr": 0.24161165128365011,
+    "delay_sec": 48.887,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "status": "OPEN",
+    "entry_price": 60.97,
+    "risk_distance": 0.36241747692547516,
+    "stop": 60.60758252307453,
+    "target": 61.69483495385095,
+    "stop_pct": 0.005944193487378632,
+    "opened_at_utc": "2026-12-27T18:00:00+00:00",
+    "balance_start_usdt": 1000.0
   }
 ]
