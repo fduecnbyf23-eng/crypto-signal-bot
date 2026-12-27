@@ -8921,5 +8921,33 @@
     "target": 62.36244000000001,
     "status": "PENDING",
     "opened_at_utc": "2026-12-27T18:30:00+00:00"
+  },
+  {
+    "strategy_variant": "ADX25_HIST_GROW",
+    "adx_threshold": 25.0,
+    "macd_mode": "HIST_GROW",
+    "symbol": "BTC-USDT-SWAP",
+    "direction": "BUY",
+    "signal_bar_ts": 1798395300000,
+    "entry_ts": 1798396200000,
+    "risk_distance": 381.5958015001599,
+    "rsi": 63.449375869293554,
+    "adx": 31.152870503956485,
+    "adx_previous": 29.5821389143078,
+    "atr": 181.71228642864756,
+    "macd": 104.01805626810528,
+    "macd_signal": 77.10304261301661,
+    "macd_histogram": 26.91501365508867,
+    "ema50_15m": 49769.45123048497,
+    "ema50_1h": 49413.552540985984,
+    "ema200_1h": 47863.48112366316,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "position_notional": 10.0,
+    "delay_sec": 88.167,
+    "signal_close": 50167.6,
+    "status": "MISSED",
+    "missed_reason": "ENTRY_WINDOW_EXPIRED"
   }
 ]
