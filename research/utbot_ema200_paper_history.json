@@ -1537,6 +1537,6 @@
     "entry_notified": true,
     "status": "LOSS",
     "resolved_time_utc": "2026-12-27 14:25:00 UTC",
-    "result_notified": false
+    "result_notified": true
   }
 ]
