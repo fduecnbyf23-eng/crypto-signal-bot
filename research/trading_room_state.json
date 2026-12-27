@@ -4,11 +4,11 @@
   "created_utc": "2026-11-29T14:41:45.481893+00:00",
   "starting_balance_usdt": 1000.0,
   "last_processed": {
-    "BTC-USDT": 1798354800000,
-    "ETH-USDT": 1798354800000,
-    "SOL-USDT": 1798354800000,
-    "BNB-USDT": 1798354800000,
-    "XRP-USDT": 1798354800000
+    "BTC-USDT": 1798380000000,
+    "ETH-USDT": 1798380000000,
+    "SOL-USDT": 1798380000000,
+    "BNB-USDT": 1798380000000,
+    "XRP-USDT": 1798380000000
   },
   "accounts": {
     "baseline": {
@@ -87,231 +87,6 @@
     }
   },
   "decision_log": [
-    {
-      "symbol": "SOL-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "SOL-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 71.76,
-          "atr": 0.8221428571428575,
-          "rsi": 47.378640776699065,
-          "candle_ts": 1796022000000
-        }
-      }
-    },
-    {
-      "symbol": "BNB-USDT",
-      "direction": "LONG",
-      "decision": "REJECT",
-      "price": 553.11,
-      "candle_ts": 1796022000000,
-      "plan": {
-        "entry_reference": 553.11,
-        "stop": 545.3710714285714,
-        "target": 568.5878571428572,
-        "quantity": 0.18047493247572208,
-        "notional_usdt": 99.82248990164663,
-        "risk_budget_usdt": 9.982248990164662,
-        "planned_loss_stress_usdt": 1.6961500810679457,
-        "risk_pct_balance": 0.16991662727899626,
-        "reward_risk": 2.0
-      },
-      "agents": {
-        "Разведчик": {
-          "verdict": "FOUND",
-          "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне",
-          "score": 3
-        },
-        "Новости": {
-          "mood": "negative",
-          "score": -1,
-          "headlines": [
-            {
-              "title": "Russia's crypto pivot shows sanctions work as evasion networks evolve, Latvia FIU says",
-              "published": "Sun, 29 Nov 2026 22:37:00 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Prediction market court moves will take some time: State of Crypto",
-              "published": "Sun, 29 Nov 2026 22:22:44 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Top cryptographers form review group as rumors swirl over AI breakthroughs in encryption",
-              "published": "Sun, 29 Nov 2026 18:27:05 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Trump-linked crypto token WLFI plunges 50% to record lows",
-              "published": "Sat, 28 Nov 2026 09:32:51 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Tether can freeze stolen crypto in minutes. Getting it back can take years.",
-              "published": "Fri, 27 Nov 2026 10:00:00 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            }
-          ]
-        },
-        "Настроение": {
-          "status": "OK",
-          "note": "Extreme Fear: 19/100"
-        },
-        "Графики": {
-          "direction": "LONG",
-          "price": 553.11,
-          "rsi": 51.264431006047225,
-          "atr": 5.159285714285708
-        },
-        "Машина времени": {
-          "runs": 10000,
-          "horizon_bars": 12,
-          "probability_positive_pct": 50.45,
-          "median_return_pct": 0.011,
-          "p10_return_pct": -1.716,
-          "p90_return_pct": 1.911,
-          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
-        },
-        "Скептик": {
-          "verdict": "BLOCK",
-          "objections": [
-            "Негативный новостной фон против LONG",
-            "Машина времени не показывает достаточного преимущества"
-          ]
-        },
-        "Шеф": {
-          "decision": "REJECT",
-          "votes": {
-            "Разведчик": "FOUND",
-            "Новости": "negative",
-            "Настроение": "OK",
-            "Графики": "LONG",
-            "Скептик": "BLOCK"
-          },
-          "reason": "Негативный новостной фон против LONG; Машина времени не показывает достаточного преимущества"
-        }
-      }
-    },
-    {
-      "symbol": "XRP-USDT",
-      "direction": "LONG",
-      "decision": "REJECT",
-      "price": 0.9412,
-      "candle_ts": 1796022000000,
-      "plan": {
-        "entry_reference": 0.9412,
-        "stop": 0.92605,
-        "target": 0.9715,
-        "quantity": 106.05874405189824,
-        "notional_usdt": 99.82248990164663,
-        "risk_budget_usdt": 9.982248990164662,
-        "planned_loss_stress_usdt": 1.906257442091198,
-        "risk_pct_balance": 0.19096472588185293,
-        "reward_risk": 2.0
-      },
-      "agents": {
-        "Разведчик": {
-          "verdict": "FOUND",
-          "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне",
-          "score": 3
-        },
-        "Новости": {
-          "mood": "neutral",
-          "score": 0,
-          "headlines": [
-            {
-              "title": "Ripple's lending system wins enough votes to bring interest payments to XRP Ledger",
-              "published": "Mon, 30 Nov 2026 05:13:26 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Russia's crypto pivot shows sanctions work as evasion networks evolve, Latvia FIU says",
-              "published": "Sun, 29 Nov 2026 22:37:00 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Prediction market court moves will take some time: State of Crypto",
-              "published": "Sun, 29 Nov 2026 22:22:44 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Top cryptographers form review group as rumors swirl over AI breakthroughs in encryption",
-              "published": "Sun, 29 Nov 2026 18:27:05 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Trump-linked crypto token WLFI plunges 50% to record lows",
-              "published": "Sat, 28 Nov 2026 09:32:51 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            }
-          ]
-        },
-        "Настроение": {
-          "status": "OK",
-          "note": "Extreme Fear: 19/100"
-        },
-        "Графики": {
-          "direction": "LONG",
-          "price": 0.9412,
-          "rsi": 49.18300653594771,
-          "atr": 0.010099999999999998
-        },
-        "Машина времени": {
-          "runs": 10000,
-          "horizon_bars": 12,
-          "probability_positive_pct": 44.58,
-          "median_return_pct": -0.22,
-          "p10_return_pct": -2.194,
-          "p90_return_pct": 2.015,
-          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
-        },
-        "Скептик": {
-          "verdict": "BLOCK",
-          "objections": [
-            "Машина времени не показывает достаточного преимущества"
-          ]
-        },
-        "Шеф": {
-          "decision": "REJECT",
-          "votes": {
-            "Разведчик": "FOUND",
-            "Новости": "neutral",
-            "Настроение": "OK",
-            "Графики": "LONG",
-            "Скептик": "BLOCK"
-          },
-          "reason": "Машина времени не показывает достаточного преимущества"
-        }
-      }
-    },
-    {
-      "symbol": "BTC-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 3295371
-    },
-    {
-      "symbol": "ETH-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "ETH-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 1658.6,
-          "atr": 17.885714285714293,
-          "rsi": 43.93496529046392,
-          "candle_ts": 1796025600000
-        }
-      }
-    },
     {
       "symbol": "SOL-USDT",
       "decision": "NO_TRADE",
@@ -12652,6 +12427,47 @@
       "decision": "NO_TRADE",
       "reason": "Сигнал устарел или время котировки некорректно",
       "signal_age_ms": 2462367
+    },
+    {
+      "symbol": "BTC-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 2524370
+    },
+    {
+      "symbol": "ETH-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 2524565
+    },
+    {
+      "symbol": "SOL-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 2524471
+    },
+    {
+      "symbol": "BNB-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 2524570
+    },
+    {
+      "symbol": "XRP-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "XRP-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 0.8033,
+          "atr": 0.005578571428571425,
+          "rsi": 53.40909090909103,
+          "candle_ts": 1798380000000
+        }
+      }
     }
   ]
 }
