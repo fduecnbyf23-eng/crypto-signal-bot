@@ -8862,5 +8862,33 @@
     "signal_close": 49917.7,
     "status": "MISSED",
     "missed_reason": "ENTRY_WINDOW_EXPIRED"
+  },
+  {
+    "strategy_variant": "ADX25_HIST_GROW",
+    "adx_threshold": 25.0,
+    "macd_mode": "HIST_GROW",
+    "symbol": "BTC-USDT-SWAP",
+    "direction": "BUY",
+    "signal_bar_ts": 1798387200000,
+    "entry_ts": 1798388100000,
+    "risk_distance": 381.8644489858617,
+    "rsi": 59.326308437119806,
+    "adx": 27.27546022669789,
+    "adx_previous": 26.872443487471664,
+    "atr": 181.84021380279128,
+    "macd": 71.93656619480316,
+    "macd_signal": 60.734052850246954,
+    "macd_histogram": 11.202513344556209,
+    "ema50_15m": 49670.01240129097,
+    "ema50_1h": 49363.24283598805,
+    "ema200_1h": 47818.09903000121,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "position_notional": 10.0,
+    "delay_sec": 86.237,
+    "signal_close": 49980.7,
+    "status": "MISSED",
+    "missed_reason": "ENTRY_WINDOW_EXPIRED"
   }
 ]
