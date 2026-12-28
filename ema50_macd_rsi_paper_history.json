@@ -802,13 +802,21 @@
     "timeframe": "15m",
     "higher_timeframe": "1H",
     "paper_only": true,
-    "status": "OPEN",
+    "status": "LOSS",
     "entry_price": 0.7599,
     "risk_distance": 0.005796019807429055,
     "stop": 0.7656960198074291,
     "target": 0.7483079603851419,
     "stop_pct": 0.007627345449965858,
     "opened_at_utc": "2026-12-28T16:00:00+00:00",
-    "balance_start_usdt": 1000.0
+    "balance_start_usdt": 1000.0,
+    "result": "LOSS",
+    "ambiguous": false,
+    "exit_price": 0.7656960198074291,
+    "exit_ts": 1798488900000,
+    "exit_reason": "STOP",
+    "net_r": -1.1835500973679203,
+    "net_pnl_usdt": -0.09027345449965854,
+    "closed_at_utc": "2026-12-28T20:15:00+00:00"
   }
 ]
