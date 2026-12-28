@@ -244,5 +244,35 @@
     "missed_reason": "ENTRY_WINDOW_EXPIRED",
     "paper_only": true,
     "sample": "breakout_v3_ema200_volume_body"
+  },
+  {
+    "strategy": "double_top",
+    "patterns": [
+      "double_top"
+    ],
+    "pattern_timeframes": {
+      "double_top": [
+        "4H"
+      ]
+    },
+    "symbol": "ETH-USDT-SWAP",
+    "timeframe": "4H",
+    "source_timeframes": [
+      "4H"
+    ],
+    "direction": "SHORT",
+    "signal_ts": 1798430400000,
+    "entry_ts": 1798444800000,
+    "entry": 1530.04,
+    "stop": 1630.07,
+    "target": 1329.98,
+    "target_r": 2.0,
+    "risk": 100.02999999999997,
+    "rsi": 40.86469398139418,
+    "ema200_4h": 1585.4169904317187,
+    "status": "OPEN",
+    "realized_r": null,
+    "paper_only": true,
+    "sample": "breakout_v3_ema200_volume_body"
   }
 ]
