@@ -1,6 +1,6 @@
 # Crypto Trading Room AI — виртуальный отчёт
 
-Обновлено UTC: 2026-12-27T23:53:49.210831+00:00
+Обновлено UTC: 2026-12-28T05:03:29.222505+00:00
 
 **Режим:** только виртуальная торговля. Реальные ордера отключены.
 **Источники:** публичные рыночные данные OKX; новостные RSS; Alternative.me Fear & Greed.
@@ -13,24 +13,32 @@
 ### BTC-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "BTC-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 49581.8, "atr": 406.5785714285729, "rsi": 45.6903303081955, "candle_ts": 1798408800000}
+- **Разведчик:** {"symbol": "BTC-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 48346.6, "atr": 408.8428571428579, "rsi": 19.619635890766915, "candle_ts": 1798430400000}
 
 ### ETH-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "ETH-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 1587.27, "atr": 14.118571428571434, "rsi": 42.49026290165536, "candle_ts": 1798408800000}
+- **Разведчик:** {"symbol": "ETH-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 1558.57, "atr": 13.97071428571428, "rsi": 30.08384572386798, "candle_ts": 1798430400000}
 
-### SOL-USDT — NO_TRADE
-- Направление: —
-- Причина: Сигнал устарел или время котировки некорректно
+### SOL-USDT — REJECT
+- Направление: SHORT
+- Причина: Позитивный новостной фон против SHORT; Очень высокий страх: 13/100
+- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "positive", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Позитивный новостной фон против SHORT; Очень высокий страх: 13/100"}
+- **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 4}
+- **Новости:** {"mood": "positive", "score": 1, "headlines": [{"title": "How to talk to journalists: State of Crypto", "published": "Sun, 27 Dec 2026 19:30:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Japan’s biggest power company sold its bitcoin miner business. An onsen may give it a second life.", "published": "Sat, 26 Dec 2026 02:00:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "The SEC is breaking down the barriers between Wall Street and crypto", "published": "Fri, 25 Dec 2026 13:00:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "No ‘Merry Christmas’ for crypto as holiday hacks hit record h
+- **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 13/100"}
+- **Графики:** {"direction": "SHORT", "price": 59.23, "rsi": 32.142857142857096, "atr": 0.5650000000000003}
+- **Скептик:** {"verdict": "BLOCK", "objections": ["Позитивный новостной фон против SHORT", "Очень высокий страх: 13/100"]}
 
 ### BNB-USDT — NO_TRADE
 - Направление: —
-- Причина: Сигнал устарел или время котировки некорректно
+- Причина: Условия тренда и импульса не совпали
+- **Разведчик:** {"symbol": "BNB-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 459.17, "atr": 2.991428571428571, "rsi": 20.24221453287194, "candle_ts": 1798430400000}
 
 ### XRP-USDT — NO_TRADE
 - Направление: —
-- Причина: Сигнал устарел или время котировки некорректно
+- Причина: Условия тренда и импульса не совпали
+- **Разведчик:** {"symbol": "XRP-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 0.7799, "atr": 0.006928571428571443, "rsi": 22.40566037735843, "candle_ts": 1798430400000}
 
 ## Виртуальные счета
 
