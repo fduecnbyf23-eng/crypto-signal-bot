@@ -1,15 +1,32 @@
 {
   "version": 1,
   "last_scanned_bar": {
-    "BTC-USDT": 1798556400000,
-    "ETH-USDT": 1798556400000,
-    "SOL-USDT": 1798556400000,
-    "BNB-USDT": 1798556400000,
-    "XRP-USDT": 1798556400000
+    "BTC-USDT": 1798556700000,
+    "ETH-USDT": 1798556700000,
+    "SOL-USDT": 1798556700000,
+    "BNB-USDT": 1798556700000,
+    "XRP-USDT": 1798556700000
   },
   "pending_entries": [],
   "last_reported_day": "2026-12-28",
-  "pending_signal_notifications": [],
+  "pending_signal_notifications": [
+    {
+      "symbol": "XRP-USDT",
+      "direction": "SELL",
+      "signal_bar": 1798556700000,
+      "ema200": 0.7605935817146237,
+      "signal_close": 0.7505,
+      "atr14": 0.002168964547521511,
+      "atr_sma50": 0.0015935770985082392,
+      "htf_trend": "SELL",
+      "rsi14": 40.94142147884062,
+      "body_size": 0.0013000000000000789,
+      "body_atr": 0.5993643379213353,
+      "priority_index": 4,
+      "expected_entry_bar": 1798557000000,
+      "signal_notified": false
+    }
+  ],
   "notified_signal_keys": [
     "BNB-USDT|1796340000000|SELL",
     "BNB-USDT|1796698500000|SELL",
