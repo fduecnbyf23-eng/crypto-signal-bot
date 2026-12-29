@@ -8994,8 +8994,16 @@
     "entry_price": 59.97,
     "stop": 59.31033,
     "target": 61.289339999999996,
-    "status": "PENDING",
-    "opened_at_utc": "2026-12-29T01:15:00+00:00"
+    "status": "LOSS",
+    "opened_at_utc": "2026-12-29T01:15:00+00:00",
+    "result": "LOSS",
+    "exit_reason": "STOP_LOSS",
+    "exit_price": 59.31033,
+    "exit_ts": 1798541100000,
+    "net_r": -1.2861107462425212,
+    "gross_pnl_usdt": -0.10999999999999974,
+    "net_pnl_usdt": -0.12399999999999974,
+    "closed_at_utc": "2026-12-29T10:45:00+00:00"
   },
   {
     "strategy_variant": "ADX25_CROSSOVER",
