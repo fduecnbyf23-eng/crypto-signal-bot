@@ -954,5 +954,31 @@
     "net_r": -1.2652902794674414,
     "net_pnl_usdt": -0.06677238211706946,
     "closed_at_utc": "2026-12-29T14:30:00+00:00"
+  },
+  {
+    "strategy": "EMA 50 + MACD + RSI (усиленная)",
+    "symbol": "BTC-USDT-SWAP",
+    "direction": "BUY",
+    "signal_ts": 1798630200000,
+    "entry_ts": 1798631100000,
+    "rsi": 59.68460630488124,
+    "adx": 25.64829885710052,
+    "adx_previous": 25.12464845572641,
+    "ema50_1h": 48513.60173713054,
+    "macd": 106.57519626698195,
+    "macd_signal": 106.2781235794779,
+    "atr": 170.8925217855329,
+    "delay_sec": 35.644,
+    "timeframe": "15m",
+    "higher_timeframe": "1H",
+    "paper_only": true,
+    "status": "OPEN",
+    "entry_price": 48834.9,
+    "risk_distance": 256.33878267829937,
+    "stop": 48578.5612173217,
+    "target": 49347.5775653566,
+    "stop_pct": 0.005249089947523172,
+    "opened_at_utc": "2026-12-30T11:45:00+00:00",
+    "balance_start_usdt": 1000.0
   }
 ]
