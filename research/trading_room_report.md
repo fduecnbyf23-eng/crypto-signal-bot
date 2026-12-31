@@ -1,6 +1,6 @@
 # Crypto Trading Room AI — виртуальный отчёт
 
-Обновлено UTC: 2026-12-31T18:12:20.777331+00:00
+Обновлено UTC: 2026-12-31T23:41:41.420468+00:00
 
 **Режим:** только виртуальная торговля. Реальные ордера отключены.
 **Источники:** публичные рыночные данные OKX; новостные RSS; Alternative.me Fear & Greed.
@@ -13,32 +13,26 @@
 ### BTC-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "BTC-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 49149.3, "atr": 478.66428571428594, "rsi": 21.264050654971214, "candle_ts": 1798736400000}
+- **Разведчик:** {"symbol": "BTC-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 49610.2, "atr": 432.3285714285703, "rsi": 25.385595019102794, "candle_ts": 1798754400000}
 
 ### ETH-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "ETH-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 1583.1, "atr": 15.10785714285719, "rsi": 21.57802562448167, "candle_ts": 1798736400000}
+- **Разведчик:** {"symbol": "ETH-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 1607.71, "atr": 14.812857142857183, "rsi": 37.43889664804472, "candle_ts": 1798754400000}
 
-### SOL-USDT — REJECT
-- Направление: SHORT
-- Причина: Очень высокий страх: 19/100
-- **Шеф:** {"decision": "REJECT", "votes": {"Разведчик": "FOUND", "Новости": "negative", "Настроение": "CAUTION", "Графики": "SHORT", "Скептик": "BLOCK"}, "reason": "Очень высокий страх: 19/100"}
-- **Разведчик:** {"verdict": "FOUND", "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне", "score": 3}
-- **Новости:** {"mood": "negative", "score": -1, "headlines": [{"title": "Crypto for Advisors: Crypto is about to get boring, and that's a good thing", "published": "Thu, 31 Dec 2026 16:02:11 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Crypto's center of gravity moves to New York", "published": "Thu, 31 Dec 2026 15:00:00 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Coinbase says Solana deposit bug behind $87.5 million hack of corporate funds", "published": "Wed, 30 Dec 2026 15:11:40 +0000", "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"}, {"title": "Crypto Long & Short: 10 crypto predictions for 2027 and a report card for
-- **Настроение:** {"status": "CAUTION", "note": "Очень высокий страх: 19/100"}
-- **Графики:** {"direction": "SHORT", "price": 59.45, "rsi": 35.509554140127406, "atr": 0.7728571428571408}
-- **Скептик:** {"verdict": "BLOCK", "objections": ["Очень высокий страх: 19/100"]}
+### SOL-USDT — NO_TRADE
+- Направление: —
+- Причина: Сигнал устарел или время котировки некорректно
 
 ### BNB-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "BNB-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 461.58, "atr": 3.468571428571429, "rsi": 19.026186579377978, "candle_ts": 1798736400000}
+- **Разведчик:** {"symbol": "BNB-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 464.38, "atr": 3.34428571428571, "rsi": 26.47610121836931, "candle_ts": 1798754400000}
 
 ### XRP-USDT — NO_TRADE
 - Направление: —
 - Причина: Условия тренда и импульса не совпали
-- **Разведчик:** {"symbol": "XRP-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 0.7372, "atr": 0.007078571428571434, "rsi": 19.433962264151177, "candle_ts": 1798736400000}
+- **Разведчик:** {"symbol": "XRP-USDT", "direction": "NONE", "score": 0, "reason": "Условия тренда и импульса не совпали", "price": 0.7422, "atr": 0.006900000000000017, "rsi": 29.065040650406544, "candle_ts": 1798754400000}
 
 ## Виртуальные счета
 
