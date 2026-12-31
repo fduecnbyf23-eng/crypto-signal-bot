@@ -4,11 +4,11 @@
   "created_utc": "2026-11-29T14:41:45.481893+00:00",
   "starting_balance_usdt": 1000.0,
   "last_processed": {
-    "BTC-USDT": 1798707600000,
-    "ETH-USDT": 1798707600000,
-    "SOL-USDT": 1798707600000,
-    "BNB-USDT": 1798707600000,
-    "XRP-USDT": 1798707600000
+    "BTC-USDT": 1798736400000,
+    "ETH-USDT": 1798736400000,
+    "SOL-USDT": 1798736400000,
+    "BNB-USDT": 1798736400000,
+    "XRP-USDT": 1798736400000
   },
   "accounts": {
     "baseline": {
@@ -117,80 +117,6 @@
     }
   },
   "decision_log": [
-    {
-      "symbol": "XRP-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "XRP-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 0.9382,
-          "atr": 0.008914285714285708,
-          "rsi": 51.456310679611704,
-          "candle_ts": 1796086800000
-        }
-      }
-    },
-    {
-      "symbol": "BTC-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Сигнал устарел или время котировки некорректно",
-      "signal_age_ms": 2537670
-    },
-    {
-      "symbol": "ETH-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "ETH-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 1706.03,
-          "atr": 19.54071428571428,
-          "rsi": 74.5403529498634,
-          "candle_ts": 1796094000000
-        }
-      }
-    },
-    {
-      "symbol": "BNB-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "BNB-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 565.93,
-          "atr": 4.487142857142844,
-          "rsi": 72.74305555555539,
-          "candle_ts": 1796094000000
-        }
-      }
-    },
-    {
-      "symbol": "XRP-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "XRP-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 0.9569,
-          "atr": 0.009007142857142856,
-          "rsi": 71.55797101449268,
-          "candle_ts": 1796094000000
-        }
-      }
-    },
     {
       "symbol": "BTC-USDT",
       "decision": "NO_TRADE",
@@ -11456,6 +11382,166 @@
           "atr": 0.0075357142857142645,
           "rsi": 65.11156186612571,
           "candle_ts": 1798707600000
+        }
+      }
+    },
+    {
+      "symbol": "BTC-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "BTC-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 49149.3,
+          "atr": 478.66428571428594,
+          "rsi": 21.264050654971214,
+          "candle_ts": 1798736400000
+        }
+      }
+    },
+    {
+      "symbol": "ETH-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "ETH-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 1583.1,
+          "atr": 15.10785714285719,
+          "rsi": 21.57802562448167,
+          "candle_ts": 1798736400000
+        }
+      }
+    },
+    {
+      "symbol": "SOL-USDT",
+      "direction": "SHORT",
+      "decision": "REJECT",
+      "price": 59.45,
+      "candle_ts": 1798736400000,
+      "plan": {
+        "entry_reference": 59.45,
+        "stop": 60.60928571428571,
+        "target": 57.13142857142858,
+        "quantity": 1.67407273497616,
+        "notional_usdt": 99.52362409433272,
+        "risk_budget_usdt": 9.95236240943327,
+        "planned_loss_stress_usdt": 2.23929947861607,
+        "risk_pct_balance": 0.22500180223477062,
+        "reward_risk": 2.0
+      },
+      "agents": {
+        "Разведчик": {
+          "verdict": "FOUND",
+          "reason": "Цена ниже EMA50, MACD ниже сигнальной линии, RSI в рабочем диапазоне",
+          "score": 3
+        },
+        "Новости": {
+          "mood": "negative",
+          "score": -1,
+          "headlines": [
+            {
+              "title": "Crypto for Advisors: Crypto is about to get boring, and that's a good thing",
+              "published": "Thu, 31 Dec 2026 16:02:11 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Crypto's center of gravity moves to New York",
+              "published": "Thu, 31 Dec 2026 15:00:00 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Coinbase says Solana deposit bug behind $87.5 million hack of corporate funds",
+              "published": "Wed, 30 Dec 2026 15:11:40 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Crypto Long & Short: 10 crypto predictions for 2027 and a report card for 2026",
+              "published": "Wed, 30 Dec 2026 15:00:53 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            },
+            {
+              "title": "Crypto exchanges warn European users of trading, withdrawal restrictions as tax deadline looms",
+              "published": "Wed, 30 Dec 2026 11:55:26 +0000",
+              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+            }
+          ]
+        },
+        "Настроение": {
+          "status": "CAUTION",
+          "note": "Очень высокий страх: 19/100"
+        },
+        "Графики": {
+          "direction": "SHORT",
+          "price": 59.45,
+          "rsi": 35.509554140127406,
+          "atr": 0.7728571428571408
+        },
+        "Машина времени": {
+          "runs": 10000,
+          "horizon_bars": 12,
+          "probability_positive_pct": 52.77,
+          "median_return_pct": 0.195,
+          "p10_return_pct": -3.045,
+          "p90_return_pct": 3.628,
+          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
+        },
+        "Скептик": {
+          "verdict": "BLOCK",
+          "objections": [
+            "Очень высокий страх: 19/100"
+          ]
+        },
+        "Шеф": {
+          "decision": "REJECT",
+          "votes": {
+            "Разведчик": "FOUND",
+            "Новости": "negative",
+            "Настроение": "CAUTION",
+            "Графики": "SHORT",
+            "Скептик": "BLOCK"
+          },
+          "reason": "Очень высокий страх: 19/100"
+        }
+      }
+    },
+    {
+      "symbol": "BNB-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "BNB-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 461.58,
+          "atr": 3.468571428571429,
+          "rsi": 19.026186579377978,
+          "candle_ts": 1798736400000
+        }
+      }
+    },
+    {
+      "symbol": "XRP-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "XRP-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 0.7372,
+          "atr": 0.007078571428571434,
+          "rsi": 19.433962264151177,
+          "candle_ts": 1798736400000
         }
       }
     }
