@@ -1,6 +1,6 @@
 {
   "report_revision": "v2",
-  "updated_utc": "2026-12-31T22:12:24.604326+00:00",
+  "updated_utc": "2027-01-01T03:14:16.863372+00:00",
   "mode": "PAPER_ONLY_NO_ORDERS",
   "fee_per_side_pct": 0.05,
   "slippage_per_side_pct": 0.02,
@@ -12,9 +12,9 @@
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 999.11646659,
       "realized_pnl_usdt": -0.88353341,
-      "unrealized_pnl_usdt": -0.06174848,
-      "equity_usdt": 999.0547181,
-      "mark_price": 49394.9,
+      "unrealized_pnl_usdt": -0.0779913,
+      "equity_usdt": 999.03847529,
+      "mark_price": 49316.3,
       "order_size_usdt": 10.0,
       "closed_trades": 17,
       "wins": 5,
@@ -29,13 +29,13 @@
         "stop": 48775.621169193706,
         "target": null,
         "entry_fee": 0.005,
-        "funding_usdt": -0.001605604201999,
-        "last_funding_time": 1798732800000,
+        "funding_usdt": -0.002023588172997,
+        "last_funding_time": 1798761600000,
         "direction": "LONG",
         "exit_period": 20
       },
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T21:00:00+00:00",
+      "latest_closed_candle_utc": "2027-01-01T02:00:00+00:00",
       "trades": [
         {
           "strategy_id": "DONCHIAN_ENSEMBLE_BTC_1H",
@@ -334,7 +334,7 @@
       "realized_pnl_usdt": -0.50489402,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 999.49510598,
-      "mark_price": 49316.4,
+      "mark_price": 49353.5,
       "order_size_usdt": 10.0,
       "closed_trades": 3,
       "wins": 1,
@@ -343,7 +343,7 @@
       "profit_factor": 0.4141,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T16:00:00+00:00",
+      "latest_closed_candle_utc": "2026-12-31T20:00:00+00:00",
       "trades": [
         {
           "strategy_id": "DONCHIAN_ENSEMBLE_BTC_4H",
@@ -404,7 +404,7 @@
       "realized_pnl_usdt": -2.26532795,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 997.73467205,
-      "mark_price": 1595.51,
+      "mark_price": 1594.47,
       "order_size_usdt": 10.0,
       "closed_trades": 16,
       "wins": 2,
@@ -413,7 +413,7 @@
       "profit_factor": 0.234,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T21:00:00+00:00",
+      "latest_closed_candle_utc": "2027-01-01T02:00:00+00:00",
       "trades": [
         {
           "strategy_id": "DONCHIAN_ENSEMBLE_ETH_1H",
@@ -695,7 +695,7 @@
       "realized_pnl_usdt": -2.83753884,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 997.16246116,
-      "mark_price": 1591.22,
+      "mark_price": 1598.8,
       "order_size_usdt": 10.0,
       "closed_trades": 5,
       "wins": 0,
@@ -704,7 +704,7 @@
       "profit_factor": 0.0,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T16:00:00+00:00",
+      "latest_closed_candle_utc": "2026-12-31T20:00:00+00:00",
       "trades": [
         {
           "strategy_id": "DONCHIAN_ENSEMBLE_ETH_4H",
@@ -799,7 +799,7 @@
       "realized_pnl_usdt": -2.40919829,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 997.59080171,
-      "mark_price": 59.94,
+      "mark_price": 60.12,
       "order_size_usdt": 10.0,
       "closed_trades": 21,
       "wins": 3,
@@ -808,7 +808,7 @@
       "profit_factor": 0.3067,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T21:00:00+00:00",
+      "latest_closed_candle_utc": "2027-01-01T02:00:00+00:00",
       "trades": [
         {
           "strategy_id": "DONCHIAN_ENSEMBLE_SOL_1H",
@@ -1175,7 +1175,7 @@
       "realized_pnl_usdt": -0.04092677,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 999.95907323,
-      "mark_price": 59.45,
+      "mark_price": 59.77,
       "order_size_usdt": 10.0,
       "closed_trades": 2,
       "wins": 1,
@@ -1184,7 +1184,7 @@
       "profit_factor": 0.8972,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T16:00:00+00:00",
+      "latest_closed_candle_utc": "2026-12-31T20:00:00+00:00",
       "trades": [
         {
           "strategy_id": "DONCHIAN_ENSEMBLE_SOL_4H",
@@ -1228,7 +1228,7 @@
       "realized_pnl_usdt": 0.18969237,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 1000.18969237,
-      "mark_price": 462.08,
+      "mark_price": 464.9,
       "order_size_usdt": 10.0,
       "closed_trades": 16,
       "wins": 3,
@@ -1237,7 +1237,7 @@
       "profit_factor": 1.1039,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T21:00:00+00:00",
+      "latest_closed_candle_utc": "2027-01-01T02:00:00+00:00",
       "trades": [
         {
           "strategy_id": "DONCHIAN_ENSEMBLE_BNB_1H",
@@ -1519,7 +1519,7 @@
       "realized_pnl_usdt": 0.33662491,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 1000.33662491,
-      "mark_price": 461.73,
+      "mark_price": 463.3,
       "order_size_usdt": 10.0,
       "closed_trades": 2,
       "wins": 1,
@@ -1528,7 +1528,7 @@
       "profit_factor": 2.0991,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T16:00:00+00:00",
+      "latest_closed_candle_utc": "2026-12-31T20:00:00+00:00",
       "trades": [
         {
           "strategy_id": "DONCHIAN_ENSEMBLE_BNB_4H",
@@ -1570,9 +1570,9 @@
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1000.56281003,
       "realized_pnl_usdt": 0.56281003,
-      "unrealized_pnl_usdt": -0.10394074,
-      "equity_usdt": 1000.45886928,
-      "mark_price": 0.7411,
+      "unrealized_pnl_usdt": -0.11090509,
+      "equity_usdt": 1000.45190493,
+      "mark_price": 0.7416,
       "order_size_usdt": 10.0,
       "closed_trades": 13,
       "wins": 3,
@@ -1587,13 +1587,13 @@
         "stop": 0.749030267892283,
         "target": null,
         "entry_fee": 0.005,
-        "funding_usdt": 0.0,
-        "last_funding_time": 1798736400000,
+        "funding_usdt": -0.000150868153941,
+        "last_funding_time": 1798761600000,
         "direction": "SHORT",
         "exit_period": 20
       },
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T21:00:00+00:00",
+      "latest_closed_candle_utc": "2027-01-01T02:00:00+00:00",
       "trades": [
         {
           "strategy_id": "DONCHIAN_ENSEMBLE_XRP_1H",
@@ -1824,7 +1824,7 @@
       "realized_pnl_usdt": -0.7458761,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 999.2541239,
-      "mark_price": 0.7403,
+      "mark_price": 0.7393,
       "order_size_usdt": 10.0,
       "closed_trades": 5,
       "wins": 2,
@@ -1833,7 +1833,7 @@
       "profit_factor": 0.335,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T16:00:00+00:00",
+      "latest_closed_candle_utc": "2026-12-31T20:00:00+00:00",
       "trades": [
         {
           "strategy_id": "DONCHIAN_ENSEMBLE_XRP_4H",
@@ -1926,9 +1926,9 @@
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1000.76971466,
       "realized_pnl_usdt": 0.76971466,
-      "unrealized_pnl_usdt": -0.06174848,
-      "equity_usdt": 1000.70796617,
-      "mark_price": 49394.9,
+      "unrealized_pnl_usdt": -0.0779913,
+      "equity_usdt": 1000.69172336,
+      "mark_price": 49316.3,
       "order_size_usdt": 10.0,
       "closed_trades": 25,
       "wins": 8,
@@ -1943,13 +1943,13 @@
         "stop": 48775.621169193706,
         "target": null,
         "entry_fee": 0.005,
-        "funding_usdt": -0.001605604201999,
-        "last_funding_time": 1798732800000,
+        "funding_usdt": -0.002023588172997,
+        "last_funding_time": 1798761600000,
         "direction": "LONG",
         "exit_period": 20
       },
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T21:00:00+00:00",
+      "latest_closed_candle_utc": "2027-01-01T02:00:00+00:00",
       "trades": [
         {
           "strategy_id": "TURTLE_STYLE_BTC_1H",
@@ -2384,7 +2384,7 @@
       "realized_pnl_usdt": -1.20362176,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 998.79637824,
-      "mark_price": 49316.4,
+      "mark_price": 49353.5,
       "order_size_usdt": 10.0,
       "closed_trades": 8,
       "wins": 2,
@@ -2393,7 +2393,7 @@
       "profit_factor": 0.4726,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T16:00:00+00:00",
+      "latest_closed_candle_utc": "2026-12-31T20:00:00+00:00",
       "trades": [
         {
           "strategy_id": "TURTLE_STYLE_BTC_4H",
@@ -2539,7 +2539,7 @@
       "realized_pnl_usdt": -1.71374112,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 998.28625888,
-      "mark_price": 1595.51,
+      "mark_price": 1594.47,
       "order_size_usdt": 10.0,
       "closed_trades": 29,
       "wins": 8,
@@ -2548,7 +2548,7 @@
       "profit_factor": 0.5027,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T21:00:00+00:00",
+      "latest_closed_candle_utc": "2027-01-01T02:00:00+00:00",
       "trades": [
         {
           "strategy_id": "TURTLE_STYLE_ETH_1H",
@@ -3051,7 +3051,7 @@
       "realized_pnl_usdt": -4.17184099,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 995.82815901,
-      "mark_price": 1591.22,
+      "mark_price": 1598.8,
       "order_size_usdt": 10.0,
       "closed_trades": 9,
       "wins": 0,
@@ -3060,7 +3060,7 @@
       "profit_factor": 0.0,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T16:00:00+00:00",
+      "latest_closed_candle_utc": "2026-12-31T20:00:00+00:00",
       "trades": [
         {
           "strategy_id": "TURTLE_STYLE_ETH_4H",
@@ -3223,7 +3223,7 @@
       "realized_pnl_usdt": -1.70804964,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 998.29195036,
-      "mark_price": 59.94,
+      "mark_price": 60.12,
       "order_size_usdt": 10.0,
       "closed_trades": 33,
       "wins": 8,
@@ -3232,7 +3232,7 @@
       "profit_factor": 0.5695,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T21:00:00+00:00",
+      "latest_closed_candle_utc": "2027-01-01T02:00:00+00:00",
       "trades": [
         {
           "strategy_id": "TURTLE_STYLE_SOL_1H",
@@ -3803,7 +3803,7 @@
       "realized_pnl_usdt": -1.38221538,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 998.61778462,
-      "mark_price": 59.45,
+      "mark_price": 59.77,
       "order_size_usdt": 10.0,
       "closed_trades": 5,
       "wins": 1,
@@ -3812,7 +3812,7 @@
       "profit_factor": 0.2054,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T16:00:00+00:00",
+      "latest_closed_candle_utc": "2026-12-31T20:00:00+00:00",
       "trades": [
         {
           "strategy_id": "TURTLE_STYLE_SOL_4H",
@@ -3907,7 +3907,7 @@
       "realized_pnl_usdt": -0.50423733,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 999.49576267,
-      "mark_price": 462.08,
+      "mark_price": 464.9,
       "order_size_usdt": 10.0,
       "closed_trades": 23,
       "wins": 3,
@@ -3916,7 +3916,7 @@
       "profit_factor": 0.8065,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T21:00:00+00:00",
+      "latest_closed_candle_utc": "2027-01-01T02:00:00+00:00",
       "trades": [
         {
           "strategy_id": "TURTLE_STYLE_BNB_1H",
@@ -4317,7 +4317,7 @@
       "realized_pnl_usdt": -0.11105819,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 999.88894181,
-      "mark_price": 461.73,
+      "mark_price": 463.3,
       "order_size_usdt": 10.0,
       "closed_trades": 6,
       "wins": 1,
@@ -4326,7 +4326,7 @@
       "profit_factor": 0.9225,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T16:00:00+00:00",
+      "latest_closed_candle_utc": "2026-12-31T20:00:00+00:00",
       "trades": [
         {
           "strategy_id": "TURTLE_STYLE_BNB_4H",
@@ -4436,9 +4436,9 @@
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1001.16600137,
       "realized_pnl_usdt": 1.16600137,
-      "unrealized_pnl_usdt": -0.10394074,
-      "equity_usdt": 1001.06206063,
-      "mark_price": 0.7411,
+      "unrealized_pnl_usdt": -0.11090509,
+      "equity_usdt": 1001.05509628,
+      "mark_price": 0.7416,
       "order_size_usdt": 10.0,
       "closed_trades": 18,
       "wins": 8,
@@ -4453,13 +4453,13 @@
         "stop": 0.749030267892283,
         "target": null,
         "entry_fee": 0.005,
-        "funding_usdt": 0.0,
-        "last_funding_time": 1798736400000,
+        "funding_usdt": -0.000150868153941,
+        "last_funding_time": 1798761600000,
         "direction": "SHORT",
         "exit_period": 20
       },
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T21:00:00+00:00",
+      "latest_closed_candle_utc": "2027-01-01T02:00:00+00:00",
       "trades": [
         {
           "strategy_id": "TURTLE_STYLE_XRP_1H",
@@ -4775,7 +4775,7 @@
       "realized_pnl_usdt": -1.89780868,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 998.10219132,
-      "mark_price": 0.7403,
+      "mark_price": 0.7393,
       "order_size_usdt": 10.0,
       "closed_trades": 10,
       "wins": 2,
@@ -4784,7 +4784,7 @@
       "profit_factor": 0.4188,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T16:00:00+00:00",
+      "latest_closed_candle_utc": "2026-12-31T20:00:00+00:00",
       "trades": [
         {
           "strategy_id": "TURTLE_STYLE_XRP_4H",
@@ -4964,7 +4964,7 @@
       "realized_pnl_usdt": -0.74230406,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 999.25769594,
-      "mark_price": 49394.9,
+      "mark_price": 49316.3,
       "order_size_usdt": 10.0,
       "closed_trades": 5,
       "wins": 1,
@@ -4973,7 +4973,7 @@
       "profit_factor": 0.156,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T21:00:00+00:00",
+      "latest_closed_candle_utc": "2027-01-01T02:00:00+00:00",
       "trades": [
         {
           "strategy_id": "HOLY_GRAIL_BTC_1H",
@@ -5068,7 +5068,7 @@
       "realized_pnl_usdt": -0.59335819,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 999.40664181,
-      "mark_price": 49316.4,
+      "mark_price": 49353.5,
       "order_size_usdt": 10.0,
       "closed_trades": 1,
       "wins": 0,
@@ -5077,7 +5077,7 @@
       "profit_factor": 0.0,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T16:00:00+00:00",
+      "latest_closed_candle_utc": "2026-12-31T20:00:00+00:00",
       "trades": [
         {
           "strategy_id": "HOLY_GRAIL_BTC_4H",
@@ -5104,7 +5104,7 @@
       "realized_pnl_usdt": -0.27553269,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 999.72446731,
-      "mark_price": 1595.51,
+      "mark_price": 1594.47,
       "order_size_usdt": 10.0,
       "closed_trades": 6,
       "wins": 2,
@@ -5113,7 +5113,7 @@
       "profit_factor": 0.6289,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T21:00:00+00:00",
+      "latest_closed_candle_utc": "2027-01-01T02:00:00+00:00",
       "trades": [
         {
           "strategy_id": "HOLY_GRAIL_ETH_1H",
@@ -5225,7 +5225,7 @@
       "realized_pnl_usdt": -1.14767931,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 998.85232069,
-      "mark_price": 1591.22,
+      "mark_price": 1598.8,
       "order_size_usdt": 10.0,
       "closed_trades": 2,
       "wins": 0,
@@ -5234,7 +5234,7 @@
       "profit_factor": 0.0,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T16:00:00+00:00",
+      "latest_closed_candle_utc": "2026-12-31T20:00:00+00:00",
       "trades": [
         {
           "strategy_id": "HOLY_GRAIL_ETH_4H",
@@ -5278,7 +5278,7 @@
       "realized_pnl_usdt": -0.69902485,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 999.30097515,
-      "mark_price": 59.94,
+      "mark_price": 60.12,
       "order_size_usdt": 10.0,
       "closed_trades": 5,
       "wins": 1,
@@ -5287,7 +5287,7 @@
       "profit_factor": 0.3115,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T21:00:00+00:00",
+      "latest_closed_candle_utc": "2027-01-01T02:00:00+00:00",
       "trades": [
         {
           "strategy_id": "HOLY_GRAIL_SOL_1H",
@@ -5382,7 +5382,7 @@
       "realized_pnl_usdt": 1.22078173,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 1001.22078173,
-      "mark_price": 59.45,
+      "mark_price": 59.77,
       "order_size_usdt": 10.0,
       "closed_trades": 1,
       "wins": 1,
@@ -5391,7 +5391,7 @@
       "profit_factor": "INF",
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T16:00:00+00:00",
+      "latest_closed_candle_utc": "2026-12-31T20:00:00+00:00",
       "trades": [
         {
           "strategy_id": "HOLY_GRAIL_SOL_4H",
@@ -5418,7 +5418,7 @@
       "realized_pnl_usdt": -3.299e-05,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 999.99996701,
-      "mark_price": 462.08,
+      "mark_price": 464.9,
       "order_size_usdt": 10.0,
       "closed_trades": 2,
       "wins": 1,
@@ -5427,7 +5427,7 @@
       "profit_factor": 0.9998,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T21:00:00+00:00",
+      "latest_closed_candle_utc": "2027-01-01T02:00:00+00:00",
       "trades": [
         {
           "strategy_id": "HOLY_GRAIL_BNB_1H",
@@ -5469,9 +5469,9 @@
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1000.0,
       "realized_pnl_usdt": 0.0,
-      "unrealized_pnl_usdt": -0.09814524,
-      "equity_usdt": 999.90185476,
-      "mark_price": 461.73,
+      "unrealized_pnl_usdt": -0.13256153,
+      "equity_usdt": 999.86743847,
+      "mark_price": 463.3,
       "order_size_usdt": 10.0,
       "closed_trades": 0,
       "wins": 0,
@@ -5492,7 +5492,7 @@
         "exit_period": 0
       },
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T16:00:00+00:00",
+      "latest_closed_candle_utc": "2026-12-31T20:00:00+00:00",
       "trades": []
     },
     "HOLY_GRAIL_XRP_1H": {
@@ -5501,7 +5501,7 @@
       "realized_pnl_usdt": -0.53228717,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 999.46771283,
-      "mark_price": 0.7411,
+      "mark_price": 0.7416,
       "order_size_usdt": 10.0,
       "closed_trades": 4,
       "wins": 1,
@@ -5510,7 +5510,7 @@
       "profit_factor": 0.2939,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T21:00:00+00:00",
+      "latest_closed_candle_utc": "2027-01-01T02:00:00+00:00",
       "trades": [
         {
           "strategy_id": "HOLY_GRAIL_XRP_1H",
@@ -5588,7 +5588,7 @@
       "realized_pnl_usdt": -0.76143545,
       "unrealized_pnl_usdt": 0.0,
       "equity_usdt": 999.23856455,
-      "mark_price": 0.7403,
+      "mark_price": 0.7393,
       "order_size_usdt": 10.0,
       "closed_trades": 2,
       "wins": 0,
@@ -5597,7 +5597,7 @@
       "profit_factor": 0.0,
       "open_position": null,
       "pending_signal": null,
-      "latest_closed_candle_utc": "2026-12-31T16:00:00+00:00",
+      "latest_closed_candle_utc": "2026-12-31T20:00:00+00:00",
       "trades": [
         {
           "strategy_id": "HOLY_GRAIL_XRP_4H",
@@ -5642,8 +5642,8 @@
       "starting_balance_usdt": 10000.0,
       "balance_usdt": 9991.40183193,
       "realized_pnl_usdt": -8.59816807,
-      "unrealized_pnl_usdt": -0.16568922,
-      "equity_usdt": 9991.23614271,
+      "unrealized_pnl_usdt": -0.18889639,
+      "equity_usdt": 9991.21293554,
       "open_positions": 2,
       "closed_trades": 100,
       "wins": 21,
@@ -5655,8 +5655,8 @@
       "starting_balance_usdt": 10000.0,
       "balance_usdt": 9989.24314294,
       "realized_pnl_usdt": -10.75685706,
-      "unrealized_pnl_usdt": -0.16568922,
-      "equity_usdt": 9989.07745372,
+      "unrealized_pnl_usdt": -0.18889639,
+      "equity_usdt": 9989.05424655,
       "open_positions": 2,
       "closed_trades": 166,
       "wins": 41,
@@ -5668,8 +5668,8 @@
       "starting_balance_usdt": 10000.0,
       "balance_usdt": 9996.46912702,
       "realized_pnl_usdt": -3.53087298,
-      "unrealized_pnl_usdt": -0.09814524,
-      "equity_usdt": 9996.37098178,
+      "unrealized_pnl_usdt": -0.13256153,
+      "equity_usdt": 9996.33656549,
       "open_positions": 1,
       "closed_trades": 28,
       "wins": 7,
