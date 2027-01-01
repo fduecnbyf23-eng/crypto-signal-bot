@@ -4,11 +4,11 @@
   "created_utc": "2026-11-29T14:41:45.481893+00:00",
   "starting_balance_usdt": 1000.0,
   "last_processed": {
-    "BTC-USDT": 1798801200000,
-    "ETH-USDT": 1798801200000,
-    "SOL-USDT": 1798801200000,
-    "BNB-USDT": 1798801200000,
-    "XRP-USDT": 1798801200000
+    "BTC-USDT": 1798830000000,
+    "ETH-USDT": 1798830000000,
+    "SOL-USDT": 1798830000000,
+    "BNB-USDT": 1798830000000,
+    "XRP-USDT": 1798830000000
   },
   "accounts": {
     "baseline": {
@@ -117,167 +117,6 @@
     }
   },
   "decision_log": [
-    {
-      "symbol": "XRP-USDT",
-      "direction": "LONG",
-      "decision": "REJECT",
-      "price": 0.9508,
-      "candle_ts": 1796130000000,
-      "plan": {
-        "entry_reference": 0.9508,
-        "stop": 0.9398178571428571,
-        "target": 0.9727642857142856,
-        "quantity": 104.98789430126908,
-        "notional_usdt": 99.82248990164663,
-        "risk_budget_usdt": 9.982248990164662,
-        "planned_loss_stress_usdt": 1.4524595231920907,
-        "risk_pct_balance": 0.1455042370334755,
-        "reward_risk": 2.0
-      },
-      "agents": {
-        "Разведчик": {
-          "verdict": "FOUND",
-          "reason": "Цена выше EMA50, MACD выше сигнальной линии, RSI в рабочем диапазоне",
-          "score": 4
-        },
-        "Новости": {
-          "mood": "negative",
-          "score": -1,
-          "headlines": [
-            {
-              "title": "Bitcoin investor’s Caribbean enclave would allow only crypto-focused banks",
-              "published": "Tue, 01 Dec 2026 12:29:12 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Russia blocks crypto purchases by investors from 'unfriendly' countries for six months",
-              "published": "Tue, 01 Dec 2026 10:46:47 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "WisdomTree wins UK regulatory approval to operate as a registered crypto provider",
-              "published": "Tue, 01 Dec 2026 09:56:03 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe",
-              "published": "Mon, 30 Nov 2026 20:38:01 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            },
-            {
-              "title": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash",
-              "published": "Mon, 30 Nov 2026 16:50:00 +0000",
-              "source": "https://www.coindesk.com/arc/outboundfeeds/rss/"
-            }
-          ]
-        },
-        "Настроение": {
-          "status": "CAUTION",
-          "note": "Экстремальный страх: 12/100"
-        },
-        "Графики": {
-          "direction": "LONG",
-          "price": 0.9508,
-          "rsi": 58.546168958742534,
-          "atr": 0.007321428571428566
-        },
-        "Машина времени": {
-          "runs": 10000,
-          "horizon_bars": 12,
-          "probability_positive_pct": 54.68,
-          "median_return_pct": 0.238,
-          "p10_return_pct": -2.223,
-          "p90_return_pct": 2.956,
-          "note": "Bootstrap по последним 60 часовым доходностям; не учитывает будущие новости и не предсказывает цену"
-        },
-        "Скептик": {
-          "verdict": "BLOCK",
-          "objections": [
-            "Негативный новостной фон против LONG",
-            "Экстремальный страх: 12/100"
-          ]
-        },
-        "Шеф": {
-          "decision": "REJECT",
-          "votes": {
-            "Разведчик": "FOUND",
-            "Новости": "negative",
-            "Настроение": "CAUTION",
-            "Графики": "LONG",
-            "Скептик": "BLOCK"
-          },
-          "reason": "Негативный новостной фон против LONG; Экстремальный страх: 12/100"
-        }
-      }
-    },
-    {
-      "symbol": "BTC-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "BTC-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 61030.4,
-          "atr": 527.6500000000004,
-          "rsi": 74.90267639902669,
-          "candle_ts": 1796137200000
-        }
-      }
-    },
-    {
-      "symbol": "ETH-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "ETH-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 1699.22,
-          "atr": 18.377857142857142,
-          "rsi": 68.7263323173547,
-          "candle_ts": 1796137200000
-        }
-      }
-    },
-    {
-      "symbol": "BNB-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "BNB-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 563.15,
-          "atr": 4.198571428571419,
-          "rsi": 68.16647919010131,
-          "candle_ts": 1796137200000
-        }
-      }
-    },
-    {
-      "symbol": "XRP-USDT",
-      "decision": "NO_TRADE",
-      "reason": "Условия тренда и импульса не совпали",
-      "agents": {
-        "Разведчик": {
-          "symbol": "XRP-USDT",
-          "direction": "NONE",
-          "score": 0,
-          "reason": "Условия тренда и импульса не совпали",
-          "price": 0.9568,
-          "atr": 0.008307142857142846,
-          "rsi": 68.23529411764696,
-          "candle_ts": 1796137200000
-        }
-      }
-    },
     {
       "symbol": "BTC-USDT",
       "decision": "NO_TRADE",
@@ -11371,6 +11210,47 @@
           "candle_ts": 1798801200000
         }
       }
+    },
+    {
+      "symbol": "BTC-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 2054276
+    },
+    {
+      "symbol": "ETH-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 2055372
+    },
+    {
+      "symbol": "SOL-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 2055466
+    },
+    {
+      "symbol": "BNB-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Условия тренда и импульса не совпали",
+      "agents": {
+        "Разведчик": {
+          "symbol": "BNB-USDT",
+          "direction": "NONE",
+          "score": 0,
+          "reason": "Условия тренда и импульса не совпали",
+          "price": 463.69,
+          "atr": 2.1292857142857105,
+          "rsi": 55.26492287055669,
+          "candle_ts": 1798830000000
+        }
+      }
+    },
+    {
+      "symbol": "XRP-USDT",
+      "decision": "NO_TRADE",
+      "reason": "Сигнал устарел или время котировки некорректно",
+      "signal_age_ms": 2055967
     }
   ]
 }
