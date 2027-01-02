@@ -7,8 +7,20 @@
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 998.9292735687137,
       "realized_pnl_usdt": -1.0707264312862368,
-      "last_processed_candle": 1798830000000,
-      "position": null,
+      "last_processed_candle": 1798848000000,
+      "position": {
+        "entry_ts": 1798840800000,
+        "entry_time_utc": "2027-01-01T22:00:00+00:00",
+        "entry_fill": 47797.838520000005,
+        "qty": 0.00020921448144178547,
+        "stop": 48596.084532931294,
+        "target": null,
+        "entry_fee": 0.005,
+        "funding_usdt": -0.00039365108185700004,
+        "last_funding_time": 1798848000000,
+        "direction": "SHORT",
+        "exit_period": 20
+      },
       "pending_signal": null,
       "trades": [
         {
@@ -318,13 +330,13 @@
           "balance_after_usdt": 998.92927357
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T19:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-02T00:00:00+00:00"
     },
     "DONCHIAN_ENSEMBLE_BTC_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 999.4951059833606,
       "realized_pnl_usdt": -0.5048940166393852,
-      "last_processed_candle": 1798819200000,
+      "last_processed_candle": 1798833600000,
       "position": null,
       "pending_signal": null,
       "trades": [
@@ -380,14 +392,26 @@
           "balance_after_usdt": 999.49510598
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T16:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-01T20:00:00+00:00"
     },
     "DONCHIAN_ENSEMBLE_ETH_1H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 997.7346720520077,
       "realized_pnl_usdt": -2.2653279479922706,
-      "last_processed_candle": 1798830000000,
-      "position": null,
+      "last_processed_candle": 1798848000000,
+      "position": {
+        "entry_ts": 1798840800000,
+        "entry_time_utc": "2027-01-01T22:00:00+00:00",
+        "entry_fill": 1570.995738,
+        "qty": 0.006365389643087625,
+        "stop": 1599.3661033983,
+        "target": null,
+        "entry_fee": 0.005,
+        "funding_usdt": 9.204556217300001e-05,
+        "last_funding_time": 1798848000000,
+        "direction": "SHORT",
+        "exit_period": 10
+      },
       "pending_signal": null,
       "trades": [
         {
@@ -663,13 +687,13 @@
           "balance_after_usdt": 997.73467205
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T19:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-02T00:00:00+00:00"
     },
     "DONCHIAN_ENSEMBLE_ETH_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 997.1624611641768,
       "realized_pnl_usdt": -2.837538835823307,
-      "last_processed_candle": 1798819200000,
+      "last_processed_candle": 1798833600000,
       "position": null,
       "pending_signal": null,
       "trades": [
@@ -759,13 +783,13 @@
           "balance_after_usdt": 997.16246116
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T16:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-01T20:00:00+00:00"
     },
     "DONCHIAN_ENSEMBLE_SOL_1H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 997.5908017095445,
       "realized_pnl_usdt": -2.4091982904555453,
-      "last_processed_candle": 1798830000000,
+      "last_processed_candle": 1798848000000,
       "position": null,
       "pending_signal": null,
       "trades": [
@@ -1127,13 +1151,13 @@
           "balance_after_usdt": 997.59080171
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T19:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-02T00:00:00+00:00"
     },
     "DONCHIAN_ENSEMBLE_SOL_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 999.9590732322913,
       "realized_pnl_usdt": -0.04092676770869769,
-      "last_processed_candle": 1798819200000,
+      "last_processed_candle": 1798833600000,
       "position": null,
       "pending_signal": null,
       "trades": [
@@ -1172,15 +1196,23 @@
           "balance_after_usdt": 999.95907323
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T16:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-01T20:00:00+00:00"
     },
     "DONCHIAN_ENSEMBLE_BNB_1H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1000.1896923728946,
       "realized_pnl_usdt": 0.1896923728945567,
-      "last_processed_candle": 1798830000000,
+      "last_processed_candle": 1798848000000,
       "position": null,
-      "pending_signal": null,
+      "pending_signal": {
+        "signal_ts": 1798848000000,
+        "direction": "SHORT",
+        "entry_period": 55,
+        "exit_period": 20,
+        "atr": 3.550819616470078,
+        "signal_close": 444.56,
+        "stop_atr": 2.0
+      },
       "trades": [
         {
           "strategy_id": "DONCHIAN_ENSEMBLE_BNB_1H",
@@ -1455,13 +1487,13 @@
           "balance_after_usdt": 1000.18969237
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T19:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-02T00:00:00+00:00"
     },
     "DONCHIAN_ENSEMBLE_BNB_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1000.3366249101736,
       "realized_pnl_usdt": 0.33662491017348695,
-      "last_processed_candle": 1798819200000,
+      "last_processed_candle": 1798833600000,
       "position": null,
       "pending_signal": null,
       "trades": [
@@ -1500,15 +1532,23 @@
           "balance_after_usdt": 1000.33662491
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T16:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-01T20:00:00+00:00"
     },
     "DONCHIAN_ENSEMBLE_XRP_1H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1000.3504249673375,
       "realized_pnl_usdt": 0.3504249673375175,
-      "last_processed_candle": 1798830000000,
+      "last_processed_candle": 1798848000000,
       "position": null,
-      "pending_signal": null,
+      "pending_signal": {
+        "signal_ts": 1798848000000,
+        "direction": "SHORT",
+        "entry_period": 55,
+        "exit_period": 20,
+        "atr": 0.006438166357860961,
+        "signal_close": 0.7179,
+        "stop_atr": 2.0
+      },
       "trades": [
         {
           "strategy_id": "DONCHIAN_ENSEMBLE_XRP_1H",
@@ -1749,15 +1789,23 @@
           "balance_after_usdt": 1000.35042497
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T19:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-02T00:00:00+00:00"
     },
     "DONCHIAN_ENSEMBLE_XRP_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 999.2541239016817,
       "realized_pnl_usdt": -0.7458760983182691,
-      "last_processed_candle": 1798819200000,
+      "last_processed_candle": 1798833600000,
       "position": null,
-      "pending_signal": null,
+      "pending_signal": {
+        "signal_ts": 1798833600000,
+        "direction": "SHORT",
+        "entry_period": 55,
+        "exit_period": 20,
+        "atr": 0.012961470507032035,
+        "signal_close": 0.7293,
+        "stop_atr": 2.0
+      },
       "trades": [
         {
           "strategy_id": "DONCHIAN_ENSEMBLE_XRP_4H",
@@ -1845,13 +1893,13 @@
           "balance_after_usdt": 999.2541239
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T16:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-01T20:00:00+00:00"
     },
     "TURTLE_STYLE_BTC_1H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1000.5825216409469,
       "realized_pnl_usdt": 0.5825216409471263,
-      "last_processed_candle": 1798830000000,
+      "last_processed_candle": 1798848000000,
       "position": {
         "entry_ts": 1798815600000,
         "entry_time_utc": "2027-01-01T15:00:00+00:00",
@@ -1860,8 +1908,8 @@
         "stop": 49642.37564042792,
         "target": null,
         "entry_fee": 0.005,
-        "funding_usdt": 0.00022516875635,
-        "last_funding_time": 1798819200000,
+        "funding_usdt": -0.00016848232550700003,
+        "last_funding_time": 1798848000000,
         "direction": "SHORT",
         "exit_period": 10
       },
@@ -2310,15 +2358,23 @@
           "balance_after_usdt": 1000.58252164
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T19:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-02T00:00:00+00:00"
     },
     "TURTLE_STYLE_BTC_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 998.7963782395826,
       "realized_pnl_usdt": -1.2036217604174335,
-      "last_processed_candle": 1798819200000,
+      "last_processed_candle": 1798833600000,
       "position": null,
-      "pending_signal": null,
+      "pending_signal": {
+        "signal_ts": 1798833600000,
+        "direction": "SHORT",
+        "entry_period": 20,
+        "exit_period": 10,
+        "atr": 878.8688542323013,
+        "signal_close": 47355.0,
+        "stop_atr": 2.0
+      },
       "trades": [
         {
           "strategy_id": "TURTLE_STYLE_BTC_4H",
@@ -2457,14 +2513,26 @@
           "balance_after_usdt": 998.79637824
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T16:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-01T20:00:00+00:00"
     },
     "TURTLE_STYLE_ETH_1H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 998.2862588764615,
       "realized_pnl_usdt": -1.713741123538481,
-      "last_processed_candle": 1798830000000,
-      "position": null,
+      "last_processed_candle": 1798848000000,
+      "position": {
+        "entry_ts": 1798840800000,
+        "entry_time_utc": "2027-01-01T22:00:00+00:00",
+        "entry_fill": 1570.995738,
+        "qty": 0.006365389643087625,
+        "stop": 1599.3661033983,
+        "target": null,
+        "entry_fee": 0.005,
+        "funding_usdt": 9.204556217300001e-05,
+        "last_funding_time": 1798848000000,
+        "direction": "SHORT",
+        "exit_period": 10
+      },
       "pending_signal": null,
       "trades": [
         {
@@ -2961,13 +3029,13 @@
           "balance_after_usdt": 998.28625888
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T19:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-02T00:00:00+00:00"
     },
     "TURTLE_STYLE_ETH_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 995.8281590056969,
       "realized_pnl_usdt": -4.171840994303137,
-      "last_processed_candle": 1798819200000,
+      "last_processed_candle": 1798833600000,
       "position": null,
       "pending_signal": null,
       "trades": [
@@ -3125,14 +3193,26 @@
           "balance_after_usdt": 995.82815901
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T16:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-01T20:00:00+00:00"
     },
     "TURTLE_STYLE_SOL_1H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 998.2919503640818,
       "realized_pnl_usdt": -1.7080496359182458,
-      "last_processed_candle": 1798830000000,
-      "position": null,
+      "last_processed_candle": 1798848000000,
+      "position": {
+        "entry_ts": 1798844400000,
+        "entry_time_utc": "2027-01-01T23:00:00+00:00",
+        "entry_fill": 58.868224000000005,
+        "qty": 0.1698709307078807,
+        "stop": 60.109299843780306,
+        "target": null,
+        "entry_fee": 0.005,
+        "funding_usdt": -0.00041913884336,
+        "last_funding_time": 1798848000000,
+        "direction": "SHORT",
+        "exit_period": 10
+      },
       "pending_signal": null,
       "trades": [
         {
@@ -3697,13 +3777,13 @@
           "balance_after_usdt": 998.29195036
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T19:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-02T00:00:00+00:00"
     },
     "TURTLE_STYLE_SOL_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 998.6177846167864,
       "realized_pnl_usdt": -1.3822153832135917,
-      "last_processed_candle": 1798819200000,
+      "last_processed_candle": 1798833600000,
       "position": null,
       "pending_signal": null,
       "trades": [
@@ -3793,14 +3873,26 @@
           "balance_after_usdt": 998.61778462
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T16:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-01T20:00:00+00:00"
     },
     "TURTLE_STYLE_BNB_1H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 999.4957626668515,
       "realized_pnl_usdt": -0.5042373331483472,
-      "last_processed_candle": 1798830000000,
-      "position": null,
+      "last_processed_candle": 1798848000000,
+      "position": {
+        "entry_ts": 1798840800000,
+        "entry_time_utc": "2027-01-01T22:00:00+00:00",
+        "entry_fill": 454.039174,
+        "qty": 0.022024531301785867,
+        "stop": 460.113061427252,
+        "target": null,
+        "entry_fee": 0.005,
+        "funding_usdt": -0.000790484972332,
+        "last_funding_time": 1798848000000,
+        "direction": "SHORT",
+        "exit_period": 10
+      },
       "pending_signal": null,
       "trades": [
         {
@@ -4195,15 +4287,23 @@
           "balance_after_usdt": 999.49576267
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T19:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-02T00:00:00+00:00"
     },
     "TURTLE_STYLE_BNB_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 999.8889418051151,
       "realized_pnl_usdt": -0.11105819488486599,
-      "last_processed_candle": 1798819200000,
+      "last_processed_candle": 1798833600000,
       "position": null,
-      "pending_signal": null,
+      "pending_signal": {
+        "signal_ts": 1798833600000,
+        "direction": "SHORT",
+        "entry_period": 20,
+        "exit_period": 10,
+        "atr": 6.497272350354118,
+        "signal_close": 449.27,
+        "stop_atr": 2.0
+      },
       "trades": [
         {
           "strategy_id": "TURTLE_STYLE_BNB_4H",
@@ -4308,14 +4408,26 @@
           "balance_after_usdt": 999.88894181
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T16:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-01T20:00:00+00:00"
     },
     "TURTLE_STYLE_XRP_1H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1000.953616310408,
       "realized_pnl_usdt": 0.9536163104080433,
-      "last_processed_candle": 1798830000000,
-      "position": null,
+      "last_processed_candle": 1798848000000,
+      "position": {
+        "entry_ts": 1798844400000,
+        "entry_time_utc": "2027-01-01T23:00:00+00:00",
+        "entry_fill": 0.72955406,
+        "qty": 13.707003426175163,
+        "stop": 0.7417505505437362,
+        "target": null,
+        "entry_fee": 0.005,
+        "funding_usdt": -0.00014730231103000002,
+        "last_funding_time": 1798848000000,
+        "direction": "SHORT",
+        "exit_period": 20
+      },
       "pending_signal": null,
       "trades": [
         {
@@ -4642,15 +4754,23 @@
           "balance_after_usdt": 1000.95361631
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T19:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-02T00:00:00+00:00"
     },
     "TURTLE_STYLE_XRP_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 998.1021913235851,
       "realized_pnl_usdt": -1.8978086764150877,
-      "last_processed_candle": 1798819200000,
+      "last_processed_candle": 1798833600000,
       "position": null,
-      "pending_signal": null,
+      "pending_signal": {
+        "signal_ts": 1798833600000,
+        "direction": "SHORT",
+        "entry_period": 55,
+        "exit_period": 20,
+        "atr": 0.012961470507032035,
+        "signal_close": 0.7293,
+        "stop_atr": 2.0
+      },
       "trades": [
         {
           "strategy_id": "TURTLE_STYLE_XRP_4H",
@@ -4823,13 +4943,13 @@
           "balance_after_usdt": 998.10219132
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T16:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-01T20:00:00+00:00"
     },
     "HOLY_GRAIL_BTC_1H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 999.2576959402077,
       "realized_pnl_usdt": -0.7423040597924312,
-      "last_processed_candle": 1798830000000,
+      "last_processed_candle": 1798848000000,
       "position": null,
       "pending_signal": null,
       "trades": [
@@ -4919,13 +5039,13 @@
           "balance_after_usdt": 999.25769594
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T19:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-02T00:00:00+00:00"
     },
     "HOLY_GRAIL_BTC_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 999.4066418111233,
       "realized_pnl_usdt": -0.5933581888766996,
-      "last_processed_candle": 1798819200000,
+      "last_processed_candle": 1798833600000,
       "position": null,
       "pending_signal": null,
       "trades": [
@@ -4947,13 +5067,13 @@
           "balance_after_usdt": 999.40664181
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T16:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-01T20:00:00+00:00"
     },
     "HOLY_GRAIL_ETH_1H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 999.7244673062513,
       "realized_pnl_usdt": -0.2755326937485583,
-      "last_processed_candle": 1798830000000,
+      "last_processed_candle": 1798848000000,
       "position": null,
       "pending_signal": null,
       "trades": [
@@ -5060,13 +5180,13 @@
           "balance_after_usdt": 999.72446731
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T19:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-02T00:00:00+00:00"
     },
     "HOLY_GRAIL_ETH_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 998.8523206865157,
       "realized_pnl_usdt": -1.1476793134843635,
-      "last_processed_candle": 1798819200000,
+      "last_processed_candle": 1798833600000,
       "position": null,
       "pending_signal": null,
       "trades": [
@@ -5105,13 +5225,13 @@
           "balance_after_usdt": 998.85232069
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T16:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-01T20:00:00+00:00"
     },
     "HOLY_GRAIL_SOL_1H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 999.3009751505181,
       "realized_pnl_usdt": -0.6990248494820732,
-      "last_processed_candle": 1798830000000,
+      "last_processed_candle": 1798848000000,
       "position": null,
       "pending_signal": null,
       "trades": [
@@ -5201,13 +5321,13 @@
           "balance_after_usdt": 999.30097515
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T19:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-02T00:00:00+00:00"
     },
     "HOLY_GRAIL_SOL_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1001.2207817302312,
       "realized_pnl_usdt": 1.2207817302312616,
-      "last_processed_candle": 1798819200000,
+      "last_processed_candle": 1798833600000,
       "position": null,
       "pending_signal": null,
       "trades": [
@@ -5229,13 +5349,13 @@
           "balance_after_usdt": 1001.22078173
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T16:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-01T20:00:00+00:00"
     },
     "HOLY_GRAIL_BNB_1H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 999.9999670143827,
       "realized_pnl_usdt": -3.298561727249627e-05,
-      "last_processed_candle": 1798830000000,
+      "last_processed_candle": 1798848000000,
       "position": null,
       "pending_signal": null,
       "trades": [
@@ -5274,13 +5394,13 @@
           "balance_after_usdt": 999.99996701
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T19:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-02T00:00:00+00:00"
     },
     "HOLY_GRAIL_BNB_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 1000.0,
       "realized_pnl_usdt": 0.0,
-      "last_processed_candle": 1798819200000,
+      "last_processed_candle": 1798833600000,
       "position": {
         "entry_ts": 1796644800000,
         "entry_time_utc": "2026-12-07T12:00:00+00:00",
@@ -5296,13 +5416,13 @@
       },
       "pending_signal": null,
       "trades": [],
-      "latest_closed_candle_utc": "2027-01-01T16:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-01T20:00:00+00:00"
     },
     "HOLY_GRAIL_XRP_1H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 999.467712828459,
       "realized_pnl_usdt": -0.5322871715409765,
-      "last_processed_candle": 1798830000000,
+      "last_processed_candle": 1798848000000,
       "position": null,
       "pending_signal": null,
       "trades": [
@@ -5375,13 +5495,13 @@
           "balance_after_usdt": 999.46771283
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T19:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-02T00:00:00+00:00"
     },
     "HOLY_GRAIL_XRP_4H": {
       "starting_balance_usdt": 1000.0,
       "balance_usdt": 999.2385645536907,
       "realized_pnl_usdt": -0.7614354463093111,
-      "last_processed_candle": 1798819200000,
+      "last_processed_candle": 1798833600000,
       "position": null,
       "pending_signal": null,
       "trades": [
@@ -5420,7 +5540,7 @@
           "balance_after_usdt": 999.23856455
         }
       ],
-      "latest_closed_candle_utc": "2027-01-01T16:00:00+00:00"
+      "latest_closed_candle_utc": "2027-01-01T20:00:00+00:00"
     }
   }
 }
